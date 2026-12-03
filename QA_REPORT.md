@@ -253,3 +253,16 @@ below are mine on the QA server (port 8799, scratch save dir, no `--lan`).
 | X-Ray v2 site 1280 | TRACE / BASE-CASE DRILL tabs, MISREADS tally, RETURN PHASE presets first; countdown(3) order question with model-tagged options; a wrong pick → "WRONG UNWIND ORDER — knows there's a return trip, but runs it oldest-first, like a queue", tally UNWIND ORDER 1, saved in `state.range.xray`; drill opens (5 functions · 11 calls) | ✅ |
 | X-Ray v2 375 px | scrollWidth 375, no touch target under 44 px, 0 console errors | ✅ |
 | Not covered | nobody has listened to E08's audio; X-Ray v2's Trust mode and further sub-skill micro-exercises are the next pass | — |
+
+## DP Lab v2 + S02 · E09 "Trees Think Recursively" — 2026-12-03, 17:45 → 19:30
+
+Both built by background agents (each cut off once by the usage limit and resumed after the reset); checks below are mine.
+
+| Area | Test | Result |
+|---|---|---|
+| DP Lab v2 | `tools/check_dp_lab.py` ALL OK (12,639 checks: 372 recipe combinations, every counterexample and probe number in CPython; it catches 5 deliberate faults); `check_xray.py` (991) and `check_stress.py` still pass | ✅ |
+| DP Lab v2 site | 1280: BUILD A RECIPE / MISCONCEPTION PROBES tabs, misconception tally, 5 problems, STATE → RECURRENCE → TABLE, "WHAT DOES ONE CELL MEAN?" with an optional own definition; 375: scrollWidth 375, no target under 44 px; 0 console errors | ✅ |
+| E09 render | `verify_media.py ep09`: `[OK ] ep09: 463.94s  layout 463.93s  sync worst 0 ms over 35 beats`; agent's final motion audit 0 pops (6 travelling-dot / stamp flickers, 2 low-activity stretches) | ✅ |
+| E09 content | `compute_numbers.py` ALL NUMBERS CHECKED (167 `T.word` phrases, every listing in a fresh process, every checkpoint option); `tools/check_hints_ep09.py` ALL OK (8 new problems vs a brute force on 2,000 random trees each + 21 LeetCode examples) | ✅ |
+| E09 site | Briefings card (07:43 · level 9 · 1250–1850); player loads `ep09.mp4` (463.94 s); checkpoints C, A, D, B; the pre-question card appears at 95.32 s (pauseAt 95.267) — a first attempt stalled because the page was a background tab, playback resumed fine; lobby track E06–E09 + E10 SOON; 0 console errors | ✅ |
+| Pattern families | LC 102 / 199 (level order) moved to a new "Tree BFS (level order)" family; `check_patterns.js`: 96 problems → 15 families, ALL OK | ✅ |

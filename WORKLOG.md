@@ -329,3 +329,9 @@ real-device phone testing.
   verified and committed. Both agents were cut off by the usage limit once and resumed after the reset. The owner
   corrected the usage rule to "use the whole window" (no 50 % stop). Next: FSRS rematch retirement, DP Lab v2,
   Greedy Lab v2, S02 · E09 "Trees Think Recursively", X-Ray Trust mode.
+
+- 17:45 → 19:30 — **Research Phase 2 #10 — DP Lab v2** (state first, recipe judged by a brute force, 12 misconception
+  probes; `tools/check_dp_lab.py` 12,639 checks) and **S02 · E09 "Trees Think Recursively"** (7:44, sync 0 ms, 0 pops;
+  8 new tree problems, all 17 tagged; hints checked on 2,000 random trees) verified and committed; a new "Tree BFS (level
+  order)" pattern family for 102 / 199. Greedy Lab v2 (#11) is being built by an agent. Next: Greedy Lab v2, FSRS
+  rematch retirement, X-Ray Trust mode, S02 · E10 "Tries".
