@@ -322,3 +322,10 @@ real-device phone testing.
   `tools/check_fsrs.js`): at-risk-first queue, 90-day cap for problems, an append-only `state.revlog`, `forecast()`,
   migration of existing cards on load. Not yet: retiring a problem after 3 clean solves (+ sibling problems), the
   20-rematch calibration multiplier.
+
+- 09:00 → 13:10 — **S02 · E08 "Stacks & Monotonic Stacks"** (7:50, sync 0 ms, 0 pops) and **Research Phase 2 #9 —
+  Recursion X-Ray v2** (return-phase predictions with an output-order question, wrong options matched to the mental
+  model behind them + a saved tally, a base-case drill, an Unfold substitution view; `tools/check_xray.py` 991 checks)
+  verified and committed. Both agents were cut off by the usage limit once and resumed after the reset. The owner
+  corrected the usage rule to "use the whole window" (no 50 % stop). Next: FSRS rematch retirement, DP Lab v2,
+  Greedy Lab v2, S02 · E09 "Trees Think Recursively", X-Ray Trust mode.

@@ -237,3 +237,19 @@ reset); site side and the re-checks below are mine (QA server, port 8799, scratc
 | FSRS-6 | `node tools/check_fsrs.js`: every research test vector passes (new-card S / D / intervals, Good × 4 → 2 / 11 / 46 / 163 d, the S = 20 cases, R at S / 2S / 5S, intervals at r .90 / .85 / .80) | ✅ |
 | FSRS migration | the scratch save's 12 reviewed SM-2 cards → S = interval, D = 5, `last` turned from a timestamp into a day, `due` kept, 12 grade-0 revlog entries; never-reviewed cards stay new | ✅ |
 | FSRS in the app | Review buttons for a new card: AGAIN 1D · HARD 1D · GOOD 2D · EASY 8D; GOOD → S 2.307, D 2.118, due in 2 days, revlog entry; due queue ordered by recall (new cards first); 0 console errors | ✅ |
+
+## S02 · E08 "Stacks & Monotonic Stacks" + Recursion X-Ray v2 — 2026-12-03, 09:00 → 13:10
+
+Both built by background agents (both were stopped by the usage limit once and resumed after the reset); the checks
+below are mine on the QA server (port 8799, scratch save dir, no `--lan`).
+
+| Area | Test | Result |
+|---|---|---|
+| E08 render | `verify_media.py ep08`: `[OK ] ep08: 470.27s  layout 470.27s  sync worst 0 ms over 37 beats`; agent's final motion audit: 0 pops (2 real pops from the first render fixed), 2 flickers from shared pieces, 2 narrated quiet stretches | ✅ |
+| E08 numbers | `compute_numbers.py` ALL NUMBERS CHECKED; numbers.json matches my own Python run: [1, 1, 4, 2, 1, 1, 0, 0], 4,999,950,000 pairs, 496 → [−1, 3, −1], 239 → [3, 3, 5, 5, 6, 7], the stress case [1, 1, 3] (draft [0, 1, 0] vs [2, 1, 0]) | ✅ |
+| E08 checkpoints | letters B, D, A, C; the agent made cp2 B unambiguously false ("bounded, so the stack stays short") and wrote cp4 C without code formatting | ✅ |
+| E08 site | lobby track E06 ✓ · E07 ✓ · E08 NEXT · E09–E10 SOON; Briefings card (07:50, level 8, 1300–1900, 4 checkpoints, 8 matches); checkpoint 2 pauses at 214.54 (pauseAt 214.533), D → CORRECT; end → 6 flashcards; #496 opens in LEARN MODE · S02 · E08; 0 console errors | ✅ |
+| X-Ray v2 | `tools/check_xray.py`: ALL OK (991 checks: 23 preset traces simulator = CPython, 7 order questions / 19 model distractors, 42 return questions, 11 drill calls, 9 unfold traces) | ✅ |
+| X-Ray v2 site 1280 | TRACE / BASE-CASE DRILL tabs, MISREADS tally, RETURN PHASE presets first; countdown(3) order question with model-tagged options; a wrong pick → "WRONG UNWIND ORDER — knows there's a return trip, but runs it oldest-first, like a queue", tally UNWIND ORDER 1, saved in `state.range.xray`; drill opens (5 functions · 11 calls) | ✅ |
+| X-Ray v2 375 px | scrollWidth 375, no touch target under 44 px, 0 console errors | ✅ |
+| Not covered | nobody has listened to E08's audio; X-Ray v2's Trust mode and further sub-skill micro-exercises are the next pass | — |
