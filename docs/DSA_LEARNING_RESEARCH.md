@@ -132,7 +132,7 @@ forfeit → Again (re-solve tomorrow). *(B §0.2)*
 
 | # | Change | Why | Effort |
 |---|---|---|---|
-| 7 | **Hidden labels + "name the pattern" step + confusable-weighted interleaving** in the ranked queue and rematches | Strongest interleaving evidence (B #3, C #2) | M |
+| 7 | ✅ *(2026-12-02)* **Hidden labels + "name the pattern" step + confusable-weighted interleaving** in the ranked queue and rematches | Strongest interleaving evidence (B #3, C #2) | M |
 | 8 | **FSRS-6 scheduler** (≈ 70 lines JS, published default weights, test vectors already run) + review log; rematch ladder retires a problem after 3 clean solves on different days, sometimes via a *sibling* problem | Best available memory model: on the open benchmark (~10k Anki collections, ~350M reviews) its maintainer reports it beats SM-2 for 99.6 % of users (B #2, C #4) | M |
 | 9 | **Recursion X-Ray v2:** unfold (substitution) view, return-phase predictions, distractors that diagnose the loop-vs-copies model, base-case drill, "Trust mode" | Your #1 weakness; targets documented misconceptions (A #3) | M |
 | 10 | **DP Lab v2:** state first, recurrence auto-checked against brute force, misconception probes | DP's three failure points (A #4) | M |

@@ -24,7 +24,7 @@ OPT_DATA.routine = {
   protocol: [
     { step: "CONSTRAINTS", minutes: "0–1", text: "Read n and the time limit FIRST → your complexity budget. Python does ≈ 10⁷ simple steps a second: n ≤ 18 → 2ⁿ, n ≤ 200 → n³, n ≤ 3000 → n², n ≤ 5·10⁵ → n log n, bigger → O(n) or O(log n). Write it down — it rules out wrong ideas before you have them." },
     { step: "UNDERSTAND", minutes: "1–5", text: "Restate the problem in one sentence. Work ONE small example by hand, plus the smallest cases (n = 0, 1, 2). Brute force first: it's your oracle and the thing you optimize." },
-    { step: "MATCH", minutes: "5–8", text: "Name the pattern and the signal that points to it. Write the contract in one line: the recursive PROMISE, the DP STATE, or the GREEDY choice." },
+    { step: "MATCH", minutes: "5–8", text: "Name the pattern and the signal that points to it (labels stay hidden until you submit — pick it on card 2 before your first hint). Write the contract in one line: the recursive PROMISE, the DP STATE, or the GREEDY choice." },
     { step: "PLAN", minutes: "8–12", text: "Say the brute force out loud first. Then improve it. Don't type until you can explain the plan." },
     { step: "IMPLEMENT", minutes: "12–30", text: "Code it cleanly. Base cases first." },
     { step: "REVIEW", minutes: "", text: "Run your hand example through the code, then the edge cases: empty, one element, duplicates, negatives, maximum size." },

@@ -41,6 +41,12 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
 - `OPT.ui`: `toast(msg, kind, ms, sub)`, `modal({kicker, title, body, actions, wide})`, `mcq({prompt, code, options, answer, explain, kind, onAnswer})`,
   `code(src)` (highlighted `<pre>`), `emblem(rating, size)`, `section(idx, title, rightNode)`, `burst(x, y)` (confetti), `countUp(el, from, to, ms)`, `inlineCode(str)`.
 - `OPT.TOPICS` (`recursion backtracking dp greedy trees foundations`), `OPT.topic(id)`.
+- Ranked labels (research B §2.3.3): every problem's `pattern` belongs to one of 14 families in
+  `OPT_DATA.patternFamilies` (end of `data/problems.js`; `node tools/check_patterns.js` checks the mapping). The first 3
+  problems after a briefing are labelled (`OPT.ranked.labelled(p)`); after that the found card hides topic, briefing and
+  pattern, the match asks you to name the family before hint 1 (`OPT.ranked.patternChoices`), and the result grades
+  it. `OPT.ranked.patternStats(n)` → Career's PATTERN CALLS card. The matchmaker never serves 3 in a row from one family
+  and favours families that are easy to confuse with the last one (×1.5).
 - Episodes: `OPT.episodeIds()` (every season in order, never the raid videos), `OPT.SEASONS` (code, name, lead text,
   `upcoming` planned episodes), `OPT.seasonOf(id)` (an episode's `series`, default `season01`), `OPT.seasonEpisodeIds(season)`,
   `OPT.episodeNum(id)`. Briefings shows one group per season; the lobby track shows the season of your next briefing.

@@ -90,6 +90,39 @@
         ),
       );
 
+      /* pattern-ID accuracy — the discrimination skill interleaving trains (ranked MATCH step, research B §2.3.3) */
+      const ps = OPT.ranked && OPT.ranked.patternStats ? OPT.ranked.patternStats(40) : null;
+      if (ps) {
+        const famRows = Object.entries(ps.fams)
+          .sort((a, b) => b[1].made - a[1].made)
+          .slice(0, 6)
+          .map(([id, f]) =>
+            h(
+              "div",
+              { class: "pat-row" },
+              h("span", { class: "pat-name" }, OPT.ranked.famName(id)),
+              h("div", { class: "bar" }, h("i", { style: { width: `${Math.round((f.right / f.made) * 100)}%`, "--c": "var(--cyan)" } })),
+              h("span", { class: "label" }, `${f.right}/${f.made}`),
+            ),
+          );
+        const top = ps.confused[0];
+        root.appendChild(
+          h(
+            "div",
+            { class: "card card--flat mt" },
+            h("div", { class: "row row--between" }, h("div", { class: "label label--cyan" }, "PATTERN CALLS · NAMED BEFORE HINT 1"), ps.made ? h("span", { class: "label" }, `LAST ${ps.made} MATCHES`) : null),
+            ps.made
+              ? h(
+                  "div",
+                  { class: "grid grid-2 mt-s" },
+                  h("div", null, h("div", { class: "display", style: { fontSize: "56px", lineHeight: 1 } }, `${ps.pct}%`), h("p", { class: "muted", style: { margin: "6px 0 0" } }, `${ps.right} of ${ps.made} called right.`), top ? h("p", { class: "muted", style: { margin: "6px 0 0" } }, `Most often you said ${OPT.ranked.famName(top[0])} when it was ${OPT.ranked.famName(top[1])} (${top[2]}×).`) : null),
+                  h("div", { class: "stack", style: { gap: "8px" } }, famRows),
+                )
+              : h("p", { class: "muted", style: { margin: "8px 0 0" } }, "After a briefing's first 3 labelled problems, ranked matches hide the topic and pattern and you name the pattern before your first hint. Your hit rate shows up here: picking the technique is the part interviews actually test."),
+          ),
+        );
+      }
+
       /* heatmap */
       root.appendChild(OPT.ui.section("02", "ACTIVITY"));
       // 16 week-columns, Sunday on top, ending with today (no future cells)

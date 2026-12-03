@@ -514,3 +514,37 @@ OPT_DATA.problems = [
             "cnt = Counter(nums); return [x for x, _ in cnt.most_common(k)] — or buckets for O(n)."],
     insight: "Counting + heap/buckets beats full sorting.", pattern: "Hash map + heap" },
 ];
+
+/* Pattern families — the "name the pattern" step of a ranked match picks among these (research B §2.3.3, C F2).
+ * Every problem's `pattern` starts with exactly one family's prefix (tools/check_patterns.js checks it).
+ * `confusable` picks the distractors and drives the interleaving; `signal` is what the result screen teaches. */
+OPT_DATA.patternFamilies = [
+  { id: "two-pointers", name: "Two pointers", prefixes: ["Two pointers"], confusable: ["sliding-window", "binary-search", "hash-map"],
+    signal: "Sorted data, or both ends of a sequence: each comparison rules out a whole row of pairs." },
+  { id: "sliding-window", name: "Sliding window", prefixes: ["Sliding window"], confusable: ["two-pointers", "hash-map", "prefix"],
+    signal: "A contiguous range whose validity is monotone: grow the right end, shrink the left, never step back." },
+  { id: "binary-search", name: "Binary search", prefixes: ["Binary search"], confusable: ["two-pointers", "greedy", "prefix"],
+    signal: "Sorted data, or a yes/no question that flips exactly once — then binary search the answer itself." },
+  { id: "hash-map", name: "Hash map", prefixes: ["Hash map"], confusable: ["two-pointers", "sliding-window", "prefix"],
+    signal: "\"Have I seen this — or its partner — before?\", answered in one pass." },
+  { id: "stack", name: "Stack / monotonic stack", prefixes: ["Stack", "Monotonic stack"], confusable: ["two-pointers", "sliding-window", "recursion"],
+    signal: "The most recent unmatched item matters, or each item waits for the next greater one." },
+  { id: "prefix", name: "Prefix / running value", prefixes: ["Prefix", "Running"], confusable: ["sliding-window", "dp-1d", "greedy"],
+    signal: "One pass that carries a running minimum, sum or product forward." },
+  { id: "recursion", name: "Recursion (trust the call)", prefixes: ["Recursion", "Divide"], confusable: ["tree-recursion", "backtracking", "dp-1d"],
+    signal: "The answer for n is built from the same problem on a smaller input." },
+  { id: "tree-recursion", name: "Tree recursion (DFS)", prefixes: ["Tree"], confusable: ["recursion", "backtracking", "dp-1d"],
+    signal: "Decide what each subtree must report back, then combine the reports at the parent." },
+  { id: "backtracking", name: "Backtracking", prefixes: ["Backtracking"], confusable: ["dp-1d", "recursion", "knapsack"],
+    signal: "You must build or list every candidate: choose, explore, unchoose — and prune early." },
+  { id: "dp-1d", name: "1-D dynamic programming", prefixes: ["1D DP", "State-machine DP"], confusable: ["greedy", "backtracking", "knapsack"],
+    signal: "Overlapping subproblems along one index: the best (or count) up to i, from a few smaller i." },
+  { id: "dp-2d", name: "2-D dynamic programming", prefixes: ["2D", "Interval DP"], confusable: ["dp-1d", "knapsack", "backtracking"],
+    signal: "Two indices define the state: two strings, a grid, or an interval [i, j]." },
+  { id: "knapsack", name: "Knapsack DP", prefixes: ["Knapsack"], confusable: ["dp-1d", "backtracking", "greedy"],
+    signal: "Choose items to hit a target sum or capacity — each item used once, or any number of times." },
+  { id: "greedy", name: "Greedy", prefixes: ["Greedy"], confusable: ["dp-1d", "intervals", "binary-search"],
+    signal: "A locally best choice you can prove never hurts (exchange argument) — try to break it on a tiny input first." },
+  { id: "intervals", name: "Intervals (sort + sweep)", prefixes: ["Intervals"], confusable: ["greedy", "two-pointers", "prefix"],
+    signal: "Sort the intervals by start or end, then sweep once to merge or count." },
+];

@@ -178,6 +178,17 @@
 .match-clock { font-family: var(--f-display); font-size: 72px; line-height: 0.9; letter-spacing: 0.04em; }
 .match-clock.late { color: var(--amber); }
 .match-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: start; }
+/* 2 · MATCH — name the pattern (hidden labels) */
+.pat-signal { font-size: 14px; margin: 8px 0 10px; }
+.pat-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.pat-seg button { text-align: left; min-height: 44px; line-height: 1.25; letter-spacing: 0.08em; }
+.pat-seg button:not(.on):not(:disabled):hover { color: var(--text); background: var(--panel-2); }
+.pat-seg button:disabled { opacity: 0.35; cursor: default; }
+.pat-seg button.on { background: var(--cyan); }
+.pat-verdict { font-size: 15px; }
+.pat-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.pat-name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pat-verdict .pat-signal { margin: 6px 0 0; }
 @media (max-width: 950px) { .match-grid { grid-template-columns: minmax(0, 1fr); } }
 .proto-step {
   display: grid;

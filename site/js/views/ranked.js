@@ -32,6 +32,54 @@
   R.played = played;
 
   /* ------------------------------------------------------------------ *
+   * Hidden labels + "name the pattern" (research B §2.3.3, C F2)        *
+   * After a briefing, its first LEARN_N problems are played labelled;   *
+   * after that topic, episode and pattern stay hidden until you submit, *
+   * and the MATCH step asks you to name the pattern before hint 1.      *
+   * ------------------------------------------------------------------ */
+  const FAMS = OPT_DATA.patternFamilies || [];
+  const famById = Object.fromEntries(FAMS.map((f) => [f.id, f]));
+  const famOf = (p) => (p && FAMS.find((f) => f.prefixes.some((x) => String(p.pattern || "").startsWith(x)))) || null;
+  const LEARN_N = 3;
+  R.famOf = famOf;
+  R.families = FAMS;
+  /** learn mode: a first play of a problem from a watched briefing, while fewer than LEARN_N of its problems were played */
+  R.labelled = function (p) {
+    const st = S();
+    if (!p || !p.episode || !(st.episodes[p.episode] && st.episodes[p.episode].watched)) return false;
+    const done = new Set(st.matches.filter((m) => byId[m.pid] && byId[m.pid].episode === p.episode).map((m) => m.pid));
+    return !done.has(p.id) && done.size < LEARN_N;
+  };
+  /** the 8 MATCH-step choices: the right family, up to 3 confusables, the rest at random — fixed per match by `seed`.
+   *  (tools/check_patterns.js runs the same chooser.) */
+  R.patternChoices = function (p, seed) {
+    const right = famOf(p);
+    if (!right) return [];
+    const rnd = OPT.util.rng(seed || 1);
+    const conf = right.confusable.map((id) => famById[id]).filter(Boolean).slice(0, 3);
+    const rest = OPT.util.shuffle(FAMS.filter((f) => f !== right && !conf.includes(f)), rnd);
+    return OPT.util.shuffle([right, ...conf, ...rest].slice(0, 8), rnd);
+  };
+  /** pattern-ID accuracy over the last `n` matches where you named one: {made, right, pct, fams: {id: {made, right}}, confused: [[said, was, n]]} */
+  R.patternStats = function (n) {
+    const calls = S().matches.filter((m) => m.pick && m.fam).slice(-(n || 1e9));
+    const fams = {};
+    const conf = {};
+    for (const m of calls) {
+      const f = (fams[m.fam] = fams[m.fam] || { made: 0, right: 0 });
+      f.made++;
+      if (m.pick === m.fam) f.right++;
+      else conf[`${m.pick}>${m.fam}`] = (conf[`${m.pick}>${m.fam}`] || 0) + 1;
+    }
+    const right = calls.filter((m) => m.pick === m.fam).length;
+    const confused = Object.entries(conf)
+      .map(([k, v]) => [...k.split(">"), v])
+      .sort((a, b) => b[2] - a[2]);
+    return { made: calls.length, right, pct: calls.length ? Math.round((right / calls.length) * 100) : null, fams, confused };
+  };
+  R.famName = (id) => (famById[id] ? famById[id].name : id);
+
+  /* ------------------------------------------------------------------ *
    * Matchmaking                                                         *
    * ------------------------------------------------------------------ */
   function lastWatched() {
@@ -45,6 +93,9 @@
     const recent = new Set(st.matches.slice(-20).map((m) => m.pid));
     const seen = new Set(st.matches.map((m) => m.pid));
     const target = mode === "stretch" ? 0.5 : mode === "focus" ? 0.7 : 0.75;
+    // interleaving (research B §2.3.3): never 3 in a row from one pattern family; favour families easy to confuse with the last one
+    const lastFams = st.matches.slice(-2).map((m) => m.fam || (famOf(byId[m.pid]) || {}).id);
+    const prev = famById[lastFams[lastFams.length - 1]];
     return PROBLEMS.filter((p) => !topic || p.topic === topic)
       .map((p) => {
         const r = OPT.player.rating(p.topic);
@@ -53,6 +104,9 @@
         if (p.episode) w *= watched.has(p.episode) ? 3 : 0.45;
         if (p.episode && p.episode === focusEp) w *= 2.2;
         if (!p.episode && (p.topic === "foundations" || p.topic === "trees")) w *= 0.9;
+        const f = (famOf(p) || {}).id;
+        if (f && lastFams.length === 2 && lastFams[0] === f && lastFams[1] === f) w *= 0.2;
+        else if (f && prev && f !== prev.id && prev.confusable.includes(f)) w *= 1.5;
         // only first attempts are rated → unseen problems first; a seen one only when nothing else fits
         if (seen.has(p.id)) w *= recent.has(p.id) ? 0.004 : 0.02;
         const fit = Math.exp(-Math.pow((e - target) / 0.13, 2));
@@ -82,7 +136,7 @@
   R.coachPrompts = function (p, m, phase) {
     const used = (m && m.hints) || 0;
     const notes = m && Array.isArray(m.explain) ? m.explain.filter((x) => x && x.trim()) : [];
-    const ctx = [m && m.budget ? `My complexity budget from the constraints: ${m.budget}` : "", m && m.contract ? `My one-line plan: ${m.contract}` : "", m && m.notes ? `My notes so far:\n${m.notes}` : "", notes.length ? `What the hints told me so far: ${notes.join(" / ")}` : ""].filter(Boolean).join("\n");
+    const ctx = [m && m.budget ? `My complexity budget from the constraints: ${m.budget}` : "", m && m.pick && famById[m.pick] ? `My guess at the pattern: ${famById[m.pick].name} (don't tell me if it's right)` : "", m && m.contract ? `My one-line plan: ${m.contract}` : "", m && m.notes ? `My notes so far:\n${m.notes}` : "", notes.length ? `What the hints told me so far: ${notes.join(" / ")}` : ""].filter(Boolean).join("\n");
     const head = `LeetCode ${p.id} "${p.title}" (${p.difficulty}) in Python`;
     if (phase === "after")
       return [
@@ -342,6 +396,15 @@
         const K = OPT.player.kFor(p.topic);
         const winGain = Math.round(K * (1 - e));
         const lossCost = Math.round(K * e);
+        const lab = !rematch && R.labelled(p);
+        const hidden = !lab && !!famOf(p);
+        const labels = hidden
+          ? [h("span", { class: "chip chip--amber", title: "Topic, briefing and pattern come back when you submit" }, "PATTERN HIDDEN · NAME IT IN THE MATCH")]
+          : [
+              h("span", { class: "chip", style: { "--c": OPT.topic(p.topic).color } }, OPT.topic(p.topic).name),
+              p.episode ? h("span", { class: "chip chip--cyan" }, OPT_DATA.episodes[p.episode] ? OPT_DATA.episodes[p.episode].code : p.episode) : null,
+              lab ? h("span", { class: "chip chip--mint", title: `The first ${LEARN_N} problems after a briefing are labelled` }, "LEARN MODE · LABELLED") : null,
+            ];
         root.appendChild(
           h(
             "div",
@@ -354,7 +417,7 @@
               h(
                 "div",
                 { class: "stack", style: { gap: "10px" } },
-                h("div", { class: "row" }, h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty), h("span", { class: "chip", style: { "--c": OPT.topic(p.topic).color } }, OPT.topic(p.topic).name), p.episode ? h("span", { class: "chip chip--cyan" }, OPT_DATA.episodes[p.episode] ? OPT_DATA.episodes[p.episode].code : p.episode) : null),
+                h("div", { class: "row" }, h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty), ...labels),
                 h("div", { class: "h1", style: { fontSize: "clamp(36px, 5vw, 64px)" } }, p.title.toUpperCase()),
                 h("p", { class: "lead", style: { margin: 0 } }, p.hook),
                 h(
@@ -383,7 +446,7 @@
                       OPT.sfx.play("lock");
                       const now = Date.now();
                       OPT.store.update((s) => {
-                        s.activeMatch = { pid: p.id, startedAt: now, hints: 0, mode, expected: e, contract: "", notes: "", protocol: {}, rematch: !!rematch, rated, ownHint: R.insightText(p.id), explain: [], checks: { last: now, no: 0, early: -1, log: [] }, editorial: null };
+                        s.activeMatch = { pid: p.id, startedAt: now, hints: 0, mode, expected: e, contract: "", notes: "", protocol: {}, rematch: !!rematch, rated, ownHint: R.insightText(p.id), explain: [], checks: { last: now, no: 0, early: -1, log: [] }, editorial: null, labelled: lab, pick: null, patSeed: ((p.id * 7919) ^ now) >>> 0 };
                       });
                       showMatch();
                     },
@@ -423,7 +486,61 @@
         const ideaBox = h("div", { class: "idea-check" });
         const edCard = h("div", { class: "card card--amber ed-card hidden" });
         const outBox = h("div", { class: "stack mt-s", style: { gap: "8px" } });
+        const patCard = h("div", { class: "card card--flat pat-card" });
         const save = OPT.util.debounce(() => OPT.store.update(() => {}), 400);
+        const family = famOf(p);
+        /** hidden-label matches must name the pattern before hint 1 (learn mode and unmapped problems skip it) */
+        const needsPick = () => !!family && !am().labelled && !am().pick;
+
+        /* ---- 2 · MATCH: name the pattern (graded when you submit) ---- */
+        function paintPattern() {
+          const a = am();
+          patCard.innerHTML = "";
+          patCard.classList.toggle("hidden", !family);
+          if (!family) return;
+          if (a.labelled) {
+            patCard.append(
+              h("div", { class: "label label--mint" }, "2 · MATCH — LEARN MODE (LABELLED)"),
+              h("div", { class: "h3 mt-s" }, family.name),
+              h("p", { class: "muted pat-signal" }, `Signal: ${family.signal} Put it in your own words in the scratchpad. After ${LEARN_N} problems from a briefing, labels hide and you name the pattern yourself.`),
+            );
+            return;
+          }
+          const locked = a.hints > 0;
+          const choices = R.patternChoices(p, a.patSeed || p.id);
+          const status = !a.pick ? "BEFORE YOUR FIRST HINT" : locked ? "LOCKED · GRADED WHEN YOU SUBMIT" : "PICKED · CHANGE IT UNTIL HINT 1";
+          patCard.append(
+            h("div", { class: "row row--between" }, h("div", { class: "label label--red" }, "2 · MATCH — NAME THE PATTERN"), h("span", { class: `label ${a.pick ? "label--cyan" : "label--amber"}` }, status)),
+            h("p", { class: "muted pat-signal" }, "Which pattern cracks it? Choosing it yourself is the skill interviews test — the labels stay hidden until you submit."),
+            h(
+              "div",
+              { class: "seg pat-seg", role: "radiogroup", "aria-label": "Name the pattern" },
+              choices.map((f) =>
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    class: a.pick === f.id ? "on" : "",
+                    role: "radio",
+                    "aria-checked": a.pick === f.id ? "true" : "false",
+                    disabled: locked && a.pick !== f.id,
+                    onclick: () => {
+                      if (am().hints > 0) return;
+                      OPT.sfx.play("select");
+                      OPT.store.update((s) => {
+                        s.activeMatch.pick = f.id;
+                        s.activeMatch.pickAt = Date.now();
+                      });
+                      paintPattern();
+                      paintNext();
+                    },
+                  },
+                  f.name,
+                ),
+              ),
+            ),
+          );
+        }
         const elapsedMin = () => (Date.now() - am().startedAt) / 60000;
         const explained = (i) => ((am().explain || [])[i] || "").trim().length >= EXPLAIN_MIN;
         const studied = () => !!(am().editorial && am().editorial.stage > 0);
@@ -434,10 +551,11 @@
           if (!nextBtn) return;
           const a = am();
           const i = a.hints;
-          const gate = i > 0 && !explained(i - 1);
+          const pickFirst = i === 0 && needsPick();
+          const gate = pickFirst || (i > 0 && !explained(i - 1));
           const early = a.checks && a.checks.early === i;
           const ready = early || elapsedMin() >= HINT_AT[i];
-          const label = gate ? `FIRST: ONE LINE ON WHAT HINT ${i} TOLD YOU` : `UNLOCK HINT ${i + 1}${early ? " · READY (NO NEW IDEA × 2)" : ready ? "" : ` · SUGGESTED AT ${HINT_AT[i]}:00`}`;
+          const label = pickFirst ? "FIRST: NAME THE PATTERN (CARD 2)" : gate ? `FIRST: ONE LINE ON WHAT HINT ${i} TOLD YOU` : `UNLOCK HINT ${i + 1}${early ? " · READY (NO NEW IDEA × 2)" : ready ? "" : ` · SUGGESTED AT ${HINT_AT[i]}:00`}`;
           const cls = `btn ${!gate && ready ? "btn--cyan" : "btn--dark"} btn--block`;
           if (nextBtn.className !== cls) nextBtn.className = cls;
           if (nextBtn.textContent !== label) nextBtn.textContent = label;
@@ -446,7 +564,7 @@
         function takeHint() {
           const a = am();
           const i = a.hints;
-          if (i >= 3 || (i > 0 && !explained(i - 1))) return;
+          if (i >= 3 || (i > 0 && !explained(i - 1)) || (i === 0 && needsPick())) return;
           const early = a.checks && a.checks.early === i;
           if (!early && elapsedMin() < HINT_AT[i] && !confirm(`Suggested after ${HINT_AT[i]} min of struggle — struggling first makes the hint stick. Take it anyway?`)) return;
           OPT.sfx.play("select");
@@ -456,6 +574,7 @@
           });
           paintHints();
           paintCap();
+          paintPattern(); // the pick locks once a hint is out
           const inp = hintBox.querySelectorAll(".hint-ex")[i];
           if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 30);
         }
@@ -857,6 +976,7 @@
               ),
               edCard,
               h("div", { class: "card card--flat" }, h("div", { class: "row row--between" }, h("div", { class: "label label--red" }, "1 · CONSTRAINTS → BUDGET"), h("a", { class: "label label--cyan link-tap", href: "#/drills?mode=constraint" }, "PRACTISE IT →")), budget, h("div", { class: "label label--cyan mt" }, "THE CONTRACT"), contract, h("div", { class: "label mt" }, "SCRATCHPAD"), notes),
+              patCard,
               h("div", { class: "card card--flat" }, h("div", { class: "label" }, "PROTOCOL — TICK AS YOU GO"), protocol),
             ),
             h(
@@ -870,6 +990,7 @@
         );
         paintHints();
         paintCap();
+        paintPattern();
         paintIdea(true);
         paintEditorial();
         paintOutcomes();
@@ -924,6 +1045,9 @@
               explain: (a.explain || []).filter((x) => x && x.trim()).slice(0, 3),
               checkins: a.checks && a.checks.log ? a.checks.log.length : 0,
               editorial: edi ? { stage: edi.stage, lines: (edi.code || "").split("\n").filter((l) => l.trim()).length } : undefined,
+              fam: family ? family.id : undefined,
+              pick: a.pick || undefined,
+              labelled: a.labelled ? true : undefined,
             });
             s.activeMatch = null;
           });
@@ -961,6 +1085,22 @@
         const word = accepted ? (am.hints ? "ASSISTED WIN" : "VICTORY") : o.id === "solution" ? "STUDIED" : "DEFEAT";
         const wordCls = accepted && !am.hints ? "win" : accepted || o.id === "solution" ? "mid" : "loss";
         if (accepted) setTimeout(() => OPT.ui.burst(innerWidth / 2, 220), 300);
+        // the MATCH-step call, graded now that the labels are back
+        const fam = famOf(p);
+        const said = am.pick && famById[am.pick];
+        const verdict = !fam
+          ? null
+          : am.labelled
+            ? h("div", { class: "pat-verdict" }, h("span", { class: "label label--mint" }, "LEARN MODE"), h("span", null, ` ${fam.name}`))
+            : said && said.id === fam.id
+              ? h("div", { class: "pat-verdict is-ok" }, h("span", { class: "label label--mint" }, "✓ YOU NAMED IT"), h("span", null, ` ${fam.name}`))
+              : h(
+                  "div",
+                  { class: "pat-verdict is-miss" },
+                  h("span", { class: "label label--red" }, said ? "✗ PATTERN CALL" : "NO PATTERN CALL"),
+                  h("span", null, said ? ` You said ${said.name} — it's ${fam.name}.` : ` It's ${fam.name}.`),
+                  h("div", { class: "muted pat-signal" }, `The signal: ${fam.signal}`),
+                );
         const note = h("textarea", { class: "textarea", style: { minHeight: "90px" } });
         note.value = (S().notes[p.id] && S().notes[p.id].text) || `Constraints → budget: ${am.budget || ""}\nSignal: \nPattern: ${p.pattern}\nKey step: ${insight ? `\nMissing insight: I didn't see that ${insight}` : ""}`;
         const explains = (am.explain || []).filter((x) => x && x.trim());
@@ -1013,7 +1153,8 @@
             h(
               "div",
               { class: "card card--accent" },
-              h("div", { class: "label label--red" }, "KEY INSIGHT"),
+              verdict,
+              h("div", { class: `label label--red${verdict ? " mt" : ""}` }, "KEY INSIGHT"),
               h("div", { class: "h3 mt-s" }, p.pattern),
               h("p", null, p.insight),
               h("div", { class: "label mt" }, "FULL HINT LADDER"),
