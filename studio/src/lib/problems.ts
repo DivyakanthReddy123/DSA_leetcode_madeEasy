@@ -55,6 +55,17 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   853: { id: 853, title: "Car Fleet", difficulty: "Medium", rating: 1700 },
   239: { id: 239, title: "Sliding Window Maximum", difficulty: "Hard", rating: 1850 },
   84: { id: 84, title: "Largest Rectangle in Histogram", difficulty: "Hard", rating: 1950 },
+  // S02 · E09 Trees Think Recursively
+  102: { id: 102, title: "Binary Tree Level Order Traversal", difficulty: "Medium", rating: 1300 },
+  1448: { id: 1448, title: "Count Good Nodes in Binary Tree", difficulty: "Medium", rating: 1350 },
+  572: { id: 572, title: "Subtree of Another Tree", difficulty: "Easy", rating: 1350 },
+  235: { id: 235, title: "Lowest Common Ancestor of a Binary Search Tree", difficulty: "Medium", rating: 1350 },
+  199: { id: 199, title: "Binary Tree Right Side View", difficulty: "Medium", rating: 1400 },
+  230: { id: 230, title: "Kth Smallest Element in a BST", difficulty: "Medium", rating: 1450 },
+  543: { id: 543, title: "Diameter of Binary Tree", difficulty: "Easy", rating: 1450 },
+  98: { id: 98, title: "Validate Binary Search Tree", difficulty: "Medium", rating: 1550 },
+  105: { id: 105, title: "Construct Binary Tree from Preorder and Inorder Traversal", difficulty: "Medium", rating: 1750 },
+  297: { id: 297, title: "Serialize and Deserialize Binary Tree", difficulty: "Hard", rating: 1850 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

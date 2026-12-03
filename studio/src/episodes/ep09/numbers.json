@@ -1,0 +1,974 @@
+{
+ "open": {
+  "ex": {
+   "nodes": [
+    {
+     "id": "r",
+     "v": 1,
+     "l": "rL",
+     "r": "rR",
+     "d": 0,
+     "p": null
+    },
+    {
+     "id": "rL",
+     "v": 2,
+     "l": "rLL",
+     "r": "rLR",
+     "d": 1,
+     "p": "r"
+    },
+    {
+     "id": "rLL",
+     "v": 4,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rLR",
+     "v": 5,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rR",
+     "v": 3,
+     "l": null,
+     "r": null,
+     "d": 1,
+     "p": "r"
+    }
+   ],
+   "pre": [
+    "r",
+    "rL",
+    "rLL",
+    "rLR",
+    "rR"
+   ],
+   "post": [
+    "rLL",
+    "rLR",
+    "rL",
+    "rR",
+    "r"
+   ],
+   "bfs": [
+    "r",
+    "rL",
+    "rR",
+    "rLL",
+    "rLR"
+   ],
+   "empty": [
+    "rLLL",
+    "rLLR",
+    "rLRL",
+    "rLRR",
+    "rRL",
+    "rRR"
+   ],
+   "list": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "exDiameter": 3,
+  "path": [
+   "rLL",
+   "rL",
+   "r",
+   "rR"
+  ],
+  "nMax": 10000,
+  "valMin": -100,
+  "valMax": 100,
+  "limit": 1000,
+  "worst": 49995000,
+  "rate": 10000000,
+  "seconds": 5,
+  "passMs": 1,
+  "bruteCode": "def height(node):      # longest path down, in nodes\n    if not node:\n        return 0\n    return 1 + max(height(node.left),\n                   height(node.right))\n\ndef brute(root):       # try every node as the bend\n    if not root:\n        return 0\n    here = height(root.left) + height(root.right)\n    return max(here, brute(root.left),\n               brute(root.right))",
+  "bruteRows": [
+   {
+    "id": "r",
+    "l": 2,
+    "r": 1,
+    "here": 3,
+    "left": [
+     "rL",
+     "rLL",
+     "rLR"
+    ],
+    "right": [
+     "rR"
+    ]
+   },
+   {
+    "id": "rL",
+    "l": 1,
+    "r": 1,
+    "here": 2,
+    "left": [
+     "rLL"
+    ],
+    "right": [
+     "rLR"
+    ]
+   },
+   {
+    "id": "rLL",
+    "l": 0,
+    "r": 0,
+    "here": 0,
+    "left": [],
+    "right": []
+   },
+   {
+    "id": "rLR",
+    "l": 0,
+    "r": 0,
+    "here": 0,
+    "left": [],
+    "right": []
+   },
+   {
+    "id": "rR",
+    "l": 0,
+    "r": 0,
+    "here": 0,
+    "left": [],
+    "right": []
+   }
+  ],
+  "bruteVisits": {
+   "rL": 1,
+   "rLL": 2,
+   "rLR": 2,
+   "rR": 1
+  },
+  "chainShow": 9
+ },
+ "small": {
+  "seven": {
+   "nodes": [
+    {
+     "id": "r",
+     "v": 1,
+     "l": "rL",
+     "r": null,
+     "d": 0,
+     "p": null
+    },
+    {
+     "id": "rL",
+     "v": 2,
+     "l": "rLL",
+     "r": "rLR",
+     "d": 1,
+     "p": "r"
+    },
+    {
+     "id": "rLL",
+     "v": 3,
+     "l": "rLLL",
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rLLL",
+     "v": 5,
+     "l": null,
+     "r": null,
+     "d": 3,
+     "p": "rLL"
+    },
+    {
+     "id": "rLR",
+     "v": 4,
+     "l": "rLRL",
+     "r": "rLRR",
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rLRL",
+     "v": 6,
+     "l": null,
+     "r": null,
+     "d": 3,
+     "p": "rLR"
+    },
+    {
+     "id": "rLRR",
+     "v": 7,
+     "l": null,
+     "r": null,
+     "d": 3,
+     "p": "rLR"
+    }
+   ],
+   "pre": [
+    "r",
+    "rL",
+    "rLL",
+    "rLLL",
+    "rLR",
+    "rLRL",
+    "rLRR"
+   ],
+   "post": [
+    "rLLL",
+    "rLL",
+    "rLRL",
+    "rLRR",
+    "rLR",
+    "rL",
+    "r"
+   ],
+   "bfs": [
+    "r",
+    "rL",
+    "rLL",
+    "rLR",
+    "rLLL",
+    "rLRL",
+    "rLRR"
+   ],
+   "empty": [
+    "rLLLL",
+    "rLLLR",
+    "rLLR",
+    "rLRLL",
+    "rLRLR",
+    "rLRRL",
+    "rLRRR",
+    "rR"
+   ],
+   "list": [
+    1,
+    2,
+    null,
+    3,
+    4,
+    5,
+    null,
+    6,
+    7
+   ]
+  },
+  "H": {
+   "r": 4,
+   "rL": 3,
+   "rLL": 2,
+   "rLLL": 1,
+   "rLR": 2,
+   "rLRL": 1,
+   "rLRR": 1
+  },
+  "bend": {
+   "r": 3,
+   "rL": 4,
+   "rLL": 1,
+   "rLLL": 0,
+   "rLR": 2,
+   "rLRL": 0,
+   "rLRR": 0
+  },
+  "path": [
+   "rLLL",
+   "rLL",
+   "rL",
+   "rLR",
+   "rLRL"
+  ],
+  "alt": "rLRR",
+  "cp1": [
+   3,
+   1,
+   4,
+   2
+  ]
+ },
+ "reduce": {
+  "code": "def diameter(root):\n    best = 0\n    def height(node):\n        nonlocal best\n        if not node:\n            return 0\n        left = height(node.left)\n        right = height(node.right)\n        best = max(best, left + right)\n        return 1 + max(left, right)\n    height(root)\n    return best",
+  "blankCode": "def diameter(root):\n    best = 0\n    def height(node):\n        nonlocal best\n        if not node:\n            return 0\n        left = height(node.left)\n        right = height(node.right)\n        best = max(best, ______)\n        return 1 + max(left, right)\n    height(root)\n    return best",
+  "heightCode": "def height(node):\n    if not node:\n        return 0\n    left = height(node.left)\n    right = height(node.right)\n    return 1 + max(left, right)",
+  "lines": {
+   "def": [
+    3
+   ],
+   "base": [
+    5,
+    6
+   ],
+   "trust": [
+    7,
+    8
+   ],
+   "record": [
+    9
+   ],
+   "build": [
+    10
+   ],
+   "all": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "blankLine": "        best = max(best, ______)",
+  "recordLine": "        best = max(best, left + right)",
+  "rows": [
+   {
+    "id": "rLLL",
+    "l": 0,
+    "r": 0,
+    "bend": 0,
+    "best": 0,
+    "ret": 1
+   },
+   {
+    "id": "rLL",
+    "l": 1,
+    "r": 0,
+    "bend": 1,
+    "best": 1,
+    "ret": 2
+   },
+   {
+    "id": "rLRL",
+    "l": 0,
+    "r": 0,
+    "bend": 0,
+    "best": 1,
+    "ret": 1
+   },
+   {
+    "id": "rLRR",
+    "l": 0,
+    "r": 0,
+    "bend": 0,
+    "best": 1,
+    "ret": 1
+   },
+   {
+    "id": "rLR",
+    "l": 1,
+    "r": 1,
+    "bend": 2,
+    "best": 2,
+    "ret": 2
+   },
+   {
+    "id": "rL",
+    "l": 2,
+    "r": 2,
+    "bend": 4,
+    "best": 4,
+    "ret": 3
+   },
+   {
+    "id": "r",
+    "l": 3,
+    "r": 0,
+    "bend": 3,
+    "best": 4,
+    "ret": 4
+   }
+  ],
+  "bests": [
+   0,
+   1,
+   1,
+   1,
+   2,
+   4,
+   4
+  ],
+  "visits7": {
+   "rL": 1,
+   "rLL": 2,
+   "rLLL": 3,
+   "rLR": 2,
+   "rLRL": 3,
+   "rLRR": 3
+  },
+  "brute7": 14,
+  "cp2": {
+   "left + right": 4,
+   "left + right + 1": 5,
+   "max(left, right)": 3,
+   "abs(left - right)": 3
+  }
+ },
+ "prove": {
+  "good": {
+   "nodes": [
+    {
+     "id": "r",
+     "v": 3,
+     "l": "rL",
+     "r": "rR",
+     "d": 0,
+     "p": null
+    },
+    {
+     "id": "rL",
+     "v": 1,
+     "l": "rLL",
+     "r": "rLR",
+     "d": 1,
+     "p": "r"
+    },
+    {
+     "id": "rLL",
+     "v": 2,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rLR",
+     "v": 4,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rR",
+     "v": 5,
+     "l": null,
+     "r": "rRR",
+     "d": 1,
+     "p": "r"
+    },
+    {
+     "id": "rRR",
+     "v": 4,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rR"
+    }
+   ],
+   "pre": [
+    "r",
+    "rL",
+    "rLL",
+    "rLR",
+    "rR",
+    "rRR"
+   ],
+   "post": [
+    "rLL",
+    "rLR",
+    "rL",
+    "rRR",
+    "rR",
+    "r"
+   ],
+   "bfs": [
+    "r",
+    "rL",
+    "rR",
+    "rLL",
+    "rLR",
+    "rRR"
+   ],
+   "empty": [
+    "rLLL",
+    "rLLR",
+    "rLRL",
+    "rLRR",
+    "rRL",
+    "rRRL",
+    "rRRR"
+   ],
+   "list": [
+    3,
+    1,
+    5,
+    2,
+    4,
+    null,
+    4
+   ]
+  },
+  "goodRows": [
+   {
+    "id": "r",
+    "hi": null,
+    "good": true
+   },
+   {
+    "id": "rL",
+    "hi": 3,
+    "good": false
+   },
+   {
+    "id": "rLL",
+    "hi": 3,
+    "good": false
+   },
+   {
+    "id": "rLR",
+    "hi": 3,
+    "good": true
+   },
+   {
+    "id": "rR",
+    "hi": 3,
+    "good": true
+   },
+   {
+    "id": "rRR",
+    "hi": 5,
+    "good": false
+   }
+  ],
+  "goodCount": 3,
+  "cp3": [
+   4,
+   4,
+   4,
+   3
+  ],
+  "bst": {
+   "nodes": [
+    {
+     "id": "r",
+     "v": 5,
+     "l": "rL",
+     "r": "rR",
+     "d": 0,
+     "p": null
+    },
+    {
+     "id": "rL",
+     "v": 3,
+     "l": "rLL",
+     "r": "rLR",
+     "d": 1,
+     "p": "r"
+    },
+    {
+     "id": "rLL",
+     "v": 1,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rLR",
+     "v": 4,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    },
+    {
+     "id": "rR",
+     "v": 8,
+     "l": null,
+     "r": "rRR",
+     "d": 1,
+     "p": "r"
+    },
+    {
+     "id": "rRR",
+     "v": 9,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rR"
+    }
+   ],
+   "pre": [
+    "r",
+    "rL",
+    "rLL",
+    "rLR",
+    "rR",
+    "rRR"
+   ],
+   "post": [
+    "rLL",
+    "rLR",
+    "rL",
+    "rRR",
+    "rR",
+    "r"
+   ],
+   "bfs": [
+    "r",
+    "rL",
+    "rR",
+    "rLL",
+    "rLR",
+    "rRR"
+   ],
+   "empty": [
+    "rLLL",
+    "rLLR",
+    "rLRL",
+    "rLRR",
+    "rRL",
+    "rRRL",
+    "rRRR"
+   ],
+   "list": [
+    5,
+    3,
+    8,
+    1,
+    4,
+    null,
+    9
+   ]
+  },
+  "ranges": {
+   "r": [
+    null,
+    null
+   ],
+   "rL": [
+    null,
+    5
+   ],
+   "rLL": [
+    null,
+    3
+   ],
+   "rLR": [
+    3,
+    5
+   ],
+   "rR": [
+    5,
+    null
+   ],
+   "rRR": [
+    8,
+    null
+   ]
+  }
+ },
+ "template": {
+  "report": "def solve(root):\n    best = 0\n    def report(node):           # tell the parent\n        nonlocal best\n        if not node:\n            return 0            # BASE: empty tree\n        left = report(node.left)    # TRUST both\n        right = report(node.right)  # children\n        best = max(best, left + right)   # RECORD\n        return 1 + max(left, right)      # RETURN\n    report(root)\n    return best",
+  "reportLines": {
+   "def": [
+    3
+   ],
+   "base": [
+    5,
+    6
+   ],
+   "trust": [
+    7,
+    8
+   ],
+   "record": [
+    9
+   ],
+   "ret": [
+    10
+   ]
+  },
+  "bfs": "from collections import deque\n\ndef level_order(root):        # LC 102\n    if not root:\n        return []\n    levels, q = [], deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):  # one level\n            node = q.popleft()\n            level.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        levels.append(level)\n    return levels",
+  "bfsLines": {
+   "init": [
+    6
+   ],
+   "while": [
+    7
+   ],
+   "round": [
+    9
+   ],
+   "pop": [
+    10,
+    11
+   ],
+   "push": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "level": [
+    16
+   ]
+  },
+  "rounds": [
+   {
+    "start": [
+     "r"
+    ],
+    "pushed": [
+     "rL"
+    ]
+   },
+   {
+    "start": [
+     "rL"
+    ],
+    "pushed": [
+     "rLL",
+     "rLR"
+    ]
+   },
+   {
+    "start": [
+     "rLL",
+     "rLR"
+    ],
+    "pushed": [
+     "rLLL",
+     "rLRL",
+     "rLRR"
+    ]
+   },
+   {
+    "start": [
+     "rLLL",
+     "rLRL",
+     "rLRR"
+    ],
+    "pushed": []
+   }
+  ],
+  "levels": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7
+   ]
+  ],
+  "side": [
+   1,
+   2,
+   4,
+   7
+  ]
+ },
+ "stress": {
+  "draft": "def valid(node):\n    if not node:\n        return True\n    if node.left and node.left.val >= node.val:\n        return False\n    if node.right and node.right.val <= node.val:\n        return False\n    return valid(node.left) and valid(node.right)",
+  "fixed": "def valid(node, lo=float('-inf'), hi=float('inf')):\n    if not node:\n        return True\n    if not lo < node.val < hi:\n        return False\n    return (valid(node.left, lo, node.val) and\n            valid(node.right, node.val, hi))",
+  "brute": "def values(node):          # every value in a subtree\n    if not node:\n        return []\n    return values(node.left) + [node.val] + values(node.right)\n\ndef brute(root):            # the definition, at every node\n    if not root:\n        return True\n    return (all(v < root.val for v in values(root.left))\n            and all(v > root.val for v in values(root.right))\n            and brute(root.left) and brute(root.right))",
+  "harness": "def stress(fast):\n    rng, test = random.Random(3), 0\n    for n in range(1, 8):   # small first\n        for _ in range(100):\n            test += 1\n            root = random_tree(rng, n)\n            if fast(root) != brute(root):\n                return test, root\n    return f'all {test} tests pass'",
+  "seed": 3,
+  "first": {
+   "test": 205,
+   "n": 3,
+   "tree": [
+    2,
+    1,
+    null,
+    null,
+    3
+   ]
+  },
+  "perSize": [
+   {
+    "n": 1,
+    "pass": 100
+   },
+   {
+    "n": 2,
+    "pass": 100
+   },
+   {
+    "n": 3,
+    "pass": 91
+   },
+   {
+    "n": 4,
+    "pass": 95
+   },
+   {
+    "n": 5,
+    "pass": 95
+   },
+   {
+    "n": 6,
+    "pass": 99
+   },
+   {
+    "n": 7,
+    "pass": 99
+   }
+  ],
+  "total": 700,
+  "fail": {
+   "nodes": [
+    {
+     "id": "r",
+     "v": 2,
+     "l": "rL",
+     "r": null,
+     "d": 0,
+     "p": null
+    },
+    {
+     "id": "rL",
+     "v": 1,
+     "l": null,
+     "r": "rLR",
+     "d": 1,
+     "p": "r"
+    },
+    {
+     "id": "rLR",
+     "v": 3,
+     "l": null,
+     "r": null,
+     "d": 2,
+     "p": "rL"
+    }
+   ],
+   "pre": [
+    "r",
+    "rL",
+    "rLR"
+   ],
+   "post": [
+    "rLR",
+    "rL",
+    "r"
+   ],
+   "bfs": [
+    "r",
+    "rL",
+    "rLR"
+   ],
+   "empty": [
+    "rLL",
+    "rLRL",
+    "rLRR",
+    "rR"
+   ],
+   "list": [
+    2,
+    1,
+    null,
+    null,
+    3
+   ]
+  },
+  "ranges": {
+   "r": [
+    null,
+    null
+   ],
+   "rL": [
+    null,
+    2
+   ],
+   "rLR": [
+    1,
+    2
+   ]
+  },
+  "gp": null,
+  "gpExample": [
+   3,
+   1,
+   null,
+   null,
+   2,
+   null,
+   4
+  ],
+  "edits": [
+   {
+    "line": 1,
+    "text": "def valid(node, lo=float('-inf'), hi=float('inf')):"
+   },
+   {
+    "line": 4,
+    "text": "    if not lo < node.val < hi:"
+   },
+   {
+    "line": 6,
+    "text": "    return (valid(node.left, lo, node.val) and"
+   },
+   {
+    "line": 7,
+    "text": "            valid(node.right, node.val, hi))"
+   },
+   {
+    "line": 8,
+    "text": ""
+   }
+  ]
+ },
+ "widths": {
+  "brute": {
+   "fs": 24,
+   "w": 900
+  },
+  "height": {
+   "fs": 30,
+   "w": 760
+  },
+  "onepass": {
+   "fs": 26,
+   "w": 820
+  },
+  "report": {
+   "fs": 24,
+   "w": 880
+  },
+  "bfs": {
+   "fs": 22,
+   "w": 800
+  },
+  "draft": {
+   "fs": 24,
+   "w": 880
+  },
+  "fixed": {
+   "fs": 24,
+   "w": 880
+  },
+  "harness": {
+   "fs": 24,
+   "w": 740
+  }
+ },
+ "outro": {
+  "tWordPhrases": 167
+ }
+}
