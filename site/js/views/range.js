@@ -163,7 +163,11 @@
    * persisted stats: state.range.xray / .dp / .greedy                   *
    * ------------------------------------------------------------------ */
   const DEFAULTS = {
-    xray: { runs: 0, python: 0, completed: 0, predOk: 0, predTotal: 0, bestCombo: 0, speed: 1, predict: true, leaves: false, repeats: false, custom: null, seen: {} },
+    xray: {
+      runs: 0, python: 0, completed: 0, predOk: 0, predTotal: 0, bestCombo: 0, speed: 1, predict: true, leaves: false, repeats: false, custom: null, seen: {},
+      // X-Ray v2: unfold panel, output-order questions, misconception tally (research A §F4/F5), base-case drill
+      unfold: true, orderOk: 0, orderTotal: 0, models: { loop: 0, active: 0, retval: 0, order: 0, base: 0 }, recent: [], drill: { runs: 0, best: 0, clears: 0 },
+    },
     dp: { tables: 0, cells: 0, probs: {} },
     greedy: { ch: {}, attempts: 0, ebAttempts: 0, ebSeen: [], unbreakable: false },
   };
@@ -188,7 +192,7 @@
     OPT.store.update((s) => fn(s.range[key]));
   }
   /* in-memory, survives switching labs within one page session */
-  const SESSION = { xray: { preset: null, edits: {} }, dp: { pid: null, inputs: {} }, greedy: { cid: null, data: {}, hist: {}, revealed: {} } };
+  const SESSION = { xray: { preset: null, edits: {}, orderDone: {}, mode: "trace", flagged: {} }, dp: { pid: null, inputs: {} }, greedy: { cid: null, data: {}, hist: {}, revealed: {} } };
 
   const LABS = [
     {
@@ -198,7 +202,7 @@
       name: "RECURSION X-RAY",
       kicker: "RECURSION · MEMO · BACKTRACKING",
       eps: ["E1", "E2", "E3"],
-      pitch: "Run real recursive Python and watch the call tree grow, return by return. Predict each value before it lands.",
+      pitch: "Run real recursive Python and watch the call tree grow, then unwind. Predict what prints and what each call sends back, and drill the base cases.",
     },
     {
       id: "dp",
@@ -315,7 +319,11 @@
    * sys.settrace records call/return of functions defined in the user's *
    * code (filename "<lab>"); functools.cache/lru_cache are swapped for  *
    * pure-Python twins during the run so cache HITS become visible.      *
-   * Caps: 400 recorded nodes, 400k trace steps (infinite-loop guard).   *
+   * Printed lines become events too ([4, frame, text]), in order with   *
+   * the calls and returns, so the unwind's output can be watched live.  *
+   * Dunder methods (__init__, __repr__ …) are plumbing: not drawn.      *
+   * Caps: 400 recorded nodes, 400k trace steps (infinite-loop guard),   *
+   * 300 recorded print lines (stdout itself keeps the first 4000 chars) *
    * ------------------------------------------------------------------ */
   const TRACER_PY = String.raw`
 import sys, json, io, functools, collections, builtins, itertools, inspect
@@ -456,8 +464,9 @@ def _opt_run(src, entry, cfg_json):
     cfg = json.loads(cfg_json)
     MAXN = int(cfg.get("maxNodes", 400))
     MAXSTEPS = int(cfg.get("maxSteps", 400000))
+    MAXP = int(cfg.get("maxPrints", 300))
     nodes, events, stack = [], [], []
-    st = {"steps": 0, "calls": 0, "hits": 0, "maxd": 0, "trunc": False}
+    st = {"steps": 0, "calls": 0, "hits": 0, "maxd": 0, "trunc": False, "prints": 0}
 
     def nearest():
         i = len(stack) - 1
@@ -516,7 +525,7 @@ def _opt_run(src, entry, cfg_json):
         step()
         name = code.co_name
         flags = code.co_flags
-        if name[:1] == "<" or not (flags & 1) or (flags & 0x2A0):
+        if name[:1] == "<" or not (flags & 1) or (flags & 0x2A0) or (len(name) > 4 and name[:2] == "__" and name[-2:] == "__"):
             return plain
         st["calls"] += 1
         depth = len(stack) + 1
@@ -568,6 +577,27 @@ def _opt_run(src, entry, cfg_json):
 
     g["input"] = _no_input
     out = io.StringIO()
+    pend = [""]
+
+    def emit(text):
+        if st["prints"] < MAXP:
+            st["prints"] += 1
+            events.append([4, nearest(), text if len(text) <= 160 else text[:159] + _OPT_ELL])
+
+    class _OptSink:
+        def write(self, s):
+            s = s if isinstance(s, str) else str(s)
+            out.write(s)
+            parts = (pend[0] + s).split("\n")
+            for line in parts[:-1]:
+                emit(line)
+            pend[0] = parts[-1]
+            return len(s)
+
+        def flush(self):
+            pass
+
+    sink = _OptSink()
     res = {"ok": False, "result": None, "error": None, "aborted": False}
     old = (sys.stdout, sys.stderr, functools.cache, functools.lru_cache)
     try:
@@ -583,7 +613,7 @@ def _opt_run(src, entry, cfg_json):
             except SyntaxError as e:
                 res["error"] = {"type": "SyntaxError", "msg": str(e.msg), "line": None, "func": None, "where": "entry"}
         if code is not None and ecode is not None:
-            sys.stdout = sys.stderr = out
+            sys.stdout = sys.stderr = sink
             functools.cache, functools.lru_cache = _opt_cache, _opt_lru_cache
             _OPT_HOOK[0] = on_hit
             sys.settrace(tracer)
@@ -603,6 +633,8 @@ def _opt_run(src, entry, cfg_json):
         sys.settrace(None)
         _OPT_HOOK[0] = None
         sys.stdout, sys.stderr, functools.cache, functools.lru_cache = old
+    if pend[0]:
+        emit(pend[0])  # a last line printed without a newline
     o = out.getvalue()
     return json.dumps({
         "ok": res["ok"], "result": res["result"], "error": res["error"], "aborted": res["aborted"],
@@ -882,10 +914,17 @@ def _opt_run(src, entry, cfg_json):
   /* ------------------------------------------------------------------ *
    * JS simulator: replays the presets call-for-call like the tracer     *
    * ------------------------------------------------------------------ */
-  const XR = { MAX_NODES: 400, SIM_BUDGET: 20000, MAX_STEPS: 400000, NH: 28, CH: 7.25, LEVEL: 70, GAP: 16 };
+  const XR = { MAX_NODES: 400, SIM_BUDGET: 20000, MAX_STEPS: 400000, MAX_PRINTS: 300, NH: 28, CH: 7.25, LEVEL: 70, GAP: 16 };
   class SimBudget extends Error {}
+  /** Python's str() of a value as print() writes it: no truncation (pyR shortens long values for labels). */
+  function pyPrint(v) {
+    if (Array.isArray(v)) return "[" + v.map((x) => (typeof x === "string" ? pyStr(x) : pyPrint(x))).join(", ") + "]";
+    if (typeof v === "string") return v;
+    if (typeof v === "bigint" || (typeof v === "number" && Number.isInteger(v))) return String(v);
+    return pyR(v, 99);
+  }
   function makeSim(maxNodes, budget) {
-    const T = { nodes: [], events: [], stack: [], calls: 0, hits: 0, maxDepth: 0, truncated: false };
+    const T = { nodes: [], events: [], stack: [], calls: 0, hits: 0, maxDepth: 0, truncated: false, stdout: "", prints: 0 };
     const nearest = () => {
       for (let i = T.stack.length - 1; i >= 0; i--) if (T.stack[i] >= 0) return T.stack[i];
       return -1;
@@ -933,13 +972,291 @@ def _opt_run(src, entry, cfg_json):
       cache.set(key, v);
       return v;
     };
+    /** print(*parts): one line, attributed to the running frame (same event as the Python tracer) */
+    T.print = function () {
+      const text = Array.prototype.map.call(arguments, pyPrint).join(" ");
+      T.stdout += text + "\n";
+      if (T.prints < XR.MAX_PRINTS) {
+        T.prints++;
+        T.events.push([4, nearest(), text.length <= 160 ? text : text.slice(0, 159) + "…"]);
+      }
+    };
     return T;
   }
   const isInt = (v) => typeof v === "number" && Number.isInteger(v);
   const intIn = (v, a, b) => isInt(v) && v >= a && v <= b;
   const intList = (v, maxLen, a, b) => Array.isArray(v) && v.length <= maxLen && v.every((x) => intIn(x, a, b));
+  /** "[5, 2, 4]" (a traced arg repr) → [5, 2, 4]; null when it isn't a complete list of ints (e.g. truncated with …) */
+  function parseIntList(r) {
+    if (typeof r !== "string" || !/^\[(-?\d+(, -?\d+)*)?\]$/.test(r)) return null;
+    return JSON.parse(r);
+  }
 
-  const PRESETS = [
+  /* ---- output-order models (research A §F4). Each wrong option in an ORDER question is what one known
+     misconception predicts; check_xray.py runs a Python "model program" for each and compares. ---- */
+  const printLines = (T) => T.prints.map((e) => e.text);
+  /** LOOP: each call does all its work before the next call starts → lines grouped by frame, frames in call order */
+  function loopLines(T) {
+    const by = new Map();
+    T.prints.forEach((e) => {
+      if (!by.has(e.id)) by.set(e.id, []);
+      by.get(e.id).push(e.text);
+    });
+    const tc = (id) => (id < 0 ? -1 : T.nodes[id].tc);
+    return Array.from(by.keys())
+      .sort((a, b) => tc(a) - tc(b))
+      .flatMap((id) => by.get(id));
+  }
+  /** NO UNWIND: the run stops at the base case — nothing after a recursive call ever runs */
+  function activeLines(T) {
+    const firstRet = T.events.findIndex((e) => e.k === 1);
+    return T.prints.filter((e) => firstRet < 0 || e.i < firstRet).map((e) => e.text);
+  }
+  /** WRONG UNWIND ORDER: the return trip resumes the OLDEST waiting frame first (a queue, not a stack) */
+  function fifoLines(T) {
+    const up = T.prints.filter((e) => e.phase === "up");
+    up.sort((a, b) => T.nodes[a.id].tc - T.nodes[b.id].tc || a.i - b.i);
+    return T.prints
+      .filter((e) => e.phase !== "up")
+      .concat(up)
+      .map((e) => e.text);
+  }
+  /** subsets without the undo (path.pop() never runs): path only ever grows */
+  function ssNoUndo(nums) {
+    const out = [];
+    const path = [];
+    const explore = (i) => {
+      if (i === nums.length) {
+        out.push(pyPrint(path));
+        return;
+      }
+      path.push(nums[i]);
+      explore(i + 1);
+      explore(i + 1);
+    };
+    explore(0);
+    return out;
+  }
+  /** subsets unwound oldest-first: the FIRST decision is revisited before the later ones */
+  function ssOuterFirst(nums) {
+    const out = [];
+    const chosen = nums.map(() => false);
+    const explore = (i) => {
+      if (i < 0) {
+        out.push(pyPrint(nums.filter((_, j) => chosen[j])));
+        return;
+      }
+      chosen[i] = true;
+      explore(i - 1);
+      chosen[i] = false;
+      explore(i - 1);
+    };
+    explore(nums.length - 1);
+    return out;
+  }
+
+  /* RETURN PHASE presets (X-Ray v2): the interesting work happens AFTER the recursive call returns. */
+  const RETURN_PRESETS = [
+    {
+      id: "unwind",
+      group: "return",
+      title: "PRINT ON THE UNWIND",
+      tag: "E1",
+      fn: "countdown",
+      entry: "countdown(3)",
+      code: [
+        "def countdown(n):",
+        "    if n == 0:",
+        '        print("liftoff")              # BASE',
+        "        return",
+        '    print("down", n)                  # BEFORE the call: on the way down',
+        "    countdown(n - 1)",
+        '    print("up", n)                    # AFTER the call: on the way back up',
+      ].join("\n"),
+      note: "A line after the recursive call waits until that call returns, so it runs on the way back up, newest call first. Predict the print order before it runs.",
+      order: true,
+      orderWhy: "Lines before the call print on the way down. The line after the call waits, then prints on the way back up, newest call first: up 1 before up 2.",
+      orderModels: (T) => [
+        { m: "loop", lines: loopLines(T) },
+        { m: "active", lines: activeLines(T) },
+        { m: "order", lines: fifoLines(T) },
+      ],
+      insightRun: "Each printed line in the OUTPUT panel is tagged with the frame that printed it, and with whether it ran on the way down or on the way back up.",
+      insight: "Each frame printed twice: once on the way down, once on the way back up, and the second half came out in reverse. The call stack is last in, first out.",
+      check: (a) => (a.length === 1 && intIn(a[0], 0, 12) ? null : "The simulator runs countdown(n) for 0 ≤ n ≤ 12."),
+      sim(T, n) {
+        const countdown = (n) =>
+          T.call("countdown", ["n"], [n], () => {
+            if (n === 0) {
+              T.print("liftoff");
+              return null;
+            }
+            T.print("down", n);
+            countdown(n - 1);
+            T.print("up", n);
+            return null;
+          });
+        return countdown(n);
+      },
+      tests: ["countdown(0)", "countdown(1)", "countdown(2)", "countdown(5)"],
+    },
+    {
+      id: "sum",
+      group: "return",
+      title: "SUM ON THE UNWIND",
+      tag: "E1",
+      fn: "total",
+      entry: "total([5, 2, 4])",
+      code: [
+        "def total(nums):",
+        "    if not nums:",
+        "        return 0                      # BASE: an empty list sums to 0",
+        "    rest = total(nums[1:])            # TRUST: the sum of everything after nums[0]",
+        "    return nums[0] + rest             # COMBINE: runs on the way back up",
+      ].join("\n"),
+      note: "Nothing gets added on the way down. Each frame waits for the sum of the rest, then adds its own first number as the answer travels back up. UNFOLD shows the same run as algebra.",
+      /* loop model: a running total kept on the way down (the deeper the frame, the more it has "seen") */
+      popModels(n, T) {
+        const all = parseIntList(T.roots[0] && T.roots[0].args[0]);
+        const mine = parseIntList(n.args[0]);
+        if (!all || !mine) return [];
+        const k = all.length - mine.length;
+        return [
+          { v: String(all.slice(0, k + 1).reduce((s, x) => s + x, 0)), m: "loop" },
+          { v: "0", m: "retval" },
+        ];
+      },
+      unfold(n) {
+        const a = parseIntList(n.args[0]);
+        return a && a.length && n.kids.length === 1 ? [String(a[0]), " + ", { k: 0 }] : null;
+      },
+      insightRun: "Nothing is added while the calls go down. Watch where each + actually happens.",
+      insight: "One call per number, and every addition happened on the way back up, innermost first: the last number was added first.",
+      check: (a) => (a.length === 1 && intList(a[0], 12, -1e6, 1e6) ? null : "The simulator runs total(list) for up to 12 whole numbers."),
+      sim(T, nums) {
+        const total = (nums) =>
+          T.call("total", ["nums"], [nums], () => {
+            if (!nums.length) return 0;
+            const rest = total(nums.slice(1));
+            return nums[0] + rest;
+          });
+        return total(nums);
+      },
+      tests: ["total([])", "total([7])", "total([3, -1, 4, 1])"],
+    },
+    {
+      id: "depth",
+      group: "return",
+      title: "TREE DEPTH",
+      tag: "E1",
+      fn: "depth",
+      entry: "depth(root)",
+      code: [
+        "class Node:",
+        "    def __init__(self, val, left=None, right=None):",
+        "        self.val, self.left, self.right = val, left, right",
+        "    def __repr__(self):",
+        '        return f"Node({self.val})"',
+        "",
+        "def depth(node):",
+        "    if node is None:",
+        "        return 0                      # BASE: an empty tree",
+        "    left = depth(node.left)           # TRUST: depth of the left subtree",
+        "    right = depth(node.right)         # TRUST: depth of the right subtree",
+        "    return 1 + max(left, right)       # COMBINE on the way back up",
+        "",
+        "#  1",
+        "#  +-- 2",
+        "#  +-- 3",
+        "#      +-- 4",
+        "root = Node(1, Node(2), Node(3, Node(4)))",
+      ].join("\n"),
+      note: "Depth is counted on the way back UP: an empty tree is 0, and each node adds 1 to its deeper child. Predict what each call sends back to its parent.",
+      /* loop model: depth counted on the way down (this node's level); no unwind: forgot the +1 */
+      popModels(n) {
+        const kv = n.kids.map((k) => Number(k.ret));
+        const res = [
+          { v: String(n.depth), m: "loop" },
+          { v: "0", m: "retval" },
+        ];
+        if (kv.length === 2 && kv.every((x) => Number.isInteger(x))) res.push({ v: String(Math.max(kv[0], kv[1])), m: "active" });
+        return res;
+      },
+      unfold: (n) => (n.kids.length === 2 ? ["1 + max(", { k: 0, bare: true }, ", ", { k: 1, bare: true }, ")"] : null),
+      insightRun: "depth(None) appears once per missing child: that is the base case, answered at once. Watch each node wait for both of its children.",
+      insight: "Every node was visited once, and its depth was settled only after both children answered: leaves first, the root last.",
+      check: (a) => (a.length === 1 && (a[0] === null || (a[0] && a[0].ref === "root")) ? null : "The simulator runs depth(root) or depth(None) for the tree in the code."),
+      sim(T, node) {
+        const N = (val, left, right) => ({ val, left: left || null, right: right || null, toString: () => `Node(${val})` });
+        const root = N(1, N(2), N(3, N(4)));
+        const depth = (nd) =>
+          T.call("depth", ["node"], [nd], () => {
+            if (nd === null) return 0;
+            const left = depth(nd.left);
+            const right = depth(nd.right);
+            return 1 + Math.max(left, right);
+          });
+        return depth(node && node.ref === "root" ? root : null);
+      },
+      tests: ["depth(None)"],
+    },
+    {
+      id: "undo",
+      group: "return",
+      title: "BACKTRACK UNDO",
+      tag: "E3",
+      fn: "subsets",
+      entry: "subsets([1, 2])",
+      code: [
+        "def subsets(nums):",
+        "    def explore(i, path):",
+        "        if i == len(nums):",
+        "            print(path)               # BASE: one full set of choices",
+        "            return",
+        "        path.append(nums[i])          # choose nums[i]",
+        "        explore(i + 1, path)          # explore WITH it",
+        "        path.pop()                    # UNDO: runs on the way back up",
+        "        explore(i + 1, path)          # explore WITHOUT it",
+        "    explore(0, [])",
+      ].join("\n"),
+      note: "path is ONE shared list. The undo waits until the call returns, then puts path back the way this frame had it, so the second branch starts clean. Predict the print order.",
+      order: true,
+      orderWhy: "Each undo runs on the way back up and restores the caller's path, so the WITHOUT branch starts from the path its caller had. The newest decision is the first one undone.",
+      orderModels(T, args) {
+        const nums = args && intList(args[0], 4, -99, 99) ? args[0] : null;
+        if (!nums) return [];
+        return [
+          { m: "active", lines: ssNoUndo(nums) },
+          { m: "order", lines: ssOuterFirst(nums) },
+          { m: "base", lines: printLines(T).filter((l) => l !== "[]") },
+        ];
+      },
+      insightRun: "Watch path in each call's label: it grows on the way down, and the undo shrinks it again before the second branch starts.",
+      insight: "path grew on the way down and shrank on the way back up. Every leaf printed a different subset because each undo gave the caller back its own path.",
+      check: (a) => (a.length === 1 && intList(a[0], 4, -99, 99) ? null : "The simulator runs subsets(list) for up to 4 whole numbers."),
+      sim(T, nums) {
+        return T.call("subsets", ["nums"], [nums], () => {
+          const explore = (i, path) =>
+            T.call("explore", ["i", "path"], [i, path], () => {
+              if (i === nums.length) {
+                T.print(path);
+                return null;
+              }
+              path.push(nums[i]);
+              explore(i + 1, path);
+              path.pop();
+              explore(i + 1, path);
+              return null;
+            });
+          explore(0, []);
+          return null;
+        });
+      },
+      tests: ["subsets([])", "subsets([1])", "subsets([1, 2, 3])"],
+    },
+  ];
+
+  const PRESETS = RETURN_PRESETS.concat([
     {
       id: "fib",
       title: "NAIVE FIB",
@@ -1197,7 +1514,18 @@ def _opt_run(src, entry, cfg_json):
         });
       },
     },
-  ];
+  ]);
+  /* pure classics get the UNFOLD (substitution) view too */
+  const fibUnfold = (n) => (n.kids.length === 2 ? [{ k: 0 }, " + ", { k: 1 }] : null);
+  PRESETS.forEach((p) => {
+    if (p.id === "fib" || p.id === "climb") p.unfold = fibUnfold;
+    if (p.id === "power")
+      p.unfold = (n) => {
+        // half = power(x, n // 2) is ONE call used twice, so it's written half² (never two copies of the call)
+        if (n.kids.length !== 1 || !/^-?\d+$/.test(n.args[1] || "")) return null;
+        return Number(n.args[1]) % 2 === 0 ? [{ k: 0, sq: true }] : [{ k: 0, sq: true }, " * ", n.args[0]];
+      };
+  });
   const CUSTOM = {
     id: "custom",
     title: "YOUR CODE",
@@ -1263,7 +1591,16 @@ def _opt_run(src, entry, cfg_json):
         if (m[0].replace("-", "").length > 15) fail("number too large for the simulator");
         return parseInt(m[0], 10);
       }
-      fail("only whole numbers and lists are simulated");
+      const nm = /^[A-Za-z_]\w*/.exec(S.slice(i));
+      if (nm) {
+        i += nm[0].length;
+        ws();
+        if (S[i] === "(" || S[i] === "[" || S[i] === ".") fail("only plain names are simulated");
+        if (nm[0] === "None") return null;
+        if (nm[0] === "True" || nm[0] === "False") return nm[0] === "True";
+        return { ref: nm[0] }; // a module-level name, e.g. depth(root); the preset's check decides
+      }
+      fail("only whole numbers, lists and names are simulated");
     };
     ws();
     const nm = /^[A-Za-z_]\w*/.exec(S.slice(i));
@@ -1318,7 +1655,7 @@ def _opt_run(src, entry, cfg_json):
       if (e instanceof RangeError) return { simError: "That recursion is too deep for the simulator." };
       throw e;
     }
-    return { ok: true, result: pyRR(result), error: null, aborted: false, nodes: T.nodes, events: T.events, calls: T.calls, hits: T.hits, maxDepth: T.maxDepth, truncated: T.truncated, steps: 0, stdout: "", py: null };
+    return { ok: true, result: pyRR(result), error: null, aborted: false, nodes: T.nodes, events: T.events, calls: T.calls, hits: T.hits, maxDepth: T.maxDepth, truncated: T.truncated, steps: 0, stdout: T.stdout, py: null };
   }
 
   /* ------------------------------------------------------------------ *
@@ -1331,14 +1668,24 @@ def _opt_run(src, entry, cfg_json):
       else n.pid = -1;
     });
     const roots = nodes.filter((n) => n.pid < 0);
-    const events = (raw.events || []).map((e) => ({ k: e[0], id: e[1] }));
+    const events = (raw.events || []).map((e) => (e[0] === 4 ? { k: 4, id: nodes[e[1]] ? e[1] : -1, text: String(e[2]) } : { k: e[0], id: e[1] }));
     const open = nodes.filter((n) => n.st === "open");
     if (open.length) events.push({ k: 3, id: -1 });
+    const prints = [];
     events.forEach((e, i) => {
       if (e.k === 0) nodes[e.id].tc = i;
       else if (e.k === 1) nodes[e.id].tr = i;
       else if (e.k === 2) nodes[e.id].tc = nodes[e.id].tr = i;
-      else open.forEach((n) => (n.tr = i));
+      else if (e.k === 3) open.forEach((n) => (n.tr = i));
+      else if (e.k === 4) {
+        e.i = i;
+        prints.push(e);
+      }
+    });
+    /* where each printed line happened: DOWN (before any of its frame's calls returned), BASE (in a leaf), UP (after a call returned) */
+    prints.forEach((e) => {
+      const f = e.id >= 0 ? nodes[e.id] : null;
+      e.phase = !f ? "top" : !f.kids.length ? "base" : f.kids.some((c) => c.tr < e.i) ? "up" : "down";
     });
     const counts = new Map();
     const distinct = new Set();
@@ -1365,6 +1712,7 @@ def _opt_run(src, entry, cfg_json):
       nodes,
       roots,
       events,
+      prints,
       engine,
       exec,
       distinct: distinct.size,
@@ -1509,6 +1857,384 @@ def _opt_run(src, entry, cfg_json):
     }
     return U.shuffle(out);
   }
+  /** the most common value returned by the leaves under n — what "the base case returns" means for this frame */
+  function baseValue(n) {
+    const cnt = new Map();
+    const walk = (m) => {
+      if (m.kids.length) m.kids.forEach(walk);
+      else if (m.st === "ok" && m.ret && m.ret !== "None") cnt.set(m.ret, (cnt.get(m.ret) || 0) + 1);
+    };
+    n.kids.forEach(walk);
+    let best = null;
+    let bc = 0;
+    cnt.forEach((c, v) => {
+      if (c > bc) {
+        best = v;
+        bc = c;
+      }
+    });
+    return best;
+  }
+  /**
+   * Model-diagnostic answers to "what does n send back to its caller?" — [{v, m}], strongest first.
+   * A preset may add its own (only for its unedited code); then the generic ones:
+   *   active = its call's value passed up unchanged (the combine after the call skipped)
+   *   retval = the base case's value, as if it travelled to the top untouched
+   */
+  function popModels(n, T, P, pristine) {
+    const out = [];
+    if (pristine && P && P.popModels) {
+      try {
+        (P.popModels(n, T) || []).forEach((c) => c && c.v != null && out.push({ v: String(c.v), m: c.m }));
+      } catch (e) {}
+    }
+    const has = (m) => out.some((c) => c.m === m);
+    const k0 = n.kids.find((k) => k.st === "ok" || k.st === "hit");
+    if (!has("active") && k0 && k0.ret) out.push({ v: k0.ret, m: "active" });
+    const b = baseValue(n);
+    if (!has("retval") && b !== null) out.push({ v: b, m: "retval" });
+    return out;
+  }
+  /** The four options for a return prediction: the truth, model-tagged distractors, then plain slips (untagged). Unshuffled. */
+  function popChoices(n, T, P, pristine) {
+    const truth = n.ret;
+    const out = [{ v: truth, m: null }];
+    const seen = new Set([truth]);
+    const add = (v, m) => {
+      v = String(v);
+      if (!seen.has(v) && out.length < 4) {
+        seen.add(v);
+        out.push({ v, m: m || null });
+      }
+    };
+    const numeric = /^-?\d+$/.test(truth);
+    popModels(n, T, P, pristine).forEach((c) => {
+      if (!numeric || /^-?\d+$/.test(c.v)) add(c.v, c.m);
+    });
+    if (numeric) {
+      const t = BigInt(truth);
+      const cand = [];
+      n.kids.forEach((k) => k.ret && /^-?\d+$/.test(k.ret) && cand.push(BigInt(k.ret)));
+      cand.push(t + 1n, t - 1n, t * 2n, t + 2n);
+      if (t === 0n) cand.push(1n, 2n);
+      U.shuffle(cand)
+        .filter((v) => t < 0n || v >= 0n)
+        .forEach((v) => add(v));
+      for (let d = 3n; out.length < 4 && d < 50n; d++) add(t + d);
+    } else if (truth === "True" || truth === "False") add(truth === "True" ? "False" : "True");
+    else {
+      n.kids.forEach((k) => k.ret && k.ret !== "None" && k.ret.length <= 16 && add(k.ret));
+      U.shuffle(T.nodes.filter((m) => m.ret && m.ret !== "None" && m.ret.length <= 16)).forEach((m) => add(m.ret));
+      let arr = null; // a list answer: plain slips — the order reversed, the last item missing, nothing found
+      try {
+        arr = /^\[.*\]$/.test(truth) && !truth.includes("'") ? JSON.parse(truth) : null;
+      } catch (e) {}
+      if (Array.isArray(arr) && arr.length) {
+        add(pyPrint(arr.slice().reverse()));
+        add(pyPrint(arr.slice(0, -1)));
+        add("[]");
+      }
+    }
+    return out;
+  }
+  /** A returned value as an operand: negative numbers get brackets before ² (Python's -2**2 is -4). */
+  const operand = (v, sq) => (sq && /^-/.test(v) ? "(" + v + ")" : v) + (sq ? "²" : "");
+  /** This frame's combine step with its calls' answers filled in, e.g. "2 + 4" for total([2, 4]); null if unknown. */
+  function combineText(n, P) {
+    const parts = P && P.unfold ? P.unfold(n) : null;
+    if (!parts) return null;
+    let s = "";
+    for (const pt of parts) {
+      if (typeof pt === "string") s += pt;
+      else {
+        const c = n.kids[pt.k];
+        if (!c || !(c.st === "ok" || c.st === "hit") || !c.ret) return null;
+        s += operand(c.ret, pt.sq);
+      }
+    }
+    return s;
+  }
+  /**
+   * UNFOLD (research A §F5: tracing pure recursion by substitution beats the stack model). The entry call is
+   * rewritten one step at a time: a call expands into its body (the preset's template, e.g. "5 + total([2, 4])"),
+   * and a returned value replaces its call, innermost first. Brackets are kept: each open bracket is a frame still
+   * waiting. One line per rewrite; at[s] = the line shown at trace step s. Only for a preset's unedited pure code.
+   */
+  function unfoldTrace(T, P) {
+    if (!P || !P.unfold || !T || !T.pristine || T.error || T.aborted || T.truncated || T.hits || T.prints.length || T.roots.length !== 1) return null;
+    for (const n of T.nodes) if (n.kids.length && !P.unfold(n)) return null;
+    const esc = (s) => U.escape(String(s));
+    const root = T.roots[0];
+    /** the expression at step s; askId marks the frame whose return is being predicted */
+    const render = (s, askId) => {
+      const ev = s > 0 ? T.events[s - 1] : null;
+      const mark = ev && (ev.k === 0 || ev.k === 1) ? ev.id : -1;
+      const rec = (n) => {
+        if (n.tr < s) {
+          const v = n.ret;
+          return { t: v, h: n.id === mark && ev.k === 1 ? `<b class="uf-val">${esc(v)}</b>` : esc(v), atom: true };
+        }
+        if (n.tc >= s || !n.kids.length) {
+          const lbl = n.label;
+          return { t: lbl, h: n.id === mark && ev.k === 0 ? `<b class="uf-run">${esc(lbl)}</b>` : `<span class="uf-call">${esc(lbl)}</span>`, atom: true };
+        }
+        let t = "";
+        let hh = "";
+        for (const pt of P.unfold(n)) {
+          if (typeof pt === "string") {
+            t += pt;
+            hh += esc(pt);
+            continue;
+          }
+          const c = rec(n.kids[pt.k]);
+          let ct = c.t;
+          let ch = c.h;
+          if ((!c.atom && !pt.bare) || (c.atom && pt.sq && /^-/.test(c.t))) {
+            ct = "(" + ct + ")";
+            ch = "(" + ch + ")";
+          }
+          if (pt.sq) {
+            ct += "²";
+            ch += "²";
+          }
+          t += ct;
+          hh += ch;
+        }
+        if (n.id === mark && ev.k === 0) hh = `<span class="uf-new">${hh}</span>`;
+        if (n.id === askId) hh = `<span class="uf-ask">${hh}</span>`;
+        return { t, h: hh, atom: false };
+      };
+      return rec(root);
+    };
+    const lines = [];
+    const at = [];
+    const html = [];
+    for (let s = 0; s <= T.events.length; s++) {
+      const r = render(s, -1);
+      if (!lines.length || lines[lines.length - 1].text !== r.t) lines.push({ text: r.t, html: r.h, s });
+      at.push(lines.length - 1);
+      html.push(r.h);
+    }
+    return { lines, at, html, render };
+  }
+  /** ORDER question options: the real output plus each model's (distinct, non-empty) prediction. Unshuffled; null if < 2 wrong options. */
+  function orderOptions(truth, models) {
+    const opts = [{ lines: truth.slice(), m: null, ok: true }];
+    const seen = new Set([truth.join("\n")]);
+    (models || []).forEach((md) => {
+      if (opts.length >= 4 || !md || !Array.isArray(md.lines) || !md.lines.length || md.lines.length > 16) return;
+      const key = md.lines.join("\n");
+      if (seen.has(key)) return;
+      seen.add(key);
+      opts.push({ lines: md.lines.slice(), m: md.m, ok: false });
+    });
+    return opts.length >= 3 ? opts : null;
+  }
+  /** Which misconception a (typed or clicked) wrong answer points to, or null. */
+  function popModelOf(v, n, T, P, pristine, shown) {
+    const hit = (shown || []).find((c) => c.m && sameValue(v, c.v));
+    if (hit) return hit.m;
+    const c = popModels(n, T, P, pristine).find((x) => sameValue(v, x.v) && !sameValue(x.v, n.ret));
+    return c ? c.m : null;
+  }
+
+  /* The misconceptions an X-Ray pick can point to (research A §F4: copies vs loop / active / step / return-value models).
+     `say` is the plain sentence shown once a pattern repeats. */
+  const MODELS = {
+    loop: {
+      name: "LOOP MODEL",
+      short: "LOOP",
+      what: "Reads recursion as a loop that runs top to bottom: each call does all its work before the next one starts, and nothing comes back up.",
+      say: "You're treating this like a loop — watch the unwind.",
+      fix: "A call PAUSES its caller. The caller's remaining lines run only after the call returns, on the way back up, newest call first.",
+    },
+    active: {
+      name: "NO UNWIND",
+      short: "NO UNWIND",
+      what: "Follows the calls down to the base case, then skips the return trip: the prints after the call, the combine (+, max, *) and the undo never happen.",
+      say: "You're stopping at the base case — the code after the call still runs, on the way back up.",
+      fix: "When a call returns, its caller resumes on the very next line. Every frame finishes its own work as the answer travels up.",
+    },
+    retval: {
+      name: "BASE VALUE EVERYWHERE",
+      short: "BASE VALUE",
+      what: "Treats the base case's value as every call's answer, as if it travelled to the top unchanged.",
+      say: "You're passing the base value straight up — each frame does its own work with what comes back.",
+      fix: "Each frame takes what its call sent back and builds on it (adds its number, takes the max, multiplies) before returning.",
+    },
+    order: {
+      name: "WRONG UNWIND ORDER",
+      short: "UNWIND ORDER",
+      what: "Knows there's a return trip, but runs it oldest-first, like a queue.",
+      say: "You're unwinding in call order — the newest call finishes first.",
+      fix: "The call stack is last in, first out: the deepest (newest) call returns first, then its caller, up to the very first call.",
+    },
+    base: {
+      name: "BASE-CASE BLIND SPOT",
+      short: "BASE CASE",
+      what: "Misses what the smallest inputs do: an empty list, 0, a single item, None, a node with one child.",
+      say: "Check the smallest inputs — empty, 0, 1, None — before you trust a base case.",
+      fix: "List the degenerate inputs first. The base case must catch every one, or the recursion runs past the bottom (RecursionError) or touches something that isn't there.",
+    },
+  };
+  const MODEL_IDS = ["loop", "active", "retval", "order", "base"];
+
+  /* BASE-CASE DRILL (research A §F4: base cases are their own weakness — missing, redundant, or blind to degenerate
+     inputs). Each item's answer is the real outcome of running the call: a value's repr, or the exception type
+     (+ its message). check_xray.py runs every one. kind "fix": options are base cases, each a full function, and
+     exactly one is right for n = 0..20. kind "same": deleting the redundant case changes no answer. */
+  const FACT_FIX = (line, ret) => ["def fact(n):", `    if ${line}:`, `        return ${ret}`, "    return n * fact(n - 1)"].join("\n");
+  const DRILL = [
+    {
+      id: "empty",
+      title: "THE EMPTY LIST",
+      edges: "[] · ONE ITEM",
+      brief: "A list can be empty, or hold a single item. Those are the inputs a base case has to catch first.",
+      code: ["def total(nums):", "    if not nums:  # BASE: nothing left to add", "        return 0", "    return nums[0] + total(nums[1:])"].join("\n"),
+      items: [
+        {
+          call: "total([])",
+          edge: "EMPTY LIST",
+          answer: "0",
+          options: [{ v: "0" }, { v: "None", m: "base" }, { v: "IndexError", m: "base" }, { v: "RecursionError", m: "base" }],
+          why: "not [] is True, so the base case answers at once: 0. No recursive call is made at all.",
+        },
+        {
+          call: "total([7])",
+          edge: "ONE ITEM",
+          answer: "7",
+          options: [{ v: "7" }, { v: "0", m: "retval" }, { v: "14" }, { v: "IndexError", m: "base" }],
+          why: "7 + total([]) = 7 + 0 = 7: one recursive step, then the base case. Slicing past the end gives [], it never raises.",
+        },
+      ],
+    },
+    {
+      id: "nobase",
+      title: "NO BASE CASE",
+      edges: "ANY INPUT",
+      brief: "This version never checks for the bottom. Predict what the smallest call does.",
+      code: ["def fact(n):", "    return n * fact(n - 1)  # no base case at all"].join("\n"),
+      items: [
+        {
+          call: "fact(3)",
+          edge: "ANY INPUT",
+          answer: "RecursionError",
+          msg: "maximum recursion depth exceeded",
+          options: [{ v: "6", m: "base" }, { v: "0", m: "base" }, { v: "None", m: "base" }, { v: "RecursionError" }],
+          why: "Nothing stops it: 3, 2, 1, 0, -1, -2 … until Python's recursion limit (about 1000 frames) raises RecursionError.",
+        },
+        {
+          kind: "fix",
+          call: "Which base case makes `fact(n)` right for every n ≥ 0?",
+          edge: "THE FIX",
+          answer: "if n == 0: return 1",
+          options: [
+            { v: "if n == 1: return 1", m: "base", code: FACT_FIX("n == 1", "1"), note: "Still misses 0: fact(0) runs on below zero and raises RecursionError." },
+            { v: "if n == 0: return 0", m: "retval", code: FACT_FIX("n == 0", "0"), note: "Right place, wrong value: that 0 travels up and every answer becomes 0." },
+            { v: "if n == 0: return 1", code: FACT_FIX("n == 0", "1"), note: "Catches the smallest legal input, 0, with the right value: 0! = 1." },
+            { v: "if n < 0: return 1", m: "base", code: FACT_FIX("n < 0", "1"), note: "One call too late: every product ends in × 0, so every answer is 0." },
+          ],
+          why: "The base case must catch the smallest input the function can be given (0) AND return the right answer for it (0! = 1).",
+        },
+      ],
+    },
+    {
+      id: "miss0",
+      title: "A BASE CASE THAT MISSES 0",
+      edges: "1 · 0",
+      brief: "There is a base case now, but only for 1. Try the two smallest inputs.",
+      code: ["def fact(n):", "    if n == 1:  # BASE … but only for 1", "        return 1", "    return n * fact(n - 1)"].join("\n"),
+      items: [
+        {
+          call: "fact(1)",
+          edge: "ONE",
+          answer: "1",
+          options: [{ v: "1" }, { v: "0", m: "base" }, { v: "RecursionError", m: "base" }, { v: "None", m: "base" }],
+          why: "n == 1 is the base case: it returns 1 straight away.",
+        },
+        {
+          call: "fact(0)",
+          edge: "ZERO",
+          answer: "RecursionError",
+          msg: "maximum recursion depth exceeded",
+          options: [{ v: "1", m: "base" }, { v: "0", m: "base" }, { v: "RecursionError" }, { v: "None", m: "base" }],
+          why: "0, -1, -2 … never equals 1, so nothing stops it: RecursionError. Working for 1 doesn't mean it works for 0.",
+        },
+      ],
+    },
+    {
+      id: "redundant",
+      title: "A REDUNDANT BASE CASE",
+      edges: "0 · DELETE A CASE",
+      brief: "Two base cases. Is the second one doing anything?",
+      code: ["def fact(n):", "    if n == 0:", "        return 1", "    if n == 1:  # needed?", "        return 1", "    return n * fact(n - 1)"].join("\n"),
+      items: [
+        {
+          call: "fact(0)",
+          edge: "ZERO",
+          answer: "1",
+          options: [{ v: "1" }, { v: "0", m: "base" }, { v: "RecursionError", m: "base" }, { v: "None", m: "base" }],
+          why: "n == 0 catches it first: 1.",
+        },
+        {
+          kind: "same",
+          call: "Delete the `if n == 1` case. What changes?",
+          edge: "DELETE IT",
+          answer: "Nothing breaks: same answers, one more call",
+          options: [
+            { v: "fact(1) now raises RecursionError", m: "base" },
+            { v: "Nothing breaks: same answers, one more call" },
+            { v: "fact(0) now returns 0", m: "base" },
+            { v: "Every answer shrinks: fact(5) gives 24", m: "base" },
+          ],
+          why: "n == 0 already covers it: fact(1) becomes 1 * fact(0) = 1. The extra case only saves one call; it changes no answer.",
+        },
+      ],
+    },
+    {
+      id: "tree",
+      title: "NONE AND THE SINGLE NODE",
+      edges: "ONE NODE · ONE CHILD · None",
+      brief: "A tree's smallest inputs: a single node, a node with one child, and no tree at all.",
+      code: [
+        "class Node:",
+        "    def __init__(self, val, left=None, right=None):",
+        "        self.val = val",
+        "        self.left, self.right = left, right",
+        "",
+        "def depth(node):",
+        "    if node.left is None and node.right is None:",
+        "        return 1  # BASE: a leaf … is that enough?",
+        "    return 1 + max(depth(node.left), depth(node.right))",
+      ].join("\n"),
+      items: [
+        {
+          call: "depth(Node(5))",
+          edge: "SINGLE NODE",
+          answer: "1",
+          options: [{ v: "1" }, { v: "0", m: "base" }, { v: "AttributeError", m: "base" }, { v: "2" }],
+          why: "Both children are None, so the leaf base case answers: 1.",
+        },
+        {
+          call: "depth(Node(1, Node(2)))",
+          edge: "ONE CHILD",
+          answer: "AttributeError",
+          msg: "'NoneType' object has no attribute 'left'",
+          options: [{ v: "2", m: "base" }, { v: "1", m: "base" }, { v: "AttributeError" }, { v: "RecursionError", m: "base" }],
+          why: "Node(1) isn't a leaf, so it recurses into BOTH children, including the missing right one. depth(None) then reads None.left.",
+        },
+        {
+          call: "depth(None)",
+          edge: "EMPTY TREE",
+          answer: "AttributeError",
+          msg: "'NoneType' object has no attribute 'left'",
+          options: [{ v: "0", m: "base" }, { v: "None", m: "base" }, { v: "AttributeError" }, { v: "1", m: "base" }],
+          why: "The base case itself reads node.left, and None has no .left. The fix, if node is None: return 0, covers the empty tree, the one-child node and the leaf at once.",
+        },
+      ],
+    },
+  ];
+  const DRILL_TOTAL = DRILL.reduce((s, r) => s + r.items.length, 0);
   const ERR_HINT = {
     RecursionError: "The recursion never reached a BASE case, or went deeper than Python allows (~1000 calls). Check that every call moves toward the base case.",
     NameError: "A name isn't defined: a typo, or the entry calls a function that doesn't exist.",
@@ -1560,6 +2286,9 @@ def _opt_run(src, entry, cfg_json):
       errLine: null,
       ranNaive: false,
       ranMemo: false,
+      oq: null, // the output-ORDER question for print presets, asked before the run plays
+      shown: null, // the options on screen for the pending return prediction ({v, m})
+      unfold: X0.unfold !== false,
     };
 
     /* ---------- left column: presets + editor ---------- */
@@ -1655,7 +2384,12 @@ def _opt_run(src, entry, cfg_json):
       SESSION.xray.watch = !on;
       if (!on) OPT.ui.toast("WATCH MODE", "amber", 2600, "Predictions off for this visit. Predicting is the part that teaches — P turns it back on.");
       if (!on && S.pending) dismissPredict();
+      if (!on && S.oq && !S.oq.done) closeOrderQ(true);
       paint(0);
+    });
+    const tUnfold = mkToggle("UNFOLD", "unfold", "Show the substitution trace next to the tree, for pure functions (U)", () => {
+      renderAside(0);
+      followCurrent(false);
     });
     const tRepeats = mkToggle("SHOW REPEATS", "repeats", "Colour identical calls amber (R)", (on) => {
       svg.classList.toggle("show-rep", on);
@@ -1698,21 +2432,47 @@ def _opt_run(src, entry, cfg_json):
     );
     const hint = h("div", { class: "xr-hint" }, isCoarse() ? "DRAG TO PAN · PINCH TO ZOOM · TAP A CALL TO INSPECT" : "DRAG TO PAN · CTRL+SCROLL OR PINCH TO ZOOM · CLICK A CALL TO INSPECT");
     const stage = h("div", { class: "xr-stage" }, svg, emptyMsg, banner, hud, legend, hint, pop, predictBox);
+    /* beside the tree: the live OUTPUT of print presets, or the UNFOLD (substitution) trace of pure ones */
+    const asideHead = h("div", { class: "xr-ahead" });
+    const asideBody = h("div", { class: "xr-abody", "aria-live": "polite" });
+    const asideFoot = h("div", { class: "xr-afoot" });
+    const aside = h("div", { class: "card card--flat xr-aside hidden" }, asideHead, asideBody, asideFoot);
+    const viz = h("div", { class: "xr-viz" }, stage, aside);
 
     const stackList = h("div", { class: "xr-stack" });
     const depthChip = h("span", { class: "chip chip--cyan" }, "DEPTH 0");
     const statsBox = h("div", { class: "xr-stats" });
     const insight = h("p", { class: "xr-insight" });
 
+    /* sub-modes: the trace (tree) or the base-case drill; the misread tally sits beside them */
+    const modeBtn = (id, label, title) =>
+      h(
+        "button",
+        {
+          class: SESSION.xray.mode === id ? "on" : "",
+          role: "tab",
+          "aria-selected": SESSION.xray.mode === id ? "true" : "false",
+          title,
+          "data-mode": id,
+          onclick: () => setMode(id, true),
+        },
+        label,
+      );
+    const modeSeg = h("div", { class: "seg xr-modeseg", role: "tablist", "aria-label": "X-Ray mode" }, modeBtn("trace", "TRACE", "The call tree (T)"), modeBtn("drill", "BASE-CASE DRILL", "Predict what the smallest inputs do (B)"));
+    const misreadsBox = h("div", { class: "xr-misreads" });
+    const drillBox = h("div", { class: "xr-drill hidden" });
+
     root.appendChild(labHeader("xray"));
     root.appendChild(
       h(
         "p",
         { class: "lead rg-lead" },
-        "Pick a function, press RUN, and predict each value before it travels back up — PREDICT is on by default (P switches to watch mode). Red is the call that's running, cyan calls are waiting on it (trusting it), and mint values have returned.",
+        "Pick a function, press RUN, and predict before you watch: what prints, and what each call sends back up. PREDICT is on by default (P switches to watch mode). Red is the call that's running, cyan calls are waiting on it (trusting it), and mint values have returned.",
       ),
     );
-    root.appendChild(
+    root.appendChild(h("div", { class: "xr-modebar" }, modeSeg, misreadsBox));
+    root.appendChild(drillBox);
+    const grid = root.appendChild(
       h(
         "div",
         { class: "xr-grid" },
@@ -1740,10 +2500,10 @@ def _opt_run(src, entry, cfg_json):
             h("div", { class: "xr-transport" }, bFirst, bPrev, bPlay, bNext, bLast),
             stepInfo,
             speedSeg,
-            h("div", { class: "xr-toggles" }, tPredict, tRepeats, tLeaves),
+            h("div", { class: "xr-toggles" }, tPredict, tUnfold, tRepeats, tLeaves),
             engineChip,
           ),
-          stage,
+          viz,
           h(
             "div",
             { class: "xr-under" },
@@ -1850,24 +2610,32 @@ def _opt_run(src, entry, cfg_json):
     }
 
     /* ---------- presets ---------- */
-    allP.forEach((p) => {
-      presetGrid.appendChild(
-        h(
-          "button",
-          {
-            class: "xr-preset" + (p.id === "custom" ? " xr-preset--custom" : ""),
-            "data-id": p.id,
-            onclick: () => {
-              if (S.preset === p) return;
-              sfx("select");
-              selectPreset(p, true);
-            },
-            onmouseenter: () => sfx("hover"),
-          },
-          h("span", { class: "xr-ptag" }, p.tag),
-          h("span", { class: "xr-pname" }, p.title),
-        ),
-      );
+    [
+      { id: "return", label: "RETURN PHASE · THE WORK AFTER THE CALL" },
+      { id: "classic", label: "CLASSICS · MEMO · BACKTRACKING" },
+    ].forEach((g) => {
+      presetGrid.appendChild(h("div", { class: "xr-pgroup" + (g.id === "return" ? " xr-pgroup--ret" : "") }, g.label));
+      allP
+        .filter((p) => (p.group || "classic") === g.id)
+        .forEach((p) => {
+          presetGrid.appendChild(
+            h(
+              "button",
+              {
+                class: "xr-preset" + (p.id === "custom" ? " xr-preset--custom" : "") + (g.id === "return" ? " xr-preset--ret" : ""),
+                "data-id": p.id,
+                onclick: () => {
+                  if (S.preset === p) return;
+                  sfx("select");
+                  selectPreset(p, true);
+                },
+                onmouseenter: () => sfx("hover"),
+              },
+              h("span", { class: "xr-ptag" }, p.tag),
+              h("span", { class: "xr-pname" }, p.title),
+            ),
+          );
+        });
     });
     function selectPreset(p, autorun) {
       if (S.preset) saveEdits();
@@ -2022,6 +2790,13 @@ def _opt_run(src, entry, cfg_json):
         if (ctx.dead) return;
       }
       const T = buildTrace(raw, engine);
+      T.pristine = pristine;
+      T.entry = entry;
+      try {
+        T.args = parseEntry(entry).args;
+      } catch (e) {
+        T.args = null;
+      }
       report(T, p, pristine);
       loadTrace(T);
     }
@@ -2048,7 +2823,10 @@ def _opt_run(src, entry, cfg_json):
       }
       if (T.aborted) items.push({ kind: "err", title: "STOPPED · STEP LIMIT", msg: `Halted after ${fmt(XR.MAX_STEPS)} traced steps. Infinite loop, or an input that's simply too big. The calls made before the stop are shown.` });
       if (T.truncated) items.push({ kind: "warn", title: "TRACE TRUNCATED", msg: `Showing the first ${XR.MAX_NODES} of ${fmt(T.calls + T.hits)} calls. Grey "+N more" tags mark calls that weren't drawn. That blow-up is the lesson: shrink the input to see the whole tree.` });
-      if (T.stdout) items.push({ kind: "info", title: "PRINTED OUTPUT", pre: T.stdout });
+      // the OUTPUT panel beside the tree prints each line live (and must not give away the order question), so the
+      // full stdout only shows here when the run printed more than the panel records, or nothing was drawn
+      const allLive = T.prints.length && T.nodes.length && T.prints.length === T.stdout.replace(/\n$/, "").split("\n").length;
+      if (T.stdout && !allLive) items.push({ kind: "info", title: "PRINTED OUTPUT", pre: T.stdout });
       if (!T.nodes.length && !e && !T.aborted) items.push({ kind: "warn", title: "NO CALLS RECORDED", msg: "None of your functions were called. Does the entry call a function defined in the code above?" });
       showOut(items);
       engineChip.textContent = T.engine === "python" ? "ENGINE · CPYTHON " + (T.py || "") : "ENGINE · SIMULATOR";
@@ -2071,14 +2849,19 @@ def _opt_run(src, entry, cfg_json):
       S.trace = T;
       S.step = 0;
       S.pending = null;
+      S.shown = null;
       S.inspect = -1;
       S.finished = false;
       S.preds = 0;
       S.predsOk = 0;
+      S.oq = null;
+      closePredictBox();
       while (world.firstChild) world.removeChild(world.firstChild);
       closePop();
       banner.classList.add("hidden");
       emptyMsg.classList.toggle("hidden", !!T.nodes.length);
+      T.uf = T.nodes.length ? unfoldTrace(T, S.preset) : null;
+      renderAside(0); // before the camera: the side panel changes the stage's width
       if (!T.nodes.length) {
         emptyMsg.replaceChildren(h("div", { class: "label" }, "NO CALLS RECORDED"), h("div", null, T.error ? T.error.type + ": " + (T.error.msg || "") : "Nothing to draw."));
         renderStats();
@@ -2112,8 +2895,11 @@ def _opt_run(src, entry, cfg_json):
       paint(0);
       renderStats();
       updateTransport();
+      // print presets: predict the output ORDER first (skipped once you've called this exact run right this visit)
+      const q = buildOrderQ(T);
+      if (q && !SESSION.xray.orderDone[q.key]) S.oq = q;
       ctx.clear(S.timer);
-      S.timer = ctx.timeout(() => play(), 380); // on S.timer so any transport action (stop) cancels it
+      S.timer = ctx.timeout(() => (S.oq ? openOrderQ() : play()), S.oq ? 240 : 380); // on S.timer so any transport action (stop) cancels it
     }
     function viewSize() {
       const r = stage.getBoundingClientRect();
@@ -2294,6 +3080,7 @@ def _opt_run(src, entry, cfg_json):
       if (ev) {
         if (ev.k === 0) cur = T.nodes[ev.id];
         else if (ev.k === 3) crash = true;
+        else if (ev.k === 4) cur = ev.id >= 0 ? T.nodes[ev.id] : null; // a print: the frame that printed is running
         else {
           popN = T.nodes[ev.id];
           cur = popN.pid >= 0 ? T.nodes[popN.pid] : null;
@@ -2310,6 +3097,7 @@ def _opt_run(src, entry, cfg_json):
       const onStack = new Set();
       for (let p = cur; p; p = p.pid >= 0 ? T.nodes[p.pid] : null) onStack.add(p.id);
       const askId = S.pending ? S.pending.id : -1;
+      const sayId = ev && ev.k === 4 ? ev.id : -1;
       for (const n of T.nodes) {
         const vis = n.tc < s;
         const ret = n.tr < s;
@@ -2317,6 +3105,7 @@ def _opt_run(src, entry, cfg_json):
         let c = n.cls0;
         if (vis) c += " is-vis";
         if (ret) c += good ? " is-ret" : " is-crash";
+        if (n.id === sayId) c += " is-say";
         if (n === cur) c += " is-cur";
         else if (onStack.has(n.id) && !ret) c += " is-stk";
         if (n === popN) c += " is-pop";
@@ -2343,10 +3132,12 @@ def _opt_run(src, entry, cfg_json):
       }
       renderStack(cur, popN, crash);
       renderStats();
+      renderAside(dir);
       if (dir > 0 && ev) {
         const fast = S.playing && S.speed >= 9;
         if (ev.k === 0 && !fast) sfx("tick");
         else if (ev.k === 2 && !fast) sfx("defuse");
+        else if (ev.k === 4 && !fast) sfx("select");
         else if (ev.k === 3) sfx("boom");
       }
       if (crash) {
@@ -2354,7 +3145,8 @@ def _opt_run(src, entry, cfg_json):
         banner.replaceChildren(h("div", { class: "label label--red" }, T.aborted ? "STOPPED" : "CRASH"), h("div", { class: "xr-bannerv" }, T.aborted ? "STEP LIMIT HIT" : (T.error && T.error.type) || "ERROR"));
       } else if (s >= T.events.length) {
         banner.className = "xr-banner";
-        banner.replaceChildren(h("div", { class: "label label--mint" }, "RESULT"), h("div", { class: "xr-bannerv" }, clip(T.result == null ? "—" : T.result, 30)));
+        if (T.result === "None" && T.prints.length) banner.replaceChildren(h("div", { class: "label label--mint" }, "OUTPUT · RETURNS None"), h("div", { class: "xr-bannerv" }, `${fmt(T.prints.length)} LINE${T.prints.length > 1 ? "S" : ""} PRINTED`));
+        else banner.replaceChildren(h("div", { class: "label label--mint" }, "RESULT"), h("div", { class: "xr-bannerv" }, clip(T.result == null ? "—" : T.result, 30)));
       } else banner.className = "xr-banner hidden";
       if (crash) {
         const open = T.nodes.filter((n) => n.st === "open");
@@ -2432,7 +3224,10 @@ def _opt_run(src, entry, cfg_json):
       items.push(statEl(done ? clip(T.result == null ? "✕" : T.result, 12) : "?", "RESULT", done && T.result != null ? "mint" : ""));
       statsBox.replaceChildren(...items);
       let msg = "";
+      const P = S.preset;
+      const own = P && P.insight && T.pristine && !T.error && !T.aborted;
       if (!T.nodes.length) msg = "";
+      else if (own) msg = done ? P.insight : P.insightRun || "Watch the return trip: the interesting work happens after each call comes back.";
       else if (repeats > 0)
         msg = `${fmt(repeats)} of ${fmt(T.exec)} calls (${Math.round((100 * repeats) / T.exec)}%) re-solved a subproblem that was already solved. That's overlapping subproblems, and a cache (E2) would kill every one.${S.repeats ? "" : " Turn on SHOW REPEATS to see them."}`;
       else if (T.hits) msg = `The cache answered ${fmt(T.hits)} call${T.hits > 1 ? "s" : ""} instantly. Each distinct subproblem ran exactly once: ${fmt(T.distinctExec)} real calls instead of a full tree.`;
@@ -2452,6 +3247,309 @@ def _opt_run(src, entry, cfg_json):
       bPlay.disabled = !has;
     }
 
+    /* ---------- side panel: live OUTPUT (print presets) · UNFOLD (pure presets) ---------- */
+    const PHASE = { down: ["↓", "printed before its call returned"], base: ["●", "printed in a base case"], up: ["↑", "printed after a call returned"], top: ["·", "printed outside the recursion"] };
+    function asideMode(T) {
+      if (!T || !T.nodes.length) return "";
+      if (T.prints.length) return "out";
+      if (T.uf && S.unfold) return "uf";
+      return "";
+    }
+    function renderAside(dir) {
+      const T = S.trace;
+      const mode = asideMode(T);
+      viz.classList.toggle("has-aside", !!mode);
+      aside.classList.toggle("hidden", !mode);
+      aside.setAttribute("data-mode", mode);
+      tUnfold.disabled = !(T && T.uf);
+      tUnfold.title = T && T.uf ? "Show the substitution trace next to the tree (U)" : "UNFOLD works for pure functions: pick SUM, TREE DEPTH, FIB, CLIMBING STAIRS or FAST POWER";
+      if (mode === "out") renderOutput(T, dir);
+      else if (mode === "uf") renderUnfold(T, dir);
+    }
+    function renderOutput(T, dir) {
+      const s = S.step;
+      const last = s > 0 ? T.events[s - 1] : null;
+      const shown = T.prints.filter((e) => e.i < s);
+      const lines = T.stdout ? T.stdout.replace(/\n$/, "").split("\n").length : 0;
+      asideHead.replaceChildren(h("span", { class: "label label--cyan" }, "OUTPUT · LIVE"), h("span", { class: "xr-acount" }, `${fmt(shown.length)} / ${fmt(T.prints.length)}${lines > T.prints.length ? "+" : ""} LINES`));
+      const rows = shown.map((e) => {
+        const f = e.id >= 0 ? T.nodes[e.id] : null;
+        const ph = PHASE[e.phase] || PHASE.top;
+        return h(
+          "div",
+          { class: "xr-oline xr-oline--" + e.phase + (e === last ? " is-cur" : "") + (e === last && dir > 0 ? " is-new" : "") },
+          h("span", { class: "xr-ophase", title: ph[1], "aria-label": ph[1] }, ph[0]),
+          h("code", { class: "xr-otext" }, e.text === "" ? " " : e.text),
+          f ? h("span", { class: "xr-ofrom" }, f.short) : null,
+        );
+      });
+      if (!rows.length) rows.push(h("div", { class: "xr-oempty" }, S.oq && !S.oq.done ? "Call the order first. The lines appear here as they print." : "Press ▶. Each line appears here the moment it prints."));
+      const q = S.oq;
+      if (q && q.answered && s >= T.events.length) {
+        const pick = q.opts[q.pick];
+        rows.push(
+          pick.ok
+            ? h("div", { class: "xr-overdict is-ok" }, "✓ EXACTLY THE ORDER YOU CALLED")
+            : h("div", { class: "xr-overdict" }, h("span", { class: "label label--red" }, "YOU CALLED" + (pick.m ? " · " + MODELS[pick.m].short : "")), h("code", null, pick.lines.join("  ›  "))),
+        );
+      }
+      asideBody.replaceChildren(...rows);
+      asideBody.scrollTop = asideBody.scrollHeight;
+      asideFoot.replaceChildren(h("span", { class: "xr-key xr-key--down" }, "↓ BEFORE ITS CALL RETURNED"), h("span", { class: "xr-key xr-key--up" }, "↑ AFTER A CALL RETURNED"), h("span", { class: "xr-key xr-key--base" }, "● BASE CASE"));
+    }
+
+    function renderUnfold(T, dir) {
+      const F = T.uf;
+      const s = S.step;
+      const li = F.at[s];
+      const done = s >= T.events.length;
+      asideHead.replaceChildren(h("span", { class: "label label--mint" }, "UNFOLD · SUBSTITUTION"), h("span", { class: "xr-acount" }, `LINE ${fmt(li + 1)} / ${fmt(F.lines.length)}`));
+      const cur = S.pending ? F.render(s, S.pending.id).h : F.html[s]; // the frame being predicted is boxed in amber
+      const rows = F.lines.slice(0, li + 1).map((l, i) => {
+        const isCur = i === li;
+        return h(
+          "div",
+          { class: "xr-ufline" + (isCur ? " is-cur" : "") + (isCur && dir > 0 && l.s === s ? " is-new" : "") + (isCur && done ? " is-final" : "") },
+          h("span", { class: "xr-ufeq", "aria-hidden": "true" }, i ? "=" : ""),
+          h("code", { class: "xr-uftext", html: isCur ? cur : l.html }),
+        );
+      });
+      asideBody.replaceChildren(...rows);
+      asideBody.scrollTop = asideBody.scrollHeight;
+      asideFoot.replaceChildren(
+        h("span", { class: "xr-ufnote" }, "Every line has the same value. A call expands into its body ", h("b", { class: "uf-new" }, "red"), ", then a returned value replaces its call ", h("b", { class: "uf-val" }, "mint"), ", innermost first. Each open bracket is a call still waiting."),
+      );
+    }
+
+    /* ---------- the ORDER question (print presets, before the run plays) ---------- */
+    function buildOrderQ(T) {
+      const P = S.preset;
+      if (!S.predict || !P || !P.order || !T.pristine || !T.prints.length || T.error || T.aborted || T.truncated) return null;
+      const truth = printLines(T);
+      if (truth.length > 12) return null;
+      let models = [];
+      try {
+        models = P.orderModels(T, T.args) || [];
+      } catch (e) {
+        models = [];
+      }
+      const opts = orderOptions(truth, models);
+      return opts ? { opts: U.shuffle(opts), key: P.id + "|" + T.entry.replace(/\s+/g, ""), answered: false, done: false, pick: -1 } : null;
+    }
+    function openOrderQ() {
+      const q = S.oq;
+      if (!q || q.done || !S.trace) return;
+      stop();
+      if (predictBox.classList.contains("xr-predict--order") && !predictBox.classList.contains("hidden")) return;
+      const T = S.trace;
+      predictBox.className = "xr-predict xr-predict--order";
+      predictBox.setAttribute("aria-label", "Predict the output order");
+      predictBox.replaceChildren(
+        h("div", { class: "xr-ptop" }, h("span", { class: "label label--amber" }, "PREDICT · OUTPUT ORDER"), h("div", { class: "xr-pq" }, h("code", null, T.entry), h("span", null, " prints, in order …"))),
+        h("div", { class: "xr-ph" }, "Read the code first: which lines run on the way down, and which wait for the way back up?"),
+        h(
+          "div",
+          { class: "xr-oopts" },
+          q.opts.map((o, i) =>
+            h(
+              "button",
+              { class: "xr-oopt", onclick: () => answerOrder(i) },
+              h("span", { class: "key" }, String(i + 1)),
+              h(
+                "span",
+                { class: "xr-oseq" },
+                o.lines.map((l, j) => [j ? h("i", { class: "xr-osep", "aria-hidden": "true" }, "›") : null, h("span", { class: "xr-otok" }, l)]),
+              ),
+            ),
+          ),
+        ),
+        h("div", { class: "xr-ofoot" }, h("button", { class: "btn btn--ghost btn--sm", onclick: () => skipOrder(), title: "Watch without predicting (Esc)" }, "SKIP · JUST WATCH")),
+      );
+      predictBox.classList.remove("hidden");
+      predictBox.scrollTop = 0;
+      restartAnim(predictBox, "is-in");
+      sfx("select");
+      renderAside(0);
+    }
+    function answerOrder(i) {
+      const q = S.oq;
+      if (!q || q.done || q.answered || !q.opts[i]) return;
+      const o = q.opts[i];
+      const ok = o.ok;
+      q.answered = true;
+      q.pick = i;
+      S.preds++;
+      if (ok) S.predsOk++;
+      RSet("xray", (x) => {
+        x.orderTotal++;
+        x.predTotal++;
+        if (ok) {
+          x.orderOk++;
+          x.predOk++;
+        }
+      });
+      const diag = noteMisread(ok ? null : o.m, ok);
+      if (ok) {
+        SESSION.xray.orderDone[q.key] = true;
+        sfx("correct");
+        gainXP(6, "range: output order", predictBox);
+        award("range_unwind", "UNWOUND", "Called the print order of a recursion's return trip before it ran.");
+      } else sfx("wrong");
+      Array.from(predictBox.querySelectorAll(".xr-oopt")).forEach((b, j) => {
+        const oj = q.opts[j];
+        b.disabled = true;
+        b.classList.add(oj.ok ? "is-ok" : j === i ? "is-bad" : "is-off");
+        if (!oj.ok && oj.m) b.appendChild(h("span", { class: "xr-otag" }, MODELS[oj.m].short));
+      });
+      const cont = h("button", { class: "btn btn--sm", onclick: () => closeOrderQ(true) }, "WATCH IT RUN ↵");
+      const fb = h(
+        "div",
+        { class: "xr-pfb xr-pfb--" + (ok ? "good" : "bad") },
+        h("div", { class: "label " + (ok ? "label--mint" : "label--red") }, ok ? "CORRECT · +6 XP" : "NOT QUITE · the mint option is the real order"),
+        ok ? h("div", { class: "xr-ph" }, S.preset.orderWhy || "") : misreadNote(o.m, diag.pattern),
+        h("div", { class: "xr-prow" }, cont),
+      );
+      const foot = predictBox.querySelector(".xr-ofoot");
+      if (foot) foot.replaceWith(fb);
+      else predictBox.appendChild(fb);
+      restartAnim(predictBox, ok ? "is-good" : "is-shake");
+      predictBox.scrollTop = predictBox.scrollHeight;
+      if (!isCoarse()) setTimeout(() => !ctx.dead && cont.focus({ preventScroll: true }), 30);
+    }
+    function skipOrder() {
+      if (!S.oq || S.oq.done) return;
+      sfx("whoosh");
+      S.oq.skipped = true;
+      closeOrderQ(true);
+    }
+    function closeOrderQ(andPlay) {
+      if (!S.oq || S.oq.done) return;
+      S.oq.done = true;
+      closePredictBox();
+      renderAside(0);
+      if (andPlay) play();
+    }
+
+    /* ---------- misreads: which mental model each wrong pick points to (persisted in state.range.xray) ---------- */
+    function noteMisread(m, ok) {
+      RSet("xray", (x) => {
+        x.recent = (Array.isArray(x.recent) ? x.recent : []).concat([ok ? "ok" : m || "x"]).slice(-8);
+        if (!ok && m) x.models[m] = (x.models[m] || 0) + 1;
+      });
+      // a pattern = the same model behind 2 of your last 5 answers
+      const pattern = !ok && !!m && RS("xray").recent.slice(-5).filter((v) => v === m).length >= 2;
+      renderMisreads(!ok && m ? m : null);
+      return { pattern };
+    }
+    function misreadNote(m, pattern) {
+      const M = m && MODELS[m];
+      if (!M) return h("div", { class: "xr-ph" }, "Go one frame at a time: what did its call send back, and what does this frame do with it?");
+      return h(
+        "div",
+        { class: "xr-mnote" + (pattern ? " is-pattern" : "") },
+        h("div", { class: "label " + (pattern ? "label--amber" : "label--cyan") }, (pattern ? "PATTERN · " : "THAT PICK · ") + M.name),
+        h("div", { class: "xr-msay" }, pattern ? M.say : M.what),
+        pattern ? h("div", { class: "xr-mfix" }, M.fix) : null,
+      );
+    }
+    function renderMisreads(flash) {
+      const ms = RS("xray").models || {};
+      const total = MODEL_IDS.reduce((s, id) => s + (ms[id] || 0), 0);
+      const top = MODEL_IDS.reduce((b, id) => ((ms[id] || 0) > (ms[b] || 0) ? id : b), MODEL_IDS[0]);
+      const kids = [h("span", { class: "label xr-mrlbl" }, "MISREADS")];
+      if (!total) kids.push(h("span", { class: "xr-mrnone" }, "NONE YET · each wrong pick is matched to the mental model behind it"));
+      else
+        MODEL_IDS.forEach((id) => {
+          const c = ms[id] || 0;
+          const b = h(
+            "button",
+            { class: "xr-mr" + (c ? " has" : "") + (id === top && c >= 2 ? " is-top" : ""), title: MODELS[id].name + ": what it is, and the fix", onclick: () => showModel(id) },
+            h("span", null, MODELS[id].short),
+            h("b", null, String(c)),
+          );
+          if (id === flash) restartAnim(b, "is-flash");
+          kids.push(b);
+        });
+      misreadsBox.replaceChildren(...kids);
+    }
+    function showModel(id) {
+      const M = MODELS[id];
+      const c = (RS("xray").models || {})[id] || 0;
+      sfx("click");
+      const ex = modelExample(id);
+      OPT.ui.modal({
+        kicker: `MISREAD · ${c} PICK${c === 1 ? "" : "S"} SO FAR`,
+        title: M.name,
+        body: h(
+          "div",
+          { class: "stack xr-mmodal" },
+          h("p", { class: "muted", style: { margin: 0 } }, M.what),
+          h("div", { class: "feedback feedback--info" }, M.say),
+          h("p", { style: { margin: 0 } }, h("b", null, "THE FIX · "), M.fix),
+          ex,
+        ),
+        actions: [{ label: "GOT IT" }],
+      });
+    }
+    /** a worked example for a misread, computed from the (verified) simulator so it can't drift from the presets */
+    function modelExample(id) {
+      try {
+        if (id === "loop" || id === "active" || id === "order") {
+          const P = RETURN_PRESETS[0];
+          const T = buildTrace(runSim(P, P.entry), "sim");
+          const wrong = id === "loop" ? loopLines(T) : id === "active" ? activeLines(T) : fifoLines(T);
+          return h(
+            "div",
+            { class: "xr-mex" },
+            h("div", { class: "label" }, "EXAMPLE · " + P.entry),
+            h("div", { class: "xr-mexrow is-bad" }, h("span", { class: "label label--red" }, "THIS MODEL SAYS"), h("code", null, wrong.join("  ›  "))),
+            h("div", { class: "xr-mexrow is-ok" }, h("span", { class: "label label--mint" }, "PYTHON PRINTS"), h("code", null, printLines(T).join("  ›  "))),
+          );
+        }
+        if (id === "retval") {
+          const P = RETURN_PRESETS.find((p) => p.id === "sum");
+          const T = buildTrace(runSim(P, P.entry), "sim");
+          const n = T.nodes[1];
+          return h(
+            "div",
+            { class: "xr-mex" },
+            h("div", { class: "label" }, "EXAMPLE · " + P.entry),
+            h("div", { class: "xr-mexrow is-bad" }, h("span", { class: "label label--red" }, "THIS MODEL SAYS"), h("code", null, `${n.label} sends back ${baseValue(n)}`)),
+            h("div", { class: "xr-mexrow is-ok" }, h("span", { class: "label label--mint" }, "PYTHON RETURNS"), h("code", null, `${n.label} sends back ${n.ret}`)),
+          );
+        }
+        if (id === "base") {
+          const it = DRILL.find((r) => r.id === "miss0").items.find((x) => x.call === "fact(0)");
+          return h(
+            "div",
+            { class: "xr-mex" },
+            h("div", { class: "label" }, "EXAMPLE · BASE CASE  if n == 1: return 1"),
+            h("div", { class: "xr-mexrow is-ok" }, h("span", { class: "label label--mint" }, "PYTHON"), h("code", null, `fact(0) → ${it.answer}: ${it.msg}`)),
+          );
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    /* ---------- sub-modes: TRACE · BASE-CASE DRILL ---------- */
+    function setMode(id, user) {
+      if (user && SESSION.xray.mode === id) return;
+      SESSION.xray.mode = id;
+      if (user) sfx("select");
+      Array.from(modeSeg.children).forEach((b) => {
+        const on = b.getAttribute("data-mode") === id;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const drill = id === "drill";
+      grid.classList.toggle("hidden", drill);
+      drillBox.classList.toggle("hidden", !drill);
+      if (drill) {
+        stop();
+        renderDrill();
+      }
+    }
+
     /* ---------- playback ---------- */
     const speedMs = () => (SPEEDS.find((x) => x.id === S.speed) || SPEEDS[1]).ms;
     function askable(ev) {
@@ -2465,6 +3563,10 @@ def _opt_run(src, entry, cfg_json):
     function forward() {
       const T = S.trace;
       if (!T || S.step >= T.events.length || S.pending) return false;
+      if (S.oq && !S.oq.done) {
+        openOrderQ(); // call the output order before anything runs
+        return false;
+      }
       const n = askable(T.events[S.step]);
       if (n) {
         openPredict(n);
@@ -2481,21 +3583,35 @@ def _opt_run(src, entry, cfg_json):
       S.step--;
       paint(-1);
     }
+    /** jumping around skips an unanswered ORDER question (it would be answered by looking) */
+    function dropOrderQ() {
+      if (S.oq && !S.oq.done) {
+        if (!S.oq.answered) S.oq.skipped = true;
+        S.oq.done = true;
+        closePredictBox();
+      }
+    }
     function gotoStep(k) {
       if (!S.trace) return;
       if (S.pending) dismissPredict(true);
+      if (k > 0) dropOrderQ();
       S.step = clamp(k, 0, S.trace.events.length);
       paint(0);
     }
     function toEnd() {
       if (!S.trace) return;
       if (S.pending) dismissPredict(true);
+      dropOrderQ();
       S.step = S.trace.events.length;
       paint(0);
       finish();
     }
     function play() {
       if (!S.trace || !S.trace.events.length || ctx.dead) return;
+      if (S.oq && !S.oq.done) {
+        openOrderQ();
+        return;
+      }
       if (S.step >= S.trace.events.length) {
         S.step = 0;
         paint(0);
@@ -2574,13 +3690,23 @@ def _opt_run(src, entry, cfg_json):
           }
         },
       });
-      const choices = predictChoices(n, S.trace).map((v, i) => h("button", { class: "xr-choice", onclick: () => submitPredict(v) }, h("span", { class: "key" }, String(i + 1)), h("span", null, v)));
+      // each wrong option is what a known misconception predicts (popModels); the rest are plain slips
+      S.shown = U.shuffle(popChoices(n, S.trace, S.preset, S.trace.pristine));
+      const choices = S.shown.map((c, i) => h("button", { class: "xr-choice", onclick: () => submitPredict(c.v) }, h("span", { class: "key" }, String(i + 1)), h("span", null, c.v)));
+      predictBox.className = "xr-predict";
+      predictBox.setAttribute("aria-label", "Predict the return value");
       predictBox.replaceChildren(
         h(
           "div",
           { class: "xr-ptop" },
           h("span", { class: "label label--amber" }, "PREDICT" + (S.combo ? " · COMBO ×" + S.combo : " · BUILD THE ANSWER")),
-          h("div", { class: "xr-pq" }, h("code", null, n.label), h("span", null, " returns …")),
+          // name the frame the value goes BACK to: the return trip is the part that's easy to skip
+          h(
+            "div",
+            { class: "xr-pq" },
+            h("code", null, n.label),
+            n.pid >= 0 ? h("span", null, " sends back to ", h("code", { class: "xr-pcaller" }, S.trace.nodes[n.pid].short), " …") : h("span", null, " returns …"),
+          ),
         ),
         h("div", { class: "xr-ph" }, hintTxt),
         h(
@@ -2626,8 +3752,15 @@ def _opt_run(src, entry, cfg_json):
         gainXP(gain, "range: prediction", n.el);
         if (combo === 10) award("range_oracle", "ORACLE", "Ten return values predicted in a row.");
       } else sfx("wrong");
+      const model = ok ? null : popModelOf(v, n, S.trace, S.preset, S.trace.pristine, S.shown);
+      const diag = noteMisread(model, ok);
       const kids = n.kids;
-      const why = kids.length ? `Children returned ${kids.slice(0, 5).map((k) => k.ret).join(", ")}${kids.length > 5 ? ", …" : ""}. The BUILD step turned them into ${n.ret}.` : "BASE case: answered without any recursion.";
+      const comb = S.trace.pristine ? combineText(n, S.preset) : null;
+      const why = comb
+        ? `${comb} = ${n.ret}: this frame's own work, done after its call${kids.length > 1 ? "s" : ""} returned.`
+        : kids.length
+          ? `Children returned ${kids.slice(0, 5).map((k) => k.ret).join(", ")}${kids.length > 5 ? ", …" : ""}. The BUILD step turned them into ${n.ret}.`
+          : "BASE case: answered without any recursion.";
       const cont = h("button", { class: "btn btn--sm", onclick: () => advancePredict() }, "CONTINUE ↵");
       predictBox.replaceChildren(
         h(
@@ -2636,6 +3769,7 @@ def _opt_run(src, entry, cfg_json):
           h("div", { class: "label " + (ok ? "label--mint" : "label--red") }, ok ? `CORRECT · +${gain} XP${combo > 1 ? " · COMBO ×" + combo : ""}` : "NOT QUITE · COMBO RESET"),
           h("div", { class: "xr-pq" }, h("code", null, n.label), h("span", null, " returns "), h("b", { class: ok ? "mint" : "amber" }, n.ret), ok ? null : h("span", { class: "muted" }, `  (you said ${clip(String(v).trim(), 16)})`)),
           h("div", { class: "xr-ph" }, why),
+          ok ? null : misreadNote(model, diag.pattern),
           ok ? null : h("div", { class: "xr-prow" }, cont),
         ),
       );
@@ -2644,7 +3778,7 @@ def _opt_run(src, entry, cfg_json):
       else setTimeout(() => !ctx.dead && cont.focus({ preventScroll: true }), 30);
     }
     function closePredictBox() {
-      predictBox.classList.add("hidden");
+      predictBox.className = "xr-predict hidden";
       predictBox.replaceChildren();
     }
     function advancePredict() {
@@ -2820,6 +3954,25 @@ def _opt_run(src, entry, cfg_json):
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isTyping(e.target)) return;
       const onBtn = e.target && e.target.tagName === "BUTTON";
+      if (e.key === "b" || e.key === "B" || e.key === "t" || e.key === "T") {
+        setMode(e.key === "b" || e.key === "B" ? "drill" : "trace", true);
+        return;
+      }
+      if (SESSION.xray.mode === "drill") return drillKey(e, onBtn);
+      if (S.oq && !S.oq.done) {
+        if (!S.oq.answered && /^[1-4]$/.test(e.key)) {
+          e.preventDefault();
+          answerOrder(+e.key - 1);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          if (S.oq.answered) closeOrderQ(true);
+          else skipOrder();
+        } else if (S.oq.answered && (e.key === "Enter" || e.key === " ") && !onBtn) {
+          e.preventDefault();
+          closeOrderQ(true);
+        } else if (e.key === "p" || e.key === "P") tPredict.click();
+        return;
+      }
       if (S.pending && !S.predLock && /^[1-4]$/.test(e.key)) {
         const b = predictBox.querySelectorAll(".xr-choice")[+e.key - 1];
         if (b) {
@@ -2861,16 +4014,272 @@ def _opt_run(src, entry, cfg_json):
         toEnd();
       } else if (e.key === "r" || e.key === "R") tRepeats.click();
       else if (e.key === "p" || e.key === "P") tPredict.click();
+      else if (e.key === "u" || e.key === "U") tUnfold.click();
       else if (e.key === "f" || e.key === "F") fitView(true);
       else if (e.key === "+" || e.key === "=") zoomBy(1.25);
       else if (e.key === "-") zoomBy(0.8);
       else if (e.key === "Escape") closePop();
     });
 
+    /* ---------- BASE-CASE DRILL: one function at a time, its smallest inputs, predict the behaviour ---------- */
+    // the run in progress lives in SESSION (survives switching to the trace or another lab during this visit)
+    const isErr = (v) => /Error$/.test(v);
+    function drillStart() {
+      // options are shuffled once per run (the data lists the right answer first for many items)
+      const order = DRILL.map((d) => d.items.map((it) => U.shuffle(it.options.map((_, j) => j))));
+      SESSION.xray.drillRun = { r: 0, picks: DRILL.map(() => []), order, score: 0, xp: 0, done: false, pattern: false };
+      sfx("select");
+      renderDrill();
+      drillBox.scrollIntoView({ block: "nearest" });
+    }
+    function renderDrill() {
+      const R = SESSION.xray.drillRun;
+      if (!R) drillIntro();
+      else if (R.done) drillResults();
+      else drillRound();
+    }
+    function drillIntro() {
+      const best = (RS("xray").drill || {}).best || 0;
+      drillBox.replaceChildren(
+        h(
+          "div",
+          { class: "card card--flat xr-dhero" },
+          h("div", { class: "label label--amber" }, `MICRO-EXERCISE · ${DRILL.length} FUNCTIONS · ${DRILL_TOTAL} CALLS · ABOUT 3 MIN`),
+          h("div", { class: "h2" }, "BASE-CASE DRILL"),
+          h(
+            "p",
+            { class: "xr-dlead" },
+            "Every recursion has to stop somewhere. For each function, take its smallest inputs (0, 1, an empty list, None, a single node) and predict what each one does: a value, or a crash. Every answer here came from running the code.",
+          ),
+          h(
+            "div",
+            { class: "xr-drounds" },
+            DRILL.map((d, i) => h("div", { class: "xr-dround" }, h("span", { class: "xr-dnum" }, String(i + 1).padStart(2, "0")), h("div", { class: "xr-dround-t" }, h("b", null, d.title), h("span", null, d.edges)))),
+          ),
+          h("div", { class: "row xr-dcta" }, h("button", { class: "btn btn--amber", onclick: () => drillStart() }, "START DRILL ↵"), best ? h("span", { class: "chip chip--cyan" }, `BEST ${best}/${DRILL_TOTAL}`) : null),
+        ),
+      );
+    }
+    function drillOptLabel(it, o) {
+      if (it.kind === "fix") return h("code", null, o.v);
+      if (it.kind === "same") return h("span", null, o.v);
+      return h("span", null, h("span", { class: "xr-dverb" }, isErr(o.v) ? "raises " : "returns "), h("code", { class: isErr(o.v) ? "xr-derr" : "" }, o.v));
+    }
+    function drillItem(it, k) {
+      const R = SESSION.xray.drillRun;
+      const picks = R.picks[R.r];
+      const pick = picks[k];
+      const answered = pick !== undefined;
+      const active = !answered && k === picks.length;
+      const ok = answered && it.options[pick].v === it.answer;
+      const cls = "xr-ditem" + (active ? " is-active" : "") + (!answered && !active ? " is-locked" : "") + (answered ? (ok ? " is-ok" : " is-bad") : "");
+      const q = h(
+        "div",
+        { class: "xr-dq" },
+        h("span", { class: "xr-dedge" }, it.edge),
+        it.kind ? h("span", { class: "xr-dprompt", html: OPT.ui.inlineCode(it.call) }) : h("code", { class: "xr-dcall" }, it.call),
+        !it.kind ? h("span", { class: "xr-dask" }, answered ? "" : "→ ?") : null,
+      );
+      if (!answered && !active) return h("div", { class: cls }, q);
+      const opts = h(
+        "div",
+        { class: "xr-dopts" + (it.kind ? " xr-dopts--long" : "") },
+        R.order[R.r][k].map((j, pos) => {
+          const o = it.options[j];
+          const isAns = o.v === it.answer;
+          const st = !answered ? "" : isAns ? " is-ok" : j === pick ? " is-bad" : " is-off";
+          return h(
+            "button",
+            { class: "xr-dopt" + st, disabled: answered, onclick: () => drillPick(k, j) },
+            h("span", { class: "key" }, String(pos + 1)),
+            h("span", { class: "xr-dov" }, drillOptLabel(it, o)),
+            answered && j === pick && !isAns && o.m ? h("span", { class: "xr-otag" }, MODELS[o.m].short) : null,
+          );
+        }),
+      );
+      let fb = null;
+      if (answered) {
+        const o = it.options[pick];
+        const real = it.kind ? null : isErr(it.answer) ? `${it.call}  →  ${it.answer}: ${it.msg}` : `${it.call}  →  ${it.answer}`;
+        fb = h(
+          "div",
+          { class: "xr-dfb" },
+          h("div", { class: "label " + (ok ? "label--mint" : "label--red") }, ok ? "CORRECT · +3 XP" : "NOT QUITE"),
+          real ? h("code", { class: "xr-dreal" + (isErr(it.answer) ? " is-err" : "") }, real) : null,
+          h("div", { class: "xr-dwhy" }, it.kind === "fix" ? o.note + (ok ? "" : " " + it.why) : it.why),
+          !ok && o.m && k === picks.length - 1 ? misreadNote(o.m, R.pattern) : null,
+        );
+      }
+      return h("div", { class: cls }, q, opts, fb);
+    }
+    function drillPips() {
+      const R = SESSION.xray.drillRun;
+      const pips = [];
+      DRILL.forEach((d, r) =>
+        d.items.forEach((it, k) => {
+          const j = R.picks[r][k];
+          const st = j === undefined ? (r === R.r && k === R.picks[r].length ? " is-cur" : "") : it.options[j].v === it.answer ? " is-ok" : " is-bad";
+          pips.push(h("i", { class: "xr-dpip" + st + (k === 0 && r ? " is-gap" : "") }));
+        }),
+      );
+      return h("div", { class: "xr-dpips", "aria-hidden": "true" }, pips);
+    }
+    function drillRound() {
+      const R = SESSION.xray.drillRun;
+      const d = DRILL[R.r];
+      const roundDone = R.picks[R.r].length === d.items.length;
+      const last = R.r + 1 === DRILL.length;
+      drillBox.replaceChildren(
+        h(
+          "div",
+          { class: "xr-dbar" },
+          h("span", { class: "label label--amber" }, `BASE-CASE DRILL · FUNCTION ${R.r + 1}/${DRILL.length}`),
+          drillPips(),
+          h("span", { class: "xr-dscore" }, h("b", null, String(R.score)), `/${DRILL_TOTAL}`),
+          h("button", { class: "btn btn--ghost btn--sm", onclick: () => setMode("trace", true), title: "Back to the call tree (T)" }, "← TRACE"),
+        ),
+        h(
+          "div",
+          { class: "xr-dgrid" },
+          h("div", { class: "card card--flat xr-dcode" }, h("div", { class: "label" }, "EDGE INPUTS · " + d.edges), h("div", { class: "h3 xr-dname" }, d.title), h("p", { class: "xr-dbrief" }, d.brief), OPT.ui.code(d.code)),
+          h(
+            "div",
+            { class: "xr-dside" },
+            h("div", { class: "xr-ditems" }, d.items.map((it, k) => drillItem(it, k))),
+            roundDone ? h("div", { class: "row xr-dnext" }, h("button", { class: "btn", onclick: () => drillNext() }, last ? "SEE RESULTS ↵" : "NEXT FUNCTION ↵")) : null,
+          ),
+        ),
+      );
+    }
+    function drillPick(k, j) {
+      const R = SESSION.xray.drillRun;
+      if (!R || R.done) return;
+      const it = DRILL[R.r].items[k];
+      if (!it || !it.options[j] || R.picks[R.r][k] !== undefined || k !== R.picks[R.r].length) return;
+      R.picks[R.r][k] = j;
+      const o = it.options[j];
+      const ok = o.v === it.answer;
+      R.pattern = noteMisread(ok ? null : o.m || null, ok).pattern;
+      if (ok) {
+        R.score++;
+        R.xp += 3;
+        sfx("correct");
+      } else sfx("wrong");
+      renderDrill();
+      const el = drillBox.querySelectorAll(".xr-ditem")[k];
+      if (el) {
+        restartAnim(el, ok ? "is-good" : "is-shake");
+        if (ok) gainXP(3, "range: base-case drill", el);
+      }
+      const nextEl = drillBox.querySelector(".xr-ditem.is-active") || drillBox.querySelector(".xr-dnext");
+      if (nextEl) setTimeout(() => !ctx.dead && nextEl.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+    }
+    function drillNext() {
+      const R = SESSION.xray.drillRun;
+      if (!R || R.done || R.picks[R.r].length < DRILL[R.r].items.length) return;
+      sfx("whoosh");
+      if (R.r + 1 < DRILL.length) {
+        R.r++;
+        renderDrill();
+        drillBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      R.done = true;
+      const perfect = R.score === DRILL_TOTAL;
+      RSet("xray", (x) => {
+        x.drill = x.drill || { runs: 0, best: 0, clears: 0 };
+        x.drill.runs++;
+        if (R.score > x.drill.best) x.drill.best = R.score;
+        if (perfect) x.drill.clears++;
+      });
+      gainXP(15, "range: base-case drill");
+      R.xp += 15;
+      OPT.player.log("range");
+      award("range_basecase", "BOTTOMED OUT", "Finished the base-case drill: empty lists, 0, 1, None and single nodes.");
+      sfx(perfect ? "rankup" : "lock");
+      renderDrill();
+      drillBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      const big = drillBox.querySelector(".xr-dbig");
+      if (big && perfect) burstAt(big, ["#3ef0b8", "#ffc24b", "#4fd1ff"]);
+    }
+    function drillResults() {
+      const R = SESSION.xray.drillRun;
+      const best = (RS("xray").drill || {}).best || R.score;
+      const misses = [];
+      DRILL.forEach((d, r) =>
+        d.items.forEach((it, k) => {
+          const o = it.options[R.picks[r][k]];
+          if (o && o.v !== it.answer) misses.push({ d, it, o });
+        }),
+      );
+      const perfect = R.score === DRILL_TOTAL;
+      drillBox.replaceChildren(
+        h(
+          "div",
+          { class: "card card--flat xr-dres" + (perfect ? " is-perfect" : "") },
+          h("div", { class: "label " + (perfect ? "label--mint" : "label--amber") }, perfect ? "BASE-CASE DRILL · EVERY EDGE CAUGHT" : "BASE-CASE DRILL · DONE"),
+          h(
+            "div",
+            { class: "xr-dresrow" },
+            h("div", { class: "xr-dbig" }, h("b", null, String(R.score)), h("span", null, "/" + DRILL_TOTAL)),
+            h("div", { class: "xr-dstats" }, h("div", { class: "stat" }, h("div", { class: "stat-v" }, "+" + R.xp), h("div", { class: "stat-l" }, "XP")), h("div", { class: "stat" }, h("div", { class: "stat-v" }, `${best}/${DRILL_TOTAL}`), h("div", { class: "stat-l" }, "BEST"))),
+          ),
+          h(
+            "div",
+            { class: "xr-drule" },
+            h("b", null, "THE RULE · "),
+            "Before you trust a recursion, list its degenerate inputs (0, 1, [], '', None, a single node, a node with one child) and check that the base case catches every one, with the right value.",
+          ),
+          misses.length
+            ? h(
+                "div",
+                { class: "xr-dmiss" },
+                h("div", { class: "label" }, "REVIEW · " + misses.length + " MISSED"),
+                misses.map((x) =>
+                  h(
+                    "div",
+                    { class: "xr-dmissrow" },
+                    h("span", { class: "xr-dmissf" }, x.d.title),
+                    x.it.kind ? h("span", { html: OPT.ui.inlineCode(x.it.call) }) : h("code", null, x.it.call),
+                    h("span", { class: "xr-dmissa" }, h("span", { class: "label label--mint" }, "REAL"), h("code", null, x.it.answer)),
+                    h("span", { class: "xr-dmissa" }, h("span", { class: "label label--red" }, "YOU" + (x.o.m ? " · " + MODELS[x.o.m].short : "")), h("code", null, x.o.v)),
+                  ),
+                ),
+              )
+            : null,
+          h(
+            "div",
+            { class: "row xr-dcta" },
+            h("button", { class: "btn btn--amber", onclick: () => drillStart() }, "RUN IT AGAIN ↵"),
+            h("button", { class: "btn btn--ghost", onclick: () => setMode("trace", true) }, "BACK TO THE TRACE"),
+          ),
+        ),
+      );
+    }
+    function drillKey(e, onBtn) {
+      const R = SESSION.xray.drillRun;
+      if (/^[1-4]$/.test(e.key)) {
+        const k = R && !R.done ? R.picks[R.r].length : -1;
+        if (k >= 0 && k < DRILL[R.r].items.length) {
+          e.preventDefault();
+          drillPick(k, R.order[R.r][k][+e.key - 1]); // the key is the option's position on screen
+        }
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && !onBtn) {
+        e.preventDefault();
+        if (!R || R.done) drillStart();
+        else if (R.picks[R.r].length === DRILL[R.r].items.length) drillNext();
+      }
+    }
+
     /* ---------- boot ---------- */
     ctx.add(() => {
       if (S.preset) saveEdits();
     });
+    renderMisreads(null);
+    if (params.mode === "drill") SESSION.xray.mode = "drill";
+    setMode(SESSION.xray.mode, false);
     selectPreset(want, false);
     renderStack(null, null, false);
     updateTransport();
@@ -5365,6 +6774,16 @@ def _opt_run(src, entry, cfg_json):
         ],
         prog: Math.min(1, xs.completed / 8),
         progTxt: `${Math.min(8, xs.completed)}/8 TRACES WATCHED TO THE END`,
+        // the misconceptions behind wrong picks (research A §F4), most frequent first
+        note: (() => {
+          const ms = xs.models || {};
+          const top = MODEL_IDS.filter((id) => ms[id] > 0).sort((a, b) => ms[b] - ms[a]);
+          const kids = [h("span", { class: "label" }, "MISREADS")];
+          if (!top.length) kids.push(h("span", { class: "rg-mrnone" }, "none yet"));
+          top.slice(0, 3).forEach((id, i) => kids.push(h("span", { class: "rg-mr" + (i === 0 && ms[id] >= 2 ? " is-top" : "") }, `${MODELS[id].short} ×${ms[id]}`)));
+          if (xs.drill && xs.drill.best) kids.push(h("span", { class: "rg-mr rg-mr--drill" }, `BASE-CASE DRILL ${xs.drill.best}/${DRILL_TOTAL}`));
+          return kids;
+        })(),
       },
       dp: {
         rows: [
@@ -5440,6 +6859,7 @@ def _opt_run(src, entry, cfg_json):
               h("div", { class: "h2 rg-cardname" }, L.name),
               h("p", { class: "rg-pitch" }, L.pitch),
               h("div", { class: "rg-cardstats" }, st.rows.map(([v, l]) => h("div", { class: "rg-cs" }, h("b", null, v), h("span", null, l)))),
+              st.note ? h("div", { class: "rg-cardnote" }, st.note) : null,
               h("div", { class: "rg-prog" }, bar(st.prog, "var(--red)", "bar--thin"), h("span", { class: "label" }, st.progTxt)),
               h("div", { class: "row rg-cta" }, h("span", { class: "btn btn--sm" }, "ENTER LAB"), h("span", { class: "kbd" }, String(i + 1))),
             ),
@@ -5491,6 +6911,10 @@ def _opt_run(src, entry, cfg_json):
       return () => ctx.dispose();
     },
     /* exposed for verification scripts; not used by other views */
-    _internals: { pyR, pyRR, TRACER_PY, PRESETS, CUSTOM, parseEntry, runSim, buildTrace, layoutTrace, fibCalls, sameValue, predictChoices, DP, GR, STRATS, CHALLENGES, parseField, parseCellVal, PYO_BASE, PY },
+    _internals: {
+      pyR, pyRR, TRACER_PY, PRESETS, CUSTOM, parseEntry, runSim, buildTrace, layoutTrace, fibCalls, sameValue, predictChoices, DP, GR, STRATS, CHALLENGES, parseField, parseCellVal, PYO_BASE, PY,
+      // X-Ray v2 (checked by tools/check_xray.py)
+      RETURN_PRESETS, MODELS, popModels, popChoices, popModelOf, orderOptions, printLines, loopLines, activeLines, fifoLines, ssNoUndo, ssOuterFirst, combineText, unfoldTrace, baseValue, pyPrint, DRILL, DRILL_TOTAL,
+    },
   });
 })();
