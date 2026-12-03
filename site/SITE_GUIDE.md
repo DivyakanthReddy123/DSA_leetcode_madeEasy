@@ -35,7 +35,9 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
   uncertainty `state.unc[t].u`, which the game then settles) — only ranked FIRST attempts call it that way; rematches never move Elo.
   A fixed `k` (checkpoints, raid bosses) leaves the uncertainty alone. Also `kFor(topic)`, `uncertainty(topic)`.
   Streaks: `streakInfo()` → `{count, best, restToday, risk}` (rest days via `restDays()`, 48-hour repair, `sessions(day)`).
-- `OPT.srs`: `enrol(id, meta, due?)`, `schedule(id, grade 0-3, meta)`, `due(prefix)` — spaced repetition (optional for you).
+- `OPT.srs`: `enrol(id, meta, due?)`, `schedule(id, grade 0-3, meta)`, `due(prefix)` (most at risk first), `preview(id, grade)`,
+  `recall(item)`, `forecast()` — spaced repetition with **FSRS-6** (`js/fsrs.js`, default weights; `node tools/check_fsrs.js`
+  runs the research's test vectors). Cards keep `{S, D, last, due, interval}`; every review is appended to `state.revlog`.
   Ids: `p:<pid>` rematches, `f:<ep>:<i>` briefing flashcards, `i:<pid>` missing-insight cards (text in `state.insights`).
 - `OPT.sfx.play(name)`: `click hover select correct wrong lock tick whoosh rankup match defuse boom`.
 - `OPT.ui`: `toast(msg, kind, ms, sub)`, `modal({kicker, title, body, actions, wide})`, `mcq({prompt, code, options, answer, explain, kind, onAnswer})`,

@@ -328,6 +328,7 @@
     matches: [],
     activeMatch: null,
     srs: {},
+    revlog: [],
     activity: {},
     missions: {},
     drills: {},
@@ -362,6 +363,21 @@
         const g = s.games[t.id] || 0;
         if (g > 0) s.unc[t.id] = { u: U.clamp(1 - g / 40, 0, 1), last: U.todayKey(lastBy[t.id] ? new Date(lastBy[t.id]) : new Date()) };
       });
+    }
+    // SM-2-lite → FSRS-6 (research B §2.1.5): S = max(1, interval), D = 5, last = the day it was last reviewed
+    // (or due − interval), keep `due`; logged with grade 0 so later parameter fitting can skip them
+    s.srs = Object.assign({}, obj.srs || {});
+    s.revlog = Array.isArray(obj.revlog) ? obj.revlog : [];
+    for (const [id, it] of Object.entries(s.srs)) {
+      if (!it || typeof it !== "object" || it.S != null) continue;
+      if (!((it.reps || 0) > 0 || (it.interval || 0) > 0)) {
+        delete it.ease; // enrolled but never reviewed: stays a new card
+        continue;
+      }
+      const last = typeof it.last === "number" ? U.todayKey(new Date(it.last)) : it.due ? U.addDays(it.due, -(it.interval || 1)) : U.todayKey();
+      Object.assign(it, { S: Math.max(1, it.interval || 1), D: 5, last });
+      delete it.ease;
+      s.revlog.push({ id, day: last, grade: 0, migrated: true });
     }
     return s;
   }
@@ -798,35 +814,52 @@
   };
 
   /* ------------------------------------------------------------------ *
-   * Spaced repetition (SM-2-lite with expanding intervals)              *
-   * ids: "p:<problemId>" for rematches, "f:<ep>:<i>" for flashcards     *
+   * Spaced repetition — FSRS-6 (js/fsrs.js; research B §2.1)            *
+   * ids: "p:<pid>" rematches · "f:<ep>:<i>" briefing flashcards ·       *
+   *      "i:<pid>" missing-insight cards · "t:<id>" templates           *
+   * card: {S, D, last, due, interval, reps, lapses, meta}; an enrolled  *
+   * card nobody has reviewed yet has no S. Every review → state.revlog. *
    * ------------------------------------------------------------------ */
   const SRS = (OPT.srs = {});
+  const RETENTION = 0.9; // desired recall (FSRS's suggested start)
+  const maxIntervalFor = (id) => (id.startsWith("p:") ? 90 : 365); // problems come back within 90 days while prepping
+  const elapsedDays = (it, today) => (it && it.last ? Math.max(0, U.daysBetween(it.last, today)) : 0);
+  /** what grading `id` with `grade` (0 again · 1 hard · 2 good · 3 easy → FSRS 1–4) would do: {S, D, I, R} */
+  function plan(id, it, grade, today) {
+    const card = it && it.S ? { S: it.S, D: it.D } : null;
+    return window.FSRS.review(card, U.clamp(grade, 0, 3) + 1, card ? elapsedDays(it, today) : 0, RETENTION, maxIntervalFor(id));
+  }
+  /** days until the next review if graded `grade` now (the Review buttons show it) */
+  SRS.preview = (id, grade) => plan(id, state.srs[id], grade, U.todayKey()).I;
   /** grade: 0 again · 1 hard · 2 good · 3 easy */
   SRS.schedule = function (id, grade, meta) {
     const today = U.todayKey();
     OPT.store.update((s) => {
-      const it = s.srs[id] || { reps: 0, interval: 0, ease: 2.5, lapses: 0 };
-      if (grade === 0) {
-        it.reps = 0;
-        it.lapses += 1;
-        it.interval = 1;
-        it.ease = Math.max(1.3, it.ease - 0.2);
-      } else {
-        it.reps += 1;
-        if (it.reps === 1) it.interval = [1, 1, 3, 5][grade];
-        else if (it.reps === 2) it.interval = [1, 3, 7, 10][grade];
-        else it.interval = Math.round(it.interval * (it.ease + (grade - 2) * 0.2));
-        if (grade === 1) it.ease = Math.max(1.3, it.ease - 0.15);
-        if (grade === 3) it.ease = Math.min(3.2, it.ease + 0.1);
-      }
-      it.interval = U.clamp(it.interval, 1, 180);
-      it.due = U.addDays(today, it.interval);
-      it.last = Date.now();
+      const it = s.srs[id] || { reps: 0, lapses: 0 };
+      const before = it.S ? { S: it.S, D: it.D, t: elapsedDays(it, today) } : null;
+      const nx = plan(id, it, grade, today);
+      Object.assign(it, { S: nx.S, D: nx.D, interval: nx.I, last: today, due: U.addDays(today, nx.I), reps: (it.reps || 0) + 1 });
+      if (grade === 0) it.lapses = (it.lapses || 0) + 1;
       if (meta) it.meta = Object.assign(it.meta || {}, meta);
       s.srs[id] = it;
+      // append-only review log, kept for fitting personal weights later (capped so the save stays small)
+      const r3 = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
+      s.revlog = s.revlog || [];
+      s.revlog.push({ id, day: today, grade: grade + 1, elapsed: before ? before.t : null, R: r3(nx.R), S0: before ? r3(before.S) : null, D0: before ? r3(before.D) : null, S1: r3(nx.S), D1: r3(nx.D) });
+      if (s.revlog.length > 4000) s.revlog.splice(0, s.revlog.length - 4000);
     });
     return state.srs[id];
+  };
+  /** today's predicted recall for a card (a never-reviewed card counts as 0, so it comes first) */
+  SRS.recall = (it, today) => (it && it.S ? window.FSRS.R(elapsedDays(it, today || U.todayKey()), it.S) : 0);
+  /** mean predicted recall over every card that has been reviewed at least once: {n, mean, atRisk} or null */
+  SRS.forecast = function () {
+    const today = U.todayKey();
+    const rs = Object.values(state.srs)
+      .filter((it) => it && it.S)
+      .map((it) => SRS.recall(it, today));
+    if (!rs.length) return null;
+    return { n: rs.length, mean: rs.reduce((a, b) => a + b, 0) / rs.length, atRisk: rs.filter((r) => r < RETENTION).length };
   };
   /* Ranked/rematch result → review grade (0 Again · 1 Hard · 2 Good · 3 Easy).
      Scores: clean 1.0 · win-after-3+-wrong 0.85 · hint caps .75/.55/.35 · read the solution 0.15 · forfeit 0.
@@ -834,18 +867,19 @@
      a struggled win or one hint is HARD; 2+ hints, the solution or a forfeit is AGAIN (re-solve tomorrow).
      (Fix from docs/research/B_adaptive_practice.md: the old ≥0.85 → Easy rule rewarded struggled wins.) */
   SRS.gradeFromScore = (score) => (score >= 0.95 ? 2 : score >= 0.7 ? 1 : 0);
+  /** due items, most at risk first (lowest predicted recall), then the oldest due date */
   SRS.due = function (prefix) {
     const today = U.todayKey();
     return Object.entries(state.srs)
       .filter(([id, it]) => (!prefix || id.startsWith(prefix)) && it.due && it.due <= today)
-      .sort((a, b) => (a[1].due < b[1].due ? -1 : 1))
-      .map(([id, it]) => Object.assign({ id }, it));
+      .map(([id, it]) => Object.assign({ id, R: SRS.recall(it, today) }, it))
+      .sort((a, b) => a.R - b.R || (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
   };
   SRS.get = (id) => state.srs[id];
-  /** Enrol an item without grading it (due today, or on `due`). */
+  /** Enrol an item without grading it (due today, or on `due`); its first review sets S and D. */
   SRS.enrol = function (id, meta, due) {
     if (state.srs[id]) return;
-    OPT.store.update((s) => (s.srs[id] = { reps: 0, interval: 0, ease: 2.5, lapses: 0, due: due || U.todayKey(), meta: meta || {} }));
+    OPT.store.update((s) => (s.srs[id] = { reps: 0, lapses: 0, due: due || U.todayKey(), meta: meta || {} }));
   };
 
   /* ------------------------------------------------------------------ *

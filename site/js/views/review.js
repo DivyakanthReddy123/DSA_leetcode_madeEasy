@@ -19,14 +19,8 @@
     const fc = e.flashcards[Number(i)];
     return fc ? Object.assign({ id, ep: e }, fc) : null;
   }
-  function previewInterval(id, grade) {
-    const it = S().srs[id] || { reps: 0, interval: 0, ease: 2.5 };
-    if (grade === 0) return 1;
-    const reps = it.reps + 1;
-    if (reps === 1) return [1, 1, 3, 5][grade];
-    if (reps === 2) return [1, 3, 7, 10][grade];
-    return Math.max(1, Math.round(it.interval * (it.ease + (grade - 2) * 0.2)));
-  }
+  /** days until the next review for each grade button — FSRS-6 (js/fsrs.js) via OPT.srs.preview */
+  const previewInterval = (id, grade) => OPT.srs.preview(id, grade);
 
   OPT.register("review", {
     title: "Review",
