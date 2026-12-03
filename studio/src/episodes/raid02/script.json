@@ -1,0 +1,452 @@
+{
+  "id": "raid02",
+  "series": "raids",
+  "raid": "digits",
+  "code": "RAID 02",
+  "title": "The Odometer",
+  "tagline": "A boss rated ≈1800 (estimate), taken down by four small rungs.",
+  "topic": "dp",
+  "level": 5,
+  "ratingBand": [
+    1600,
+    1800
+  ],
+  "voice": "af_heart",
+  "objectives": [
+    "Read the constraints first: K has up to 10,000 digits, so the work must be per digit, never per number",
+    "Count codes by digit sum one dial at a time, then shrink the state to the digit sum mod D",
+    "Keep huge counts mod 1,000,000,007 and drop the zero code with (count - 1) % MOD",
+    "Walk K's digits with one tight prefix and a free table, then stress test it against the brute force"
+  ],
+  "matches": [],
+  "patternCard": {
+    "name": "WALK THE DIGITS",
+    "rules": [
+      "CONSTRAINTS FIRST — K has 10,000 digits: work per digit, never per number",
+      "KEEP WHAT THE FUTURE NEEDS — the state is (position, remainder, tight)",
+      "TWO TRACKS — free takes any digit; tight drops with d < k, then copies k",
+      "STRESS TEST — brute force on small K; shrink the first mismatch"
+    ],
+    "template": "free, tight = [0] * D, 0\nfor k in map(int, K):           # K stays a string\n    new = [0] * D\n    for r in range(D):          # free: any digit\n        for d in range(10):\n            new[(r + d) % D] += free[r]\n    for d in range(k):          # tight drops below k\n        new[(tight + d) % D] += 1\n    free = [x % MOD for x in new]\n    tight = (tight + k) % D     # tight copies k\ncount = free[0] + (1 if tight == 0 else 0)\nanswer = (count - 1) % MOD      # drop 00...0"
+  },
+  "flashcards": [
+    {
+      "q": "Digit Sum (AtCoder EDPC S): K can have 10,000 digits. What does that constraint tell you before you have any idea?",
+      "a": "Never loop over the numbers 1 … K: there can be about 10¹⁰⁰⁰⁰ of them. Work per digit instead: 10,000 digits × D ≤ 100 remainders × 10 digits = 10⁷ simple steps."
+    },
+    {
+      "q": "Why is the digit sum mod D all you need to remember about a prefix?",
+      "a": "A tail adds the same amount to both sums, so prefixes with the same remainder hit multiples of D together. 47 (sum 11) and 2 both leave 2 mod 3; append a 1 and both sums become multiples of 3 (12 and 3). D counters instead of 90,001 possible sums."
+    },
+    {
+      "q": "How does an n-dial table count the numbers 1 … 10ⁿ − 1, and what must you subtract?",
+      "a": "Pad with leading zeros (42 → 00042): zeros don't change a digit sum, so the numbers 0 … 10ⁿ − 1 are exactly the n-dial codes. Subtract the all-zero code, the number 0: its digit sum 0 is divisible by every D."
+    },
+    {
+      "q": "Counts are kept mod 1,000,000,007. Why can ways[0] - 1 go wrong, and what is the fix?",
+      "a": "If the reduced count is 0, ways[0] - 1 is -1. Subtract first, then reduce: (count - 1) % MOD. Python's % turns -1 into 1,000,000,006; in C++ or Java add MOD first."
+    },
+    {
+      "q": "Digit DP up to K: what are the two tracks, and what happens at K's digit k?",
+      "a": "Tight: the one prefix still equal to K's prefix (keep its remainder). Free: prefixes already below K, counted per remainder. Free takes any digit 0–9; tight drops into free with every d < k, then copies k to stay tight."
+    },
+    {
+      "q": "How do you stress test a digit DP, and what did it catch here?",
+      "a": "Random small K and D, the fast code against the brute force, then shrink the first mismatch. A draft that forgot K itself failed at test 8 (K = 1616, D = 7: 227 vs 228); shrunk, K = 1, D = 1 gave 0 vs 1."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "You build a number digit by digit, with D = 3. So far you have written 4 7. What is the least you must remember about that prefix to keep counting correctly?",
+      "options": [
+        "The digits themselves: 4 and 7",
+        "Their sum: 11",
+        "Only 11 mod 3, which is 2"
+      ],
+      "answer": 2,
+      "explain": "Only the remainder, plus one yes/no flag you'll meet in rung 4. The prefixes 47 and 2 both leave remainder 2, so every tail treats them alike: append a 1 and both sums become multiples of 3 (12 and 3)."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · PUSH THE REMAINDERS",
+      "prompt": "D = 4. After one dial, ways = [3, 3, 2, 2] for remainders 0, 1, 2, 3. How many 2-dial codes have a digit sum divisible by 4?",
+      "code": "new[(r + d) % 4] += ways[r]    # for every r and every digit d",
+      "options": [
+        "9",
+        "24",
+        "25",
+        "26"
+      ],
+      "answer": 2,
+      "explain": "25. Into remainder 0: from r 0 with 0/4/8 (3·3), r 1 with 3/7 (3·2), r 2 with 2/6 (2·2), r 3 with 1/5/9 (2·3): 9 + 6 + 4 + 6. The whole 2-dial row is [25, 26, 25, 24], 100 codes in all."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHERE DOES IT DROP?",
+      "prompt": "K = 254, D = 3. The number 249 ends in 9, above K's last digit 4. Is 249 counted, and where does it leave the tight track?",
+      "options": [
+        "Not counted: its 9 is bigger than K's 4",
+        "Counted: it drops to free at its 4, below K's 5",
+        "Counted: it stays tight to the end",
+        "Counted twice: once on each track"
+      ],
+      "answer": 1,
+      "explain": "It copies K's 2, then its 4 is below K's 5, so it drops to free at digit two. From there every digit is free, 9 included, and its digit sum 15 is divisible by 3. Each x ≤ K leaves the tight track exactly once (or never, if x = K): nothing is counted twice."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · SHRINK THE MISMATCH",
+      "prompt": "A draft fails the stress test at K = 1616, D = 7 (227 vs 228). Shrunk to the smallest failing input, K = 1 and D = 1, the draft prints 0 and the brute force prints 1. What did the draft forget to count?",
+      "options": [
+        "The zero code 00…0",
+        "K itself",
+        "Numbers ending in 0",
+        "Nothing: the brute force is wrong"
+      ],
+      "answer": 1,
+      "explain": "K itself. From 1 to 1 the only number is 1, and D = 1 divides its digit sum. Free prefixes are all below K, so only the tight track can count K: add 1 when tight ends at remainder 0. The draft had count = free[0]. With the fix, all 500 random tests match."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Wall",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Boss raid two. The odometer.",
+          "v": "Title slam: RAID 02 // THE ODOMETER"
+        },
+        {
+          "id": "b",
+          "say": "Here's the boss. An odometer rolls through every number from one up to K. A reading is lucky when its digits add up to a multiple of D.",
+          "key": "a multiple of D",
+          "v": "Five-wheel odometer rolls 00001 → 00022; digit sum under it; LUCKY rule chip"
+        },
+        {
+          "id": "c",
+          "say": "With D five, twenty-three is lucky: two plus three. Twenty-four is not. Count the lucky readings.",
+          "v": "Odometer stops at 23: 2 + 3 = 5 ✓ mint; rolls to 24: 6 ✗; LUCKY = ? counter"
+        },
+        {
+          "id": "d",
+          "say": "Strong solvers run one loop on every problem. Seven steps, from constraints to stress test.",
+          "key": "one loop on every problem",
+          "v": "THE SOLVER'S LOOP: seven labelled nodes on a ring; it shrinks into the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. K can have ten thousand digits. So walk its digits, never its numbers.",
+          "key": "walk its digits, never its numbers",
+          "v": "Loop 1 lit; constraint card K < 10^10000 · D ≤ 100 · mod 1,000,000,007; 10,000 DIGITS ✓ vs ≈10^10000 NUMBERS ✗"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. It's short and correct: K twenty-five, D five gives four. Keep it as your oracle.",
+          "key": "Keep it as your oracle",
+          "v": "Loop 2 lit; brute() code; brute(25, 5) → 4 (5 14 19 23); ORACLE tag"
+        },
+        {
+          "id": "g",
+          "say": "But at a billion checks a second, a billion billion takes thirty-two years. For ten thousand digits, the universe isn't nearly old enough.",
+          "v": "Wall: 10^18 → 32 YEARS; 10,000 digits → ≈3 × 10^9983 YEARS vs universe 1.4 × 10^10; THE WALL"
+        },
+        {
+          "id": "h",
+          "say": "It has no official rating; we estimate about eighteen hundred. Don't fight it head on. Climb four small rungs.",
+          "key": "Climb four small rungs",
+          "v": "Boss card ATCODER EDPC S · DIGIT SUM · ≈1800 EST.; four-rung ladder"
+        },
+        {
+          "id": "i",
+          "say": "Step three: small cases. Build a number digit by digit, with D three. You've written four, seven. What's the least you must remember?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; wheels 4 7 _ ; D = 3; REMEMBER = ?"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "label": "Rung 1 · Count, Don't List",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung one. A lock with n dials. How many codes have digits that add up to exactly S?",
+          "key": "add up to exactly S",
+          "v": "Lock with dials; chips n DIALS · 0–9 · SUM = S"
+        },
+        {
+          "id": "b",
+          "say": "Two dials, sum three: zero three, one two, two one, three zero. Four. But fifty dials have ten to the fifty codes.",
+          "v": "Codes 03 12 21 30 appear; count 4; 50 DIALS → 10^50 CODES ✗"
+        },
+        {
+          "id": "c",
+          "say": "Step four: reduce it to something you know: episode four's DP. Add one dial at a time, and keep a tally, ways[s]: codes with digit sum s.",
+          "key": "reduce it to something you know",
+          "v": "Loop 4 lit; tally table columns s = 0..3, rows 0 / 1 / 2 dials; E04 DP RECIPE tag"
+        },
+        {
+          "id": "d",
+          "say": "Zero dials: one empty code. One dial: one code for each sum. Two dials: if the last dial shows d, the first shows three minus d.",
+          "v": "Row 0 [1 0 0 0]; row 1 [1 1 1 1]; arrows into ways[3] from s = 3 2 1 0 labelled d = 0 1 2 3"
+        },
+        {
+          "id": "e",
+          "say": "One, plus one, plus one, plus one: four, counted, never listed. And fifty dials is just fifty passes.",
+          "key": "counted, never listed",
+          "v": "1 + 1 + 1 + 1 = 4; row 2 [1 2 3 4]; code codes_with_sum; n × (S + 1) × 10 STEPS"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "label": "Rung 2 · Only the Remainder",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung two. Now count the codes whose digit sum is divisible by D.",
+          "key": "divisible by D",
+          "v": "Chip DIGIT SUM % D == 0"
+        },
+        {
+          "id": "b",
+          "say": "With ten thousand digits, rung one's tally needs ninety thousand columns.",
+          "v": "A strip of columns zooms out to 90,001"
+        },
+        {
+          "id": "c",
+          "say": "Small cases again. Four, seven sums to eleven, and two sums to two. Mod three, both leave two. Append a one: twelve and three, both multiples of three.",
+          "v": "Loop 3 lit; twins 4 7 (11, r 2) and 2 (2, r 2); append 1 → 12 ✓ and 3 ✓"
+        },
+        {
+          "id": "d",
+          "say": "Step five: prove it. Any tail adds the same to both sums, so their remainders stay equal. Same remainder, same future.",
+          "v": "Loop 5 lit; + TAIL on both; SAME REMAINDER = SAME FUTURE; D COLUMNS, NOT 90,001"
+        },
+        {
+          "id": "e",
+          "say": "So keep ways[r], one count per remainder. A digit d moves r to r plus d, mod D.",
+          "key": "one count per remainder",
+          "v": "Table D = 3: columns r 0 1 2; digit groups +0: 0 3 6 9 · +1: 1 4 7 · +2: 2 5 8"
+        },
+        {
+          "id": "f",
+          "say": "With D three, one dial gives four, three, three. Two dials: thirty-four, thirty-three, thirty-three. The brute force agrees: thirty-four.",
+          "key": "The brute force agrees",
+          "v": "Rows [1 0 0] → [4 3 3] → [34 33 33]; arrows 16 + 9 + 9 = 34; brute ✓ 34"
+        },
+        {
+          "id": "g",
+          "say": "Your turn.",
+          "checkpoint": "cp2",
+          "v": "Table D = 4, row 1 [3 3 2 2], row 2 r 0 = ?"
+        },
+        {
+          "id": "h",
+          "say": "Twenty-five. Three times three, plus three times two, plus two times two, plus two times three.",
+          "v": "Four arrows into r 0: 9 + 6 + 4 + 6 = 25; row [25 26 25 24]"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "label": "Rung 3 · Huge Counts, Tiny Numbers",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung three. Pad numbers with zeros, like an odometer: forty-two shows as zero, zero, zero, four, two.",
+          "key": "like an odometer",
+          "v": "Loop 4 lit; 42 → wheels 0 0 0 4 2"
+        },
+        {
+          "id": "b",
+          "say": "Zeros add nothing to a digit sum, so the n-dial codes are just the numbers below ten to the n. One is all zeros, the number zero: drop it.",
+          "key": "the number zero",
+          "v": "0 … 10ⁿ − 1 = n-DIAL CODES; 00…0 = THE NUMBER 0 → − 1"
+        },
+        {
+          "id": "c",
+          "say": "Two dials, D five: twenty codes, minus the zero code. Nineteen.",
+          "v": "Rows [1 0 0 0 0] → [2 2 2 2 2] → [20 …]; 20 − 1 = 19"
+        },
+        {
+          "id": "d",
+          "say": "With ten thousand dials, the count itself has about ten thousand digits. Keep only its remainder mod a billion and seven, after every dial.",
+          "key": "after every dial",
+          "v": "A 10,000-digit count scrolls; % 1,000,000,007 → 9 digits; ways = [x % MOD for x in new]"
+        },
+        {
+          "id": "e",
+          "say": "That's safe, because a sum's remainder depends only on the remainders you add.",
+          "v": "(a + b) % p == ((a % p) + (b % p)) % p"
+        },
+        {
+          "id": "f",
+          "say": "One trap: if the count reduces to zero, zero minus one is minus one. Subtract first, then take the modulo.",
+          "key": "Subtract first, then take the modulo",
+          "v": "ways[0] − 1 → −1 ✗; (ways[0] − 1) % MOD → 1,000,000,006 ✓"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "label": "Rung 4 · The Tight Flag",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung four. Stop at K. Take K equal to two, five, four, and D equal to three.",
+          "v": "K tiles 2 5 4; D = 3"
+        },
+        {
+          "id": "b",
+          "say": "Any number up to K copies K's digits for a while. Then it matches K to the end, or drops below with a smaller digit, and every digit after is free.",
+          "key": "every digit after is free",
+          "v": "x = 2 3 9 under K: copies 2, drops at 3 < 5, then 9 is FREE"
+        },
+        {
+          "id": "c",
+          "say": "So walk K with two tracks. Tight: the one prefix still equal to K's. Free: everything already below K, counted per remainder.",
+          "key": "walk K with two tracks",
+          "v": "TIGHT rail (red token, r) + FREE table (r 0 1 2)"
+        },
+        {
+          "id": "d",
+          "say": "Digit two: tight drops into free with a zero or a one, then copies the two.",
+          "v": "Loop 3 lit; drops 0 → r 0, 1 → r 1; free [1 1 0]; tight r 2"
+        },
+        {
+          "id": "e",
+          "say": "Digit five: free takes any digit, and tight drops with zero through four. Nine, eight, eight.",
+          "v": "[7 7 6] + [2 1 2] = [9 8 8]; tight 7 % 3 = 1"
+        },
+        {
+          "id": "f",
+          "say": "Digit four: eighty-five, eighty-five, eighty-four.",
+          "v": "[84 83 83] + [1 2 1] = [85 85 84]; tight 2"
+        },
+        {
+          "id": "g",
+          "say": "Count free zero, plus K itself if tight ends at zero, minus the zero code. Eighty-four, and the oracle agrees.",
+          "key": "the oracle agrees",
+          "v": "85 + 0 − 1 = 84; brute(254, 3) = 84 ✓"
+        },
+        {
+          "id": "h",
+          "say": "Why exactly once? Every number leaves the tight track at one digit: the first place it's smaller. Or never, if it's K.",
+          "key": "exactly once",
+          "v": "Loop 5 lit; 137 drops at digit 1, 239 at digit 2, 251 at digit 3, 254 never; 200 + 50 + 4 + 1 = 255"
+        },
+        {
+          "id": "i",
+          "say": "That's the whole state: position, remainder, and the tight flag.",
+          "key": "position, remainder, and the tight flag",
+          "v": "dp[pos][rem][tight] chip"
+        },
+        {
+          "id": "j",
+          "say": "Your turn.",
+          "checkpoint": "cp3",
+          "v": "x = 2 4 9 under K = 2 5 4"
+        },
+        {
+          "id": "k",
+          "say": "Counted. It drops to free at its four, below K's five, so the nine is free.",
+          "v": "249: copies 2, drops at 4 < 5, 9 FREE; digit sum 15 ✓"
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "label": "The Boss",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Now the boss. Step six: the template. Every line comes from a rung.",
+          "key": "Every line comes from a rung",
+          "v": "Loop 6 lit; ladder of four rungs on the left; code window on the right"
+        },
+        {
+          "id": "b",
+          "say": "The modulus: rung three. One count per remainder: rung two.",
+          "v": "Line 2 R3; line 4 R2"
+        },
+        {
+          "id": "c",
+          "say": "The tight prefix: rung four. Free prefixes take every digit: rung one.",
+          "v": "Lines 5-7 R4; lines 9-11 R1"
+        },
+        {
+          "id": "d",
+          "say": "Then tight drops, the counts are reduced, K itself is added, and the zero code goes.",
+          "v": "Lines 12-13 R4; 14 R3; 15-16 R4; 17 R3"
+        },
+        {
+          "id": "e",
+          "say": "Ten thousand digits, times a hundred remainders, times ten: ten million steps, about half a second.",
+          "key": "ten million steps",
+          "v": "10,000 × 100 × 10 = 10^7; measured 0.43 s"
+        },
+        {
+          "id": "f",
+          "say": "Step seven: stress test. Random small K and D, the brute force against the template, five hundred times.",
+          "key": "Step seven: stress test",
+          "v": "Loop 7 lit; harness code; terminal stream"
+        },
+        {
+          "id": "g",
+          "say": "A draft that skipped one line fails at test eight. Shrink it: K one, D one. The draft says zero. Brute force says one. What did it miss?",
+          "checkpoint": "cp4",
+          "v": "Draft line count = free[0]; tests 1-7 ✓; test 8 K = 1616 D = 7: 227 vs 228 ✗; SHRINK → K = 1, D = 1: 0 vs 1"
+        },
+        {
+          "id": "h",
+          "say": "K itself. Free prefixes are all below K, so only the tight track can count it. With that line back, all five hundred match.",
+          "key": "all five hundred match",
+          "v": "Line 16 restored; rerun: 500 / 500 ✓"
+        },
+        {
+          "id": "i",
+          "say": "Four small ideas. One boss down.",
+          "key": "Four small ideas",
+          "v": "Complexity badges; BOSS DOWN stamp"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card WALK THE DIGITS"
+        },
+        {
+          "id": "b",
+          "say": "Walk the digits, never the numbers. Keep only what the future needs. One tight prefix, the rest free. And stress test against the brute force.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Your turn. The odometer raid on the site has every rung, and a judge that runs your Python in the browser.",
+          "key": "a judge that runs your Python",
+          "v": "Raid page card: four rungs + in-browser judge"
+        },
+        {
+          "id": "d",
+          "say": "Write the boss from memory, then land the final blow: ten thousand digits.",
+          "key": "Write the boss from memory",
+          "v": "FINAL BLOW: 10,000 digits"
+        },
+        {
+          "id": "e",
+          "say": "See you at the next raid.",
+          "v": "End card"
+        }
+      ]
+    }
+  ]
+}

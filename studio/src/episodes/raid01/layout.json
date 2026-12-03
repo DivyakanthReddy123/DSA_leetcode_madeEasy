@@ -1,0 +1,1610 @@
+{
+ "id": "raid01",
+ "fps": 30,
+ "durationInFrames": 13501,
+ "seconds": 450.033,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Wall",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2008,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 76,
+     "audio": "audio/raid01/open-a.wav",
+     "text": "Boss raid one. The fence.",
+     "segments": [
+      {
+       "text": "Boss raid one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 37,
+       "w": [0.6, 11.6, 26.2]
+      },
+      {
+       "text": "The fence.",
+       "c": 15,
+       "from": 49,
+       "durationInFrames": 25,
+       "w": [48.9, 57.3]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 115,
+     "durationInFrames": 165,
+     "audio": "audio/raid01/open-b.wav",
+     "text": "Here's the boss: a fence of planks, and a brush exactly one plank wide.",
+     "segments": [
+      {
+       "text": "Here's the boss: a fence of planks, and a brush exactly one plank wide.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 163,
+       "w": [0.6, 14.8, 21.9, 45.2, 50.1, 60.0, 65.0, 87.2, 95.0, 100.3, 110.8, 131.7, 139.6, 152.7]
+      }
+     ],
+     "key": {
+      "text": "exactly one plank wide",
+      "at": 111
+     }
+    },
+    {
+     "id": "c",
+     "from": 298,
+     "durationInFrames": 241,
+     "audio": "audio/raid01/open-c.wav",
+     "text": "Each stroke paints one straight strip: up a single plank, or along one row, until a shorter plank breaks it.",
+     "segments": [
+      {
+       "text": "Each stroke paints one straight strip: up a single plank, or along one row, until a shorter plank breaks it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 239,
+       "w": [0.6, 10.7, 25.8, 40.8, 48.4, 63.5, 92.5, 97.8, 103.0, 118.8, 136.1, 145.3, 157.5, 166.7, 184.0, 194.7, 199.0, 211.7, 222.4, 235.1]
+      }
+     ],
+     "key": {
+      "text": "one straight strip",
+      "at": 41
+     }
+    },
+    {
+     "id": "d",
+     "from": 557,
+     "durationInFrames": 69,
+     "audio": "audio/raid01/open-d.wav",
+     "text": "Paint it all, with the fewest strokes.",
+     "segments": [
+      {
+       "text": "Paint it all, with the fewest strokes.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 12.1, 16.7, 23.6, 30.5, 35.0, 51.1]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 644,
+     "durationInFrames": 164,
+     "audio": "audio/raid01/open-e.wav",
+     "text": "The catch: up to five thousand planks, each up to a billion rows tall.",
+     "segments": [
+      {
+       "text": "The catch: up to five thousand planks, each up to a billion rows tall.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 161,
+       "w": [0.6, 7.9, 34.4, 39.2, 46.6, 56.3, 73.4, 99.0, 109.1, 114.1, 121.6, 126.7, 141.7, 151.8]
+      }
+     ],
+     "key": {
+      "text": "up to a billion rows tall",
+      "at": 109
+     }
+    },
+    {
+     "id": "f",
+     "from": 826,
+     "durationInFrames": 301,
+     "audio": "audio/raid01/open-f.wav",
+     "text": "That's five trillion squares. Even at a hundred million a second, just looking at them takes about fourteen hours. You get one second.",
+     "segments": [
+      {
+       "text": "That's five trillion squares.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 58,
+       "w": [0.6, 11.7, 22.9, 42.4]
+      },
+      {
+       "text": "Even at a hundred million a second, just looking at them takes about fourteen hours.",
+       "c": 30,
+       "from": 71,
+       "durationInFrames": 175,
+       "w": [70.8, 82.3, 86.9, 91.5, 107.6, 121.4, 126.0, 154.8, 167.1, 179.5, 184.4, 191.8, 204.2, 216.5, 236.3]
+      },
+      {
+       "text": "You get one second.",
+       "c": 115,
+       "from": 257,
+       "durationInFrames": 42,
+       "w": [257.2, 265.7, 274.1, 282.5]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1145,
+     "durationInFrames": 213,
+     "audio": "audio/raid01/open-g.wav",
+     "text": "It's rated nineteen hundred on Codeforces. Don't fight it head on. Climb five small rungs.",
+     "segments": [
+      {
+       "text": "It's rated nineteen hundred on Codeforces.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 91,
+       "w": [0.6, 8.0, 22.8, 42.6, 59.9, 64.8]
+      },
+      {
+       "text": "Don't fight it head on.",
+       "c": 43,
+       "from": 104,
+       "durationInFrames": 44,
+       "w": [103.7, 117.2, 128.1, 133.6, 141.7]
+      },
+      {
+       "text": "Climb five small rungs.",
+       "c": 67,
+       "from": 159,
+       "durationInFrames": 52,
+       "w": [158.8, 173.4, 185.1, 199.7]
+      }
+     ],
+     "key": {
+      "text": "Climb five small rungs",
+      "at": 159
+     }
+    },
+    {
+     "id": "h",
+     "from": 1376,
+     "durationInFrames": 368,
+     "audio": "audio/raid01/open-h.wav",
+     "text": "First, a gut check. Seven planks: one, four, four, one, four, four, one. One stroke per plank costs seven. So does row by row. Can you beat seven?",
+     "segments": [
+      {
+       "text": "First, a gut check.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 17.6, 24.5, 34.7]
+      },
+      {
+       "text": "Seven planks: one, four, four, one, four, four, one.",
+       "c": 20,
+       "from": 60,
+       "durationInFrames": 116,
+       "w": [60.0, 74.5, 102.9, 111.6, 123.3, 134.9, 143.6, 155.3, 166.9]
+      },
+      {
+       "text": "One stroke per plank costs seven.",
+       "c": 73,
+       "from": 187,
+       "durationInFrames": 68,
+       "w": [187.3, 194.9, 209.9, 217.4, 229.9, 242.5]
+      },
+      {
+       "text": "So does row by row.",
+       "c": 107,
+       "from": 267,
+       "durationInFrames": 46,
+       "w": [266.7, 275.9, 285.1, 294.3, 303.5]
+      },
+      {
+       "text": "Can you beat seven?",
+       "c": 127,
+       "from": 324,
+       "durationInFrames": 42,
+       "w": [324.5, 332.8, 341.1, 352.2]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 1762,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "label": "Rung 1 · Flat Fence",
+   "index": 1,
+   "from": 2008,
+   "durationInFrames": 1245,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 146,
+     "audio": "audio/raid01/r1-a.wav",
+     "text": "Rung one. The flattest fence: four planks, all six tall.",
+     "segments": [
+      {
+       "text": "Rung one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 25,
+       "w": [0.6, 13.3]
+      },
+      {
+       "text": "The flattest fence: four planks, all six tall.",
+       "c": 10,
+       "from": 38,
+       "durationInFrames": 106,
+       "w": [37.7, 43.6, 64.5, 86.7, 97.6, 113.9, 122.1, 133.0]
+      }
+     ],
+     "key": {
+      "text": "four planks, all six tall",
+      "at": 87
+     }
+    },
+    {
+     "id": "b",
+     "from": 185,
+     "durationInFrames": 194,
+     "audio": "audio/raid01/r1-b.wav",
+     "text": "Plan A: one vertical stroke per plank. Four strokes. That works on any fence.",
+     "segments": [
+      {
+       "text": "Plan A: one vertical stroke per plank.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 88,
+       "w": [0.6, 14.7, 31.5, 38.3, 56.6, 70.3, 77.1]
+      },
+      {
+       "text": "Four strokes.",
+       "c": 39,
+       "from": 100,
+       "durationInFrames": 34,
+       "w": [100.2, 112.5]
+      },
+      {
+       "text": "That works on any fence.",
+       "c": 53,
+       "from": 146,
+       "durationInFrames": 46,
+       "w": [145.7, 153.8, 167.3, 172.7, 180.9]
+      }
+     ],
+     "key": {
+      "text": "works on any fence",
+      "at": 154
+     }
+    },
+    {
+     "id": "c",
+     "from": 397,
+     "durationInFrames": 144,
+     "audio": "audio/raid01/r1-c.wav",
+     "text": "Plan B: one horizontal stroke per row. Six strokes.",
+     "segments": [
+      {
+       "text": "Plan B: one horizontal stroke per row.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 96,
+       "w": [0.6, 12.8, 32.4, 39.8, 67.0, 81.8, 89.2]
+      },
+      {
+       "text": "Six strokes.",
+       "c": 39,
+       "from": 108,
+       "durationInFrames": 34,
+       "w": [108.3, 120.6]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 559,
+     "durationInFrames": 132,
+     "audio": "audio/raid01/r1-d.wav",
+     "text": "Could a mix beat both? Check any plan, row by row.",
+     "segments": [
+      {
+       "text": "Could a mix beat both?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 47,
+       "w": [0.6, 8.8, 14.3, 25.3, 36.3]
+      },
+      {
+       "text": "Check any plan, row by row.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 67,
+       "w": [62.6, 73.5, 81.6, 100.1, 109.9, 119.8]
+      }
+     ],
+     "key": {
+      "text": "Check any plan, row by row",
+      "at": 63
+     }
+    },
+    {
+     "id": "e",
+     "from": 709,
+     "durationInFrames": 248,
+     "audio": "audio/raid01/r1-e.wav",
+     "text": "If some row has no horizontal stroke, each plank needs its own vertical stroke there. That's four, at least.",
+     "segments": [
+      {
+       "text": "If some row has no horizontal stroke, each plank needs its own vertical stroke there.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 193,
+       "w": [0.6, 6.1, 14.2, 22.4, 30.6, 38.8, 68.8, 99.0, 109.2, 122.1, 134.9, 142.6, 150.2, 170.7, 186.1]
+      },
+      {
+       "text": "That's four, at least.",
+       "c": 86,
+       "from": 205,
+       "durationInFrames": 41,
+       "w": [205.2, 216.1, 227.0, 232.5]
+      }
+     ],
+     "key": {
+      "text": "four, at least",
+      "at": 216
+     }
+    },
+    {
+     "id": "f",
+     "from": 975,
+     "durationInFrames": 231,
+     "audio": "audio/raid01/r1-f.wav",
+     "text": "If every row has one, that's six, at least. Either way, the best is the smaller plan: min of n and h.",
+     "segments": [
+      {
+       "text": "If every row has one, that's six, at least.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 88,
+       "w": [0.6, 6.6, 18.7, 27.7, 36.7, 54.5, 63.5, 72.5, 77.0]
+      },
+      {
+       "text": "Either way, the best is the smaller plan: min of n and h.",
+       "c": 44,
+       "from": 100,
+       "durationInFrames": 130,
+       "w": [99.9, 110.8, 119.0, 124.4, 135.3, 140.7, 146.2, 162.5, 186.2, 195.4, 201.6, 207.8, 217.1]
+      }
+     ],
+     "key": {
+      "text": "Either way",
+      "at": 100
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "r2",
+   "label": "Rung 2 · The Bottom Band",
+   "index": 2,
+   "from": 3253,
+   "durationInFrames": 1606,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 158,
+     "audio": "audio/raid01/r2-a.wav",
+     "text": "Rung two. Any fence now: three, five, one, four, four, one, two.",
+     "segments": [
+      {
+       "text": "Rung two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 29,
+       "w": [0.6, 15.1]
+      },
+      {
+       "text": "Any fence now: three, five, one, four, four, one, two.",
+       "c": 10,
+       "from": 41,
+       "durationInFrames": 115,
+       "w": [41.2, 50.3, 62.4, 83.4, 95.1, 106.7, 115.5, 127.1, 138.8, 147.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 197,
+     "durationInFrames": 265,
+     "audio": "audio/raid01/r2-b.wav",
+     "text": "The shortest plank is one tall. So row one is unbroken, and one horizontal stroke paints that whole bottom band.",
+     "segments": [
+      {
+       "text": "The shortest plank is one tall.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 5.6, 25.8, 38.4, 43.4, 51.0]
+      },
+      {
+       "text": "So row one is unbroken, and one horizontal stroke paints that whole bottom band.",
+       "c": 32,
+       "from": 73,
+       "durationInFrames": 191,
+       "w": [72.8, 81.4, 90.0, 98.7, 104.4, 144.0, 151.8, 159.6, 188.1, 203.7, 219.3, 227.1, 237.4, 253.0]
+      }
+     ],
+     "key": {
+      "text": "that whole bottom band",
+      "at": 219
+     }
+    },
+    {
+     "id": "c",
+     "from": 480,
+     "durationInFrames": 164,
+     "audio": "audio/raid01/r2-c.wav",
+     "text": "The two planks exactly one tall are finished. Above them is empty air.",
+     "segments": [
+      {
+       "text": "The two planks exactly one tall are finished.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 95,
+       "w": [0.6, 6.0, 14.2, 30.5, 52.2, 60.4, 71.2, 79.4]
+      },
+      {
+       "text": "Above them is empty air.",
+       "c": 46,
+       "from": 107,
+       "durationInFrames": 54,
+       "w": [107.4, 121.0, 131.2, 137.9, 154.9]
+      }
+     ],
+     "key": {
+      "text": "empty air",
+      "at": 138
+     }
+    },
+    {
+     "id": "d",
+     "from": 662,
+     "durationInFrames": 222,
+     "audio": "audio/raid01/r2-d.wav",
+     "text": "A horizontal stroke can't cross air. So these walls cut the fence into pieces that never share a stroke.",
+     "segments": [
+      {
+       "text": "A horizontal stroke can't cross air.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 74,
+       "w": [0.6, 5.7, 33.9, 49.2, 59.5, 69.7]
+      },
+      {
+       "text": "So these walls cut the fence into pieces that never share a stroke.",
+       "c": 37,
+       "from": 87,
+       "durationInFrames": 134,
+       "w": [86.5, 94.7, 105.6, 119.3, 127.5, 132.9, 143.8, 154.7, 171.1, 179.3, 190.2, 198.4, 203.8]
+      }
+     ],
+     "key": {
+      "text": "pieces that never share a stroke",
+      "at": 155
+     }
+    },
+    {
+     "id": "e",
+     "from": 902,
+     "durationInFrames": 82,
+     "audio": "audio/raid01/r2-e.wav",
+     "text": "Solve each piece on its own, then add.",
+     "segments": [
+      {
+       "text": "Solve each piece on its own, then add.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 80,
+       "w": [0.6, 12.8, 22.6, 32.4, 37.2, 44.6, 60.1, 72.3]
+      }
+     ],
+     "key": {
+      "text": "Solve each piece on its own",
+      "at": 1
+     }
+    },
+    {
+     "id": "f",
+     "from": 1002,
+     "durationInFrames": 42,
+     "audio": "audio/raid01/r2-f.wav",
+     "text": "Your turn to cut.",
+     "segments": [
+      {
+       "text": "Your turn to cut.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 39,
+       "w": [0.6, 9.6, 21.6, 30.6]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1287,
+     "durationInFrames": 280,
+     "audio": "audio/raid01/r2-g.wav",
+     "text": "Four, then seven seven, then five three. Only planks exactly two tall are walls. The three still has a row to paint.",
+     "segments": [
+      {
+       "text": "Four, then seven seven, then five three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 97,
+       "w": [0.6, 24.4, 31.7, 43.8, 64.3, 73.4, 85.4]
+      },
+      {
+       "text": "Only planks exactly two tall are walls.",
+       "c": 41,
+       "from": 109,
+       "durationInFrames": 88,
+       "w": [109.2, 122.2, 137.8, 158.7, 166.5, 176.9, 184.7]
+      },
+      {
+       "text": "The three still has a row to paint.",
+       "c": 81,
+       "from": 209,
+       "durationInFrames": 69,
+       "w": [209.1, 214.4, 225.1, 235.7, 243.7, 249.0, 257.0, 265.0]
+      }
+     ],
+     "key": {
+      "text": "Only planks exactly two tall",
+      "at": 109
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1062,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Rung 3 · A Higher Floor",
+   "index": 3,
+   "from": 4859,
+   "durationInFrames": 1809,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 125,
+     "audio": "audio/raid01/r3-a.wav",
+     "text": "Rung three. For now, horizontal strokes only.",
+     "segments": [
+      {
+       "text": "Rung three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 30,
+       "w": [0.6, 13.3]
+      },
+      {
+       "text": "For now, horizontal strokes only.",
+       "c": 12,
+       "from": 42,
+       "durationInFrames": 81,
+       "w": [42.0, 53.1, 69.9, 95.2, 111.3]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 164,
+     "durationInFrames": 186,
+     "audio": "audio/raid01/r3-b.wav",
+     "text": "Take two, three, one, three. The band costs one stroke, and the wall leaves two pieces.",
+     "segments": [
+      {
+       "text": "Take two, three, one, three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 51,
+       "w": [0.6, 12.0, 20.6, 32.0, 40.6]
+      },
+      {
+       "text": "The band costs one stroke, and the wall leaves two pieces.",
+       "c": 29,
+       "from": 64,
+       "durationInFrames": 121,
+       "w": [63.8, 69.1, 79.8, 93.1, 101.1, 130.2, 137.3, 142.0, 151.4, 163.2, 170.2]
+      }
+     ],
+     "key": {
+      "text": "the wall leaves two pieces",
+      "at": 137
+     }
+    },
+    {
+     "id": "c",
+     "from": 368,
+     "durationInFrames": 260,
+     "audio": "audio/raid01/r3-c.wav",
+     "text": "Look at a piece. It's just a smaller fence, on a floor at height one instead of zero. Same problem, higher floor.",
+     "segments": [
+      {
+       "text": "Look at a piece.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 36,
+       "w": [0.6, 10.4, 17.0, 23.5]
+      },
+      {
+       "text": "It's just a smaller fence, on a floor at height one instead of zero.",
+       "c": 17,
+       "from": 48,
+       "durationInFrames": 136,
+       "w": [48.1, 55.4, 67.5, 72.3, 86.8, 108.0, 112.7, 117.5, 129.3, 134.1, 143.6, 150.7, 164.9, 169.7]
+      },
+      {
+       "text": "Same problem, higher floor.",
+       "c": 86,
+       "from": 196,
+       "durationInFrames": 63,
+       "w": [195.6, 207.6, 231.5, 243.5]
+      }
+     ],
+     "key": {
+      "text": "Same problem, higher floor",
+      "at": 196
+     }
+    },
+    {
+     "id": "d",
+     "from": 646,
+     "durationInFrames": 223,
+     "audio": "audio/raid01/r3-d.wav",
+     "text": "So one function paints the fence and every piece. Give it a piece, lo to hi, and the floor it stands on.",
+     "segments": [
+      {
+       "text": "So one function paints the fence and every piece.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 98,
+       "w": [0.6, 8.8, 16.9, 35.9, 52.2, 57.6, 68.5, 76.7, 87.5]
+      },
+      {
+       "text": "Give it a piece, lo to hi, and the floor it stands on.",
+       "c": 50,
+       "from": 110,
+       "durationInFrames": 111,
+       "w": [109.6, 117.8, 123.2, 128.7, 139.6, 147.8, 156.0, 176.2, 182.9, 187.3, 198.4, 202.8, 216.2]
+      }
+     ],
+     "key": {
+      "text": "one function",
+      "at": 9
+     }
+    },
+    {
+     "id": "e",
+     "from": 887,
+     "durationInFrames": 178,
+     "audio": "audio/raid01/r3-e.wav",
+     "text": "Now use the contract from episode one. Base: an empty piece costs zero.",
+     "segments": [
+      {
+       "text": "Now use the contract from episode one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 81,
+       "w": [0.6, 8.2, 18.4, 23.5, 46.4, 56.6, 74.4]
+      },
+      {
+       "text": "Base: an empty piece costs zero.",
+       "c": 39,
+       "from": 94,
+       "durationInFrames": 82,
+       "w": [93.6, 117.7, 123.0, 136.3, 146.9, 160.2]
+      }
+     ],
+     "key": {
+      "text": "an empty piece costs zero",
+      "at": 118
+     }
+    },
+    {
+     "id": "f",
+     "from": 1083,
+     "durationInFrames": 180,
+     "audio": "audio/raid01/r3-f.wav",
+     "text": "Trust: paint on each piece returns that piece's answer. Don't trace inside it.",
+     "segments": [
+      {
+       "text": "Trust: paint on each piece returns that piece's answer.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 118,
+       "w": [0.6, 27.8, 40.7, 45.8, 56.2, 66.5, 84.6, 92.4, 107.9]
+      },
+      {
+       "text": "Don't trace inside it.",
+       "c": 56,
+       "from": 130,
+       "durationInFrames": 48,
+       "w": [129.9, 143.3, 156.8, 172.9]
+      }
+     ],
+     "key": {
+      "text": "Don't trace inside it",
+      "at": 130
+     }
+    },
+    {
+     "id": "g",
+     "from": 1281,
+     "durationInFrames": 319,
+     "audio": "audio/raid01/r3-g.wav",
+     "text": "Build: pay this piece's band, its shortest height minus the floor, plus what each piece returns. One, plus two, plus two. Five.",
+     "segments": [
+      {
+       "text": "Build: pay this piece's band, its shortest height minus the floor, plus what each piece returns.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 216,
+       "w": [0.6, 13.8, 23.8, 33.7, 53.5, 78.3, 85.7, 105.5, 115.4, 130.3, 135.2, 158.2, 168.8, 176.7, 187.2, 197.7]
+      },
+      {
+       "text": "One, plus two, plus two.",
+       "c": 97,
+       "from": 228,
+       "durationInFrames": 56,
+       "w": [227.6, 237.5, 250.7, 260.6, 273.7]
+      },
+      {
+       "text": "Five.",
+       "c": 122,
+       "from": 295,
+       "durationInFrames": 22,
+       "w": [295.3]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 1618,
+     "durationInFrames": 152,
+     "audio": "audio/raid01/r3-h.wav",
+     "text": "It always ends: every call raises the floor, and drops a plank.",
+     "segments": [
+      {
+       "text": "It always ends: every call raises the floor, and drops a plank.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 149,
+       "w": [0.6, 6.6, 27.8, 54.6, 64.9, 75.2, 90.6, 95.7, 108.6, 116.3, 131.7, 136.8]
+      }
+     ],
+     "key": {
+      "text": "It always ends",
+      "at": 1
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "r4",
+   "label": "Rung 4 · The Cheaper Plan",
+   "index": 4,
+   "from": 6668,
+   "durationInFrames": 2650,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 166,
+     "audio": "audio/raid01/r4-a.wav",
+     "text": "Rung four. Vertical strokes are back, so every piece has two plans.",
+     "segments": [
+      {
+       "text": "Rung four.",
+       "c": 0,
+       "from": 0,
+       "durationInFrames": 30,
+       "w": [0.4, 13.3]
+      },
+      {
+       "text": "Vertical strokes are back, so every piece has two plans.",
+       "c": 11,
+       "from": 42,
+       "durationInFrames": 122,
+       "w": [42.2, 61.1, 77.7, 84.8, 103.8, 112.0, 122.9, 133.8, 142.0, 150.2]
+      }
+     ],
+     "key": {
+      "text": "two plans",
+      "at": 142
+     }
+    },
+    {
+     "id": "b",
+     "from": 205,
+     "durationInFrames": 246,
+     "audio": "audio/raid01/r4-b.wav",
+     "text": "Plan A: one vertical stroke per plank. Plan B: its band, plus its pieces. Keep the cheaper one.",
+     "segments": [
+      {
+       "text": "Plan A: one vertical stroke per plank.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 88,
+       "w": [0.6, 14.7, 31.5, 38.3, 56.6, 70.3, 77.1]
+      },
+      {
+       "text": "Plan B: its band, plus its pieces.",
+       "c": 39,
+       "from": 100,
+       "durationInFrames": 88,
+       "w": [100.2, 113.2, 132.6, 141.0, 152.2, 163.5, 171.9]
+      },
+      {
+       "text": "Keep the cheaper one.",
+       "c": 74,
+       "from": 200,
+       "durationInFrames": 43,
+       "w": [200.4, 212.0, 217.7, 235.1]
+      }
+     ],
+     "key": {
+      "text": "Keep the cheaper one",
+      "at": 200
+     }
+    },
+    {
+     "id": "c",
+     "from": 469,
+     "durationInFrames": 317,
+     "audio": "audio/raid01/r4-c.wav",
+     "text": "Six short planks, then a spike, a billion tall. For the spike: one vertical stroke, or a band of almost a billion? It keeps the one.",
+     "segments": [
+      {
+       "text": "Six short planks, then a spike, a billion tall.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 101,
+       "w": [0.6, 9.8, 21.3, 35.1, 42.0, 46.6, 66.6, 72.4, 89.9]
+      },
+      {
+       "text": "For the spike: one vertical stroke, or a band of almost a billion?",
+       "c": 48,
+       "from": 113,
+       "durationInFrames": 151,
+       "w": [113.3, 124.5, 130.1, 155.1, 162.9, 183.6, 210.3, 216.3, 220.2, 228.2, 232.2, 248.1, 252.1]
+      },
+      {
+       "text": "It keeps the one.",
+       "c": 115,
+       "from": 279,
+       "durationInFrames": 36,
+       "w": [279.2, 285.2, 300.2, 306.2]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 804,
+     "durationInFrames": 227,
+     "audio": "audio/raid01/r4-d.wav",
+     "text": "For the whole fence: seven vertical strokes, or the band plus that one, which is two. It keeps two.",
+     "segments": [
+      {
+       "text": "For the whole fence: seven vertical strokes, or the band plus that one, which is two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 176,
+       "w": [0.6, 11.1, 16.3, 26.7, 52.4, 65.3, 86.1, 104.2, 112.0, 117.2, 127.6, 137.9, 145.7, 153.5, 163.9, 169.1]
+      },
+      {
+       "text": "It keeps two.",
+       "c": 86,
+       "from": 189,
+       "durationInFrames": 36,
+       "w": [188.6, 195.8, 214.1]
+      }
+     ],
+     "key": {
+      "text": "It keeps two",
+      "at": 189
+     }
+    },
+    {
+     "id": "e",
+     "from": 1049,
+     "durationInFrames": 177,
+     "audio": "audio/raid01/r4-e.wav",
+     "text": "Why is choosing per piece safe? Use rung one's either-or, on the piece's band.",
+     "segments": [
+      {
+       "text": "Why is choosing per piece safe?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 8.3, 13.4, 31.4, 39.0, 49.3]
+      },
+      {
+       "text": "Use rung one's either-or, on the piece's band.",
+       "c": 32,
+       "from": 74,
+       "durationInFrames": 101,
+       "w": [74.5, 84.6, 92.2, 102.4, 134.6, 140.5, 146.3, 163.8]
+      }
+     ],
+     "key": {
+      "text": "rung one's either-or",
+      "at": 85
+     }
+    },
+    {
+     "id": "f",
+     "from": 1244,
+     "durationInFrames": 291,
+     "audio": "audio/raid01/r4-f.wav",
+     "text": "If some band row has no horizontal stroke, each plank needs a vertical stroke there. And one per plank already finishes the piece.",
+     "segments": [
+      {
+       "text": "If some band row has no horizontal stroke, each plank needs a vertical stroke there.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 189,
+       "w": [0.6, 6.3, 14.8, 26.2, 34.7, 43.3, 51.8, 83.1, 114.0, 123.2, 134.7, 146.3, 150.9, 169.3, 183.1]
+      },
+      {
+       "text": "And one per plank already finishes the piece.",
+       "c": 85,
+       "from": 201,
+       "durationInFrames": 88,
+       "w": [201.4, 209.2, 217.0, 224.8, 237.8, 256.0, 274.2, 279.4]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1553,
+     "durationInFrames": 290,
+     "audio": "audio/raid01/r4-g.wav",
+     "text": "If every band row has one, you pay the band, and each piece above still needs its own best. Either way, the cheaper plan wins.",
+     "segments": [
+      {
+       "text": "If every band row has one, you pay the band, and each piece above still needs its own best.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 201,
+       "w": [0.6, 7.1, 20.0, 33.0, 42.7, 52.4, 72.0, 80.0, 88.0, 93.3, 117.9, 125.3, 135.2, 145.0, 154.9, 164.8, 177.1, 184.5, 191.9]
+      },
+      {
+       "text": "Either way, the cheaper plan wins.",
+       "c": 92,
+       "from": 213,
+       "durationInFrames": 74,
+       "w": [213.4, 226.6, 244.2, 249.6, 265.9, 276.8]
+      }
+     ],
+     "key": {
+      "text": "the cheaper plan wins",
+      "at": 244
+     }
+    },
+    {
+     "id": "h",
+     "from": 1861,
+     "durationInFrames": 225,
+     "audio": "audio/raid01/r4-h.wav",
+     "text": "And the gut check? Band one, then each four, four pair keeps two vertical strokes. Five.",
+     "segments": [
+      {
+       "text": "And the gut check?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 35,
+       "w": [0.6, 9.4, 15.3, 24.1]
+      },
+      {
+       "text": "Band one, then each four, four pair keeps two vertical strokes.",
+       "c": 19,
+       "from": 51,
+       "durationInFrames": 139,
+       "w": [51.2, 62.8, 71.5, 80.2, 91.9, 115.5, 125.4, 132.8, 145.2, 152.6, 172.4]
+      },
+      {
+       "text": "Five.",
+       "c": 83,
+       "from": 201,
+       "durationInFrames": 22,
+       "w": [201.2]
+      }
+     ]
+    },
+    {
+     "id": "i",
+     "from": 2104,
+     "durationInFrames": 41,
+     "audio": "audio/raid01/r4-i.wav",
+     "text": "Now you try one.",
+     "segments": [
+      {
+       "text": "Now you try one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 38,
+       "w": [0.6, 9.4, 18.2, 29.9]
+      }
+     ]
+    },
+    {
+     "id": "j",
+     "from": 2388,
+     "durationInFrames": 223,
+     "audio": "audio/raid01/r4-j.wav",
+     "text": "Four. Two for the band, then the five, five piece keeps two vertical strokes over a band of three.",
+     "segments": [
+      {
+       "text": "Four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 20,
+       "w": [0.6]
+      },
+      {
+       "text": "Two for the band, then the five, five piece keeps two vertical strokes over a band of three.",
+       "c": 6,
+       "from": 32,
+       "durationInFrames": 190,
+       "w": [32.1, 39.9, 50.3, 55.5, 79.0, 86.7, 91.8, 102.0, 112.2, 122.4, 135.2, 142.8, 163.2, 181.1, 191.3, 196.4, 206.6, 211.7]
+      }
+     ],
+     "key": {
+      "text": "Two for the band",
+      "at": 32
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 2163,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "label": "Rung 5 · How Deep",
+   "index": 5,
+   "from": 9318,
+   "durationInFrames": 1833,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 237,
+     "audio": "audio/raid01/r5-a.wav",
+     "text": "Rung five. Each call looks at its own planks once, so the total work is all the piece sizes added up.",
+     "segments": [
+      {
+       "text": "Rung five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 32,
+       "w": [0.6, 14.3]
+      },
+      {
+       "text": "Each call looks at its own planks once, so the total work is all the piece sizes added up.",
+       "c": 11,
+       "from": 44,
+       "durationInFrames": 191,
+       "w": [44.1, 54.5, 65.0, 75.4, 80.6, 88.4, 96.2, 111.9, 135.3, 143.2, 148.4, 164.2, 174.6, 179.9, 187.7, 193.0, 203.5, 219.2, 229.7]
+      }
+     ],
+     "key": {
+      "text": "all the piece sizes added up",
+      "at": 180
+     }
+    },
+    {
+     "id": "b",
+     "from": 276,
+     "durationInFrames": 205,
+     "audio": "audio/raid01/r5-b.wav",
+     "text": "The worst fence is a staircase: one, two, three, four. Each call peels off just one plank.",
+     "segments": [
+      {
+       "text": "The worst fence is a staircase: one, two, three, four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 115,
+       "w": [0.6, 5.7, 18.5, 28.7, 33.8, 38.9, 70.0, 79.8, 89.5, 102.4]
+      },
+      {
+       "text": "Each call peels off just one plank.",
+       "c": 55,
+       "from": 127,
+       "durationInFrames": 76,
+       "w": [127.0, 137.9, 148.8, 162.4, 167.9, 181.5, 189.6]
+      }
+     ],
+     "key": {
+      "text": "peels off just one plank",
+      "at": 149
+     }
+    },
+    {
+     "id": "c",
+     "from": 499,
+     "durationInFrames": 188,
+     "audio": "audio/raid01/r5-c.wav",
+     "text": "Four, plus three, plus two, plus one. Ten plank visits, and four calls deep.",
+     "segments": [
+      {
+       "text": "Four, plus three, plus two, plus one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 87,
+       "w": [0.6, 12.1, 23.5, 45.0, 57.2, 66.4, 78.6]
+      },
+      {
+       "text": "Ten plank visits, and four calls deep.",
+       "c": 38,
+       "from": 99,
+       "durationInFrames": 87,
+       "w": [99.5, 107.4, 120.5, 144.9, 152.6, 162.9, 175.7]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 705,
+     "durationInFrames": 71,
+     "audio": "audio/raid01/r5-d.wav",
+     "text": "Now make it five thousand steps.",
+     "segments": [
+      {
+       "text": "Now make it five thousand steps.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 69,
+       "w": [0.6, 8.8, 19.8, 25.3, 36.2, 55.4]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1019,
+     "durationInFrames": 308,
+     "audio": "audio/raid01/r5-e.wav",
+     "text": "About twelve and a half million visits. That's fine. The danger is depth: five thousand calls, and Python stops at one thousand.",
+     "segments": [
+      {
+       "text": "About twelve and a half million visits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 71,
+       "w": [0.6, 12.5, 24.3, 31.4, 36.2, 43.3, 57.5]
+      },
+      {
+       "text": "That's fine.",
+       "c": 40,
+       "from": 83,
+       "durationInFrames": 31,
+       "w": [83.4, 98.8]
+      },
+      {
+       "text": "The danger is depth: five thousand calls, and Python stops at one thousand.",
+       "c": 53,
+       "from": 126,
+       "durationInFrames": 181,
+       "w": [125.9, 131.8, 152.8, 158.7, 183.9, 195.4, 215.6, 237.6, 245.3, 260.6, 275.9, 281.0, 288.6]
+      }
+     ],
+     "key": {
+      "text": "The danger is depth",
+      "at": 126
+     }
+    },
+    {
+     "id": "f",
+     "from": 1345,
+     "durationInFrames": 132,
+     "audio": "audio/raid01/r5-f.wav",
+     "text": "So raise the limit first, with sys.setrecursionlimit.",
+     "segments": [
+      {
+       "text": "So raise the limit first, with sys.setrecursionlimit.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 129,
+       "w": [0.6, 8.4, 18.9, 24.1, 37.2, 60.6, 68.6]
+      }
+     ],
+     "key": {
+      "text": "raise the limit first",
+      "at": 8
+     }
+    },
+    {
+     "id": "g",
+     "from": 1495,
+     "durationInFrames": 299,
+     "audio": "audio/raid01/r5-g.wav",
+     "text": "And @cache? Useless here. No piece is ever solved twice. That's divide and conquer, not overlapping subproblems.",
+     "segments": [
+      {
+       "text": "And @cache?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 30,
+       "w": [0.6, 11.9]
+      },
+      {
+       "text": "Useless here.",
+       "c": 12,
+       "from": 46,
+       "durationInFrames": 34,
+       "w": [46.0, 70.0]
+      },
+      {
+       "text": "No piece is ever solved twice.",
+       "c": 26,
+       "from": 92,
+       "durationInFrames": 68,
+       "w": [91.9, 100.9, 112.7, 118.7, 127.6, 145.4]
+      },
+      {
+       "text": "That's divide and conquer, not overlapping subproblems.",
+       "c": 57,
+       "from": 172,
+       "durationInFrames": 126,
+       "w": [171.7, 182.9, 199.8, 208.2, 236.0, 245.9, 268.0]
+      }
+     ],
+     "key": {
+      "text": "No piece is ever solved twice",
+      "at": 92
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 794,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "label": "The Boss",
+   "index": 6,
+   "from": 11151,
+   "durationInFrames": 1355,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 124,
+     "audio": "audio/raid01/boss-a.wav",
+     "text": "Now the boss. Every line comes from a rung you've climbed.",
+     "segments": [
+      {
+       "text": "Now the boss.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 12.9, 21.1]
+      },
+      {
+       "text": "Every line comes from a rung you've climbed.",
+       "c": 14,
+       "from": 45,
+       "durationInFrames": 78,
+       "w": [44.8, 54.8, 64.8, 74.8, 84.8, 89.8, 97.3, 107.3]
+      }
+     ],
+     "key": {
+      "text": "a rung you've climbed",
+      "at": 85
+     }
+    },
+    {
+     "id": "b",
+     "from": 163,
+     "durationInFrames": 93,
+     "audio": "audio/raid01/boss-b.wav",
+     "text": "Raise the recursion limit: rung five.",
+     "segments": [
+      {
+       "text": "Raise the recursion limit: rung five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 91,
+       "w": [0.6, 11.0, 16.1, 36.9, 61.3, 74.3]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 274,
+     "durationInFrames": 166,
+     "audio": "audio/raid01/boss-c.wav",
+     "text": "One function for every piece, with the empty piece as its base: rung three.",
+     "segments": [
+      {
+       "text": "One function for every piece, with the empty piece as its base: rung three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 164,
+       "w": [0.6, 8.4, 26.7, 37.2, 47.6, 62.1, 70.5, 76.0, 89.9, 101.1, 106.7, 115.0, 138.3, 149.4]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 458,
+     "durationInFrames": 214,
+     "audio": "audio/raid01/boss-d.wav",
+     "text": "The band costs the shortest height minus the floor, and the shortest planks become walls: rung two.",
+     "segments": [
+      {
+       "text": "The band costs the shortest height minus the floor, and the shortest planks become walls: rung two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 211,
+       "w": [0.6, 5.6, 15.7, 28.3, 33.3, 53.4, 63.5, 78.5, 83.6, 104.1, 111.0, 115.7, 134.2, 148.0, 159.6, 187.2, 199.6]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 690,
+     "durationInFrames": 139,
+     "audio": "audio/raid01/boss-e.wav",
+     "text": "Trust paint on every piece, one floor higher: rung three again.",
+     "segments": [
+      {
+       "text": "Trust paint on every piece, one floor higher: rung three again.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 137,
+       "w": [0.6, 14.8, 29.0, 34.6, 46.0, 57.3, 65.8, 80.0, 102.6, 112.1, 124.7]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 847,
+     "durationInFrames": 219,
+     "audio": "audio/raid01/boss-f.wav",
+     "text": "One stroke per plank always works: rung one. And each piece keeps the cheaper plan: rung four.",
+     "segments": [
+      {
+       "text": "One stroke per plank always works: rung one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 102,
+       "w": [0.6, 7.5, 21.4, 28.3, 39.9, 56.1, 79.7, 91.1]
+      },
+      {
+       "text": "And each piece keeps the cheaper plan: rung four.",
+       "c": 45,
+       "from": 114,
+       "durationInFrames": 103,
+       "w": [114.3, 121.1, 130.1, 139.2, 150.5, 155.0, 168.6, 190.2, 201.8]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1084,
+     "durationInFrames": 232,
+     "audio": "audio/raid01/boss-g.wav",
+     "text": "Worst case, O(n²) time and O(n) stack. Five small ideas. One boss down.",
+     "segments": [
+      {
+       "text": "Worst case, O(n²) time and O(n) stack.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 123,
+       "w": [0.6, 14.1, 32.9, 70.3, 82.8, 92.2, 111.0]
+      },
+      {
+       "text": "Five small ideas.",
+       "c": 39,
+       "from": 135,
+       "durationInFrames": 45,
+       "w": [135.1, 147.2, 162.2]
+      },
+      {
+       "text": "One boss down.",
+       "c": 57,
+       "from": 192,
+       "durationInFrames": 38,
+       "w": [192.0, 203.3, 214.7]
+      }
+     ],
+     "key": {
+      "text": "Five small ideas",
+      "at": 135
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 7,
+   "from": 12506,
+   "durationInFrames": 995,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/raid01/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 254,
+     "audio": "audio/raid01/outro-b.wav",
+     "text": "Paint what's unbroken. Let the finished planks split the rest. Solve each piece the same way, and keep the cheaper plan.",
+     "segments": [
+      {
+       "text": "Paint what's unbroken.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 49,
+       "w": [0.6, 14.1, 24.9]
+      },
+      {
+       "text": "Let the finished planks split the rest.",
+       "c": 23,
+       "from": 61,
+       "durationInFrames": 65,
+       "w": [60.9, 67.9, 72.5, 86.5, 100.4, 112.1, 116.7]
+      },
+      {
+       "text": "Solve each piece the same way, and keep the cheaper plan.",
+       "c": 63,
+       "from": 138,
+       "durationInFrames": 115,
+       "w": [137.7, 150.8, 161.3, 171.7, 177.0, 187.4, 208.4, 215.3, 224.6, 229.2, 243.2]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 363,
+     "durationInFrames": 234,
+     "audio": "audio/raid01/outro-c.wav",
+     "text": "Your turn. The fence raid on the site has every rung, and a judge that runs your Python in the browser.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      },
+      {
+       "text": "The fence raid on the site has every rung, and a judge that runs your Python in the browser.",
+       "c": 11,
+       "from": 39,
+       "durationInFrames": 192,
+       "w": [39.4, 45.7, 58.3, 70.9, 77.2, 83.5, 96.1, 105.5, 118.1, 142.7, 150.1, 155.0, 167.4, 174.8, 184.7, 192.1, 206.9, 211.8, 216.8]
+      }
+     ],
+     "key": {
+      "text": "a judge that runs your Python",
+      "at": 150
+     }
+    },
+    {
+     "id": "d",
+     "from": 615,
+     "durationInFrames": 213,
+     "audio": "audio/raid01/outro-d.wav",
+     "text": "Write the boss from memory, then land the final blow: a staircase, five thousand calls deep.",
+     "segments": [
+      {
+       "text": "Write the boss from memory, then land the final blow: a staircase, five thousand calls deep.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 210,
+       "w": [0.6, 10.6, 15.6, 23.1, 33.0, 51.8, 59.4, 69.5, 74.6, 89.8, 116.0, 121.9, 154.2, 165.6, 185.5, 199.7]
+      }
+     ],
+     "key": {
+      "text": "Write the boss from memory",
+      "at": 1
+     }
+    },
+    {
+     "id": "e",
+     "from": 846,
+     "durationInFrames": 50,
+     "audio": "audio/raid01/outro-e.wav",
+     "text": "See you at the next raid.",
+     "segments": [
+      {
+       "text": "See you at the next raid.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 47,
+       "w": [0.6, 8.1, 15.6, 20.6, 25.5, 38.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "open",
+   "frame": 1762
+  },
+  {
+   "id": "cp2",
+   "sceneId": "r2",
+   "frame": 4315
+  },
+  {
+   "id": "cp3",
+   "sceneId": "r4",
+   "frame": 8831
+  },
+  {
+   "id": "cp4",
+   "sceneId": "r5",
+   "frame": 10112
+  }
+ ]
+}

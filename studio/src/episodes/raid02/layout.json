@@ -1,0 +1,1537 @@
+{
+ "id": "raid02",
+ "fps": 30,
+ "durationInFrames": 14310,
+ "seconds": 477.0,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Wall",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2656,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 84,
+     "audio": "audio/raid02/open-a.wav",
+     "text": "Boss raid two. The odometer.",
+     "segments": [
+      {
+       "text": "Boss raid two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 38,
+       "w": [0.6, 11.9, 27.0]
+      },
+      {
+       "text": "The odometer.",
+       "c": 15,
+       "from": 50,
+       "durationInFrames": 33,
+       "w": [50.0, 55.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 123,
+     "durationInFrames": 308,
+     "audio": "audio/raid02/open-b.wav",
+     "text": "Here's the boss. An odometer rolls through every number from one up to K. A reading is lucky when its digits add up to a multiple of D.",
+     "segments": [
+      {
+       "text": "Here's the boss.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6, 15.9, 23.5]
+      },
+      {
+       "text": "An odometer rolls through every number from one up to K.",
+       "c": 17,
+       "from": 47,
+       "durationInFrames": 118,
+       "w": [46.7, 52.0, 76.2, 89.7, 100.4, 111.2, 124.7, 135.4, 143.5, 148.9, 156.9]
+      },
+      {
+       "text": "A reading is lucky when its digits add up to a multiple of D.",
+       "c": 74,
+       "from": 176,
+       "durationInFrames": 129,
+       "w": [176.4, 181.7, 197.5, 202.8, 213.4, 221.3, 229.2, 247.7, 253.0, 258.3, 266.2, 271.5, 292.6, 297.9]
+      }
+     ],
+     "key": {
+      "text": "a multiple of D",
+      "at": 266
+     }
+    },
+    {
+     "id": "c",
+     "from": 449,
+     "durationInFrames": 231,
+     "audio": "audio/raid02/open-c.wav",
+     "text": "With D five, twenty-three is lucky: two plus three. Twenty-four is not. Count the lucky readings.",
+     "segments": [
+      {
+       "text": "With D five, twenty-three is lucky: two plus three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 111,
+       "w": [0.6, 8.4, 16.2, 26.6, 52.5, 57.7, 78.9, 87.8, 99.6]
+      },
+      {
+       "text": "Twenty-four is not.",
+       "c": 52,
+       "from": 123,
+       "durationInFrames": 45,
+       "w": [123.1, 151.2, 156.9]
+      },
+      {
+       "text": "Count the lucky readings.",
+       "c": 72,
+       "from": 180,
+       "durationInFrames": 50,
+       "w": [179.8, 193.6, 199.1, 210.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 698,
+     "durationInFrames": 213,
+     "audio": "audio/raid02/open-d.wav",
+     "text": "Strong solvers run one loop on every problem. Seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "Strong solvers run one loop on every problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 101,
+       "w": [0.6, 14.6, 34.2, 42.6, 51.0, 62.2, 67.8, 79.0]
+      },
+      {
+       "text": "Seven steps, from constraints to stress test.",
+       "c": 46,
+       "from": 113,
+       "durationInFrames": 98,
+       "w": [113.1, 128.9, 152.2, 161.0, 184.9, 191.5, 202.3]
+      }
+     ],
+     "key": {
+      "text": "one loop on every problem",
+      "at": 43
+     }
+    },
+    {
+     "id": "e",
+     "from": 929,
+     "durationInFrames": 233,
+     "audio": "audio/raid02/open-e.wav",
+     "text": "Step one: constraints. K can have ten thousand digits. So walk its digits, never its numbers.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "K can have ten thousand digits.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 68,
+       "w": [62.6, 70.4, 78.3, 86.2, 94.1, 112.5]
+      },
+      {
+       "text": "So walk its digits, never its numbers.",
+       "c": 55,
+       "from": 143,
+       "durationInFrames": 88,
+       "w": [142.6, 150.2, 160.2, 167.8, 194.8, 205.8, 214.1]
+      }
+     ],
+     "key": {
+      "text": "walk its digits, never its numbers",
+      "at": 150
+     }
+    },
+    {
+     "id": "f",
+     "from": 1180,
+     "durationInFrames": 286,
+     "audio": "audio/raid02/open-f.wav",
+     "text": "Step two: brute force, anyway. It's short and correct: K twenty-five, D five gives four. Keep it as your oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "It's short and correct: K twenty-five, D five gives four.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 133,
+       "w": [85.8, 93.3, 105.8, 113.3, 141.0, 149.4, 177.2, 185.6, 196.7, 207.9]
+      },
+      {
+       "text": "Keep it as your oracle.",
+       "c": 89,
+       "from": 231,
+       "durationInFrames": 53,
+       "w": [230.7, 242.6, 248.5, 254.4, 263.3]
+      }
+     ],
+     "key": {
+      "text": "Keep it as your oracle",
+      "at": 231
+     }
+    },
+    {
+     "id": "g",
+     "from": 1484,
+     "durationInFrames": 306,
+     "audio": "audio/raid02/open-g.wav",
+     "text": "But at a billion checks a second, a billion billion takes thirty-two years. For ten thousand digits, the universe isn't nearly old enough.",
+     "segments": [
+      {
+       "text": "But at a billion checks a second, a billion billion takes thirty-two years.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 157,
+       "w": [0.6, 7.2, 11.7, 16.1, 29.4, 40.5, 44.9, 70.5, 76.1, 93.0, 109.9, 124.0, 146.5]
+      },
+      {
+       "text": "For ten thousand digits, the universe isn't nearly old enough.",
+       "c": 76,
+       "from": 169,
+       "durationInFrames": 136,
+       "w": [169.0, 179.2, 186.7, 204.4, 233.1, 238.0, 260.2, 272.6, 284.9, 294.8]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 1808,
+     "durationInFrames": 256,
+     "audio": "audio/raid02/open-h.wav",
+     "text": "It has no official rating; we estimate about eighteen hundred. Don't fight it head on. Climb four small rungs.",
+     "segments": [
+      {
+       "text": "It has no official rating; we estimate about eighteen hundred.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 135,
+       "w": [0.6, 6.0, 14.0, 22.0, 38.1, 66.9, 74.3, 91.6, 103.9, 118.8]
+      },
+      {
+       "text": "Don't fight it head on.",
+       "c": 63,
+       "from": 148,
+       "durationInFrames": 44,
+       "w": [147.8, 161.3, 172.2, 177.7, 185.8]
+      },
+      {
+       "text": "Climb four small rungs.",
+       "c": 87,
+       "from": 203,
+       "durationInFrames": 51,
+       "w": [203.0, 217.2, 228.5, 242.7]
+      }
+     ],
+     "key": {
+      "text": "Climb four small rungs",
+      "at": 203
+     }
+    },
+    {
+     "id": "i",
+     "from": 2082,
+     "durationInFrames": 310,
+     "audio": "audio/raid02/open-i.wav",
+     "text": "Step three: small cases. Build a number digit by digit, with D three. You've written four, seven. What's the least you must remember?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Build a number digit by digit, with D three.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 104,
+       "w": [72.5, 81.7, 86.3, 97.8, 111.7, 118.6, 143.4, 153.2, 163.0]
+      },
+      {
+       "text": "You've written four, seven.",
+       "c": 70,
+       "from": 187,
+       "durationInFrames": 53,
+       "w": [187.5, 200.0, 212.5, 225.1]
+      },
+      {
+       "text": "What's the least you must remember?",
+       "c": 98,
+       "from": 252,
+       "durationInFrames": 56,
+       "w": [252.4, 261.4, 265.8, 277.0, 283.7, 292.6]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 2410,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "label": "Rung 1 · Count, Don't List",
+   "index": 1,
+   "from": 2656,
+   "durationInFrames": 1593,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 208,
+     "audio": "audio/raid02/r1-a.wav",
+     "text": "Rung one. A lock with n dials. How many codes have digits that add up to exactly S?",
+     "segments": [
+      {
+       "text": "Rung one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 25,
+       "w": [0.6, 13.3]
+      },
+      {
+       "text": "A lock with n dials.",
+       "c": 10,
+       "from": 38,
+       "durationInFrames": 49,
+       "w": [37.7, 43.4, 54.8, 63.4, 69.1]
+      },
+      {
+       "text": "How many codes have digits that add up to exactly S?",
+       "c": 31,
+       "from": 98,
+       "durationInFrames": 108,
+       "w": [97.9, 105.7, 115.9, 128.8, 136.5, 154.4, 162.1, 167.3, 172.4, 180.1, 200.7]
+      }
+     ],
+     "key": {
+      "text": "add up to exactly S",
+      "at": 162
+     }
+    },
+    {
+     "id": "b",
+     "from": 247,
+     "durationInFrames": 288,
+     "audio": "audio/raid02/r1-b.wav",
+     "text": "Two dials, sum three: zero three, one two, two one, three zero. Four. But fifty dials have ten to the fifty codes.",
+     "segments": [
+      {
+       "text": "Two dials, sum three: zero three, one two, two one, three zero.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 147,
+       "w": [0.6, 8.7, 24.8, 32.9, 57.8, 74.7, 85.9, 94.4, 102.8, 111.3, 119.7, 131.0]
+      },
+      {
+       "text": "Four.",
+       "c": 64,
+       "from": 159,
+       "durationInFrames": 20,
+       "w": [159.3]
+      },
+      {
+       "text": "But fifty dials have ten to the fifty codes.",
+       "c": 70,
+       "from": 191,
+       "durationInFrames": 96,
+       "w": [190.8, 199.0, 212.7, 229.1, 237.3, 245.5, 253.7, 259.1, 272.8]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 553,
+     "durationInFrames": 348,
+     "audio": "audio/raid02/r1-c.wav",
+     "text": "Step four: reduce it to something you know: episode four's DP. Add one dial at a time, and keep a tally, ways[s]: codes with digit sum s.",
+     "segments": [
+      {
+       "text": "Step four: reduce it to something you know: episode four's DP.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 149,
+       "w": [0.6, 10.7, 20.8, 35.9, 40.9, 48.5, 63.6, 71.2, 93.5, 115.3, 130.8]
+      },
+      {
+       "text": "Add one dial at a time, and keep a tally, ways[s]: codes with digit sum s.",
+       "c": 63,
+       "from": 161,
+       "durationInFrames": 185,
+       "w": [161.1, 166.4, 174.3, 187.5, 192.8, 198.1, 218.1, 226.0, 236.6, 241.9, 252.4, 288.6, 303.7, 312.8, 330.9, 340.0]
+      }
+     ],
+     "key": {
+      "text": "reduce it to something you know",
+      "at": 21
+     }
+    },
+    {
+     "id": "d",
+     "from": 919,
+     "durationInFrames": 359,
+     "audio": "audio/raid02/r1-d.wav",
+     "text": "Zero dials: one empty code. One dial: one code for each sum. Two dials: if the last dial shows d, the first shows three minus d.",
+     "segments": [
+      {
+       "text": "Zero dials: one empty code.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 81,
+       "w": [0.6, 18.6, 45.5, 54.6, 69.9]
+      },
+      {
+       "text": "One dial: one code for each sum.",
+       "c": 28,
+       "from": 94,
+       "durationInFrames": 81,
+       "w": [93.8, 103.8, 131.2, 138.5, 148.2, 157.9, 167.6]
+      },
+      {
+       "text": "Two dials: if the last dial shows d, the first shows three minus d.",
+       "c": 61,
+       "from": 187,
+       "durationInFrames": 171,
+       "w": [186.6, 195.7, 226.1, 231.7, 237.3, 248.5, 262.5, 273.7, 291.3, 296.8, 310.5, 321.5, 332.5, 348.9]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1296,
+     "durationInFrames": 258,
+     "audio": "audio/raid02/r1-e.wav",
+     "text": "One, plus one, plus one, plus one: four, counted, never listed. And fifty dials is just fifty passes.",
+     "segments": [
+      {
+       "text": "One, plus one, plus one, plus one: four, counted, never listed.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 150,
+       "w": [0.6, 9.7, 21.9, 31.0, 43.2, 52.3, 64.5, 86.6, 98.7, 119.9, 132.1]
+      },
+      {
+       "text": "And fifty dials is just fifty passes.",
+       "c": 64,
+       "from": 162,
+       "durationInFrames": 95,
+       "w": [161.6, 170.8, 186.0, 204.4, 210.5, 225.8, 241.1]
+      }
+     ],
+     "key": {
+      "text": "counted, never listed",
+      "at": 99
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "r2",
+   "label": "Rung 2 · Only the Remainder",
+   "index": 2,
+   "from": 4249,
+   "durationInFrames": 2213,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 170,
+     "audio": "audio/raid02/r2-a.wav",
+     "text": "Rung two. Now count the codes whose digit sum is divisible by D.",
+     "segments": [
+      {
+       "text": "Rung two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 29,
+       "w": [0.6, 15.1]
+      },
+      {
+       "text": "Now count the codes whose digit sum is divisible by D.",
+       "c": 10,
+       "from": 41,
+       "durationInFrames": 127,
+       "w": [41.2, 49.7, 63.9, 69.5, 83.6, 95.0, 111.9, 120.4, 126.0, 151.5, 160.0]
+      }
+     ],
+     "key": {
+      "text": "divisible by D",
+      "at": 126
+     }
+    },
+    {
+     "id": "b",
+     "from": 209,
+     "durationInFrames": 161,
+     "audio": "audio/raid02/r2-b.wav",
+     "text": "With ten thousand digits, rung one's tally needs ninety thousand columns.",
+     "segments": [
+      {
+       "text": "With ten thousand digits, rung one's tally needs ninety thousand columns.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 159,
+       "w": [0.6, 7.8, 15.0, 31.9, 60.0, 68.3, 79.3, 90.4, 104.2, 120.8, 140.1]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 388,
+     "durationInFrames": 378,
+     "audio": "audio/raid02/r2-c.wav",
+     "text": "Small cases again. Four, seven sums to eleven, and two sums to two. Mod three, both leave two. Append a one: twelve and three, both multiples of three.",
+     "segments": [
+      {
+       "text": "Small cases again.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 45,
+       "w": [0.6, 15.7, 33.7]
+      },
+      {
+       "text": "Four, seven sums to eleven, and two sums to two.",
+       "c": 19,
+       "from": 57,
+       "durationInFrames": 117,
+       "w": [57.5, 69.1, 83.7, 95.4, 104.1, 134.7, 142.1, 149.4, 159.3, 166.6]
+      },
+      {
+       "text": "Mod three, both leave two.",
+       "c": 68,
+       "from": 186,
+       "durationInFrames": 58,
+       "w": [185.6, 197.8, 210.0, 222.3, 234.5]
+      },
+      {
+       "text": "Append a one: twelve and three, both multiples of three.",
+       "c": 95,
+       "from": 255,
+       "durationInFrames": 121,
+       "w": [255.3, 267.6, 272.5, 291.5, 305.1, 313.3, 324.2, 335.2, 359.7, 365.2]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 784,
+     "durationInFrames": 286,
+     "audio": "audio/raid02/r2-d.wav",
+     "text": "Step five: prove it. Any tail adds the same to both sums, so their remainders stay equal. Same remainder, same future.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "Any tail adds the same to both sums, so their remainders stay equal.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 146,
+       "w": [62.6, 71.0, 82.3, 90.8, 96.4, 107.7, 116.2, 127.5, 150.2, 157.2, 164.2, 185.3, 194.6]
+      },
+      {
+       "text": "Same remainder, same future.",
+       "c": 90,
+       "from": 220,
+       "durationInFrames": 64,
+       "w": [220.4, 230.0, 253.4, 264.5]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1088,
+     "durationInFrames": 227,
+     "audio": "audio/raid02/r2-e.wav",
+     "text": "So keep ways[r], one count per remainder. A digit d moves r to r plus d, mod D.",
+     "segments": [
+      {
+       "text": "So keep ways[r], one count per remainder.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 100,
+       "w": [0.6, 8.6, 19.3, 55.1, 62.3, 74.3, 81.5]
+      },
+      {
+       "text": "A digit d moves r to r plus d, mod D.",
+       "c": 42,
+       "from": 112,
+       "durationInFrames": 112,
+       "w": [112.5, 117.3, 131.6, 138.7, 150.7, 157.8, 165.0, 172.1, 181.7, 201.4, 214.7]
+      }
+     ],
+     "key": {
+      "text": "one count per remainder",
+      "at": 55
+     }
+    },
+    {
+     "id": "f",
+     "from": 1333,
+     "durationInFrames": 320,
+     "audio": "audio/raid02/r2-f.wav",
+     "text": "With D three, one dial gives four, three, three. Two dials: thirty-four, thirty-three, thirty-three. The brute force agrees: thirty-four.",
+     "segments": [
+      {
+       "text": "With D three, one dial gives four, three, three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 103,
+       "w": [0.6, 8.7, 16.9, 38.4, 46.5, 60.0, 70.9, 81.7, 92.5]
+      },
+      {
+       "text": "Two dials: thirty-four, thirty-three, thirty-three.",
+       "c": 49,
+       "from": 115,
+       "durationInFrames": 108,
+       "w": [114.7, 123.7, 154.2, 177.0, 199.8]
+      },
+      {
+       "text": "The brute force agrees: thirty-four.",
+       "c": 101,
+       "from": 234,
+       "durationInFrames": 83,
+       "w": [234.3, 239.3, 251.7, 264.1, 289.3]
+      }
+     ],
+     "key": {
+      "text": "The brute force agrees",
+      "at": 234
+     }
+    },
+    {
+     "id": "g",
+     "from": 1671,
+     "durationInFrames": 30,
+     "audio": "audio/raid02/r2-g.wav",
+     "text": "Your turn.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 1944,
+     "durationInFrames": 230,
+     "audio": "audio/raid02/r2-h.wav",
+     "text": "Twenty-five. Three times three, plus three times two, plus two times two, plus two times three.",
+     "segments": [
+      {
+       "text": "Twenty-five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 32,
+       "w": [0.6]
+      },
+      {
+       "text": "Three times three, plus three times two, plus two times two, plus two times three.",
+       "c": 13,
+       "from": 44,
+       "durationInFrames": 184,
+       "w": [43.8, 55.2, 69.5, 89.3, 99.7, 110.1, 123.1, 141.6, 152.8, 161.1, 175.1, 183.5, 194.6, 203.0, 217.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1719,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Rung 3 · Huge Counts, Tiny Numbers",
+   "index": 3,
+   "from": 6462,
+   "durationInFrames": 1716,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 267,
+     "audio": "audio/raid02/r3-a.wav",
+     "text": "Rung three. Pad numbers with zeros, like an odometer: forty-two shows as zero, zero, zero, four, two.",
+     "segments": [
+      {
+       "text": "Rung three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 30,
+       "w": [0.6, 13.3]
+      },
+      {
+       "text": "Pad numbers with zeros, like an odometer: forty-two shows as zero, zero, zero, four, two.",
+       "c": 12,
+       "from": 42,
+       "durationInFrames": 223,
+       "w": [42.0, 49.7, 65.1, 72.8, 99.5, 107.8, 112.0, 149.1, 171.4, 181.3, 186.3, 209.4, 227.1, 244.7, 256.5]
+      }
+     ],
+     "key": {
+      "text": "like an odometer",
+      "at": 100
+     }
+    },
+    {
+     "id": "b",
+     "from": 306,
+     "durationInFrames": 343,
+     "audio": "audio/raid02/r3-b.wav",
+     "text": "Zeros add nothing to a digit sum, so the n-dial codes are just the numbers below ten to the n. One is all zeros, the number zero: drop it.",
+     "segments": [
+      {
+       "text": "Zeros add nothing to a digit sum, so the n-dial codes are just the numbers below ten to the n.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 228,
+       "w": [0.6, 22.1, 28.3, 43.7, 52.9, 59.0, 77.5, 101.8, 109.8, 115.1, 133.7, 146.9, 154.9, 168.1, 173.4, 189.3, 202.6, 210.5, 218.5, 223.8]
+      },
+      {
+       "text": "One is all zeros, the number zero: drop it.",
+       "c": 95,
+       "from": 240,
+       "durationInFrames": 100,
+       "w": [240.3, 247.9, 252.9, 260.5, 278.1, 283.2, 295.8, 321.5, 335.3]
+      }
+     ],
+     "key": {
+      "text": "the number zero",
+      "at": 278
+     }
+    },
+    {
+     "id": "c",
+     "from": 667,
+     "durationInFrames": 179,
+     "audio": "audio/raid02/r3-c.wav",
+     "text": "Two dials, D five: twenty codes, minus the zero code. Nineteen.",
+     "segments": [
+      {
+       "text": "Two dials, D five: twenty codes, minus the zero code.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 137,
+       "w": [0.6, 9.9, 28.4, 37.7, 61.5, 77.3, 90.4, 106.2, 111.4, 127.2]
+      },
+      {
+       "text": "Nineteen.",
+       "c": 54,
+       "from": 149,
+       "durationInFrames": 28,
+       "w": [149.4]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 864,
+     "durationInFrames": 325,
+     "audio": "audio/raid02/r3-d.wav",
+     "text": "With ten thousand dials, the count itself has about ten thousand digits. Keep only its remainder mod a billion and seven, after every dial.",
+     "segments": [
+      {
+       "text": "With ten thousand dials, the count itself has about ten thousand digits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 162,
+       "w": [0.6, 8.8, 17.1, 36.3, 65.5, 70.6, 83.3, 98.6, 106.2, 118.9, 126.6, 144.4]
+      },
+      {
+       "text": "Keep only its remainder mod a billion and seven, after every dial.",
+       "c": 73,
+       "from": 174,
+       "durationInFrames": 150,
+       "w": [173.8, 183.4, 195.3, 202.5, 221.6, 231.2, 236.0, 250.3, 257.5, 282.2, 294.9, 307.6]
+      }
+     ],
+     "key": {
+      "text": "after every dial",
+      "at": 282
+     }
+    },
+    {
+     "id": "e",
+     "from": 1207,
+     "durationInFrames": 161,
+     "audio": "audio/raid02/r3-e.wav",
+     "text": "That's safe, because a sum's remainder depends only on the remainders you add.",
+     "segments": [
+      {
+       "text": "That's safe, because a sum's remainder depends only on the remainders you add.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 159,
+       "w": [0.6, 13.0, 35.2, 48.0, 53.1, 63.2, 83.6, 101.4, 114.1, 119.2, 124.3, 147.2, 154.8]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 1386,
+     "durationInFrames": 291,
+     "audio": "audio/raid02/r3-f.wav",
+     "text": "One trap: if the count reduces to zero, zero minus one is minus one. Subtract first, then take the modulo.",
+     "segments": [
+      {
+       "text": "One trap: if the count reduces to zero, zero minus one is minus one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 188,
+       "w": [0.6, 11.9, 38.7, 43.7, 48.8, 61.3, 81.5, 89.0, 114.0, 131.2, 148.5, 157.1, 162.8, 180.1]
+      },
+      {
+       "text": "Subtract first, then take the modulo.",
+       "c": 69,
+       "from": 200,
+       "durationInFrames": 88,
+       "w": [200.4, 224.0, 247.7, 254.5, 263.7, 268.3]
+      }
+     ],
+     "key": {
+      "text": "Subtract first, then take the modulo",
+      "at": 200
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "r4",
+   "label": "Rung 4 · The Tight Flag",
+   "index": 4,
+   "from": 8178,
+   "durationInFrames": 2768,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 216,
+     "audio": "audio/raid02/r4-a.wav",
+     "text": "Rung four. Stop at K. Take K equal to two, five, four, and D equal to three.",
+     "segments": [
+      {
+       "text": "Rung four.",
+       "c": 0,
+       "from": 0,
+       "durationInFrames": 30,
+       "w": [0.4, 13.3]
+      },
+      {
+       "text": "Stop at K.",
+       "c": 11,
+       "from": 42,
+       "durationInFrames": 31,
+       "w": [42.1, 57.8, 64.0]
+      },
+      {
+       "text": "Take K equal to two, five, four, and D equal to three.",
+       "c": 22,
+       "from": 85,
+       "durationInFrames": 129,
+       "w": [85.0, 94.6, 101.8, 116.2, 123.5, 141.0, 151.8, 162.6, 170.8, 178.9, 195.1, 203.2]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 255,
+     "durationInFrames": 350,
+     "audio": "audio/raid02/r4-b.wav",
+     "text": "Any number up to K copies K's digits for a while. Then it matches K to the end, or drops below with a smaller digit, and every digit after is free.",
+     "segments": [
+      {
+       "text": "Any number up to K copies K's digits for a while.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 106,
+       "w": [0.6, 8.0, 20.4, 25.4, 32.8, 40.2, 55.1, 65.0, 82.3, 92.2, 97.2]
+      },
+      {
+       "text": "Then it matches K to the end, or drops below with a smaller digit, and every digit after is free.",
+       "c": 50,
+       "from": 119,
+       "durationInFrames": 230,
+       "w": [118.5, 126.7, 132.2, 148.5, 156.7, 164.9, 170.3, 191.9, 199.3, 214.3, 226.8, 234.2, 239.2, 254.2, 280.4, 289.2, 301.0, 318.6, 330.4, 336.3]
+      }
+     ],
+     "key": {
+      "text": "every digit after is free",
+      "at": 289
+     }
+    },
+    {
+     "id": "c",
+     "from": 623,
+     "durationInFrames": 298,
+     "audio": "audio/raid02/r4-c.wav",
+     "text": "So walk K with two tracks. Tight: the one prefix still equal to K's. Free: everything already below K, counted per remainder.",
+     "segments": [
+      {
+       "text": "So walk K with two tracks.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 58,
+       "w": [0.6, 8.9, 19.8, 28.1, 36.4, 44.6]
+      },
+      {
+       "text": "Tight: the one prefix still equal to K's.",
+       "c": 27,
+       "from": 70,
+       "durationInFrames": 91,
+       "w": [70.0, 92.7, 97.2, 104.0, 122.1, 131.2, 144.8, 151.6]
+      },
+      {
+       "text": "Free: everything already below K, counted per remainder.",
+       "c": 69,
+       "from": 172,
+       "durationInFrames": 124,
+       "w": [172.4, 192.3, 208.3, 224.4, 235.8, 253.5, 270.1, 277.2]
+      }
+     ],
+     "key": {
+      "text": "walk K with two tracks",
+      "at": 9
+     }
+    },
+    {
+     "id": "d",
+     "from": 939,
+     "durationInFrames": 177,
+     "audio": "audio/raid02/r4-d.wav",
+     "text": "Digit two: tight drops into free with a zero or a one, then copies the two.",
+     "segments": [
+      {
+       "text": "Digit two: tight drops into free with a zero or a one, then copies the two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 174,
+       "w": [0.6, 19.6, 42.1, 51.2, 64.7, 73.8, 82.8, 89.6, 94.1, 107.6, 114.4, 118.9, 133.3, 142.2, 159.9, 165.8]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1134,
+     "durationInFrames": 224,
+     "audio": "audio/raid02/r4-e.wav",
+     "text": "Digit five: free takes any digit, and tight drops with zero through four. Nine, eight, eight.",
+     "segments": [
+      {
+       "text": "Digit five: free takes any digit, and tight drops with zero through four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 165,
+       "w": [0.6, 19.9, 44.4, 52.9, 63.6, 70.0, 93.2, 100.4, 110.0, 124.3, 131.5, 146.0, 155.5]
+      },
+      {
+       "text": "Nine, eight, eight.",
+       "c": 74,
+       "from": 177,
+       "durationInFrames": 45,
+       "w": [176.8, 195.0, 208.6]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 1376,
+     "durationInFrames": 122,
+     "audio": "audio/raid02/r4-f.wav",
+     "text": "Digit four: eighty-five, eighty-five, eighty-four.",
+     "segments": [
+      {
+       "text": "Digit four: eighty-five, eighty-five, eighty-four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 119,
+       "w": [0.6, 17.3, 41.4, 67.6, 93.8]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1516,
+     "durationInFrames": 281,
+     "audio": "audio/raid02/r4-g.wav",
+     "text": "Count free zero, plus K itself if tight ends at zero, minus the zero code. Eighty-four, and the oracle agrees.",
+     "segments": [
+      {
+       "text": "Count free zero, plus K itself if tight ends at zero, minus the zero code.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 189,
+       "w": [0.6, 12.6, 22.1, 46.9, 57.1, 64.7, 79.8, 84.9, 95.0, 105.2, 110.2, 138.4, 155.4, 161.0, 178.0]
+      },
+      {
+       "text": "Eighty-four, and the oracle agrees.",
+       "c": 75,
+       "from": 201,
+       "durationInFrames": 78,
+       "w": [200.9, 237.5, 244.4, 249.1, 265.2]
+      }
+     ],
+     "key": {
+      "text": "the oracle agrees",
+      "at": 244
+     }
+    },
+    {
+     "id": "h",
+     "from": 1815,
+     "durationInFrames": 282,
+     "audio": "audio/raid02/r4-h.wav",
+     "text": "Why exactly once? Every number leaves the tight track at one digit: the first place it's smaller. Or never, if it's K.",
+     "segments": [
+      {
+       "text": "Why exactly once?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 45,
+       "w": [0.6, 9.5, 33.4]
+      },
+      {
+       "text": "Every number leaves the tight track at one digit: the first place it's smaller.",
+       "c": 18,
+       "from": 61,
+       "durationInFrames": 159,
+       "w": [60.6, 71.1, 84.3, 97.5, 102.8, 113.3, 123.9, 129.1, 137.0, 166.6, 171.7, 184.3, 196.9, 204.5]
+      },
+      {
+       "text": "Or never, if it's K.",
+       "c": 98,
+       "from": 231,
+       "durationInFrames": 49,
+       "w": [231.3, 241.1, 254.1, 260.6, 270.3]
+      }
+     ],
+     "key": {
+      "text": "exactly once",
+      "at": 10
+     }
+    },
+    {
+     "id": "i",
+     "from": 2115,
+     "durationInFrames": 130,
+     "audio": "audio/raid02/r4-i.wav",
+     "text": "That's the whole state: position, remainder, and the tight flag.",
+     "segments": [
+      {
+       "text": "That's the whole state: position, remainder, and the tight flag.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 127,
+       "w": [0.6, 10.5, 15.4, 25.3, 48.8, 68.6, 91.2, 99.7, 105.3, 116.6]
+      }
+     ],
+     "key": {
+      "text": "position, remainder, and the tight flag",
+      "at": 49
+     }
+    },
+    {
+     "id": "j",
+     "from": 2263,
+     "durationInFrames": 30,
+     "audio": "audio/raid02/r4-j.wav",
+     "text": "Your turn.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      }
+     ]
+    },
+    {
+     "id": "k",
+     "from": 2536,
+     "durationInFrames": 193,
+     "audio": "audio/raid02/r4-k.wav",
+     "text": "Counted. It drops to free at its four, below K's five, so the nine is free.",
+     "segments": [
+      {
+       "text": "Counted.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 26,
+       "w": [0.6]
+      },
+      {
+       "text": "It drops to free at its four, below K's five, so the nine is free.",
+       "c": 9,
+       "from": 38,
+       "durationInFrames": 153,
+       "w": [38.0, 42.7, 56.8, 63.9, 73.3, 78.0, 85.1, 104.6, 118.2, 129.2, 152.2, 160.0, 165.2, 175.6, 180.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 2311,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "label": "The Boss",
+   "index": 5,
+   "from": 10946,
+   "durationInFrames": 2340,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 169,
+     "audio": "audio/raid02/boss-a.wav",
+     "text": "Now the boss. Step six: the template. Every line comes from a rung.",
+     "segments": [
+      {
+       "text": "Now the boss.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 12.9, 21.1]
+      },
+      {
+       "text": "Step six: the template.",
+       "c": 14,
+       "from": 45,
+       "durationInFrames": 54,
+       "w": [44.8, 57.5, 70.3, 76.7]
+      },
+      {
+       "text": "Every line comes from a rung.",
+       "c": 38,
+       "from": 111,
+       "durationInFrames": 56,
+       "w": [110.7, 121.4, 132.1, 142.9, 153.6, 159.0]
+      }
+     ],
+     "key": {
+      "text": "Every line comes from a rung",
+      "at": 111
+     }
+    },
+    {
+     "id": "b",
+     "from": 208,
+     "durationInFrames": 152,
+     "audio": "audio/raid02/boss-b.wav",
+     "text": "The modulus: rung three. One count per remainder: rung two.",
+     "segments": [
+      {
+       "text": "The modulus: rung three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 6.9, 38.2, 47.6]
+      },
+      {
+       "text": "One count per remainder: rung two.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 78,
+       "w": [71.8, 78.4, 89.3, 95.8, 124.0, 136.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 378,
+     "durationInFrames": 183,
+     "audio": "audio/raid02/boss-c.wav",
+     "text": "The tight prefix: rung four. Free prefixes take every digit: rung one.",
+     "segments": [
+      {
+       "text": "The tight prefix: rung four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 66,
+       "w": [0.6, 6.9, 19.5, 44.7, 54.1]
+      },
+      {
+       "text": "Free prefixes take every digit: rung one.",
+       "c": 29,
+       "from": 78,
+       "durationInFrames": 102,
+       "w": [78.4, 88.1, 112.3, 122.0, 131.7, 157.0, 169.0]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 579,
+     "durationInFrames": 192,
+     "audio": "audio/raid02/boss-d.wav",
+     "text": "Then tight drops, the counts are reduced, K itself is added, and the zero code goes.",
+     "segments": [
+      {
+       "text": "Then tight drops, the counts are reduced, K itself is added, and the zero code goes.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 190,
+       "w": [0.6, 8.1, 18.0, 32.9, 37.9, 52.8, 60.3, 89.2, 97.6, 114.3, 119.8, 140.4, 148.4, 153.7, 169.6, 180.2]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 789,
+     "durationInFrames": 230,
+     "audio": "audio/raid02/boss-e.wav",
+     "text": "Ten thousand digits, times a hundred remainders, times ten: ten million steps, about half a second.",
+     "segments": [
+      {
+       "text": "Ten thousand digits, times a hundred remainders, times ten: ten million steps, about half a second.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 228,
+       "w": [0.6, 8.5, 26.8, 57.0, 70.1, 75.3, 93.6, 117.2, 130.3, 153.3, 160.8, 175.8, 188.4, 200.9, 208.4, 213.4]
+      }
+     ],
+     "key": {
+      "text": "ten million steps",
+      "at": 153
+     }
+    },
+    {
+     "id": "f",
+     "from": 1037,
+     "durationInFrames": 265,
+     "audio": "audio/raid02/boss-f.wav",
+     "text": "Step seven: stress test. Random small K and D, the brute force against the template, five hundred times.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Random small K and D, the brute force against the template, five hundred times.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 192,
+       "w": [71.7, 90.6, 106.3, 115.7, 125.1, 146.2, 150.5, 161.3, 172.0, 184.9, 189.2, 216.4, 228.3, 249.0]
+      }
+     ],
+     "key": {
+      "text": "Step seven: stress test",
+      "at": 1
+     }
+    },
+    {
+     "id": "g",
+     "from": 1320,
+     "durationInFrames": 328,
+     "audio": "audio/raid02/boss-g.wav",
+     "text": "A draft that skipped one line fails at test eight. Shrink it: K one, D one. The draft says zero. Brute force says one. What did it miss?",
+     "segments": [
+      {
+       "text": "A draft that skipped one line fails at test eight.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 96,
+       "w": [0.6, 5.9, 19.2, 27.2, 40.5, 48.5, 59.1, 72.4, 77.7, 88.3]
+      },
+      {
+       "text": "Shrink it: K one, D one.",
+       "c": 51,
+       "from": 108,
+       "durationInFrames": 61,
+       "w": [108.0, 122.0, 131.7, 141.0, 150.4, 159.7]
+      },
+      {
+       "text": "The draft says zero.",
+       "c": 76,
+       "from": 181,
+       "durationInFrames": 44,
+       "w": [180.7, 186.2, 199.8, 207.9]
+      },
+      {
+       "text": "Brute force says one.",
+       "c": 97,
+       "from": 236,
+       "durationInFrames": 46,
+       "w": [236.0, 250.5, 265.0, 273.7]
+      },
+      {
+       "text": "What did it miss?",
+       "c": 119,
+       "from": 294,
+       "durationInFrames": 32,
+       "w": [294.2, 302.9, 311.7, 317.5]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 1891,
+     "durationInFrames": 296,
+     "audio": "audio/raid02/boss-h.wav",
+     "text": "K itself. Free prefixes are all below K, so only the tight track can count it. With that line back, all five hundred match.",
+     "segments": [
+      {
+       "text": "K itself.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 31,
+       "w": [0.6, 10.8]
+      },
+      {
+       "text": "Free prefixes are all below K, so only the tight track can count it.",
+       "c": 10,
+       "from": 43,
+       "durationInFrames": 150,
+       "w": [42.9, 52.9, 78.0, 85.5, 93.0, 105.6, 124.8, 132.1, 144.3, 149.1, 158.8, 168.6, 175.9, 188.0]
+      },
+      {
+       "text": "With that line back, all five hundred match.",
+       "c": 79,
+       "from": 205,
+       "durationInFrames": 90,
+       "w": [204.6, 212.7, 220.8, 231.6, 250.7, 257.9, 267.6, 284.5]
+      }
+     ],
+     "key": {
+      "text": "all five hundred match",
+      "at": 251
+     }
+    },
+    {
+     "id": "i",
+     "from": 2205,
+     "durationInFrames": 96,
+     "audio": "audio/raid02/boss-i.wav",
+     "text": "Four small ideas. One boss down.",
+     "segments": [
+      {
+       "text": "Four small ideas.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 12.4, 27.2]
+      },
+      {
+       "text": "One boss down.",
+       "c": 18,
+       "from": 57,
+       "durationInFrames": 38,
+       "w": [56.7, 68.0, 79.4]
+      }
+     ],
+     "key": {
+      "text": "Four small ideas",
+      "at": 1
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1666,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 6,
+   "from": 13286,
+   "durationInFrames": 1024,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/raid02/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 316,
+     "audio": "audio/raid02/outro-b.wav",
+     "text": "Walk the digits, never the numbers. Keep only what the future needs. One tight prefix, the rest free. And stress test against the brute force.",
+     "segments": [
+      {
+       "text": "Walk the digits, never the numbers.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 71,
+       "w": [0.6, 12.0, 17.7, 37.6, 48.9, 54.6]
+      },
+      {
+       "text": "Keep only what the future needs.",
+       "c": 36,
+       "from": 83,
+       "durationInFrames": 64,
+       "w": [82.8, 92.6, 104.8, 112.2, 117.1, 134.2]
+      },
+      {
+       "text": "One tight prefix, the rest free.",
+       "c": 69,
+       "from": 158,
+       "durationInFrames": 65,
+       "w": [158.2, 166.0, 176.3, 197.1, 202.3, 212.6]
+      },
+      {
+       "text": "And stress test against the brute force.",
+       "c": 102,
+       "from": 235,
+       "durationInFrames": 80,
+       "w": [234.7, 242.7, 255.9, 266.5, 282.4, 287.7, 301.0]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 425,
+     "durationInFrames": 248,
+     "audio": "audio/raid02/outro-c.wav",
+     "text": "Your turn. The odometer raid on the site has every rung, and a judge that runs your Python in the browser.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      },
+      {
+       "text": "The odometer raid on the site has every rung, and a judge that runs your Python in the browser.",
+       "c": 11,
+       "from": 39,
+       "durationInFrames": 207,
+       "w": [39.4, 45.6, 73.4, 85.7, 91.9, 98.1, 110.4, 119.7, 132.0, 157.3, 164.8, 169.7, 182.0, 189.4, 199.3, 206.7, 221.5, 226.4, 231.3]
+      }
+     ],
+     "key": {
+      "text": "a judge that runs your Python",
+      "at": 165
+     }
+    },
+    {
+     "id": "d",
+     "from": 691,
+     "durationInFrames": 166,
+     "audio": "audio/raid02/outro-d.wav",
+     "text": "Write the boss from memory, then land the final blow: ten thousand digits.",
+     "segments": [
+      {
+       "text": "Write the boss from memory, then land the final blow: ten thousand digits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 163,
+       "w": [0.6, 10.8, 15.9, 23.6, 33.8, 57.9, 65.5, 75.8, 80.9, 96.2, 117.9, 126.1, 145.1]
+      }
+     ],
+     "key": {
+      "text": "Write the boss from memory",
+      "at": 1
+     }
+    },
+    {
+     "id": "e",
+     "from": 875,
+     "durationInFrames": 50,
+     "audio": "audio/raid02/outro-e.wav",
+     "text": "See you at the next raid.",
+     "segments": [
+      {
+       "text": "See you at the next raid.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 47,
+       "w": [0.6, 8.1, 15.6, 20.6, 25.5, 38.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "open",
+   "frame": 2410
+  },
+  {
+   "id": "cp2",
+   "sceneId": "r2",
+   "frame": 5968
+  },
+  {
+   "id": "cp3",
+   "sceneId": "r4",
+   "frame": 10489
+  },
+  {
+   "id": "cp4",
+   "sceneId": "boss",
+   "frame": 12612
+  }
+ ]
+}

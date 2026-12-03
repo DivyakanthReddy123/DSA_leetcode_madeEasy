@@ -1,0 +1,408 @@
+{
+  "id": "raid03",
+  "series": "raids",
+  "raid": "market",
+  "code": "RAID 03",
+  "title": "The Market",
+  "tagline": "A 2400-rated boss, taken down by four small rungs.",
+  "topic": "greedy",
+  "level": 5,
+  "ratingBand": [
+    2200,
+    2400
+  ],
+  "voice": "af_heart",
+  "objectives": [
+    "Find the best single trade in one pass by carrying low, the cheapest price so far",
+    "Use the no-op (sell, then buy back at the same price) to turn any trade into one-day steps",
+    "Give every customer the cheapest open offer, kept in a min-heap (heapq), and say why that is safe",
+    "Make every sale undoable with an undo ticket, then beat Buy Low Sell High with a five-line O(n log n) loop"
+  ],
+  "matches": [],
+  "patternCard": {
+    "name": "GREEDY WITH AN UNDO",
+    "rules": [
+      "CHEAPEST FIRST — every sale takes the cheapest price still in the heap",
+      "UNDO TICKET — after selling at p, push p: a higher price later can take that sale over",
+      "EVERY DAY IS AN OFFER — push p again; selling and buying at one price is a no-op"
+    ],
+    "template": "for p in prices:\n    if heap and heap[0] < p:\n        profit += p - heapq.heappop(heap)\n        heapq.heappush(heap, p)  # undo ticket\n    heapq.heappush(heap, p)      # today's offer"
+  },
+  "flashcards": [
+    {
+      "q": "One trade (LeetCode 121): how do you find the best buy for every sell day in one pass?",
+      "a": "Walk left to right carrying low, the cheapest price so far. Today's best sale is p − low: keep the biggest in best, then update low = min(low, p). O(n) time, O(1) memory."
+    },
+    {
+      "q": "Why is selling at a price and buying back at that same price a no-op, and what does it give you?",
+      "a": "(y − x) + (z − y) = z − x: the y's cancel. So any trade is a chain of one-day steps, and a sale can always be extended later as if it never happened."
+    },
+    {
+      "q": "Every customer must get a share from an earlier offer. Which offer should they get, and how do you find it fast?",
+      "a": "The cheapest open offer. Swapping it into any best plan stays legal and never costs more (exchange argument). A min-heap finds it: heapq.heappush adds, heapq.heappop removes the smallest, each O(log n)."
+    },
+    {
+      "q": "What is an undo ticket, and why is cashing one in legal?",
+      "a": "After selling at y, push y onto the heap. A later customer paying z > y can pop it for z − y more: (y − x) + (z − y) = z − x. The share bought at x goes to the customer at z, and the customer at y is skipped."
+    },
+    {
+      "q": "Buy Low Sell High (Codeforces 865D): a day that sells pushes its price twice. Why?",
+      "a": "One push is the undo ticket for that sale; the other is the day's own offer, a possible buy for later days. Selling and buying at one price is a no-op, so the one-move-a-day rule holds. O(N log N) time."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Prices for 4 days: 1, 2, 10, 10. One move per day (buy one share, sell one, or sit out), and you must end with no shares. Best profit?",
+      "options": [
+        "1",
+        "9",
+        "17",
+        "18"
+      ],
+      "answer": 2,
+      "explain": "17: buy on days 1 and 2, sell on days 3 and 4 (−1 − 2 + 10 + 10). You may hold two shares at once, and the quick +1 sale on day 2 is a trap. 18 would need two buys on day 1. The boss scene shows the greedy dodging that trap on its own."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · THE NO-OP",
+      "prompt": "Prices go 3, 7, 12. You bought at 3 and sold at 7, then watched it climb to 12. Which extra trade makes your total exactly what holding from 3 to 12 would have earned?",
+      "options": [
+        "Buy back at 7, sell at 12",
+        "Buy at 3 again, sell at 12",
+        "Buy at 12, sell at 12",
+        "None: a sale is final"
+      ],
+      "answer": 0,
+      "explain": "(7 − 3) + (12 − 7) = 9 = 12 − 3. Buying back at the price you sold at erases the sale, as if you never sold. Buying at 3 again would mean two shares from day 1, which isn't allowed here. Rung 4 turns this repair into an undo ticket."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · CASH THE TICKET",
+      "prompt": "Greedy with undo tickets, every customer optional: buy 4, buy 1, sell 3, sell 6, sell 5. What profit does it return?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explain": "6. Sell 3 takes the 1 (+2) and pushes ticket 3. Sell 6 pops that ticket, not the offer 4: moving the sale from 3 to 6 earns 3 more. Sell 5 takes the 4 (+1). The real plan: 1 → 6 and 4 → 5. Without tickets the greedy stops at 4."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Wall",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Boss raid three. The market.",
+          "v": "Title slam: RAID 03 // THE MARKET"
+        },
+        {
+          "id": "b",
+          "say": "Here's the boss. A crystal ball shows you a stock's price for every day ahead.",
+          "key": "price for every day ahead",
+          "v": "Price line 5 1 3 2 8 6 draws across six days"
+        },
+        {
+          "id": "c",
+          "say": "Each day, you get one move. Buy one share. Sell one share. Or sit out.",
+          "key": "you get one move",
+          "v": "Three move chips: BUY / SELL / SIT OUT"
+        },
+        {
+          "id": "d",
+          "say": "You can hold many shares at once. But by the last day, you must hold none. Make the most money.",
+          "key": "you must hold none",
+          "v": "Buys at 1 and 2 (shares held 2), sells at 8 and 6 (shares 0); profit 11"
+        },
+        {
+          "id": "e",
+          "say": "The catch: up to three hundred thousand days.",
+          "v": "The chart becomes a dense skyline; N ≤ 300,000 DAYS"
+        },
+        {
+          "id": "f",
+          "say": "Three moves a day means three to the N move lists. At just forty days, that's twelve billion billion. At full size, the count alone has a hundred and forty-three thousand digits.",
+          "v": "Ternary tree grows; 3^N; 3^40 ≈ 1.2·10¹⁹; 143,137 digits"
+        },
+        {
+          "id": "g",
+          "say": "Even dynamic programming, over each day and shares held, visits over twenty-two billion states. In Python, that's over half an hour. You get two seconds.",
+          "key": "You get two seconds",
+          "v": "Day × shares grid; N²/4 ≈ 2.25·10¹⁰ states; 37 min vs 2 s; THE WALL"
+        },
+        {
+          "id": "h",
+          "say": "It's rated twenty-four hundred on Codeforces. Don't fight it head on. Climb four small rungs.",
+          "key": "Climb four small rungs",
+          "v": "Boss card CF 865D · 2400; a four-rung ladder"
+        },
+        {
+          "id": "i",
+          "say": "First, a gut check. Four days: one, two, ten, ten. One move a day, and you end with no shares. What's the best profit?",
+          "checkpoint": "cp1",
+          "v": "Chart 1 2 10 10; question mark"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "label": "Rung 1 · One Trade",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung one. Just one trade: buy one share, and sell it on a later day.",
+          "key": "sell it on a later day",
+          "v": "Chart 4 2 9 1 5"
+        },
+        {
+          "id": "b",
+          "say": "Fix the sell day first. If you sell today, your best buy is the cheapest price before today.",
+          "key": "the cheapest price before today",
+          "v": "SELL on day 3 (9); days before it washed; cheapest = 2; arc +7"
+        },
+        {
+          "id": "c",
+          "say": "So walk left to right, and carry one variable: low, the cheapest price so far.",
+          "key": "carry one variable",
+          "v": "Cursor + dashed low line; panel low / best"
+        },
+        {
+          "id": "d",
+          "say": "Four. Then two: a new low. Nine: sell for nine minus two, seven. Then one: a lower low, but too late. Five minus one is only four. Best: seven.",
+          "v": "Trace: low 4 → 2, best 7, low 1, 5 − 1 = 4 < 7"
+        },
+        {
+          "id": "e",
+          "say": "One pass, O(n). And keep this shape: every sale wants the cheapest earlier buy.",
+          "v": "Code max_profit; EVERY SALE ← CHEAPEST EARLIER BUY"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "label": "Rung 2 · Every Rise Counts",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung two. Trade as often as you like, but hold one share at a time.",
+          "key": "hold one share at a time",
+          "v": "Rule chips"
+        },
+        {
+          "id": "b",
+          "say": "Prices two, five, nine, four, six. One trade: buy at two, sell at nine. Seven.",
+          "v": "Chart 2 5 9 4 6; buy 2, sell 9, arc +7"
+        },
+        {
+          "id": "c",
+          "say": "Now split it. Sell at five, then buy right back at five. Still seven.",
+          "v": "Sell 5 + buy 5 on day 2; arcs +3 and +4"
+        },
+        {
+          "id": "d",
+          "say": "The fives cancel. Selling and buying back at the same price changes nothing. It's a no-op. Pin it to the wall.",
+          "key": "It's a no-op",
+          "v": "The two 5s cancel; NO-OP card pinned"
+        },
+        {
+          "id": "e",
+          "say": "So any trade is a chain of one-day steps. Take every step up. Skip every step down.",
+          "key": "Take every step up",
+          "v": "Steps +3 +4 −5 +2; ups mint, down skipped"
+        },
+        {
+          "id": "f",
+          "say": "Three, plus four, plus two. Nine.",
+          "v": "3 + 4 + 2 = 9"
+        },
+        {
+          "id": "g",
+          "say": "Your turn.",
+          "checkpoint": "cp2",
+          "v": "Chart 3 7 12"
+        },
+        {
+          "id": "h",
+          "say": "Buy back at seven, and sell at twelve. Seven minus three, plus twelve minus seven, is nine, the same as holding. Buying back undoes the sale.",
+          "key": "Buying back undoes the sale",
+          "v": "Buy 3, sell 7, buy 7, sell 12; (7 − 3) + (12 − 7) = 9 = 12 − 3"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "label": "Rung 3 · Cheapest Offer First",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung three. Now the market comes to you, one event at a time.",
+          "v": "Event tape: offer 5, offer 2, offer 8, customer 6, offer 3, customer 1, customer 9"
+        },
+        {
+          "id": "b",
+          "say": "An offer: you may buy one share at its price. A customer: they pay their price, and you must hand over a share.",
+          "key": "you must hand over a share",
+          "v": "Offers glow cyan (MAY BUY); customers glow mint (MUST SELL)"
+        },
+        {
+          "id": "c",
+          "say": "Which share does a customer get? The cheapest offer still open.",
+          "key": "The cheapest offer still open",
+          "v": "Customer 6 in focus; offers 5 2 8 drop below; 2 is picked"
+        },
+        {
+          "id": "d",
+          "say": "Why is that safe? Say a best plan gives this customer a pricier share. Swap in the cheapest. If a later customer had it, give them the pricier one. Still legal, never more expensive.",
+          "key": "Swap in the cheapest",
+          "v": "Exchange diagram: two offers, two customers, arrows swap"
+        },
+        {
+          "id": "e",
+          "say": "The open offers keep changing, so don't scan them every time. A min-heap keeps the cheapest at the front. Push and pop cost O(log n).",
+          "key": "don't scan them every time",
+          "v": "Offers slide into the tray sorted; heap[0] slot; heappush / heappop"
+        },
+        {
+          "id": "f",
+          "say": "Offers at five, two and eight. A customer pays six: pop the two. Plus four. An offer at three. A customer pays one, and you must sell: pop the three. Minus two. A customer pays nine: pop the five. Profit, six.",
+          "v": "Tape cursor runs; tray updates; profit 4 → 2 → 6"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "label": "Rung 4 · The Undo Ticket",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung four. Same events, but now every customer is optional.",
+          "key": "every customer is optional",
+          "v": "Tape offer 1, customer 2, customer 10; OPTIONAL tags"
+        },
+        {
+          "id": "b",
+          "say": "The obvious greedy sells whenever it makes money. An offer at one. A customer pays two: sell, plus one. A customer pays ten: nothing left. Total, one. But the best is nine.",
+          "key": "But the best is nine",
+          "v": "Plain greedy run: profit 1; empty tray at 10; SOLD TOO EARLY"
+        },
+        {
+          "id": "c",
+          "say": "The fix: never make a sale final. After you sell at two, push two onto the heap. That's an undo ticket.",
+          "key": "never make a sale final",
+          "v": "Replay; amber ticket 2 drops into the tray; code line"
+        },
+        {
+          "id": "d",
+          "say": "The customer paying ten finds the ticket on top. Pop it: plus eight. Total, nine.",
+          "v": "Ticket cashed in at 10: +8; profit 9; ticket 10 pushed"
+        },
+        {
+          "id": "e",
+          "say": "Is that legal? Two minus one, plus ten minus two, is ten minus one. The twos cancel: rung two's no-op.",
+          "key": "rung two's no-op",
+          "v": "(2 − 1) + (10 − 2) = 10 − 1; the 2s cancel; NO-OP card returns"
+        },
+        {
+          "id": "f",
+          "say": "The customer at two gets skipped, and the share you bought at one goes to the customer at ten. Every number the code prints is a real plan.",
+          "key": "gets skipped",
+          "v": "Customer 2 SKIPPED; arrow offer 1 → customer 10"
+        },
+        {
+          "id": "g",
+          "say": "Your turn.",
+          "checkpoint": "cp3",
+          "v": "Tape buy 4, buy 1, sell 3, sell 6, sell 5"
+        },
+        {
+          "id": "h",
+          "say": "Six. The customer paying three takes the one: plus two. The customer paying six cashes in that ticket: plus three. Then five takes the four: plus one.",
+          "key": "cashes in that ticket",
+          "v": "Trace: profit 2 → 5 → 6; tickets 3, 6, 5"
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "label": "The Boss",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Now the boss. Every day is two events at one price: first a customer, then an offer.",
+          "key": "first a customer, then an offer",
+          "v": "Day p splits into CUSTOMER p + OFFER p; ladder; code window"
+        },
+        {
+          "id": "b",
+          "say": "One heap holds every price you could still buy at: rung three.",
+          "v": "Line 7; R3 tag"
+        },
+        {
+          "id": "c",
+          "say": "If the cheapest is below today's price, sell against it: rung one.",
+          "v": "Lines 9-11; R1 tag"
+        },
+        {
+          "id": "d",
+          "say": "Then push today's price as an undo ticket: rung four.",
+          "v": "Line 12; R4 tag"
+        },
+        {
+          "id": "e",
+          "say": "And push it once more, as today's offer. Sold and bought on one day? Same price, so it's rung two's no-op. Still one move a day.",
+          "key": "Still one move a day",
+          "v": "Line 13; R2 tag; rest of the code"
+        },
+        {
+          "id": "f",
+          "say": "Back to the gut check: one, two, ten, ten. Day one is an offer. Day two sells against it, plus one, and pushes two twice: a ticket and an offer. Day three cashes in the ticket: plus eight. Day four takes the offer: plus eight. Seventeen.",
+          "v": "Run on 1 2 10 10: tray, profit 1 → 9 → 17; code highlight follows"
+        },
+        {
+          "id": "g",
+          "say": "At most three heap operations a day: O(n log n). Four small ideas. One boss down.",
+          "key": "Four small ideas",
+          "v": "Complexity badges; BOSS DOWN stamp"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card GREEDY WITH AN UNDO"
+        },
+        {
+          "id": "b",
+          "say": "Sell against the cheapest price so far. Push an undo ticket after every sale. And push every day as an offer.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Your turn. The market raid on the site has every rung, and a judge that runs your Python in the browser.",
+          "key": "a judge that runs your Python",
+          "v": "Raid page card: four rungs + in-browser judge"
+        },
+        {
+          "id": "d",
+          "say": "Write the boss from memory, then land the final blow: twelve thousand days, against the clock.",
+          "key": "Write the boss from memory",
+          "v": "FINAL BLOW: 12,000 days (speed check)"
+        },
+        {
+          "id": "e",
+          "say": "See you at the next raid.",
+          "v": "End card"
+        }
+      ]
+    }
+  ]
+}

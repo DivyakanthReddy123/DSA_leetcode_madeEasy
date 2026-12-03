@@ -1,0 +1,1463 @@
+{
+ "id": "ep04",
+ "fps": 30,
+ "durationInFrames": 12976,
+ "seconds": 432.533,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "Cold Open",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 1517,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 112,
+     "audio": "audio/ep04/open-a.wav",
+     "text": "Season one, episode four. The recipe.",
+     "segments": [
+      {
+       "text": "Season one, episode four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 19.0, 35.9, 56.1]
+      },
+      {
+       "text": "The recipe.",
+       "c": 26,
+       "from": 79,
+       "durationInFrames": 31,
+       "w": [79.2, 86.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 151,
+     "durationInFrames": 317,
+     "audio": "audio/ep04/open-b.wav",
+     "text": "You run a vending machine with coins worth one, three, and four. A customer needs six in change, and you want to hand back as few coins as possible.",
+     "segments": [
+      {
+       "text": "You run a vending machine with coins worth one, three, and four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 123,
+       "w": [0.6, 7.4, 14.1, 18.6, 32.2, 45.7, 52.4, 63.7, 72.7, 90.9, 102.8, 111.7]
+      },
+      {
+       "text": "A customer needs six in change, and you want to hand back as few coins as possible.",
+       "c": 65,
+       "from": 135,
+       "durationInFrames": 180,
+       "w": [135.0, 140.3, 159.0, 172.4, 183.1, 188.4, 221.4, 228.2, 235.1, 244.2, 251.0, 260.1, 267.0, 271.5, 280.7, 292.0, 296.6]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 486,
+     "durationInFrames": 253,
+     "audio": "audio/ep04/open-c.wav",
+     "text": "The obvious move: grab the biggest coin that fits. Four. Then one. Then one. Three coins.",
+     "segments": [
+      {
+       "text": "The obvious move: grab the biggest coin that fits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 114,
+       "w": [0.6, 6.7, 28.1, 52.2, 63.1, 68.6, 85.0, 95.9, 104.1]
+      },
+      {
+       "text": "Four.",
+       "c": 51,
+       "from": 126,
+       "durationInFrames": 20,
+       "w": [126.3]
+      },
+      {
+       "text": "Then one.",
+       "c": 57,
+       "from": 155,
+       "durationInFrames": 23,
+       "w": [154.8, 166.2]
+      },
+      {
+       "text": "Then one.",
+       "c": 67,
+       "from": 186,
+       "durationInFrames": 23,
+       "w": [186.4, 197.9]
+      },
+      {
+       "text": "Three coins.",
+       "c": 77,
+       "from": 218,
+       "durationInFrames": 33,
+       "w": [218.1, 232.7]
+      }
+     ],
+     "key": {
+      "text": "The obvious move",
+      "at": 1
+     }
+    },
+    {
+     "id": "d",
+     "from": 757,
+     "durationInFrames": 104,
+     "audio": "audio/ep04/open-d.wav",
+     "text": "Pre-question. Is three really the minimum?",
+     "segments": [
+      {
+       "text": "Pre-question.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6]
+      },
+      {
+       "text": "Is three really the minimum?",
+       "c": 14,
+       "from": 47,
+       "durationInFrames": 55,
+       "w": [46.7, 52.2, 63.2, 77.0, 82.5]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1104,
+     "durationInFrames": 374,
+     "audio": "audio/ep04/open-e.wav",
+     "text": "Two. Three plus three. The greedy move looked smart, and lost. Brute force would find the answer, but it explodes. We need something better. A recipe.",
+     "segments": [
+      {
+       "text": "Two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 19,
+       "w": [0.6]
+      },
+      {
+       "text": "Three plus three.",
+       "c": 5,
+       "from": 31,
+       "durationInFrames": 40,
+       "w": [31.2, 44.5, 57.7]
+      },
+      {
+       "text": "The greedy move looked smart, and lost.",
+       "c": 23,
+       "from": 83,
+       "durationInFrames": 71,
+       "w": [82.7, 87.5, 102.2, 112.0, 121.8, 136.5, 143.8]
+      },
+      {
+       "text": "Brute force would find the answer, but it explodes.",
+       "c": 63,
+       "from": 165,
+       "durationInFrames": 104,
+       "w": [165.3, 177.3, 189.3, 196.5, 208.5, 213.3, 234.9, 242.3, 247.2]
+      },
+      {
+       "text": "We need something better.",
+       "c": 115,
+       "from": 280,
+       "durationInFrames": 48,
+       "w": [280.5, 288.9, 300.1, 317.0]
+      },
+      {
+       "text": "A recipe.",
+       "c": 141,
+       "from": 340,
+       "durationInFrames": 32,
+       "w": [339.9, 347.0]
+      }
+     ],
+     "key": {
+      "text": "looked smart, and lost",
+      "at": 112
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 879,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "lastmove",
+   "label": "The Last Move",
+   "index": 1,
+   "from": 1517,
+   "durationInFrames": 1368,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 138,
+     "audio": "audio/ep04/lastmove-a.wav",
+     "text": "Remember the trick from Climbing Stairs? Think about the last move.",
+     "segments": [
+      {
+       "text": "Remember the trick from Climbing Stairs?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 70,
+       "w": [0.6, 17.6, 22.5, 32.2, 41.9, 58.9]
+      },
+      {
+       "text": "Think about the last move.",
+       "c": 41,
+       "from": 86,
+       "durationInFrames": 50,
+       "w": [86.2, 96.6, 109.6, 114.8, 125.2]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 177,
+     "durationInFrames": 482,
+     "audio": "audio/ep04/lastmove-b.wav",
+     "text": "Whatever the best way to make six is, it ends with some last coin. If that coin was a one, the rest is the best way to make five. If it was a three, the best way to make three. If it was a four, the best way to make two.",
+     "segments": [
+      {
+       "text": "Whatever the best way to make six is, it ends with some last coin.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 138,
+       "w": [0.6, 15.1, 19.9, 29.5, 36.8, 44.0, 53.6, 63.3, 80.7, 86.5, 98.1, 106.8, 115.4, 127.0]
+      },
+      {
+       "text": "If that coin was a one, the rest is the best way to make five.",
+       "c": 67,
+       "from": 150,
+       "durationInFrames": 129,
+       "w": [150.3, 155.9, 164.4, 175.6, 184.1, 189.7, 208.5, 213.6, 223.8, 228.9, 233.9, 244.1, 251.8, 259.4, 269.6]
+      },
+      {
+       "text": "If it was a three, the best way to make three.",
+       "c": 130,
+       "from": 291,
+       "durationInFrames": 91,
+       "w": [291.0, 296.6, 302.2, 310.7, 316.3, 338.5, 342.8, 351.4, 357.9, 364.3, 372.9]
+      },
+      {
+       "text": "If it was a four, the best way to make two.",
+       "c": 177,
+       "from": 393,
+       "durationInFrames": 86,
+       "w": [393.3, 398.5, 403.8, 411.7, 416.9, 437.7, 442.1, 450.9, 457.5, 464.1, 472.9]
+      }
+     ],
+     "key": {
+      "text": "it ends with some last coin",
+      "at": 81
+     }
+    },
+    {
+     "id": "c",
+     "from": 677,
+     "durationInFrames": 332,
+     "audio": "audio/ep04/lastmove-c.wav",
+     "text": "We don't know which last coin is best, so we try all three and keep the minimum. The best way to make six is one coin, plus the smallest of those three answers.",
+     "segments": [
+      {
+       "text": "We don't know which last coin is best, so we try all three and keep the minimum.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 158,
+       "w": [0.6, 7.6, 19.3, 26.3, 35.7, 45.0, 54.4, 59.0, 79.7, 86.8, 93.9, 103.4, 110.6, 120.1, 127.2, 136.7, 141.5]
+      },
+      {
+       "text": "The best way to make six is one coin, plus the smallest of those three answers.",
+       "c": 81,
+       "from": 170,
+       "durationInFrames": 160,
+       "w": [169.8, 174.9, 185.2, 192.9, 200.6, 210.9, 221.2, 226.3, 234.1, 256.6, 266.8, 271.8, 292.1, 297.1, 307.2, 317.3]
+      }
+     ],
+     "key": {
+      "text": "keep the minimum",
+      "at": 127
+     }
+    },
+    {
+     "id": "d",
+     "from": 1027,
+     "durationInFrames": 302,
+     "audio": "audio/ep04/lastmove-d.wav",
+     "text": "And each of those is the same question on a smaller amount. That's recursion. And the subproblems overlap. So that's D P.",
+     "segments": [
+      {
+       "text": "And each of those is the same question on a smaller amount.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 125,
+       "w": [0.6, 9.0, 20.1, 25.7, 36.8, 42.4, 48.0, 59.1, 81.4, 87.0, 92.6, 109.3]
+      },
+      {
+       "text": "That's recursion.",
+       "c": 60,
+       "from": 137,
+       "durationInFrames": 38,
+       "w": [136.9, 149.7]
+      },
+      {
+       "text": "And the subproblems overlap.",
+       "c": 78,
+       "from": 187,
+       "durationInFrames": 59,
+       "w": [187.0, 194.3, 199.2, 228.7]
+      },
+      {
+       "text": "So that's D P.",
+       "c": 107,
+       "from": 258,
+       "durationInFrames": 42,
+       "w": [257.6, 267.4, 280.4, 290.2]
+      }
+     ],
+     "key": {
+      "text": "the subproblems overlap",
+      "at": 194
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "recipe",
+   "label": "The 5-Step Recipe",
+   "index": 2,
+   "from": 2885,
+   "durationInFrames": 2313,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 226,
+     "audio": "audio/ep04/recipe-a.wav",
+     "text": "Here's the recipe. Five steps, inspired by how M I T teaches dynamic programming.",
+     "segments": [
+      {
+       "text": "Here's the recipe.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 43,
+       "w": [0.6, 13.9, 20.6]
+      },
+      {
+       "text": "Five steps, inspired by how M I T teaches dynamic programming.",
+       "c": 19,
+       "from": 56,
+       "durationInFrames": 169,
+       "w": [55.7, 69.1, 96.2, 118.5, 126.9, 135.2, 140.8, 146.4, 154.8, 174.3, 196.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 265,
+     "durationInFrames": 328,
+     "audio": "audio/ep04/recipe-b.wav",
+     "text": "Step one. State. In one sentence, what does D P of i mean? For coins: D P of a is the fewest coins that make amount a.",
+     "segments": [
+      {
+       "text": "Step one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 16.2]
+      },
+      {
+       "text": "State.",
+       "c": 10,
+       "from": 37,
+       "durationInFrames": 21,
+       "w": [36.6]
+      },
+      {
+       "text": "In one sentence, what does D P of i mean?",
+       "c": 17,
+       "from": 70,
+       "durationInFrames": 100,
+       "w": [69.6, 75.3, 84.0, 115.8, 123.9, 132.0, 140.1, 148.2, 153.6, 159.0]
+      },
+      {
+       "text": "For coins: D P of a is the fewest coins that make amount a.",
+       "c": 59,
+       "from": 185,
+       "durationInFrames": 141,
+       "w": [185.1, 197.3, 225.0, 232.4, 239.8, 244.8, 249.7, 254.7, 259.6, 276.9, 289.3, 296.7, 306.6, 321.5]
+      }
+     ],
+     "key": {
+      "text": "In one sentence",
+      "at": 70
+     }
+    },
+    {
+     "id": "c",
+     "from": 611,
+     "durationInFrames": 451,
+     "audio": "audio/ep04/recipe-c.wav",
+     "text": "Step two. Transition. How does a state depend on smaller states? Think about the last move. D P of a is one, plus the minimum of D P of a minus c, over every coin c.",
+     "segments": [
+      {
+       "text": "Step two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 30,
+       "w": [0.6, 17.6]
+      },
+      {
+       "text": "Transition.",
+       "c": 10,
+       "from": 39,
+       "durationInFrames": 30,
+       "w": [39.0]
+      },
+      {
+       "text": "How does a state depend on smaller states?",
+       "c": 22,
+       "from": 81,
+       "durationInFrames": 80,
+       "w": [81.2, 88.4, 95.6, 100.5, 112.5, 127.0, 131.8, 146.3]
+      },
+      {
+       "text": "Think about the last move.",
+       "c": 65,
+       "from": 176,
+       "durationInFrames": 50,
+       "w": [176.1, 186.5, 199.5, 204.8, 215.2]
+      },
+      {
+       "text": "D P of a is one, plus the minimum of D P of a minus c, over every coin c.",
+       "c": 92,
+       "from": 237,
+       "durationInFrames": 212,
+       "w": [237.3, 247.7, 258.1, 265.1, 272.0, 278.9, 300.5, 311.1, 316.5, 335.2, 340.6, 348.6, 356.6, 361.9, 367.3, 383.3, 402.5, 414.9, 427.3, 439.8]
+      }
+     ],
+     "key": {
+      "text": "depend on smaller states",
+      "at": 112
+     }
+    },
+    {
+     "id": "d",
+     "from": 1080,
+     "durationInFrames": 245,
+     "audio": "audio/ep04/recipe-d.wav",
+     "text": "Step three. Base. The smallest states, which you know for free. Making zero takes zero coins.",
+     "segments": [
+      {
+       "text": "Step three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 31,
+       "w": [0.6, 15.9]
+      },
+      {
+       "text": "Base.",
+       "c": 12,
+       "from": 40,
+       "durationInFrames": 22,
+       "w": [39.9]
+      },
+      {
+       "text": "The smallest states, which you know for free.",
+       "c": 18,
+       "from": 74,
+       "durationInFrames": 86,
+       "w": [73.5, 78.3, 97.6, 121.7, 130.0, 136.2, 142.4, 150.7]
+      },
+      {
+       "text": "Making zero takes zero coins.",
+       "c": 64,
+       "from": 171,
+       "durationInFrames": 72,
+       "w": [170.7, 186.2, 201.8, 214.7, 230.2]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1343,
+     "durationInFrames": 282,
+     "audio": "audio/ep04/recipe-e.wav",
+     "text": "Step four. Order. Compute small states before the big ones that need them. Here, amounts from one, up to the target.",
+     "segments": [
+      {
+       "text": "Step four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 29,
+       "w": [0.6, 15.1]
+      },
+      {
+       "text": "Order.",
+       "c": 11,
+       "from": 38,
+       "durationInFrames": 21,
+       "w": [38.2]
+      },
+      {
+       "text": "Compute small states before the big ones that need them.",
+       "c": 18,
+       "from": 71,
+       "durationInFrames": 108,
+       "w": [71.2, 90.9, 103.2, 117.9, 132.6, 137.5, 144.9, 154.7, 162.1, 171.9]
+      },
+      {
+       "text": "Here, amounts from one, up to the target.",
+       "c": 75,
+       "from": 191,
+       "durationInFrames": 90,
+       "w": [191.0, 199.7, 220.2, 231.8, 248.9, 253.4, 260.2, 264.7]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 1643,
+     "durationInFrames": 396,
+     "audio": "audio/ep04/recipe-f.wav",
+     "text": "Step five. Answer. Which state is the final answer? D P of the target amount. And while you're there, the complexity: the number of states, times the work per state.",
+     "segments": [
+      {
+       "text": "Step five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 31,
+       "w": [0.6, 16.1]
+      },
+      {
+       "text": "Answer.",
+       "c": 11,
+       "from": 40,
+       "durationInFrames": 23,
+       "w": [40.2]
+      },
+      {
+       "text": "Which state is the final answer?",
+       "c": 19,
+       "from": 75,
+       "durationInFrames": 63,
+       "w": [75.0, 86.0, 99.7, 105.2, 110.7, 127.2]
+      },
+      {
+       "text": "D P of the target amount.",
+       "c": 52,
+       "from": 153,
+       "durationInFrames": 62,
+       "w": [153.4, 161.5, 169.6, 175.0, 180.4, 199.2]
+      },
+      {
+       "text": "And while you're there, the complexity: the number of states, times the work per state.",
+       "c": 78,
+       "from": 227,
+       "durationInFrames": 166,
+       "w": [227.1, 234.4, 244.1, 251.4, 258.7, 263.5, 306.1, 311.3, 324.1, 329.3, 344.7, 357.6, 362.7, 373.0, 380.7]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 2057,
+     "durationInFrames": 217,
+     "audio": "audio/ep04/recipe-g.wav",
+     "text": "State. Transition. Base. Order. Answer. Say it until it's boring.",
+     "segments": [
+      {
+       "text": "State.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 21,
+       "w": [0.6]
+      },
+      {
+       "text": "Transition.",
+       "c": 7,
+       "from": 31,
+       "durationInFrames": 30,
+       "w": [30.6]
+      },
+      {
+       "text": "Base.",
+       "c": 19,
+       "from": 70,
+       "durationInFrames": 22,
+       "w": [69.8]
+      },
+      {
+       "text": "Order.",
+       "c": 25,
+       "from": 100,
+       "durationInFrames": 21,
+       "w": [100.4]
+      },
+      {
+       "text": "Answer.",
+       "c": 32,
+       "from": 130,
+       "durationInFrames": 23,
+       "w": [130.3]
+      },
+      {
+       "text": "Say it until it's boring.",
+       "c": 40,
+       "from": 165,
+       "durationInFrames": 50,
+       "w": [165.2, 173.0, 178.2, 191.2, 199.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "robber",
+   "label": "House Robber",
+   "index": 3,
+   "from": 5198,
+   "durationInFrames": 2908,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 425,
+     "audio": "audio/ep04/robber-a.wav",
+     "text": "Let's run the recipe on a classic. House Robber, LeetCode one ninety-eight. Houses in a row, each with some cash. Rob two neighbors, and the alarm goes off. Maximize the haul.",
+     "segments": [
+      {
+       "text": "Let's run the recipe on a classic.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 66,
+       "w": [0.6, 10.7, 18.3, 23.4, 41.1, 46.2, 51.3]
+      },
+      {
+       "text": "House Robber, LeetCode one ninety-eight.",
+       "c": 35,
+       "from": 78,
+       "durationInFrames": 90,
+       "w": [78.2, 90.3, 116.8, 137.3, 145.0]
+      },
+      {
+       "text": "Houses in a row, each with some cash.",
+       "c": 76,
+       "from": 180,
+       "durationInFrames": 83,
+       "w": [179.7, 196.9, 202.6, 208.3, 227.3, 238.1, 246.2, 254.3]
+      },
+      {
+       "text": "Rob two neighbors, and the alarm goes off.",
+       "c": 114,
+       "from": 274,
+       "durationInFrames": 92,
+       "w": [274.1, 285.8, 294.6, 323.6, 331.0, 336.0, 350.9, 360.9]
+      },
+      {
+       "text": "Maximize the haul.",
+       "c": 157,
+       "from": 377,
+       "durationInFrames": 45,
+       "w": [377.3, 404.5, 410.5]
+      }
+     ],
+     "key": {
+      "text": "the alarm goes off",
+      "at": 331
+     }
+    },
+    {
+     "id": "b",
+     "from": 464,
+     "durationInFrames": 234,
+     "audio": "audio/ep04/robber-b.wav",
+     "text": "State. D P of i is the most money you can take from the houses up to and including house i.",
+     "segments": [
+      {
+       "text": "State.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 21,
+       "w": [0.6]
+      },
+      {
+       "text": "D P of i is the most money you can take from the houses up to and including house i.",
+       "c": 7,
+       "from": 34,
+       "durationInFrames": 198,
+       "w": [33.6, 42.4, 51.1, 56.9, 62.8, 68.6, 74.5, 89.0, 100.7, 109.5, 118.2, 129.9, 141.6, 147.4, 164.9, 170.8, 179.5, 188.3, 214.5, 226.2]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 716,
+     "durationInFrames": 515,
+     "audio": "audio/ep04/robber-c.wav",
+     "text": "Transition. Think about the last house, house i. Either you rob it, and get its cash plus D P of i minus two, because its neighbor is off-limits. Or you skip it, and keep D P of i minus one. Take the bigger.",
+     "segments": [
+      {
+       "text": "Transition.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 30,
+       "w": [0.6]
+      },
+      {
+       "text": "Think about the last house, house i.",
+       "c": 12,
+       "from": 43,
+       "durationInFrames": 67,
+       "w": [42.8, 53.5, 67.0, 72.4, 83.2, 93.9, 104.7]
+      },
+      {
+       "text": "Either you rob it, and get its cash plus D P of i minus two, because its neighbor is off-limits.",
+       "c": 49,
+       "from": 122,
+       "durationInFrames": 224,
+       "w": [121.8, 133.1, 141.5, 152.8, 168.8, 177.4, 186.1, 194.8, 203.5, 215.1, 223.8, 232.5, 238.3, 244.1, 261.5, 283.1, 296.6, 304.8, 318.4, 323.8]
+      },
+      {
+       "text": "Or you skip it, and keep D P of i minus one.",
+       "c": 146,
+       "from": 357,
+       "durationInFrames": 111,
+       "w": [356.8, 364.3, 371.8, 381.9, 398.3, 406.3, 417.0, 425.1, 433.1, 438.5, 443.8, 459.9]
+      },
+      {
+       "text": "Take the bigger.",
+       "c": 191,
+       "from": 479,
+       "durationInFrames": 34,
+       "w": [479.5, 492.9, 499.6]
+      }
+     ],
+     "key": {
+      "text": "its neighbor is off-limits",
+      "at": 297
+     }
+    },
+    {
+     "id": "d",
+     "from": 1249,
+     "durationInFrames": 222,
+     "audio": "audio/ep04/robber-d.wav",
+     "text": "Base. D P of zero is the first house. D P of one is the better of the first two.",
+     "segments": [
+      {
+       "text": "Base.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 22,
+       "w": [0.6]
+      },
+      {
+       "text": "D P of zero is the first house.",
+       "c": 6,
+       "from": 34,
+       "durationInFrames": 78,
+       "w": [34.2, 42.9, 51.5, 57.3, 74.6, 80.3, 86.1, 100.5]
+      },
+      {
+       "text": "D P of one is the better of the first two.",
+       "c": 38,
+       "from": 124,
+       "durationInFrames": 96,
+       "w": [123.8, 133.1, 142.4, 148.6, 157.9, 164.1, 170.3, 182.7, 188.9, 195.1, 210.6]
+      }
+     ],
+     "key": {
+      "text": "the better of the first two",
+      "at": 164
+     }
+    },
+    {
+     "id": "e",
+     "from": 1489,
+     "durationInFrames": 325,
+     "audio": "audio/ep04/robber-e.wav",
+     "text": "Order: left to right. Two. Seven. Then the third house: rob it for nine plus two, eleven, or skip it for seven. Eleven.",
+     "segments": [
+      {
+       "text": "Order: left to right.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 47,
+       "w": [0.6, 15.3, 27.1, 35.9]
+      },
+      {
+       "text": "Two.",
+       "c": 22,
+       "from": 59,
+       "durationInFrames": 19,
+       "w": [59.4]
+      },
+      {
+       "text": "Seven.",
+       "c": 27,
+       "from": 87,
+       "durationInFrames": 21,
+       "w": [87.0]
+      },
+      {
+       "text": "Then the third house: rob it for nine plus two, eleven, or skip it for seven.",
+       "c": 34,
+       "from": 120,
+       "durationInFrames": 167,
+       "w": [120.1, 128.6, 134.3, 145.6, 169.8, 179.8, 184.9, 194.9, 205.0, 215.0, 222.5, 245.2, 252.3, 261.7, 266.4, 275.8]
+      },
+      {
+       "text": "Eleven.",
+       "c": 112,
+       "from": 299,
+       "durationInFrames": 24,
+       "w": [299.2]
+      }
+     ],
+     "key": {
+      "text": "left to right",
+      "at": 15
+     }
+    },
+    {
+     "id": "f",
+     "from": 1832,
+     "durationInFrames": 30,
+     "audio": "audio/ep04/robber-f.wav",
+     "text": "Your turn.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 2105,
+     "durationInFrames": 390,
+     "audio": "audio/ep04/robber-g.wav",
+     "text": "Eleven. Robbing the fourth house gives three plus seven, ten. Skipping keeps eleven. Then the last house: one plus eleven is twelve, versus eleven. Twelve.",
+     "segments": [
+      {
+       "text": "Eleven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 24,
+       "w": [0.6]
+      },
+      {
+       "text": "Robbing the fourth house gives three plus seven, ten.",
+       "c": 8,
+       "from": 36,
+       "durationInFrames": 102,
+       "w": [36.2, 50.0, 54.6, 66.2, 75.5, 84.7, 93.9, 103.2, 124.3]
+      },
+      {
+       "text": "Skipping keeps eleven.",
+       "c": 62,
+       "from": 150,
+       "durationInFrames": 50,
+       "w": [150.3, 167.8, 182.3]
+      },
+      {
+       "text": "Then the last house: one plus eleven is twelve, versus eleven.",
+       "c": 85,
+       "from": 212,
+       "durationInFrames": 143,
+       "w": [211.5, 219.8, 225.4, 236.5, 260.6, 269.4, 281.1, 298.7, 304.6, 319.2, 336.8]
+      },
+      {
+       "text": "Twelve.",
+       "c": 148,
+       "from": 366,
+       "durationInFrames": 22,
+       "w": [366.2]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 2513,
+     "durationInFrames": 356,
+     "audio": "audio/ep04/robber-h.wav",
+     "text": "Answer: D P of the last house. Twelve. Two, plus nine, plus one. Linear time, and since we only ever look back two steps, constant space.",
+     "segments": [
+      {
+       "text": "Answer: D P of the last house.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 76,
+       "w": [0.6, 26.1, 34.5, 42.9, 48.5, 54.1, 65.3]
+      },
+      {
+       "text": "Twelve.",
+       "c": 31,
+       "from": 88,
+       "durationInFrames": 22,
+       "w": [87.7]
+      },
+      {
+       "text": "Two, plus nine, plus one.",
+       "c": 39,
+       "from": 122,
+       "durationInFrames": 61,
+       "w": [121.6, 131.7, 145.3, 158.9, 172.4]
+      },
+      {
+       "text": "Linear time, and since we only ever look back two steps, constant space.",
+       "c": 65,
+       "from": 194,
+       "durationInFrames": 160,
+       "w": [194.3, 211.1, 235.4, 242.4, 251.6, 258.5, 270.1, 277.0, 284.0, 290.9, 297.8, 319.0, 341.5]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1880,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "coins",
+   "label": "Coin Change, Solved",
+   "index": 4,
+   "from": 8106,
+   "durationInFrames": 2443,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 147,
+     "audio": "audio/ep04/coins-a.wav",
+     "text": "Back to the coins. Let's fill the table for amounts zero to six.",
+     "segments": [
+      {
+       "text": "Back to the coins.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 39,
+       "w": [0.6, 9.5, 18.5, 24.4]
+      },
+      {
+       "text": "Let's fill the table for amounts zero to six.",
+       "c": 19,
+       "from": 51,
+       "durationInFrames": 94,
+       "w": [51.0, 60.7, 67.9, 72.8, 87.3, 97.0, 113.9, 128.4, 135.7]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 186,
+     "durationInFrames": 296,
+     "audio": "audio/ep04/coins-b.wav",
+     "text": "D P of zero is zero. One: a single one-coin. Two: two ones. Three: one three-coin. Four: one four-coin.",
+     "segments": [
+      {
+       "text": "D P of zero is zero.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 8.4, 16.1, 21.3, 36.8, 41.9]
+      },
+      {
+       "text": "One: a single one-coin.",
+       "c": 21,
+       "from": 69,
+       "durationInFrames": 56,
+       "w": [69.2, 78.5, 84.7, 103.3]
+      },
+      {
+       "text": "Two: two ones.",
+       "c": 45,
+       "from": 137,
+       "durationInFrames": 34,
+       "w": [136.8, 147.0, 157.2]
+      },
+      {
+       "text": "Three: one three-coin.",
+       "c": 60,
+       "from": 183,
+       "durationInFrames": 51,
+       "w": [182.6, 196.0, 206.1]
+      },
+      {
+       "text": "Four: one four-coin.",
+       "c": 83,
+       "from": 245,
+       "durationInFrames": 49,
+       "w": [244.8, 257.9, 267.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 500,
+     "durationInFrames": 520,
+     "audio": "audio/ep04/coins-c.wav",
+     "text": "Five. Try each last coin. Five minus one is four: that's one coin, plus one, two. Five minus three is two: two coins, plus one, three. Five minus four is one: plus one, two. Minimum: two.",
+     "segments": [
+      {
+       "text": "Five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 22,
+       "w": [0.6]
+      },
+      {
+       "text": "Try each last coin.",
+       "c": 6,
+       "from": 34,
+       "durationInFrames": 47,
+       "w": [34.2, 46.0, 57.8, 69.5]
+      },
+      {
+       "text": "Five minus one is four: that's one coin, plus one, two.",
+       "c": 26,
+       "from": 93,
+       "durationInFrames": 126,
+       "w": [93.0, 103.8, 120.0, 128.1, 133.5, 157.2, 169.0, 177.8, 189.6, 201.3, 210.2]
+      },
+      {
+       "text": "Five minus three is two: two coins, plus one, three.",
+       "c": 82,
+       "from": 231,
+       "durationInFrames": 125,
+       "w": [230.7, 241.9, 258.6, 269.8, 275.4, 295.8, 305.2, 320.9, 333.5, 342.9]
+      },
+      {
+       "text": "Five minus four is one: plus one, two.",
+       "c": 135,
+       "from": 367,
+       "durationInFrames": 96,
+       "w": [366.9, 378.1, 394.9, 406.0, 411.6, 431.6, 444.0, 453.4]
+      },
+      {
+       "text": "Minimum: two.",
+       "c": 174,
+       "from": 474,
+       "durationInFrames": 44,
+       "w": [474.5, 501.9]
+      }
+     ],
+     "key": {
+      "text": "Try each last coin",
+      "at": 34
+     }
+    },
+    {
+     "id": "d",
+     "from": 1038,
+     "durationInFrames": 32,
+     "audio": "audio/ep04/coins-d.wav",
+     "text": "Checkpoint.",
+     "segments": [
+      {
+       "text": "Checkpoint.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 29,
+       "w": [0.6]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1313,
+     "durationInFrames": 329,
+     "audio": "audio/ep04/coins-e.wav",
+     "text": "Two. Six minus three is three, which takes one coin, plus our last coin. Three plus three. The table found exactly what greedy missed.",
+     "segments": [
+      {
+       "text": "Two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 19,
+       "w": [0.6]
+      },
+      {
+       "text": "Six minus three is three, which takes one coin, plus our last coin.",
+       "c": 5,
+       "from": 31,
+       "durationInFrames": 146,
+       "w": [31.2, 42.5, 59.4, 70.7, 76.3, 99.2, 109.2, 121.7, 129.2, 139.3, 149.3, 156.8, 166.8]
+      },
+      {
+       "text": "Three plus three.",
+       "c": 73,
+       "from": 188,
+       "durationInFrames": 40,
+       "w": [188.5, 201.7, 215.0]
+      },
+      {
+       "text": "The table found exactly what greedy missed.",
+       "c": 91,
+       "from": 240,
+       "durationInFrames": 87,
+       "w": [239.9, 245.1, 260.4, 273.1, 293.6, 301.2, 316.6]
+      }
+     ],
+     "key": {
+      "text": "exactly what greedy missed",
+      "at": 273
+     }
+    },
+    {
+     "id": "f",
+     "from": 1660,
+     "durationInFrames": 473,
+     "audio": "audio/ep04/coins-f.wav",
+     "text": "Here's the code. A table filled with infinity, zero for amount zero, and two loops: amounts, then coins. If the final cell is still infinity, the amount is impossible, so return minus one.",
+     "segments": [
+      {
+       "text": "Here's the code.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6, 14.1, 20.9]
+      },
+      {
+       "text": "A table filled with infinity, zero for amount zero, and two loops: amounts, then coins.",
+       "c": 17,
+       "from": 46,
+       "durationInFrames": 208,
+       "w": [46.1, 51.0, 65.7, 75.5, 82.8, 111.6, 125.9, 135.5, 149.8, 164.1, 171.3, 178.4, 206.4, 228.6, 238.1]
+      },
+      {
+       "text": "If the final cell is still infinity, the amount is impossible, so return minus one.",
+       "c": 105,
+       "from": 266,
+       "durationInFrames": 206,
+       "w": [265.7, 271.3, 276.9, 293.9, 302.3, 308.0, 319.3, 353.4, 358.9, 375.3, 380.8, 419.4, 428.1, 445.4, 462.8]
+      }
+     ],
+     "key": {
+      "text": "the amount is impossible",
+      "at": 353
+     }
+    },
+    {
+     "id": "g",
+     "from": 2151,
+     "durationInFrames": 253,
+     "audio": "audio/ep04/coins-g.wav",
+     "text": "Complexity: amount, times the number of coins. That's the states, times the work per state, straight from step five.",
+     "segments": [
+      {
+       "text": "Complexity: amount, times the number of coins.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 108,
+       "w": [0.6, 40.0, 56.5, 70.2, 75.7, 89.4, 94.9]
+      },
+      {
+       "text": "That's the states, times the work per state, straight from step five.",
+       "c": 47,
+       "from": 120,
+       "durationInFrames": 131,
+       "w": [120.3, 129.6, 134.3, 148.3, 159.9, 164.6, 173.9, 180.9, 204.4, 220.0, 230.3, 240.6]
+      }
+     ],
+     "key": {
+      "text": "straight from step five",
+      "at": 204
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1088,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "twoways",
+   "label": "Two Directions",
+   "index": 5,
+   "from": 10549,
+   "durationInFrames": 1023,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 339,
+     "audio": "audio/ep04/twoways-a.wav",
+     "text": "You can cook the same recipe two ways. Top down: write the recursion straight from the transition, and add at cache. Bottom up: fill the table in order.",
+     "segments": [
+      {
+       "text": "You can cook the same recipe two ways.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 76,
+       "w": [0.6, 8.4, 16.2, 24.1, 29.3, 39.7, 58.0, 65.8]
+      },
+      {
+       "text": "Top down: write the recursion straight from the transition, and add at cache.",
+       "c": 39,
+       "from": 88,
+       "durationInFrames": 159,
+       "w": [87.6, 101.1, 126.1, 134.8, 139.1, 156.5, 169.5, 178.2, 182.5, 212.8, 223.0, 229.8, 236.5]
+      },
+      {
+       "text": "Bottom up: fill the table in order.",
+       "c": 117,
+       "from": 258,
+       "durationInFrames": 80,
+       "w": [257.8, 276.3, 291.6, 299.2, 304.3, 319.5, 324.6]
+      }
+     ],
+     "key": {
+      "text": "the same recipe two ways",
+      "at": 24
+     }
+    },
+    {
+     "id": "b",
+     "from": 378,
+     "durationInFrames": 365,
+     "audio": "audio/ep04/twoways-b.wav",
+     "text": "Top down is often easier to write, and it only touches the states it actually needs. Bottom up avoids recursion limits, and makes space savings easy to spot.",
+     "segments": [
+      {
+       "text": "Top down is often easier to write, and it only touches the states it actually needs.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 189,
+       "w": [0.6, 12.9, 25.3, 31.5, 43.8, 59.2, 68.5, 95.1, 102.2, 106.9, 118.6, 132.7, 137.4, 151.5, 156.2, 177.4]
+      },
+      {
+       "text": "Bottom up avoids recursion limits, and makes space savings easy to spot.",
+       "c": 85,
+       "from": 200,
+       "durationInFrames": 163,
+       "w": [200.3, 215.9, 221.1, 236.6, 257.4, 284.6, 292.0, 304.4, 316.7, 334.0, 343.9, 351.3]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 761,
+     "durationInFrames": 223,
+     "audio": "audio/ep04/twoways-c.wav",
+     "text": "In an interview, either is fine. What matters is that you can say the state and the transition out loud.",
+     "segments": [
+      {
+       "text": "In an interview, either is fine.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 69,
+       "w": [0.6, 5.2, 9.7, 36.6, 49.8, 56.4]
+      },
+      {
+       "text": "What matters is that you can say the state and the transition out loud.",
+       "c": 33,
+       "from": 81,
+       "durationInFrames": 140,
+       "w": [81.3, 89.7, 103.7, 109.3, 117.7, 126.1, 134.5, 142.9, 148.5, 162.5, 170.9, 176.5, 201.7, 210.1]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "outro",
+   "label": "Pattern Card",
+   "index": 6,
+   "from": 11572,
+   "durationInFrames": 1404,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 197,
+     "audio": "audio/ep04/outro-a.wav",
+     "text": "Pattern card. State. Transition. Base. Order. Answer.",
+     "segments": [
+      {
+       "text": "Pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 17.0]
+      },
+      {
+       "text": "State.",
+       "c": 14,
+       "from": 42,
+       "durationInFrames": 21,
+       "w": [42.0]
+      },
+      {
+       "text": "Transition.",
+       "c": 21,
+       "from": 72,
+       "durationInFrames": 30,
+       "w": [72.0]
+      },
+      {
+       "text": "Base.",
+       "c": 33,
+       "from": 111,
+       "durationInFrames": 22,
+       "w": [111.2]
+      },
+      {
+       "text": "Order.",
+       "c": 39,
+       "from": 142,
+       "durationInFrames": 21,
+       "w": [141.8]
+      },
+      {
+       "text": "Answer.",
+       "c": 46,
+       "from": 172,
+       "durationInFrames": 23,
+       "w": [171.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 236,
+     "durationInFrames": 352,
+     "audio": "audio/ep04/outro-b.wav",
+     "text": "Signals: minimum, maximum, number of ways, can you reach, and choices at each step whose effects add up. When greedy feels risky, run the recipe.",
+     "segments": [
+      {
+       "text": "Signals: minimum, maximum, number of ways, can you reach, and choices at each step whose effects add up.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 247,
+       "w": [0.6, 32.9, 53.8, 77.8, 92.7, 98.7, 120.4, 127.1, 133.8, 159.0, 166.8, 184.9, 190.1, 200.5, 210.9, 221.3, 236.8, 242.0]
+      },
+      {
+       "text": "When greedy feels risky, run the recipe.",
+       "c": 105,
+       "from": 259,
+       "durationInFrames": 91,
+       "w": [258.6, 266.0, 280.6, 292.9, 316.5, 324.9, 330.4]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 606,
+     "durationInFrames": 294,
+     "audio": "audio/ep04/outro-c.wav",
+     "text": "Matches queued. Min Cost Climbing Stairs, House Robber, House Robber Two, and Coin Change. Stretch match: Word Break.",
+     "segments": [
+      {
+       "text": "Matches queued.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 38,
+       "w": [0.6, 21.5]
+      },
+      {
+       "text": "Min Cost Climbing Stairs, House Robber, House Robber Two, and Coin Change.",
+       "c": 16,
+       "from": 51,
+       "durationInFrames": 172,
+       "w": [50.7, 59.4, 71.0, 91.3, 117.9, 129.4, 154.2, 164.8, 178.0, 186.0, 193.9, 204.5]
+      },
+      {
+       "text": "Stretch match: Word Break.",
+       "c": 91,
+       "from": 234,
+       "durationInFrames": 58,
+       "w": [234.2, 252.5, 264.8, 277.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 918,
+     "durationInFrames": 387,
+     "audio": "audio/ep04/outro-d.wav",
+     "text": "Next episode, the season finale. Greedy algorithms. When is the obvious move provably right? And how do you prove it in thirty seconds, before you bet your interview on it?",
+     "segments": [
+      {
+       "text": "Next episode, the season finale.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 84,
+       "w": [0.6, 14.5, 44.1, 49.6, 65.9]
+      },
+      {
+       "text": "Greedy algorithms.",
+       "c": 33,
+       "from": 97,
+       "durationInFrames": 44,
+       "w": [96.7, 113.1]
+      },
+      {
+       "text": "When is the obvious move provably right?",
+       "c": 52,
+       "from": 152,
+       "durationInFrames": 82,
+       "w": [152.0, 159.8, 165.1, 170.4, 188.8, 199.3, 223.0]
+      },
+      {
+       "text": "And how do you prove it in thirty seconds, before you bet your interview on it?",
+       "c": 93,
+       "from": 248,
+       "durationInFrames": 136,
+       "w": [248.4, 255.3, 262.1, 269.0, 275.8, 287.2, 291.8, 296.3, 307.8, 335.3, 346.3, 351.8, 357.3, 362.9, 377.6, 381.3]
+      }
+     ],
+     "key": {
+      "text": "provably right",
+      "at": 199
+     }
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "open",
+   "frame": 879
+  },
+  {
+   "id": "cp2",
+   "sceneId": "robber",
+   "frame": 7078
+  },
+  {
+   "id": "cp3",
+   "sceneId": "coins",
+   "frame": 9194
+  }
+ ]
+}

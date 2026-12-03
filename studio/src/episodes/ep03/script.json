@@ -1,0 +1,161 @@
+{
+  "id": "ep03",
+  "code": "S01 · E03",
+  "title": "Choose · Explore · Unchoose",
+  "tagline": "Backtracking: walk every branch of the decision tree — and never forget to walk back.",
+  "topic": "backtracking",
+  "level": 3,
+  "ratingBand": [1500, 1700],
+  "voice": "af_heart",
+  "objectives": [
+    "Draw the decision tree for subsets and permutations",
+    "Write the choose / explore / unchoose template from memory",
+    "Explain why results must store a COPY of the path",
+    "Prune branches early and avoid duplicate combinations with a start index"
+  ],
+  "matches": [78, 46, 17, 39, 79],
+  "patternCard": {
+    "name": "CHOOSE · EXPLORE · UNCHOOSE",
+    "rules": ["Draw the decision tree first: what is decided at each level?", "Choose → explore → unchoose (undo EVERYTHING you chose)", "Save a COPY at the leaves: res.append(path[:])", "Prune early; use a start index to kill duplicate orderings"],
+    "template": "def backtrack(state):\n    if is_complete(state):\n        res.append(path[:])      # save a COPY\n        return\n    for choice in choices(state):\n        if not valid(choice):\n            continue             # prune\n        path.append(choice)      # choose\n        backtrack(next_state)    # explore\n        path.pop()               # unchoose"
+  },
+  "flashcards": [
+    {"q": "How many subsets does an n-element set have, and why?", "a": "2^n — each element is independently in or out."},
+    {"q": "Why res.append(path[:]) instead of res.append(path)?", "a": "path is one list that keeps mutating. Appending it stores a reference; after all the pops every entry is the same empty list. path[:] stores a snapshot."},
+    {"q": "The three moves of backtracking?", "a": "Choose (append / mark), Explore (recurse), Unchoose (pop / unmark) — unchoose must undo every part of choose."},
+    {"q": "Combination Sum: why recurse with start = i (not i+1, not 0)?", "a": "i allows reusing the same candidate; never revisiting earlier indices prevents duplicate orderings like [2,3,2]. i+1 = each number at most once (Combination Sum II)."},
+    {"q": "Signals that a problem wants backtracking?", "a": "'all', 'every', 'generate', 'list all possible' combinations / permutations / partitions / boards."}
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION",
+      "prompt": "An array has 20 distinct numbers. How many subsets (including the empty one) does it have?",
+      "options": ["20", "400", "About a million", "20 factorial"],
+      "answer": 2,
+      "explain": "Each number is either in or out: 2 × 2 × … twenty times = 2^20 = 1,048,576."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · THE SNAPSHOT",
+      "prompt": "Why does the code save path[:] (a copy) instead of path itself?",
+      "code": "if i == len(nums):\n    res.append(path[:])\n    return",
+      "options": [
+        "Copies are faster to append",
+        "path keeps changing; without a copy every saved entry is the SAME list, which ends up empty",
+        "Python doesn't allow a list inside a list",
+        "So each subset comes out sorted"
+      ],
+      "answer": 1,
+      "explain": "res.append(path) stores a reference to one list object. Later pops empty it, so res becomes [[], [], [], …]. Snapshot it with path[:] or list(path)."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · FORGOT TO UNCHOOSE",
+      "prompt": "In the permutations code, what happens if you forget used.remove(x) after the recursive call?",
+      "code": "used.add(x); path.append(x)\ndfs()\npath.pop()          # used.remove(x) is missing!",
+      "options": [
+        "You get duplicate permutations",
+        "Infinite recursion",
+        "Numbers stay 'used' forever, so only one permutation is ever found",
+        "Nothing changes"
+      ],
+      "answer": 2,
+      "explain": "After the first full path every number is still marked used, so no other branch can choose anything. Unchoose must undo EVERY part of choose."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · THE START INDEX",
+      "prompt": "Combination Sum recurses with dfs(i, remaining - c) — the same index i, not i + 1 and not 0. Why?",
+      "options": [
+        "i allows reusing the same number, and never looking back avoids duplicate orderings",
+        "i is faster than i + 1",
+        "Using 0 would raise a RecursionError",
+        "It keeps the output sorted alphabetically"
+      ],
+      "answer": 0,
+      "explain": "Passing i lets you pick the same candidate again. Never revisiting earlier indices means [2,2,3] is found once, never as [3,2,2]. Passing i+1 forbids reuse — that's Combination Sum II's rule."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "Cold Open",
+      "beats": [
+        {"id": "a", "say": "Season one, episode three. Choose. Explore. Unchoose.", "v": "Title slam S01 · E03 // CHOOSE · EXPLORE · UNCHOOSE"},
+        {"id": "b", "say": "You're in a maze. At every fork you pick a path and follow it to the end. If it's a dead end, you walk back to the last fork, and try the next path.", "key": "walk back to the last fork", "v": "Top-down maze; a red runner explores, hits a dead end, retraces (dashed trail), tries another branch, reaches EXIT"},
+        {"id": "c", "say": "That walking back is called backtracking. It's how you generate every subset, every permutation, every valid sudoku board. And it's the part everyone forgets to code.", "key": "the part everyone forgets", "v": "Labels SUBSETS / PERMUTATIONS / SUDOKU orbit; 'walk back' trail glows"},
+        {"id": "d", "say": "Pre-question. An array has twenty numbers. How many different subsets does it have?", "checkpoint": "cp1", "v": "20 numbered chips in a row, ?? counter"},
+        {"id": "e", "say": "About a million. Each number is either in, or out. Two choices, twenty times. Two to the twentieth.", "key": "two choices, twenty times", "v": "Chips toggle in/out; 2^20 = 1,048,576"}
+      ]
+    },
+    {
+      "id": "tree",
+      "label": "The Decision Tree",
+      "beats": [
+        {"id": "a", "say": "That in-or-out idea is the whole algorithm. Let's draw it for one, two, three.", "key": "the whole algorithm", "v": "Root node { }"},
+        {"id": "b", "say": "At the top, we decide about the number one. Take it, or skip it. That's two branches.", "key": "take it, or skip it", "v": "Edges labelled +1 and skip"},
+        {"id": "c", "say": "Each branch then decides about the number two. Then three. Three decisions, two options each. Eight leaves.", "key": "three decisions, two options each", "v": "Tree grows to depth 3, 8 leaves"},
+        {"id": "d", "say": "And every leaf is a subset. One two three. One two. One three. One. Two three. Two. Three. And empty. All eight, none repeated, none missing.", "key": "every leaf is a subset", "v": "Leaves labelled left→right: [1,2,3] [1,2] [1,3] [1] [2,3] [2] [3] []"},
+        {"id": "e", "say": "This is a decision tree. Every backtracking problem is a decision tree, and your code is just a walk through it.", "v": "Label DECISION TREE; tree pulses"}
+      ]
+    },
+    {
+      "id": "template",
+      "label": "The Template",
+      "beats": [
+        {"id": "a", "say": "Here's that walk in code. We keep a path, the choices we've made so far, and a list of results.", "v": "Subsets code appears on the left; small tree on the right; PATH and RES panels"},
+        {"id": "b", "say": "If we've decided about every number, the path is a finished subset. Save a copy, and return.", "key": "save a copy", "v": "Highlight base-case lines"},
+        {"id": "c", "say": "Otherwise, choose. Append the number to the path.", "v": "Highlight path.append, tag CHOOSE"},
+        {"id": "d", "say": "Explore. Recurse, to decide about the next number.", "key": "decide about the next number", "v": "Highlight first dfs(i + 1), tag EXPLORE"},
+        {"id": "e", "say": "Unchoose. Pop the number back off. This is the backtrack: we're walking back to the fork, so the path is clean for the other branch.", "v": "Highlight path.pop in red, tag UNCHOOSE"},
+        {"id": "f", "say": "Then explore the skip branch, without the number.", "v": "Highlight second dfs(i + 1)"},
+        {"id": "g", "say": "Watch the path breathe as we walk the tree. Push. Push. Push. Save. Pop. Save. Pop. Push. Save. Pop. Save. That's every subset containing one, and the other half works the same way.", "v": "Cursor walks the tree; PATH stack pushes/pops in sync (push1 push2 push3 save pop3 save pop2 push3 save pop3 save); RES fills [1,2,3] [1,2] [1,3] [1]; then fast-forward the right half"},
+        {"id": "h", "say": "Here's a subtle one.", "checkpoint": "cp2", "v": "Highlight res.append(path[:])"},
+        {"id": "i", "say": "Because path is one list that keeps changing. Save the list itself and you've only saved a reference to it. By the end, every entry points to the same list, which is now empty. You'd return eight empty lists. Always save a snapshot.", "key": "always save a snapshot", "v": "RES glitches into [[], [], [], …] then repairs with path[:]"}
+      ]
+    },
+    {
+      "id": "perms",
+      "label": "Permutations",
+      "beats": [
+        {"id": "a", "say": "Same template, different decisions. For permutations, the question at each level isn't in or out. It's, which unused number goes next?", "v": "New tree root [ ]"},
+        {"id": "b", "say": "At the top, three choices. Then two. Then one. Three times two times one. Six orderings. N factorial.", "v": "Tree branches 3 → 2 → 1; leaves 123 132 213 231 312 321"},
+        {"id": "c", "say": "In code, we track which numbers are used. Choose: mark it, and append it. Explore: recurse. Unchoose: unmark it, and pop it.", "key": "track which numbers are used", "v": "Permutations code with used set; choose/explore/unchoose tags"},
+        {"id": "d", "say": "Quick check.", "checkpoint": "cp3", "v": "Hold"},
+        {"id": "e", "say": "Every number stays marked as used. So after the first permutation, no branch can choose anything at all, and you get exactly one answer. The rule: unchoose must undo every single thing that choose did.", "key": "unchoose must undo every single thing", "v": "Tree with only the leftmost path lit; others greyed"}
+      ]
+    },
+    {
+      "id": "prune",
+      "label": "Pruning",
+      "beats": [
+        {"id": "a", "say": "Now, the level up. Combination Sum, LeetCode thirty-nine. Find every combination of candidates that adds up to a target, and you're allowed to reuse numbers.", "key": "allowed to reuse numbers", "v": "Header LC 39; candidates [2,3,6,7], target 7"},
+        {"id": "b", "say": "Candidates two, three, six, seven. Target seven. Because numbers can repeat, this decision tree could grow forever. Two, plus two, plus two, plus two...", "key": "could grow forever", "v": "Tree grows deep down the 2-branch"},
+        {"id": "c", "say": "So we prune. Sort the candidates, and the moment a candidate is bigger than what's left of the target, break out of the loop. Every candidate after it is even bigger, so that whole part of the tree is never built.", "key": "break out of the loop", "v": "Red cuts on branches where the sum would exceed 7"},
+        {"id": "d", "say": "And to avoid finding the same combination twice, like two two three and three two two, each call only considers candidates at or after its own index. Combinations come out in sorted order, so duplicates can't happen.", "key": "at or after its own index", "v": "Start-index bracket slides along candidates"},
+        {"id": "e", "say": "The answers: two two three, and seven.", "v": "Two mint leaves: [2,2,3] and [7]"},
+        {"id": "f", "say": "Checkpoint.", "checkpoint": "cp4", "v": "Code line dfs(i, remaining - c) highlighted"},
+        {"id": "g", "say": "Passing i lets you reuse the same number. Never going back to earlier indices kills duplicate orderings. Change it to i plus one, and you get a different problem: each number used at most once.", "v": "i vs i+1 comparison"}
+      ]
+    },
+    {
+      "id": "cost",
+      "label": "Brute Force, With Manners",
+      "beats": [
+        {"id": "a", "say": "Is backtracking slow? Yes. It's exponential, and often that's unavoidable. If the answer has two to the n subsets, you have to write every one of them down.", "key": "often that's unavoidable", "v": "Badge O(2^n · n) for subsets, O(n! · n) for permutations"},
+        {"id": "b", "say": "Think of backtracking as brute force with good manners. It never builds a path further than it needs to, and pruning is how you make it fast enough to pass.", "key": "fast enough to pass", "v": "Big tree vs pruned tree side by side"}
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Pattern Card",
+      "beats": [
+        {"id": "a", "say": "Pattern card. Choose. Explore. Unchoose. Save a copy at the leaves. Prune early.", "v": "Pattern card with template"},
+        {"id": "b", "say": "Signals: the problem says all, every, generate, or list all possible. That's your cue for backtracking.", "v": "Signal chips: ALL · EVERY · GENERATE · LIST ALL"},
+        {"id": "c", "say": "Matches queued. Subsets, Permutations, Letter Combinations of a Phone Number, and Combination Sum. Stretch match: Word Search.", "v": "Five match cards"},
+        {"id": "d", "say": "Next episode. What if two different paths in the tree lead to the exact same situation? Then we're doing the same work twice, and you already know the fix. We're going full dynamic programming, with a five-step recipe that works on almost any D P problem.", "v": "Teaser NEXT · S01 · E04 // THE RECIPE"}
+      ]
+    }
+  ]
+}

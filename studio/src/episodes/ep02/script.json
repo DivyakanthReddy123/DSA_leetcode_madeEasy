@@ -1,0 +1,156 @@
+{
+  "id": "ep02",
+  "code": "S01 · E02",
+  "title": "The Explosion",
+  "tagline": "Why two recursive calls can cost you millions — and the one-line fix that births dynamic programming.",
+  "topic": "dp",
+  "level": 2,
+  "ratingBand": [1400, 1600],
+  "voice": "af_heart",
+  "objectives": [
+    "Estimate recursion cost with branching ^ depth",
+    "Spot overlapping subproblems in a recursion tree",
+    "Memoize with a dict or @cache, and convert to a bottom-up table",
+    "Derive a recurrence by thinking about the LAST move"
+  ],
+  "matches": [509, 70, 746, 1137, 91],
+  "patternCard": {
+    "name": "REPEATS? CACHE IT.",
+    "rules": ["Recursion tree repeats itself? Cache answers by state", "Top-down: recursion + @cache", "Bottom-up: fill a table smallest → biggest", "Find the recurrence: think about the LAST move"],
+    "template": "from functools import cache\n\n@cache\ndef f(n):\n    if n <= 1:               # base\n        return n\n    return f(n - 1) + f(n - 2)   # last move"
+  },
+  "flashcards": [
+    {"q": "Rule of thumb: a recursion that branches b ways and goes d levels deep makes about how many calls?", "a": "About b^d. (Fibonacci: ~2^n — more precisely ~1.618^n — exponential.)"},
+    {"q": "What are 'overlapping subproblems'?", "a": "The same subproblem (same arguments) gets solved many times in the recursion tree — e.g. fib(3) twice inside fib(5). It's the signal to cache."},
+    {"q": "fib(30): calls without memo vs with memo?", "a": "≈2.7 million (2,692,537) without; 59 (2n−1) with memo — each value computed once plus one cache hit."},
+    {"q": "Climbing Stairs recurrence and why?", "a": "ways(n) = ways(n−1) + ways(n−2): your LAST move was either 1 step (from n−1) or 2 steps (from n−2)."},
+    {"q": "Top-down vs bottom-up DP?", "a": "Top-down = recursion + cache (computes only needed states). Bottom-up = fill a table in order (no recursion limit, easy space optimisation)."}
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION",
+      "prompt": "How many function calls does this innocent-looking fib(30) make?",
+      "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)",
+      "options": ["30", "About 900", "About 2.7 million", "About 1 billion"],
+      "answer": 2,
+      "explain": "2,692,537 calls — for a three-line function. Let's see where they come from."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · BRANCHING",
+      "prompt": "A recursive function makes 3 recursive calls each time and goes 10 levels deep. Roughly how many calls is that?",
+      "options": ["30", "1,000", "About 59,000", "About 10 million"],
+      "answer": 2,
+      "explain": "Branching factor to the power of depth: 3^10 = 59,049."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · AFTER THE CACHE",
+      "prompt": "With memoization, roughly how many calls does fib(30) make now?",
+      "options": ["About 60", "About 900", "About 30,000", "Still about 2.7 million"],
+      "answer": 0,
+      "explain": "Each fib(k) is computed once and triggers one instant cache lookup: 2n − 1 = 59 calls."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · NEW RULE",
+      "prompt": "New rule: each move you may climb 1, 2, or 3 stairs. What's the recurrence for ways(n)?",
+      "options": ["ways(n) = ways(n-1) + ways(n-2)", "ways(n) = ways(n-1) + ways(n-2) + ways(n-3)", "ways(n) = 3 * ways(n-1)", "ways(n) = ways(n-3)"],
+      "answer": 1,
+      "explain": "Your last move was 1, 2, or 3 stairs — add those three subproblems. (That's the Tribonacci recurrence: LeetCode 1137.)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "Cold Open",
+      "beats": [
+        {"id": "a", "say": "Season one, episode two. The explosion.", "v": "Title slam S01 · E02 // THE EXPLOSION"},
+        {"id": "b", "say": "Here's a function with three lines. It computes the n-th Fibonacci number, and it looks completely innocent.", "key": "looks completely innocent", "v": "fib code types in"},
+        {"id": "c", "say": "Call it on thirty. Before I tell you what happens, guess. How many function calls does fib of thirty make?", "checkpoint": "cp1", "v": "fib(30) call appears with ?? counter"},
+        {"id": "d", "say": "Two point seven million calls. For a three-line function. Let's find out where they come from.", "key": "for a three-line function", "v": "Counter spins up to 2,692,537 with glitch effect"}
+      ]
+    },
+    {
+      "id": "tree",
+      "label": "Two Calls Make a Tree",
+      "beats": [
+        {"id": "a", "say": "In episode one, every function called itself once, so the calls formed a straight line, like the theater.", "v": "Chain of 4 nodes"},
+        {"id": "b", "say": "But fib calls itself twice. And two calls per call doesn't make a line. It makes a tree.", "v": "Chain morphs into a branching root"},
+        {"id": "c", "say": "Let's grow the tree for fib of five. Fib of five needs fib of four and fib of three. Fib of four needs fib of three and fib of two. And so on, down to the base cases, zero and one.", "key": "down to the base cases", "v": "fib(5) tree grows level by level"},
+        {"id": "d", "say": "Python explores this tree depth first. It goes all the way down the left side before it ever touches the right.", "key": "depth first", "v": "Red cursor walks DFS order"},
+        {"id": "e", "say": "And answers bubble up from the leaves. Each node adds its two children. One, one, two, three, five.", "key": "answers bubble up", "v": "Mint return values appear bottom-up; root = 5"}
+      ]
+    },
+    {
+      "id": "count",
+      "label": "Counting the Damage",
+      "beats": [
+        {"id": "a", "say": "Now count the nodes. Every level has up to twice as many calls as the level above it.", "key": "twice as many calls", "v": "Level counts 1, 2, 4, 8 beside the tree"},
+        {"id": "b", "say": "Here's a rule of thumb you'll use for the rest of your career. If a recursion branches b ways at each call, and goes d levels deep, it makes roughly b to the d calls.", "v": "Formula CALLS ≈ b^d"},
+        {"id": "c", "say": "Fibonacci branches two ways and goes about n levels deep. That's on the order of two to the n. Exponential.", "v": "Badge O(2^n)"},
+        {"id": "d", "say": "Watch what that means. Fib of ten: a hundred seventy-seven calls. Fib of twenty: about twenty-two thousand. Fib of thirty: two point seven million. Fib of forty: three hundred thirty million.", "v": "Bars: 177 / 21,891 / 2,692,537 / 331,160,281 — the last bar blows past the frame"},
+        {"id": "e", "say": "Every time n goes up by ten, the work multiplies by more than a hundred. That's the explosion.", "key": "multiplies by more than a hundred", "v": "×123 multipliers between bars"},
+        {"id": "f", "say": "Quick check.", "checkpoint": "cp2", "v": "Hold"},
+        {"id": "g", "say": "Three to the tenth. About fifty-nine thousand. Branching factor, to the power of depth.", "v": "3^10 = 59,049"}
+      ]
+    },
+    {
+      "id": "repeats",
+      "label": "Spot the Repeats",
+      "beats": [
+        {"id": "a", "say": "But here's what should really bother you. Look at the tree again.", "v": "Full fib(5) tree"},
+        {"id": "b", "say": "Fib of three appears twice. Fib of two, three times. Fib of one, five times. We're solving the exact same problem, again and again, and throwing the answer away every time.", "key": "the exact same problem", "v": "Duplicates glow amber with ×2, ×3, ×5 badges"},
+        {"id": "c", "say": "This has a name. Overlapping subproblems. And whenever you see it, there's a fix.", "v": "Label OVERLAPPING SUBPROBLEMS"}
+      ]
+    },
+    {
+      "id": "memo",
+      "label": "Write It Down",
+      "beats": [
+        {"id": "a", "say": "The fix is almost embarrassingly simple. Write the answer down the first time you compute it.", "v": "Memo notebook panel appears"},
+        {"id": "b", "say": "Keep a dictionary called memo. Before computing fib of n, check whether it's already in memo. If it is, return it instantly. If not, compute it, store it, then return it.", "key": "check whether it's already in memo", "v": "Memo code with highlights"},
+        {"id": "c", "say": "Watch the tree now. Going down the left side, we compute fib of two, then three, then four, storing each answer as it returns.", "key": "storing each answer", "v": "Left spine computes; memo table fills f(2)=1, f(3)=2, f(4)=3"},
+        {"id": "d", "say": "And every time the right side asks for something we've already seen, it's an instant lookup. The entire subtree underneath just disappears.", "key": "an instant lookup", "v": "Duplicate subtrees fade out; amber HIT badges"},
+        {"id": "e", "say": "The tree collapses into a single path. About two n calls, instead of two to the n.", "key": "a single path", "v": "Tree morphs into a chain"},
+        {"id": "f", "say": "So, after memoization, how many calls does fib of thirty make?", "checkpoint": "cp3", "v": "Counter shows ??"},
+        {"id": "g", "say": "About sixty. Each value is computed once, plus one instant lookup per value. Two point seven million, down to fifty-nine.", "v": "Counter morphs 2,692,537 → 59"},
+        {"id": "h", "say": "In Python, you don't even need the dictionary. Put at cache, from func tools, on top of the function, and Python remembers every answer for you.", "key": "Python remembers every answer", "v": "Code with from functools import cache / @cache"}
+      ]
+    },
+    {
+      "id": "dp",
+      "label": "Hello, DP",
+      "beats": [
+        {"id": "a", "say": "What you just did has a famous name. Dynamic programming.", "v": "Title DYNAMIC PROGRAMMING slams in"},
+        {"id": "b", "say": "Strip away the scary name, and D P is just this. Recursion, plus memory, used when subproblems overlap.", "v": "Equation DP = RECURSION + MEMORY"},
+        {"id": "c", "say": "There are two ways to run it. Top down: the recursive version with a cache, which is what we just built. And bottom up: skip the recursion, and fill a table from the smallest answer to the biggest.", "key": "two ways to run it", "v": "Split screen: collapsed tree vs table 0,1,1,2,3,5,8 filling"},
+        {"id": "d", "say": "Bottom up, each cell is the sum of the two cells before it. And since you only ever look back two cells, you can throw the table away and keep just two variables. Constant space.", "key": "keep just two variables", "v": "Table shrinks to two sliding variables a, b"}
+      ]
+    },
+    {
+      "id": "stairs",
+      "label": "Climbing Stairs",
+      "beats": [
+        {"id": "a", "say": "Now let's catch a disguised Fibonacci in the wild. LeetCode seventy. Climbing Stairs.", "key": "a disguised Fibonacci", "keyPos": "top", "v": "Staircase of 5 steps, header LC 70"},
+        {"id": "b", "say": "You're climbing n stairs. Each move, you take one step, or two. How many different ways can you reach the top?", "key": "one step, or two", "keyPos": "top", "v": "Climber hops 1 or 2"},
+        {"id": "c", "say": "Here's the trick that unlocks almost every D P problem. Think about the last move.", "key": "unlocks almost every D P problem", "keyPos": "top", "v": "Top step highlighted; LAST MOVE label"},
+        {"id": "d", "say": "To stand on stair n, your last move was either a single step from stair n minus one, or a double step from stair n minus two. There's no other way to get there.", "v": "Arrows from n-1 and n-2 into n"},
+        {"id": "e", "say": "So the ways to reach n are the ways to reach n minus one, plus the ways to reach n minus two. That's the Fibonacci recurrence. Same tree, same explosion, same fix.", "key": "same tree, same explosion, same fix", "keyPos": "top", "v": "ways table 1, 2, 3, 5, 8 fills"},
+        {"id": "f", "say": "Last check for this episode.", "checkpoint": "cp4", "v": "Hold"},
+        {"id": "g", "say": "Your last move could now be one, two, or three stairs, so you add three subproblems. Think about the last move, and the recurrence writes itself.", "v": "Third arrow from n-3 joins"}
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Pattern Card",
+      "beats": [
+        {"id": "a", "say": "Pattern card. If your recursion tree repeats itself, cache it.", "v": "Pattern card with @cache template"},
+        {"id": "b", "say": "Signals to look for: the problem asks for a count, a minimum, or a maximum, and the answer for n depends on answers for smaller n.", "v": "Signal chips: COUNT · MIN · MAX · SMALLER N"},
+        {"id": "c", "say": "Your matches: Fibonacci Number, Climbing Stairs, and Min Cost Climbing Stairs. A bonus round, N-th Tribonacci, which you basically just solved. And a stretch match: Decode Ways, where the last move is either one digit, or two.", "v": "Five match cards (509, 70, 746, bonus 1137, stretch 91)"},
+        {"id": "d", "say": "Next episode, we go back to trees. But this time, we explore every possible choice. Subsets, permutations, and the most forgotten line in all of recursion. Backtracking.", "key": "the most forgotten line", "v": "Teaser NEXT · S01 · E03 // BACKTRACKING"}
+      ]
+    }
+  ]
+}

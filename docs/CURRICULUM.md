@@ -1,0 +1,59 @@
+# Curriculum
+
+Each season is a ladder: one new idea per episode, each episode harder than the last, every episode paired with
+ranked matches in your rating band. Ratings are **estimates** on the LeetCode contest-rating scale.
+
+## Season 01 — Recursion → DP → Greedy  ✅ built
+
+| Ep | Title | Level / band | Core idea | Ranked matches (★ = stretch) |
+|---|---|---|---|---|
+| E01 | **Trust the Recursion** | 1 · 1300–1500 | The recursion contract: **Base · Trust · Build**; call stacks; recursive linked-list reversal | 206 Reverse Linked List · 21 Merge Two Sorted Lists · ★50 Pow(x, n) |
+| E02 | **The Explosion** | 2 · 1400–1600 | Recursion trees, *b^d* cost, overlapping subproblems, memoization (`@cache`), bottom-up tables, "think about the last move" | 509 Fibonacci · 70 Climbing Stairs · 746 Min Cost Climbing Stairs · 1137 Tribonacci (bonus) · ★91 Decode Ways |
+| E03 | **Choose · Explore · Unchoose** | 3 · 1500–1700 | Backtracking as a walk of the decision tree; the copy-at-the-leaf bug; permutations; pruning; start indices | 78 Subsets · 46 Permutations · 17 Letter Combinations · 39 Combination Sum · ★79 Word Search |
+| E04 | **The DP Recipe** | 4 · 1600–1800 | **State · Transition · Base · Order · Answer** (inspired by MIT 6.006's SRTBOT); House Robber; Coin Change; top-down vs bottom-up | 746 · 198 House Robber · 213 House Robber II · 322 Coin Change · ★139 Word Break |
+| E05 | **Prove It or Lose It** | 5 · 1700–1900 | Greedy: break tempting rules with counterexamples, prove earliest-finish with an **exchange argument**, Jump Game, greedy vs DP workflow | 455 Assign Cookies · 55 Jump Game · 435 Non-overlapping Intervals · 452 Min Arrows · 763 Partition Labels · ★134 Gas Station |
+
+The ranked pool also contains tree-recursion problems (104, 226, 100, 112, 110, 543, 98, 236, 124), more backtracking
+(22, 90, 40, 131, 51), more DP (300, 53, 152, 62, 64, 1143, 72, 5, 416, 518, 494, 309), more greedy (45, 56, 122, 1029,
+846, 678, 135) and foundations for interleaving (1, 704, 33, 20, 739, 238, 347).
+
+## Season 02 — Patterns, Trees & Graphs  (in production: E06 built)
+
+Reordered on 2026-11-22 to follow [research C(b)](research/C_practitioner_methods.md): every major roadmap teaches
+the linear patterns (two pointers, sliding window, binary search, stacks) before trees and graphs. Every episode is
+built on the solver's loop from [TOP_CODER_ROI.md](TOP_CODER_ROI.md): constraints → brute force → small cases →
+reduce → prove / break → template → stress test. Problem numbers are LeetCode IDs; ratings stay estimates.
+
+| Ep | Title | Core idea | Ranked matches |
+|---|---|---|---|
+| E06 | **Squeeze & Slide** ✅ built | Two pointers: each check rules out a whole row of pairs (sorted data); sliding window: validity is monotone, so the left edge only moves right; stress test catches a left edge that jumps backwards | 125 · 121 · 167 · 11 · 3 · 567 · 15 · 424 · 42 · 76 (10; 6 new) |
+| E07 | Binary Search the Answer | Sorted array → monotone predicate → "on the answer": Koko eating bananas, ship packages, split array | 74, 153, 875, 1011, 981, 410 (+704, 33) |
+| E08 | Stacks & Monotonic Stacks | Stack for "most recent unmatched"; monotonic stack/deque: next greater element, largest rectangle, sliding-window maximum | 155, 150, 853, 84, 239, 496 (+20, 739) |
+| E09 | Trees Think Recursively | What each subtree must report back: heights, sentinels, LCA, max path sum; BFS levels; BST | 102, 199, 572, 235, 230, 105, 1448, 297 (+ the 9 tree problems) |
+| E10 | Tries | Prefix trees for word search and autocomplete (short) | 208, 211, 212 |
+| E11 | Heaps & Top-K | k-th largest, merge k lists, two-heap median | 703, 1046, 973, 215, 621, 295, 23 (+347) |
+| E12 | Flood the Map | Graphs as adjacency lists; DFS vs BFS on grids; multi-source BFS = shortest path in unweighted graphs | 200, 695, 133, 994, 417, 130, 547, 127 |
+| E13 | Order of Operations | Topological sort (Kahn's algorithm), cycle detection — Course Schedule I/II | 207, 210, 802, 1462 |
+| E14 | Who's Connected? | Union-Find with path compression + union by rank | 684, 547, 1584 |
+| E15 | The Weighted Road | Dijkstra with a heap; when BFS stops working | 743, 1631, 787, 778 |
+| E16 | Two Strings, One Table | 2D DP: LCS, edit distance, distinct subsequences | 97, 115, 221, 329 (+62, 64, 1143, 72) |
+| E17 | Knapsack & Interval DP | 0/1 vs unbounded knapsack, interval DP (burst balloons) | 474, 1049, 312 (+416, 518, 494, 322) |
+| E18 | Intervals & Sweep | Merge, insert, intersect; sweep lines | 57, 986, 1851 (+56, 435, 452) |
+| E19 | Bits | XOR tricks, counting bits, bitwise addition | 136, 191, 338, 268, 371 |
+
+The ranked pool is 76 problems after E06 (70 + 6 new); the plan is about 160–180 by the end of Season 02.
+Research C's advice: if you already win E06–E08's problems at your band, skip ahead to E09 (calibration doesn't do
+this automatically yet).
+
+## Track 03 — System Design  (after Season 02)
+
+Same format — short briefings with checkpoints, interactive labs, spaced review — for:
+1. Back-of-the-envelope estimation (with a "capacity calculator" lab), latency numbers.
+2. Building blocks: load balancers, caches & CDNs, SQL vs NoSQL, replication, sharding & consistent hashing, queues & streams.
+3. Patterns: rate limiter, URL shortener, news feed, chat, notifications, search autocomplete.
+4. An interview framework (requirements → API → data model → high-level design → deep dives → trade-offs) with timed mock rounds.
+
+## How a new episode gets made
+
+See [PRODUCTION.md](PRODUCTION.md): write `script.json` (narration + visual notes + checkpoints) → generate narration
+(free, offline) → build the scenes → render → the website picks it up automatically.

@@ -1,0 +1,622 @@
+{
+ "open": {
+  "A": [
+   1,
+   3,
+   4,
+   6,
+   8,
+   11
+  ],
+  "target": 10,
+  "nMax": 30000,
+  "pairs": 449985000,
+  "pairsShort": "4.5 × 10⁸",
+  "rate": 10000000,
+  "seconds": 45,
+  "nlognMs": 45,
+  "linearMs": 3.0,
+  "brute": {
+   "code": "def two_sum(a, target):\n    for i in range(len(a)):\n        for j in range(i + 1, len(a)):\n            if a[i] + a[j] == target:\n                return [i + 1, j + 1]",
+   "result": [
+    3,
+    4
+   ],
+   "values": [
+    4,
+    6
+   ],
+   "checks": 10
+  }
+ },
+ "squeeze": {
+  "A": [
+   1,
+   3,
+   4,
+   6,
+   8,
+   11
+  ],
+  "target": 10,
+  "pairs": 15,
+  "sums": {
+   "0,1": 4,
+   "0,2": 5,
+   "0,3": 7,
+   "0,4": 9,
+   "0,5": 12,
+   "1,2": 7,
+   "1,3": 9,
+   "1,4": 11,
+   "1,5": 14,
+   "2,3": 10,
+   "2,4": 12,
+   "2,5": 15,
+   "3,4": 14,
+   "3,5": 17,
+   "4,5": 19
+  },
+  "steps": [
+   {
+    "L": 0,
+    "R": 5,
+    "sum": 12,
+    "verdict": "big",
+    "removed": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "alive": 10
+   },
+   {
+    "L": 0,
+    "R": 4,
+    "sum": 9,
+    "verdict": "small",
+    "removed": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "alive": 6
+   },
+   {
+    "L": 1,
+    "R": 4,
+    "sum": 11,
+    "verdict": "big",
+    "removed": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "alive": 3
+   },
+   {
+    "L": 1,
+    "R": 3,
+    "sum": 9,
+    "verdict": "small",
+    "removed": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "alive": 1
+   },
+   {
+    "L": 2,
+    "R": 3,
+    "sum": 10,
+    "verdict": "found",
+    "removed": [],
+    "alive": 1
+   }
+  ],
+  "checks": 5,
+  "code": "def two_sum(a, target):\n    left, right = 0, len(a) - 1\n    while left < right:\n        total = a[left] + a[right]\n        if total == target:\n            return [left + 1, right + 1]\n        if total < target:\n            left += 1     # drop the left\n        else:\n            right -= 1    # drop the right"
+ },
+ "prove": {
+  "demo": {
+   "L": 2,
+   "R": 6,
+   "hL": 6,
+   "hR": 8,
+   "width": 4,
+   "area": 24
+  },
+  "proofBig": {
+   "L": 1,
+   "R": 4,
+   "sum": 11,
+   "need": 2
+  },
+  "proofSmall": {
+   "L": 1,
+   "R": 3,
+   "sum": 9,
+   "need": 7
+  },
+  "unsorted": {
+   "U": [
+    1,
+    3,
+    2
+   ],
+   "target": 4,
+   "steps": [
+    {
+     "L": 0,
+     "R": 2,
+     "sum": 3,
+     "verdict": "small"
+    },
+    {
+     "L": 1,
+     "R": 2,
+     "sum": 5,
+     "verdict": "big"
+    }
+   ],
+   "meet": 1,
+   "missed": [
+    1,
+    3
+   ]
+  },
+  "H": [
+   1,
+   8,
+   6,
+   2,
+   5,
+   4,
+   8,
+   3,
+   7
+  ],
+  "container": [
+   {
+    "L": 0,
+    "R": 8,
+    "hL": 1,
+    "hR": 7,
+    "width": 8,
+    "water": 1,
+    "area": 8,
+    "best": 8,
+    "move": "L"
+   },
+   {
+    "L": 1,
+    "R": 8,
+    "hL": 8,
+    "hR": 7,
+    "width": 7,
+    "water": 7,
+    "area": 49,
+    "best": 49,
+    "move": "R"
+   },
+   {
+    "L": 1,
+    "R": 7,
+    "hL": 8,
+    "hR": 3,
+    "width": 6,
+    "water": 3,
+    "area": 18,
+    "best": 49,
+    "move": "R"
+   },
+   {
+    "L": 1,
+    "R": 6,
+    "hL": 8,
+    "hR": 8,
+    "width": 5,
+    "water": 8,
+    "area": 40,
+    "best": 49,
+    "move": "R"
+   },
+   {
+    "L": 1,
+    "R": 5,
+    "hL": 8,
+    "hR": 4,
+    "width": 4,
+    "water": 4,
+    "area": 16,
+    "best": 49,
+    "move": "R"
+   },
+   {
+    "L": 1,
+    "R": 4,
+    "hL": 8,
+    "hR": 5,
+    "width": 3,
+    "water": 5,
+    "area": 15,
+    "best": 49,
+    "move": "R"
+   },
+   {
+    "L": 1,
+    "R": 3,
+    "hL": 8,
+    "hR": 2,
+    "width": 2,
+    "water": 2,
+    "area": 4,
+    "best": 49,
+    "move": "R"
+   },
+   {
+    "L": 1,
+    "R": 2,
+    "hL": 8,
+    "hR": 6,
+    "width": 1,
+    "water": 6,
+    "area": 6,
+    "best": 49,
+    "move": "R"
+   }
+  ],
+  "best": 49,
+  "brute": 49,
+  "bestPair": [
+   1,
+   8
+  ],
+  "keepLeft": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "code": "def max_area(h):\n    left, right, best = 0, len(h) - 1, 0\n    while left < right:\n        best = max(best, min(h[left], h[right]) * (right - left))\n        if h[left] < h[right]:\n            left += 1      # drop the shorter wall\n        else:\n            right -= 1\n    return best"
+ },
+ "slide": {
+  "S": "abcabcbb",
+  "sMax": 50000,
+  "substrings": 1250025000,
+  "trace": [
+   {
+    "r": 0,
+    "c": "a",
+    "leftBefore": 0,
+    "seen": null,
+    "left": 0,
+    "last": {
+     "a": 0
+    },
+    "len": 1,
+    "best": 1
+   },
+   {
+    "r": 1,
+    "c": "b",
+    "leftBefore": 0,
+    "seen": null,
+    "left": 0,
+    "last": {
+     "a": 0,
+     "b": 1
+    },
+    "len": 2,
+    "best": 2
+   },
+   {
+    "r": 2,
+    "c": "c",
+    "leftBefore": 0,
+    "seen": null,
+    "left": 0,
+    "last": {
+     "a": 0,
+     "b": 1,
+     "c": 2
+    },
+    "len": 3,
+    "best": 3
+   },
+   {
+    "r": 3,
+    "c": "a",
+    "leftBefore": 0,
+    "seen": 0,
+    "left": 1,
+    "last": {
+     "a": 3,
+     "b": 1,
+     "c": 2
+    },
+    "len": 3,
+    "best": 3
+   },
+   {
+    "r": 4,
+    "c": "b",
+    "leftBefore": 1,
+    "seen": 1,
+    "left": 2,
+    "last": {
+     "a": 3,
+     "b": 4,
+     "c": 2
+    },
+    "len": 3,
+    "best": 3
+   },
+   {
+    "r": 5,
+    "c": "c",
+    "leftBefore": 2,
+    "seen": 2,
+    "left": 3,
+    "last": {
+     "a": 3,
+     "b": 4,
+     "c": 5
+    },
+    "len": 3,
+    "best": 3
+   },
+   {
+    "r": 6,
+    "c": "b",
+    "leftBefore": 3,
+    "seen": 4,
+    "left": 5,
+    "last": {
+     "a": 3,
+     "b": 6,
+     "c": 5
+    },
+    "len": 2,
+    "best": 3
+   },
+   {
+    "r": 7,
+    "c": "b",
+    "leftBefore": 5,
+    "seen": 6,
+    "left": 7,
+    "last": {
+     "a": 3,
+     "b": 7,
+     "c": 5
+    },
+    "len": 1,
+    "best": 3
+   }
+  ],
+  "best": 3,
+  "bruteCode": "def brute(s):            # every substring\n    best = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if len(set(s[i:j + 1])) == j - i + 1:\n                best = max(best, j - i + 1)\n    return best",
+  "code": "def longest(s):\n    last = {}   # char -> last index\n    left = best = 0\n    for right, c in enumerate(s):\n        if c in last:\n            left = max(left, last[c] + 1)\n        last[c] = right\n        best = max(best, right - left + 1)\n    return best",
+  "cp": {
+   "r": 3,
+   "leftBefore": 0,
+   "seen": 0,
+   "left": 1
+  },
+  "bestLeft": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   5,
+   7
+  ],
+  "variants": [
+   {
+    "id": 424,
+    "s": "AABABBA",
+    "k": 1,
+    "from": 0,
+    "to": 3,
+    "answer": 4
+   },
+   {
+    "id": 567,
+    "p": "ab",
+    "s": "eidbaooo",
+    "from": 3,
+    "to": 4,
+    "answer": true
+   },
+   {
+    "id": 76,
+    "s": "ADOBECODEBANC",
+    "t": "ABC",
+    "from": 9,
+    "to": 12,
+    "answer": "BANC"
+   }
+  ]
+ },
+ "template": {
+  "squeeze": {
+   "L": 2,
+   "R": 2,
+   "n": 6
+  },
+  "slide": {
+   "L": 7,
+   "R": 7,
+   "n": 8
+  }
+ },
+ "stress": {
+  "draft": "def draft(s):\n    last = {}   # char -> last index\n    left = best = 0\n    for right, c in enumerate(s):\n        if c in last:\n            left = last[c] + 1\n        last[c] = right\n        best = max(best, right - left + 1)\n    return best",
+  "draftLine": "            left = last[c] + 1",
+  "fixLine": "            left = max(left, last[c] + 1)",
+  "harness": "import random\ndef gen(rng, n):                 # like the Range lab\n    return ''.join(rng.choice('ab') for _ in range(n))\ndef stress(fast):\n    rng, test = random.Random(1), 0\n    for n in range(1, 9):        # small sizes first\n        for _ in range(100):\n            test += 1\n            s = gen(rng, n)\n            if fast(s) != brute(s):\n                return test, s, fast(s), brute(s)\n    return f'all {test} tests pass'",
+  "perSize": [
+   {
+    "n": 1,
+    "pass": 100
+   },
+   {
+    "n": 2,
+    "pass": 100
+   },
+   {
+    "n": 3,
+    "pass": 100
+   },
+   {
+    "n": 4,
+    "pass": 86
+   },
+   {
+    "n": 5,
+    "pass": 68
+   },
+   {
+    "n": 6,
+    "pass": 57
+   },
+   {
+    "n": 7,
+    "pass": 40
+   },
+   {
+    "n": 8,
+    "pass": 18
+   }
+  ],
+  "first": {
+   "test": 314,
+   "n": 4,
+   "s": "baab",
+   "draft": 3,
+   "brute": 2,
+   "inSize": 14
+  },
+  "total": 800,
+  "traceDraft": [
+   {
+    "r": 0,
+    "c": "b",
+    "leftBefore": 0,
+    "left": 0,
+    "len": 1,
+    "window": "b"
+   },
+   {
+    "r": 1,
+    "c": "a",
+    "leftBefore": 0,
+    "left": 0,
+    "len": 2,
+    "window": "ba"
+   },
+   {
+    "r": 2,
+    "c": "a",
+    "leftBefore": 0,
+    "left": 2,
+    "len": 1,
+    "window": "a"
+   },
+   {
+    "r": 3,
+    "c": "b",
+    "leftBefore": 2,
+    "left": 1,
+    "len": 3,
+    "window": "aab"
+   }
+  ],
+  "traceFixed": [
+   {
+    "r": 0,
+    "c": "b",
+    "leftBefore": 0,
+    "left": 0,
+    "len": 1,
+    "window": "b"
+   },
+   {
+    "r": 1,
+    "c": "a",
+    "leftBefore": 0,
+    "left": 0,
+    "len": 2,
+    "window": "ba"
+   },
+   {
+    "r": 2,
+    "c": "a",
+    "leftBefore": 0,
+    "left": 2,
+    "len": 1,
+    "window": "a"
+   },
+   {
+    "r": 3,
+    "c": "b",
+    "leftBefore": 2,
+    "left": 2,
+    "len": 2,
+    "window": "ab"
+   }
+  ],
+  "sitePreset": "Longest substring without repeats"
+ }
+}

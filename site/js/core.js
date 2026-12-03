@@ -1,0 +1,1299 @@
+/* =====================================================================
+   OPTIMAL// core
+   Namespace, utilities, persistent store, Elo + rank tiers, spaced
+   repetition, synthesized sound, router and shared UI widgets.
+   Classic script (no modules) so the site also works from file://.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const OPT = (window.OPT = window.OPT || {});
+  const DATA = (window.OPT_DATA = window.OPT_DATA || {});
+  OPT.data = DATA;
+
+  /* ------------------------------------------------------------------ *
+   * Utilities                                                           *
+   * ------------------------------------------------------------------ */
+  const U = (OPT.util = {});
+
+  /** Hyperscript: h("div", {class:"x", onclick: fn, style:{...}, html:"<b>"}, child, ...) */
+  U.h = function (tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs) {
+      for (const k in attrs) {
+        const v = attrs[k];
+        if (v === undefined || v === null || v === false) continue;
+        if (k === "class") el.className = v;
+        else if (k === "style" && typeof v === "object") {
+          // custom properties (--c, --mc …) need setProperty; plain assignment silently drops them
+          for (const sk in v) {
+            if (v[sk] === undefined || v[sk] === null) continue;
+            if (sk.startsWith("--")) el.style.setProperty(sk, v[sk]);
+            else el.style[sk] = v[sk];
+          }
+        }
+        else if (k === "html") el.innerHTML = v;
+        else if (k === "dataset") Object.assign(el.dataset, v);
+        else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (v === true) el.setAttribute(k, "");
+        else el.setAttribute(k, v);
+      }
+    }
+    U.append(el, kids);
+    return el;
+  };
+  U.append = function (el, kids) {
+    for (const c of kids.flat(Infinity)) {
+      if (c === null || c === undefined || c === false) continue;
+      el.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  };
+  U.$ = (sel, root) => (root || document).querySelector(sel);
+  U.$$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  U.clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  U.lerp = (a, b, t) => a + (b - a) * t;
+  U.fmtInt = (n) => Math.round(n).toLocaleString("en-US");
+  U.pct = (x) => `${Math.round(x * 100)}%`;
+  U.uid = () => Math.random().toString(36).slice(2, 10);
+  U.escape = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  U.fmtClock = (sec) => {
+    sec = Math.max(0, Math.floor(sec));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  };
+  U.todayKey = (d) => {
+    d = d || new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  U.keyToDate = (k) => {
+    const [y, m, d] = k.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  };
+  U.addDays = (key, n) => {
+    const d = U.keyToDate(key);
+    d.setDate(d.getDate() + n);
+    return U.todayKey(d);
+  };
+  U.daysBetween = (a, b) => Math.round((U.keyToDate(b) - U.keyToDate(a)) / 86400000);
+  U.rng = (seed) => {
+    let t = seed >>> 0;
+    return function () {
+      t += 0x6d2b79f5;
+      let r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  U.shuffle = (arr, rnd) => {
+    const a = arr.slice();
+    rnd = rnd || Math.random;
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  U.pick = (arr, rnd) => arr[Math.floor((rnd || Math.random)() * arr.length)];
+  U.timeAgo = (t) => {
+    const s = (Date.now() - t) / 1000;
+    if (s < 60) return "just now";
+    if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+    return `${Math.floor(s / 86400)}d ago`;
+  };
+  U.copy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text); // needs a secure context (localhost / https)
+      return true;
+    } catch (e) {
+      // plain-http LAN address on a phone: no Clipboard API → legacy copy (works on iOS with readonly + range)
+      const ta = U.h("textarea", { readonly: true, style: { position: "fixed", top: "0", left: "0", opacity: "0", fontSize: "16px", pointerEvents: "none" } });
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (_) {}
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {}
+      ta.remove();
+      return ok;
+    }
+  };
+  U.debounce = (fn, ms) => {
+    let t;
+    return (...a) => {
+      clearTimeout(t);
+      t = setTimeout(() => fn(...a), ms);
+    };
+  };
+  U.lcUrl = (slug) => `https://leetcode.com/problems/${slug}/`;
+
+  /** Python syntax highlighting → HTML (spans with classes k b f n s c d p). */
+  const KW = new Set(
+    "def return if elif else for while in not and or is None True False import from as class lambda pass break continue with yield global nonlocal try except finally raise del assert".split(" "),
+  );
+  const BI = new Set(
+    "len range min max sum print enumerate list dict set float int str sorted abs any all zip map filter self cache lru_cache tuple reversed heapq deque defaultdict Counter".split(" "),
+  );
+  U.highlightPy = function (code) {
+    return code
+      .split("\n")
+      .map((line) => {
+        let out = "";
+        let i = 0;
+        let prev = "";
+        while (i < line.length) {
+          const ch = line[i];
+          const rest = line.slice(i);
+          if (ch === "#") {
+            out += `<span class="c">${U.escape(rest)}</span>`;
+            break;
+          }
+          if (ch === "'" || ch === '"') {
+            let j = i + 1;
+            while (j < line.length && line[j] !== ch) j += line[j] === "\\" ? 2 : 1;
+            out += `<span class="s">${U.escape(line.slice(i, j + 1))}</span>`;
+            i = j + 1;
+            continue;
+          }
+          let m;
+          if (ch === "@" && (m = /^@[A-Za-z_][\w.]*/.exec(rest))) {
+            out += `<span class="d">${m[0]}</span>`;
+            i += m[0].length;
+            continue;
+          }
+          if ((m = /^\d+(\.\d+)?/.exec(rest)) && !/[A-Za-z_]/.test(line[i - 1] || "")) {
+            out += `<span class="n">${m[0]}</span>`;
+            i += m[0].length;
+            continue;
+          }
+          if ((m = /^[A-Za-z_]\w*/.exec(rest))) {
+            const w = m[0];
+            let cls = "";
+            if (KW.has(w)) cls = "k";
+            else if (prev === "def" || prev === "class") cls = "f";
+            else if (BI.has(w)) cls = "b";
+            else if (line[i + w.length] === "(") cls = "f";
+            out += cls ? `<span class="${cls}">${w}</span>` : w;
+            prev = w;
+            i += w.length;
+            continue;
+          }
+          if (/\s/.test(ch)) {
+            out += ch;
+            i++;
+            continue;
+          }
+          out += `<span class="p">${U.escape(ch)}</span>`;
+          i++;
+        }
+        return out;
+      })
+      .join("\n");
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Event bus                                                           *
+   * ------------------------------------------------------------------ */
+  const listeners = {};
+  OPT.bus = {
+    on(evt, fn) {
+      (listeners[evt] = listeners[evt] || []).push(fn);
+      return () => OPT.bus.off(evt, fn);
+    },
+    off(evt, fn) {
+      listeners[evt] = (listeners[evt] || []).filter((f) => f !== fn);
+    },
+    emit(evt, data) {
+      (listeners[evt] || []).slice().forEach((f) => {
+        try {
+          f(data);
+        } catch (e) {
+          console.error(e);
+        }
+      });
+    },
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Topics & rank tiers (named after complexity classes)               *
+   * ------------------------------------------------------------------ */
+  OPT.TOPICS = [
+    { id: "recursion", name: "Recursion", short: "REC", color: "#4FD1FF" },
+    { id: "backtracking", name: "Backtracking", short: "BKT", color: "#B9A3FF" },
+    { id: "dp", name: "Dynamic Programming", short: "DP", color: "#FFC24B" },
+    { id: "greedy", name: "Greedy", short: "GRD", color: "#3EF0B8" },
+    { id: "trees", name: "Trees", short: "TRE", color: "#FF8A5B" },
+    { id: "foundations", name: "Foundations", short: "FND", color: "#ECE8E1" },
+  ];
+  OPT.topic = (id) => OPT.TOPICS.find((t) => t.id === id) || { id, name: id, short: id.slice(0, 3).toUpperCase(), color: "#93A4B3" };
+  /** Season episode ids in order (ep01 … ep05 = Season 01, ep06 … = Season 02) — derived from whatever
+   *  data/episodes/*.js files are loaded. Boss Raid build-up videos (series "raids") are NOT part of any season:
+   *  the curriculum, the plan, the lobby and matchmaking all iterate this list, so they never see them. */
+  const isRaidVideo = (id) => ((DATA.episodes || {})[id] || {}).series === "raids";
+  OPT.episodeIds = () => Object.keys(DATA.episodes || {}).filter((id) => !isRaidVideo(id)).sort();
+  /** Boss Raid build-up videos (raid01, …) — their own group on the Briefings page. */
+  OPT.raidVideoIds = () => Object.keys(DATA.episodes || {}).filter(isRaidVideo).sort();
+  /** The build-up video for a raid id ("fence" → "raid01"), or null. */
+  OPT.raidVideoFor = (raidId) => OPT.raidVideoIds().find((id) => DATA.episodes[id].raid === raidId) || null;
+  /** Seasons in order. An episode without a `series` is Season 01. `upcoming` = the next planned episodes
+   *  (docs/CURRICULUM.md), shown dimmed on the lobby's season track until they exist. */
+  OPT.SEASONS = [
+    {
+      id: "season01",
+      code: "SEASON 01",
+      name: "FROM RECURSION TO GREEDY",
+      short: "RECURSION → DP → GREEDY",
+      lead: "Five episodes, each harder than the last. Every briefing pauses itself to quiz you — answer before the explanation plays. Short, segmented, interactive: that's what the research says actually sticks.",
+    },
+    {
+      id: "season02",
+      code: "SEASON 02",
+      name: "PATTERNS, TREES & GRAPHS",
+      short: "LINEAR PATTERNS → TREES → GRAPHS",
+      lead: "The interview patterns in the order the major roadmaps teach them: linear patterns first, then trees and graphs. Every episode runs the solver's loop — constraints, brute force, small cases, reduce, prove, template, stress test. New episodes land here as they're made.",
+      upcoming: [
+        { num: 7, title: "Binary Search the Answer" },
+        { num: 8, title: "Stacks & Monotonic Stacks" },
+        { num: 9, title: "Trees Think Recursively" },
+        { num: 10, title: "Tries" },
+      ],
+    },
+  ];
+  OPT.seasonOf = (id) => ((DATA.episodes || {})[id] || {}).series || "season01";
+  OPT.seasonEpisodeIds = (season) => OPT.episodeIds().filter((id) => OPT.seasonOf(id) === season);
+  /** An episode's own number from its id ("ep06" → 6). */
+  OPT.episodeNum = (id) => Number(String(id).replace(/\D/g, "")) || 0;
+
+  const ELO = (OPT.elo = {});
+  ELO.TIERS = [
+    { min: -Infinity, name: "O(n!)", word: "FACTORIAL", color: "#7A8794" },
+    { min: 1000, name: "O(2ⁿ)", word: "EXPONENTIAL", color: "#C08457" },
+    { min: 1200, name: "O(n³)", word: "CUBIC", color: "#C9CED6" },
+    { min: 1400, name: "O(n²)", word: "QUADRATIC", color: "#F2C14E" },
+    { min: 1600, name: "O(n log n)", word: "LINEARITHMIC", color: "#4FD1FF" },
+    { min: 1800, name: "O(n)", word: "LINEAR", color: "#3EF0B8" },
+    { min: 2000, name: "O(log n)", word: "LOGARITHMIC", color: "#B9A3FF" },
+    { min: 2200, name: "O(1)", word: "CONSTANT", color: "#FF4655" },
+  ];
+  /** Probability of solving a problem of difficulty d at rating r (Elo logistic). */
+  ELO.expected = (r, d) => 1 / (1 + Math.pow(10, (d - r) / 400));
+  /** Difficulty that gives win probability p at rating r. */
+  ELO.difficultyFor = (r, p) => r + 400 * Math.log10(1 / p - 1);
+  ELO.K = (games) => (games < 5 ? 64 : games < 15 ? 44 : games < 40 ? 30 : 22); // legacy ladder (ranked now uses V2)
+  /* Elo v2 (docs/research/B_adaptive_practice.md §2.2): K follows a per-topic uncertainty u ∈ [0, 1] that starts
+     at 1, falls by 1/40 per rated first attempt and re-opens by 1/30 per day away (Klinkenberg et al. 2011):
+     K = 64 when new → 53 after 10 games → 42 after 20 → 20 after 40; a 15-day break re-opens a settled K to 42. */
+  ELO.V2 = { KMAX: 64, KMIN: 20, PER_GAME: 1 / 40, PER_DAY: 1 / 30 };
+  ELO.kFromU = (u) => ELO.V2.KMIN + (ELO.V2.KMAX - ELO.V2.KMIN) * U.clamp(u, 0, 1);
+  ELO.tierOf = function (r) {
+    let idx = 0;
+    for (let i = 0; i < ELO.TIERS.length; i++) if (r >= ELO.TIERS[i].min) idx = i;
+    const tier = ELO.TIERS[idx];
+    const lo = idx === 0 ? 800 : tier.min;
+    const hi = idx === ELO.TIERS.length - 1 ? tier.min + 400 : ELO.TIERS[idx + 1].min;
+    const prog = U.clamp((r - lo) / (hi - lo), 0, 0.999);
+    const div = idx === ELO.TIERS.length - 1 ? "" : ["I", "II", "III"][Math.floor(prog * 3)];
+    return {
+      tier,
+      index: idx,
+      division: div,
+      label: div ? `${tier.name} · ${div}` : tier.name,
+      progress: prog,
+      next: ELO.TIERS[idx + 1] || null,
+      toNext: ELO.TIERS[idx + 1] ? ELO.TIERS[idx + 1].min - r : 0,
+    };
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Persistent store (localStorage, with export/import)                *
+   * ------------------------------------------------------------------ */
+  const KEY = "optimal.v1";
+  const fresh = () => ({
+    version: 1,
+    created: Date.now(),
+    profile: { callsign: "ROOKIE", calibrated: false, dailyMinutes: 75, sound: true, captions: false, goal: "", onboarded: false, restDays: [0] },
+    ratings: Object.fromEntries(OPT.TOPICS.map((t) => [t.id, 1200])),
+    games: Object.fromEntries(OPT.TOPICS.map((t) => [t.id, 0])),
+    unc: {}, // Elo v2 uncertainty per topic: { u ∈ [0,1], last: "YYYY-MM-DD" } (missing = 1, brand new)
+    insights: {}, // "missing insight" notes per problem id (editorial mode): { text, t } → flashcard + rematch hint 1
+    ratingHistory: [],
+    xp: 0,
+    episodes: {},
+    matches: [],
+    activeMatch: null,
+    srs: {},
+    activity: {},
+    missions: {},
+    drills: {},
+    range: {},
+    notes: {},
+    streak: { count: 0, last: null, best: 0, repairs: {} }, // repairs: { missedDay: dayOfTheMakeUpSession }
+    achievements: {},
+    updatedAt: 0, // ms of the last local save — the sync clock (0 = never saved on this device)
+  });
+  /** Fill in defaults so older saves / imports / synced copies always have every field. */
+  function normalize(obj) {
+    if (!obj || typeof obj !== "object" || obj.version !== 1) return fresh();
+    const s = Object.assign(fresh(), obj);
+    // forward-compatible defaults (one level deep, so new profile/streak fields reach older saves)
+    s.profile = Object.assign(fresh().profile, obj.profile || {});
+    s.streak = Object.assign(fresh().streak, obj.streak || {});
+    s.ratings = Object.assign({}, obj.ratings || {});
+    s.games = Object.assign({}, obj.games || {});
+    OPT.TOPICS.forEach((t) => {
+      if (s.ratings[t.id] == null) s.ratings[t.id] = 1200;
+      if (s.games[t.id] == null) s.games[t.id] = 0;
+    });
+    s.insights = Object.assign({}, obj.insights || {});
+    s.streak.repairs = Object.assign({}, s.streak.repairs || {});
+    if (obj.unc && typeof obj.unc === "object") s.unc = Object.assign({}, obj.unc);
+    else {
+      // saves from before Elo v2: start each topic's uncertainty where the old games ladder had it (1 − games/40)
+      s.unc = {};
+      const lastBy = {};
+      (s.matches || []).forEach((m) => m && m.topic && m.t && (lastBy[m.topic] = Math.max(lastBy[m.topic] || 0, m.t)));
+      OPT.TOPICS.forEach((t) => {
+        const g = s.games[t.id] || 0;
+        if (g > 0) s.unc[t.id] = { u: U.clamp(1 - g / 40, 0, 1), last: U.todayKey(lastBy[t.id] ? new Date(lastBy[t.id]) : new Date()) };
+      });
+    }
+    return s;
+  }
+  let state;
+  try {
+    state = JSON.parse(localStorage.getItem(KEY) || "null");
+  } catch (e) {
+    state = null;
+  }
+  state = normalize(state);
+  let saveOk = true;
+  function writeLocal() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      saveOk = true;
+    } catch (e) {
+      if (saveOk) console.warn("OPTIMAL//: could not save progress", e);
+      saveOk = false;
+    }
+  }
+  OPT.store = {
+    get state() {
+      return state;
+    },
+    save() {
+      state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1); // strictly increasing
+      writeLocal();
+      if (OPT.sync) OPT.sync.changed();
+    },
+    update(fn) {
+      fn(state);
+      OPT.store.save();
+      OPT.bus.emit("change", state);
+    },
+    reset() {
+      state = fresh();
+      OPT.store.save();
+      OPT.bus.emit("change", state);
+    },
+    exportJSON() {
+      return JSON.stringify(state, null, 1);
+    },
+    importJSON(text) {
+      const obj = JSON.parse(text);
+      if (!obj || obj.version !== 1) throw new Error("Not an OPTIMAL// save file");
+      state = normalize(obj);
+      OPT.store.save();
+      OPT.bus.emit("change", state);
+    },
+    /** Replace the whole save with a synced copy WITHOUT restamping it (sync only). */
+    adopt(obj, stamp) {
+      state = normalize(obj);
+      state.updatedAt = stamp;
+      writeLocal();
+      OPT.bus.emit("change", state);
+    },
+    get canSave() {
+      return saveOk;
+    },
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Sync through the local server (tools/serve.py /api/save)           *
+   * Newest save wins. A device's first sync never discards its own     *
+   * progress (a brand-new device simply adopts the server copy). The   *
+   * server keeps backups, and the local copy is kept in BACKUP_KEY     *
+   * whenever a synced copy replaces it (Settings can restore it).      *
+   * Silently does nothing on file:// or other static servers.          *
+   * ------------------------------------------------------------------ */
+  const SYNC_KEY = "optimal.sync"; // per-device bookkeeping, never synced itself
+  const BACKUP_KEY = "optimal.v1.before-sync";
+  const API = "api/save";
+  const meta = (() => {
+    try {
+      const m = JSON.parse(localStorage.getItem(SYNC_KEY) || "null");
+      return m && typeof m === "object" ? m : {};
+    } catch (e) {
+      return {};
+    }
+  })(); // { base: server updatedAt we last agreed on, at: time of last successful sync }
+  const writeMeta = () => {
+    try {
+      localStorage.setItem(SYNC_KEY, JSON.stringify(meta));
+    } catch (e) {}
+  };
+  const progressed = (s) => !!s && ((s.xp || 0) > 0 || !!(s.profile && s.profile.onboarded) || (Array.isArray(s.matches) && s.matches.length > 0));
+  const SY = (OPT.sync = { enabled: false, status: "off", info: null, get lastSync() { return meta.at || 0; } });
+  let pushTimer = 0;
+  let busy = false;
+  let again = false;
+  let lastPull = 0;
+  const setStatus = (status) => {
+    SY.status = status;
+    OPT.bus.emit("sync", { status });
+  };
+  const agree = (stamp) => {
+    meta.base = stamp;
+    meta.at = Date.now();
+    writeMeta();
+    setStatus("ok");
+  };
+  async function getJSON(url, ms) {
+    const ctl = window.AbortController ? new AbortController() : null;
+    const t = ctl ? setTimeout(() => ctl.abort(), ms || 4000) : 0;
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
+      const type = res.headers.get("Content-Type") || "";
+      return { status: res.status, body: type.includes("json") ? await res.json() : null };
+    } finally {
+      clearTimeout(t);
+    }
+  }
+  /** What to do with the server copy: "adopt" it, "push" ours, or "none". */
+  function decide(remote) {
+    const L = state.updatedAt || 0;
+    if (!remote) return progressed(state) || (meta.base != null && L > 0) ? "push" : "none";
+    const R = remote.updatedAt || 0;
+    if (R === L) return "same";
+    const first = meta.base == null; // this device has never synced
+    const localChanged = first ? progressed(state) : L > meta.base;
+    const remoteChanged = first ? true : R !== meta.base;
+    if (remoteChanged && !localChanged) return "adopt";
+    if (localChanged && !remoteChanged) return "push";
+    // a device's FIRST sync never throws away its own progress: ours goes up, the server keeps a backup
+    if (first) return "push";
+    return L > R ? "push" : "adopt"; // both changed since the last sync: newest wins
+  }
+  function adopt(remote) {
+    if (progressed(state)) {
+      try {
+        localStorage.setItem(BACKUP_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+    OPT.store.adopt(remote.state, remote.updatedAt);
+    agree(remote.updatedAt);
+    OPT.bus.emit("sync", { status: "ok", adopted: true });
+  }
+  async function resolve(remote, depth) {
+    const valid = remote && remote.state && remote.state.version === 1 && typeof remote.updatedAt === "number";
+    if (remote && !valid) remote = null; // unreadable server copy: ours replaces it (the server keeps a backup)
+    const act = decide(remote);
+    if (act === "same") return agree(remote.updatedAt);
+    if (act === "adopt") return adopt(remote);
+    if (act === "push") {
+      if (remote) meta.base = remote.updatedAt; // we have seen it and decided ours wins
+      return push(false, depth);
+    }
+    setStatus("ok");
+  }
+  async function push(keepalive, depth) {
+    if (!SY.enabled) return;
+    if (busy) {
+      again = true;
+      return;
+    }
+    clearTimeout(pushTimer);
+    busy = true;
+    if (!(state.updatedAt > 0)) {
+      state.updatedAt = Date.now(); // a save from before sync existed has no stamp yet
+      writeLocal();
+    }
+    const stamp = state.updatedAt;
+    const body = JSON.stringify({ updatedAt: stamp, state, base: meta.base == null ? null : meta.base });
+    let conflict = null;
+    try {
+      const res = await fetch(API, { method: "PUT", headers: { "Content-Type": "application/json" }, body, cache: "no-store", keepalive: !!keepalive && body.length < 60000 });
+      if (res.ok) agree(stamp);
+      else if (res.status === 409) conflict = await res.json();
+      else setStatus("error");
+    } catch (e) {
+      setStatus("offline");
+    } finally {
+      busy = false;
+    }
+    if (conflict && (depth || 0) < 3) await resolve(conflict, (depth || 0) + 1);
+    if (again) {
+      again = false;
+      schedule();
+    }
+  }
+  async function pull() {
+    if (!SY.enabled || busy) return;
+    lastPull = Date.now();
+    try {
+      const r = await getJSON(API);
+      if (r.status === 404) await resolve(null, 0);
+      else if (r.status === 200 && r.body) await resolve(r.body, 0);
+      else setStatus("error");
+    } catch (e) {
+      setStatus("offline");
+    }
+  }
+  const dirty = () => SY.enabled && (meta.base == null ? progressed(state) : (state.updatedAt || 0) > meta.base);
+  function schedule() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => push(false, 0), 2000);
+  }
+  SY.changed = () => {
+    if (SY.enabled) schedule();
+  };
+  /** Push now (page hidden / closing). */
+  SY.flush = () => {
+    if (dirty()) push(true, 0);
+  };
+  /** Check the server for a newer copy (page shown again / focused). */
+  SY.refresh = () => {
+    if (!SY.enabled || busy) return;
+    if (dirty()) return push(false, 0); // a 409 tells us if another device saved meanwhile
+    if (Date.now() - lastPull > 4000) pull();
+  };
+  /** Start syncing; resolves after the first check (or at once when there is no save API). */
+  SY.start = async function () {
+    if (SY.started) return SY.started;
+    SY.started = (async () => {
+      if (!/^https?:$/.test(location.protocol) || !window.fetch) return setStatus("off");
+      setStatus("connecting");
+      try {
+        const r = await getJSON("api/info", 2500);
+        if (r.status !== 200 || !r.body || r.body.api !== 1) return setStatus("off");
+        SY.info = r.body;
+      } catch (e) {
+        return setStatus("off");
+      }
+      SY.enabled = true;
+      await pull();
+      document.addEventListener("visibilitychange", () => (document.visibilityState === "hidden" ? SY.flush() : SY.refresh()));
+      window.addEventListener("pagehide", SY.flush);
+      window.addEventListener("focus", SY.refresh);
+      window.addEventListener("online", SY.refresh);
+    })();
+    return SY.started;
+  };
+  /** The local copy a sync replaced (or null). */
+  SY.backup = () => {
+    try {
+      const b = JSON.parse(localStorage.getItem(BACKUP_KEY) || "null");
+      return b && b.version === 1 ? b : null;
+    } catch (e) {
+      return null;
+    }
+  };
+  SY.dropBackup = () => {
+    try {
+      localStorage.removeItem(BACKUP_KEY);
+    } catch (e) {}
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Player: ratings, XP, streaks, activity                              *
+   * ------------------------------------------------------------------ */
+  const P = (OPT.player = {});
+  P.rating = (topic) => Math.round(state.ratings[topic] ?? 1200);
+  P.overall = () => {
+    const ids = OPT.TOPICS.map((t) => t.id);
+    return Math.round(ids.reduce((s, id) => s + state.ratings[id], 0) / ids.length);
+  };
+  P.levelInfo = (xp) => {
+    xp = xp ?? state.xp;
+    let level = 1;
+    let need = 120;
+    let rest = xp;
+    while (rest >= need) {
+      rest -= need;
+      level++;
+      need = 120 + (level - 1) * 30;
+    }
+    return { level, into: rest, need };
+  };
+  /** Elo v2 uncertainty of a topic today (time away re-opens it); read-only. */
+  P.uncertainty = function (topic, today) {
+    const it = (state.unc || {})[topic];
+    if (!it || typeof it.u !== "number") return 1;
+    const away = it.last ? Math.max(0, U.daysBetween(it.last, today || U.todayKey())) : 0;
+    return U.clamp(it.u + away * ELO.V2.PER_DAY, 0, 1);
+  };
+  /** The K a rated first attempt in this topic would use today. */
+  P.kFor = (topic) => Math.round(ELO.kFromU(P.uncertainty(topic)));
+  /**
+   * Apply a rated result. score ∈ [0,1] (1 = clean solve). difficulty on the contest-rating scale.
+   * Without `k`: an Elo v2 update — uncertainty-based K, and the game settles the topic's uncertainty
+   * (ranked FIRST attempts; rematches never call this). A fixed `k` (video checkpoints, raid bosses) moves the
+   * rating without touching the uncertainty. `topics` = optional weights for multi-topic problems ({dp: .7, greedy: .3}).
+   * Returns {topic, before, after, delta, overallBefore, overallAfter, expected, k}.
+   */
+  P.rate = function ({ topic, difficulty, score, k, source, topics }) {
+    const today = U.todayKey();
+    const q = topics && Object.keys(topics).length ? topics : { [topic]: 1 };
+    const before = state.ratings[topic] ?? 1200;
+    const overallBefore = P.overall();
+    let rEff = 0;
+    for (const t in q) rEff += q[t] * (state.ratings[t] ?? 1200);
+    const exp = ELO.expected(rEff, difficulty);
+    const plan = {};
+    for (const t in q) {
+      const u = P.uncertainty(t, today);
+      plan[t] = { K: k ?? ELO.kFromU(u), u };
+    }
+    OPT.store.update((s) => {
+      s.unc = s.unc || {};
+      for (const t in q) {
+        s.ratings[t] = U.clamp((s.ratings[t] ?? 1200) + plan[t].K * q[t] * (score - exp), 600, 3200);
+        s.games[t] = (s.games[t] || 0) + 1;
+        if (k == null) s.unc[t] = { u: Math.max(0, plan[t].u - q[t] * ELO.V2.PER_GAME), last: today };
+      }
+      s.ratingHistory.push({ t: Date.now(), overall: P.overall(), topic, source: source || "match" });
+      if (s.ratingHistory.length > 800) s.ratingHistory.splice(0, s.ratingHistory.length - 800);
+    });
+    const after = state.ratings[topic] ?? before;
+    const res = {
+      topic,
+      before: Math.round(before),
+      after: Math.round(after),
+      delta: Math.round(after) - Math.round(before),
+      overallBefore,
+      overallAfter: P.overall(),
+      expected: exp,
+      k: Math.round(plan[topic] ? plan[topic].K : k || 0),
+    };
+    const tb = ELO.tierOf(overallBefore).index;
+    const ta = ELO.tierOf(res.overallAfter).index;
+    if (ta > tb) OPT.bus.emit("rankup", res);
+    OPT.bus.emit("rating", res);
+    return res;
+  };
+  P.addXP = function (amount, reason) {
+    const lvlBefore = P.levelInfo().level;
+    OPT.store.update((s) => {
+      s.xp += Math.round(amount);
+      const k = U.todayKey();
+      s.activity[k] = s.activity[k] || {};
+      s.activity[k].xp = (s.activity[k].xp || 0) + Math.round(amount);
+    });
+    P.touchStreak();
+    const lvlAfter = P.levelInfo().level;
+    OPT.bus.emit("xp", { amount, reason });
+    if (lvlAfter > lvlBefore) OPT.bus.emit("levelup", { level: lvlAfter });
+  };
+  /** Count an activity for today (kind: matches, reviews, drills, episodes, range, minutes …). */
+  P.log = function (kind, n) {
+    OPT.store.update((s) => {
+      const k = U.todayKey();
+      s.activity[k] = s.activity[k] || {};
+      s.activity[k][kind] = (s.activity[k][kind] || 0) + (n ?? 1);
+    });
+    P.touchStreak();
+    OPT.bus.emit("activity", { kind, n });
+  };
+  /* ---- Streaks (docs/research/B_adaptive_practice.md §1.6, Silverman & Barasch 2023) ----
+     Derived from the activity log: any learning activity keeps a day. Scheduled REST DAYS (≤ 2 weekdays) never
+     break the chain (training on one still counts). A missed training day can be REPAIRED within 48 h of its end
+     by a make-up session: one extra session on top of the repair day's own. */
+  const SESSION_KINDS = ["matches", "drills", "range", "raids", "episodes", "calibration"];
+  /** Learning sessions logged on a day (5 reviews count as one session). */
+  P.sessions = (k) => {
+    const a = state.activity[k] || {};
+    return SESSION_KINDS.reduce((n, x) => n + (a[x] || 0), 0) + Math.floor((a.reviews || 0) / 5);
+  };
+  const activeOn = (k) => {
+    const a = state.activity[k];
+    if (a) for (const x in a) if (typeof a[x] === "number" && a[x] > 0) return true;
+    return false;
+  };
+  P.activeOn = activeOn;
+  P.restDays = () => (Array.isArray(state.profile.restDays) ? state.profile.restDays.filter((d) => d >= 0 && d <= 6).slice(0, 2) : [0]);
+  P.isRestDay = (k) => P.restDays().includes(U.keyToDate(k).getDay());
+  function chainFrom(k, repairs) {
+    let first = null;
+    for (const d in state.activity) if (!first || d < first) first = d;
+    let n = 0;
+    for (let guard = 0; first && k >= first && guard < 3000; guard++) {
+      if (activeOn(k) || repairs[k]) n++;
+      else if (!P.isRestDay(k)) return { n, broke: k };
+      k = U.addDays(k, -1);
+    }
+    return { n, broke: null };
+  }
+  /** {count, best, restToday, risk}: risk = {missed:[days, newest first], deadline, saves, need, have} when a
+   *  make-up session can still reconnect an older chain. */
+  P.streakInfo = function (today) {
+    today = today || U.todayKey();
+    const st = state.streak;
+    const repairs = st.repairs || {};
+    const c = chainFrom(activeOn(today) ? today : U.addDays(today, -1), repairs); // today is still open
+    const info = { count: c.n, best: Math.max(st.best || 0, c.n), restToday: P.isRestDay(today) && !activeOn(today), risk: null };
+    if (c.broke && U.daysBetween(c.broke, today) <= 2) {
+      const missed = [c.broke];
+      const tmp = Object.assign({}, repairs, { [c.broke]: today });
+      let c2 = chainFrom(U.addDays(c.broke, -1), tmp);
+      if (c2.broke && U.daysBetween(c2.broke, today) <= 2) {
+        missed.push(c2.broke);
+        tmp[c2.broke] = today;
+        c2 = chainFrom(U.addDays(c2.broke, -1), tmp);
+      }
+      if (c2.n > 0) {
+        const usedToday = Object.values(repairs).filter((d) => d === today).length;
+        info.risk = { missed, deadline: U.addDays(missed[missed.length - 1], 2), saves: c.n + missed.length + c2.n, need: 1 + usedToday + missed.length, have: P.sessions(today) };
+      }
+    }
+    return info;
+  };
+  P.touchStreak = function () {
+    const today = U.todayKey();
+    const info = P.streakInfo(today);
+    const usedToday = Object.values(state.streak.repairs || {}).filter((d) => d === today).length;
+    const extra = P.sessions(today) - 1 - usedToday; // make-up sessions available today
+    const grant = info.risk && extra > 0 ? info.risk.missed.slice(0, extra) : null;
+    const st = state.streak;
+    if (!grant && st.last === today && st.count === info.count && (st.best || 0) >= info.count) return;
+    OPT.store.update((s) => {
+      if (grant) {
+        s.streak.repairs = s.streak.repairs || {};
+        grant.forEach((d) => (s.streak.repairs[d] = today));
+      }
+      const now = P.streakInfo(today);
+      s.streak.count = now.count;
+      s.streak.last = today;
+      s.streak.best = Math.max(s.streak.best || 0, now.count);
+    });
+    if (grant) {
+      OPT.ui && OPT.ui.toast(`STREAK REPAIRED · ${state.streak.count} DAYS`, "mint", 3800, "Make-up session done — the missed day is covered.");
+      OPT.sfx.play("rankup");
+    }
+    OPT.bus.emit("streak", state.streak);
+  };
+  /** Current streak (0 if the chain is broken and can't be repaired any more). */
+  P.streak = () => P.streakInfo().count;
+  P.today = () => state.activity[U.todayKey()] || {};
+  P.award = function (id, title, desc) {
+    if (state.achievements[id]) return false;
+    OPT.store.update((s) => (s.achievements[id] = Date.now()));
+    OPT.ui && OPT.ui.toast(`ACHIEVEMENT · ${title}`, "amber", 3600, desc);
+    OPT.sfx.play("rankup");
+    return true;
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Spaced repetition (SM-2-lite with expanding intervals)              *
+   * ids: "p:<problemId>" for rematches, "f:<ep>:<i>" for flashcards     *
+   * ------------------------------------------------------------------ */
+  const SRS = (OPT.srs = {});
+  /** grade: 0 again · 1 hard · 2 good · 3 easy */
+  SRS.schedule = function (id, grade, meta) {
+    const today = U.todayKey();
+    OPT.store.update((s) => {
+      const it = s.srs[id] || { reps: 0, interval: 0, ease: 2.5, lapses: 0 };
+      if (grade === 0) {
+        it.reps = 0;
+        it.lapses += 1;
+        it.interval = 1;
+        it.ease = Math.max(1.3, it.ease - 0.2);
+      } else {
+        it.reps += 1;
+        if (it.reps === 1) it.interval = [1, 1, 3, 5][grade];
+        else if (it.reps === 2) it.interval = [1, 3, 7, 10][grade];
+        else it.interval = Math.round(it.interval * (it.ease + (grade - 2) * 0.2));
+        if (grade === 1) it.ease = Math.max(1.3, it.ease - 0.15);
+        if (grade === 3) it.ease = Math.min(3.2, it.ease + 0.1);
+      }
+      it.interval = U.clamp(it.interval, 1, 180);
+      it.due = U.addDays(today, it.interval);
+      it.last = Date.now();
+      if (meta) it.meta = Object.assign(it.meta || {}, meta);
+      s.srs[id] = it;
+    });
+    return state.srs[id];
+  };
+  /* Ranked/rematch result → review grade (0 Again · 1 Hard · 2 Good · 3 Easy).
+     Scores: clean 1.0 · win-after-3+-wrong 0.85 · hint caps .75/.55/.35 · read the solution 0.15 · forfeit 0.
+     A clean solve is GOOD (not Easy: "Easy" would push it out 5→10+ days before it's been re-solved cold);
+     a struggled win or one hint is HARD; 2+ hints, the solution or a forfeit is AGAIN (re-solve tomorrow).
+     (Fix from docs/research/B_adaptive_practice.md: the old ≥0.85 → Easy rule rewarded struggled wins.) */
+  SRS.gradeFromScore = (score) => (score >= 0.95 ? 2 : score >= 0.7 ? 1 : 0);
+  SRS.due = function (prefix) {
+    const today = U.todayKey();
+    return Object.entries(state.srs)
+      .filter(([id, it]) => (!prefix || id.startsWith(prefix)) && it.due && it.due <= today)
+      .sort((a, b) => (a[1].due < b[1].due ? -1 : 1))
+      .map(([id, it]) => Object.assign({ id }, it));
+  };
+  SRS.get = (id) => state.srs[id];
+  /** Enrol an item without grading it (due today, or on `due`). */
+  SRS.enrol = function (id, meta, due) {
+    if (state.srs[id]) return;
+    OPT.store.update((s) => (s.srs[id] = { reps: 0, interval: 0, ease: 2.5, lapses: 0, due: due || U.todayKey(), meta: meta || {} }));
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Synthesized sound (WebAudio, no assets)                             *
+   * ------------------------------------------------------------------ */
+  let actx = null;
+  const ctx = () => {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+    }
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  };
+  const tone = (freq, dur, type, vol, when, slideTo) => {
+    const c = ctx();
+    if (!c) return;
+    const t0 = c.currentTime + (when || 0);
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(c.destination);
+    o.start(t0);
+    o.stop(t0 + dur + 0.02);
+  };
+  const noise = (dur, vol, from, to) => {
+    const c = ctx();
+    if (!c) return;
+    const len = Math.floor(c.sampleRate * dur);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((Math.PI * i) / len);
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const f = c.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.setValueAtTime(from || 400, c.currentTime);
+    f.frequency.exponentialRampToValueAtTime(to || 3000, c.currentTime + dur);
+    const g = c.createGain();
+    g.gain.value = vol || 0.06;
+    src.connect(f).connect(g).connect(c.destination);
+    src.start();
+  };
+  const SOUNDS = {
+    click: () => tone(1800, 0.04, "square", 0.025),
+    hover: () => tone(2600, 0.02, "sine", 0.012),
+    select: () => tone(880, 0.07, "triangle", 0.05),
+    correct: () => {
+      tone(660, 0.12, "triangle", 0.07);
+      tone(990, 0.18, "triangle", 0.07, 0.09);
+    },
+    wrong: () => {
+      tone(180, 0.22, "sawtooth", 0.05, 0, 120);
+    },
+    lock: () => {
+      tone(523, 0.1, "square", 0.04);
+      tone(784, 0.25, "triangle", 0.06, 0.07);
+    },
+    tick: () => tone(1200, 0.03, "square", 0.02),
+    whoosh: () => noise(0.35, 0.05, 300, 4000),
+    rankup: () => {
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, "triangle", 0.07, i * 0.08));
+    },
+    match: () => {
+      tone(392, 0.14, "square", 0.04);
+      tone(587, 0.14, "square", 0.04, 0.12);
+      tone(784, 0.3, "triangle", 0.06, 0.24);
+    },
+    defuse: () => {
+      tone(1400, 0.05, "square", 0.04);
+      tone(2100, 0.08, "square", 0.04, 0.06);
+    },
+    boom: () => {
+      noise(0.6, 0.12, 900, 80);
+      tone(90, 0.5, "sawtooth", 0.06, 0, 40);
+    },
+  };
+  OPT.sfx = {
+    play(name) {
+      if (!state.profile.sound) return;
+      try {
+        (SOUNDS[name] || SOUNDS.click)();
+      } catch (e) {}
+    },
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Router                                                              *
+   * ------------------------------------------------------------------ */
+  OPT.views = OPT.views || {};
+  OPT.register = (name, view) => (OPT.views[name] = view);
+  OPT.parseHash = () => {
+    const raw = location.hash.replace(/^#\/?/, "");
+    const [name, q] = raw.split("?");
+    const params = {};
+    if (q) new URLSearchParams(q).forEach((v, k) => (params[k] = v));
+    return { name: name || "lobby", params };
+  };
+  OPT.go = (name, params) => {
+    const q = params ? "?" + new URLSearchParams(params).toString() : "";
+    const target = `#/${name}${q}`;
+    if (location.hash === target) OPT.bus.emit("route", OPT.parseHash());
+    else location.hash = target;
+  };
+
+  /* ------------------------------------------------------------------ *
+   * UI widgets                                                          *
+   * ------------------------------------------------------------------ */
+  const h = U.h;
+  const UI = (OPT.ui = {});
+
+  UI.toast = function (msg, kind, ms, sub) {
+    let wrap = U.$(".toasts");
+    if (!wrap) wrap = document.body.appendChild(h("div", { class: "toasts" }));
+    const t = h("div", { class: `toast toast--${kind || "red"}` }, msg, sub ? h("div", { class: "muted", style: { fontWeight: 500, letterSpacing: "0.02em", fontFamily: "var(--f-body)", fontSize: "14px", marginTop: "4px" } }, sub) : null);
+    wrap.appendChild(t);
+    setTimeout(() => {
+      t.style.transition = "opacity .3s, transform .3s";
+      t.style.opacity = "0";
+      t.style.transform = "translateX(30px)";
+      setTimeout(() => t.remove(), 320);
+    }, ms || 2600);
+  };
+
+  /** modal({title, body, actions:[{label, kind, onClick, keepOpen}], wide, onClose}) */
+  UI.modal = function ({ title, kicker, body, actions, wide, onClose, dismissable = true }) {
+    const close = () => {
+      wrap.remove();
+      document.removeEventListener("keydown", onKey);
+      onClose && onClose();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape" && dismissable) close();
+    };
+    const box = h(
+      "div",
+      { class: `modal ${wide ? "modal--wide" : ""}` },
+      kicker ? h("div", { class: "label label--red" }, kicker) : null,
+      title ? h("div", { class: "h2", style: { marginBottom: "14px" } }, title) : null,
+      typeof body === "string" ? h("div", { html: body }) : body,
+      actions && actions.length
+        ? h(
+            "div",
+            { class: "row mt-l", style: { justifyContent: "flex-end" } },
+            actions.map((a) =>
+              h(
+                "button",
+                {
+                  class: `btn ${a.kind ? "btn--" + a.kind : ""}`,
+                  onclick: () => {
+                    OPT.sfx.play("click");
+                    const r = a.onClick && a.onClick();
+                    if (!a.keepOpen && r !== false) close();
+                  },
+                },
+                a.label,
+              ),
+            ),
+          )
+        : null,
+    );
+    const wrap = h("div", { class: "modal-wrap", onclick: (e) => e.target === wrap && dismissable && close() }, box);
+    document.body.appendChild(wrap);
+    document.addEventListener("keydown", onKey);
+    return { close, el: box };
+  };
+
+  /** Copy text to the clipboard; if the browser refuses, show it in a box the user can long-press / select. */
+  UI.copyText = async function (text, label, sub) {
+    const ok = await U.copy(text);
+    if (ok) {
+      UI.toast(`COPIED${label ? " · " + label : ""}`, "cyan", 2600, sub || null);
+      return true;
+    }
+    const ta = h("textarea", { class: "textarea", readonly: true, rows: 9, style: { fontSize: "15px" } });
+    ta.value = text;
+    UI.modal({
+      kicker: "COPY",
+      title: label || "COPY THIS",
+      body: h("div", { class: "stack" }, h("p", { class: "muted", style: { margin: 0 } }, "This browser blocked automatic copying. Select the text below (long-press on a phone) and copy it."), ta),
+      actions: [{ label: "DONE" }],
+    });
+    setTimeout(() => {
+      try {
+        ta.focus();
+        ta.select();
+      } catch (e) {}
+    }, 60);
+    return false;
+  };
+
+  /** Rank emblem SVG for a rating. */
+  UI.emblem = function (rating, size) {
+    size = size || 64;
+    const info = ELO.tierOf(rating);
+    const c = info.tier.color;
+    const id = "g" + U.uid();
+    const pips = info.division ? ["I", "II", "III"].indexOf(info.division) + 1 : 3;
+    const label = info.tier.name;
+    const fs = label.length > 6 ? 15 : label.length > 4 ? 19 : 23;
+    const svg = `
+<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="${U.escape(info.label)}">
+  <defs>
+    <linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${c}" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#0A1219" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <polygon points="50,3 93,27 93,73 50,97 7,73 7,27" fill="url(#${id})" stroke="${c}" stroke-width="3.5"/>
+  <polygon points="50,13 84,32 84,68 50,87 16,68 16,32" fill="none" stroke="${c}" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M30 26 L50 15 L70 26" fill="none" stroke="${c}" stroke-width="3"/>
+  <text x="50" y="${57 + (fs < 19 ? -1 : 0)}" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="${fs}" fill="#ECE8E1">${U.escape(label)}</text>
+  ${[0, 1, 2]
+    .map((i) => `<rect x="${38 + i * 9}" y="70" width="6" height="6" transform="rotate(45 ${41 + i * 9} 73)" fill="${i < pips ? c : "none"}" stroke="${c}" stroke-width="1.2"/>`)
+    .join("")}
+</svg>`;
+    const el = h("span", { class: "emblem", html: svg, title: `${info.label} · ${Math.round(rating)}` });
+    el.style.setProperty("--glow", c + "88");
+    return el;
+  };
+  UI.rankLabel = (rating) => ELO.tierOf(rating).label;
+
+  /** Animated number. */
+  UI.countUp = function (el, from, to, ms, fmt) {
+    const t0 = performance.now();
+    fmt = fmt || ((v) => U.fmtInt(v));
+    ms = ms || 900;
+    const step = (now) => {
+      const p = U.clamp((now - t0) / ms, 0, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /** Highlighted code block node. */
+  UI.code = function (code, opts) {
+    const el = h("pre", { class: "code", html: U.highlightPy(code) });
+    if (opts && opts.maxHeight) el.style.maxHeight = opts.maxHeight;
+    return el;
+  };
+
+  /**
+   * Standard multiple-choice block.
+   * mcq({prompt, code?, options, answer, explain, kind: "mcq"|"prequestion", onAnswer(correct, idx), columns})
+   */
+  UI.mcq = function ({ prompt, code, options, answer, explain, kind, onAnswer, columns, compact }) {
+    const pre = kind === "prequestion";
+    let locked = false;
+    const fb = h("div", { class: "mt" });
+    const opts = options.map((o, i) =>
+      h(
+        "button",
+        {
+          class: "option",
+          onclick: () => choose(i),
+          onmouseenter: () => !locked && OPT.sfx.play("hover"),
+        },
+        h("span", { class: "key" }, "ABCDEF"[i]),
+        h("span", { html: inlineCode(o) }),
+      ),
+    );
+    function choose(i) {
+      if (locked) return;
+      locked = true;
+      const ok = i === answer;
+      opts.forEach((b, j) => {
+        b.disabled = true;
+        if (j === answer) b.classList.add("correct");
+        else if (j === i) b.classList.add(pre ? "selected" : "wrong");
+      });
+      OPT.sfx.play(ok ? "correct" : pre ? "lock" : "wrong");
+      fb.appendChild(
+        h(
+          "div",
+          { class: `feedback ${ok ? "feedback--good" : pre ? "feedback--info" : "feedback--bad"}` },
+          h("div", { class: `label ${ok ? "label--mint" : pre ? "label--cyan" : "label--red"}` }, ok ? (pre ? "GOOD INSTINCT" : "CORRECT") : pre ? "LOCKED IN — WATCH FOR THE ANSWER" : "NOT QUITE"),
+          h("div", { class: "mt-s", html: inlineCode(explain || "") }),
+        ),
+      );
+      onAnswer && onAnswer(ok, i);
+    }
+    const longOpts = options.some((o) => o.length > 46);
+    return h(
+      "div",
+      { class: "stack", style: { gap: compact ? "12px" : "16px" } },
+      prompt ? h("div", { style: { fontSize: compact ? "19px" : "22px", fontWeight: 600, lineHeight: 1.3 }, html: inlineCode(prompt) }) : null,
+      code ? UI.code(code) : null,
+      h("div", { class: `options ${!longOpts && (columns || 2) === 2 ? "options--2" : ""}` }, opts),
+      fb,
+    );
+  };
+  /** turn `code` spans in plain text into <code> */
+  function inlineCode(s) {
+    return U.escape(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  UI.inlineCode = inlineCode;
+
+  /** Glyphs for gems (24-unit grid, stroke 2.2; a few are solid so they read as filled shapes). */
+  OPT.GLYPHS = {
+    play: '<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke-width="1.6"/>',
+    ranked: '<path d="M12 2.8l8 4.5v9.4l-8 4.5-8-4.5V7.3z"/><path d="M8.4 12.6L12 10.4l3.6 2.2"/>',
+    range: '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/>',
+    drills: '<path d="M13.2 2.6L5.4 13.4h5.8l-1 8 7.9-10.9h-5.8z" fill="currentColor" stroke-width="1.4"/>',
+    review: '<path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><path d="M19.4 4.4v4.6h-4.6"/>',
+    raids: '<path d="M4.6 16.2l-1.1-8.8 4.9 3.6L12 4.6l3.6 6.4 4.9-3.6-1.1 8.8z" fill="currentColor" stroke-width="1.4"/><path d="M4 19.6h16"/>',
+    career: '<path d="M5 19.5v-8M11 19.5V5M17 19.5v-6"/><path d="M3 19.5h18"/>',
+    plan: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.6h16M8.4 3v4M15.6 3v4M8.6 14.4l2.4 2.4 4.6-4.6"/>',
+    settings: '<circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8M5.4 5.4l2 2M16.6 16.6l2 2M5.4 18.6l2-2M16.6 7.4l2-2"/>',
+  };
+  /** A glossy 3D icon pill (css/gems.css): gem("drills", "var(--amber)", "lg").
+   *  `glyph` is a key of OPT.GLYPHS or raw SVG markup; sizes "xl" | "lg" | "" | "sm" | "xs"; `cls` adds classes. */
+  UI.gem = function (glyph, color, size, cls) {
+    const inner = OPT.GLYPHS[glyph]
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${OPT.GLYPHS[glyph]}</svg>`
+      : glyph;
+    return h("span", { class: `gem${size ? " gem--" + size : ""}${cls ? " " + cls : ""}`, style: { "--gc": color }, html: inner, "aria-hidden": "true" });
+  };
+
+  /** Rating change readout: "+18  1432 → 1450  O(n²) · II". */
+  UI.ratingDelta = function (res, label) {
+    const up = res.delta >= 0;
+    const num = h("span", { class: up ? "delta-up" : "delta-down" }, (up ? "+" : "") + "0");
+    const after = h("span", { class: "display", style: { fontSize: "40px" } }, String(res.before));
+    const el = h(
+      "div",
+      { class: "card card--flat", style: { borderTop: `3px solid ${up ? "var(--mint)" : "var(--red)"}` } },
+      h("div", { class: "label" }, label || `${OPT.topic(res.topic).name.toUpperCase()} RATING`),
+      h("div", { class: "row", style: { gap: "18px", marginTop: "6px" } }, UI.emblem(res.after, 64), h("div", null, h("div", { class: "row", style: { gap: "12px", alignItems: "baseline" } }, after, num), h("div", { class: "label" }, ELO.tierOf(res.after).label))),
+    );
+    setTimeout(() => {
+      UI.countUp(after, res.before, res.after, 1100);
+      UI.countUp(num, 0, res.delta, 1100, (v) => (v >= 0 ? "+" : "") + Math.round(v));
+    }, 250);
+    return el;
+  };
+
+  /** Small particle burst (wins). */
+  UI.burst = function (x, y, colors) {
+    colors = colors || ["#FF4655", "#3EF0B8", "#ECE8E1", "#FFC24B"];
+    const cvs = h("canvas", { style: { position: "fixed", inset: "0", pointerEvents: "none", zIndex: 130 } });
+    cvs.width = innerWidth;
+    cvs.height = innerHeight;
+    document.body.appendChild(cvs);
+    const g = cvs.getContext("2d");
+    const parts = Array.from({ length: 70 }, () => ({
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.9) * 13,
+      s: 3 + Math.random() * 6,
+      r: Math.random() * Math.PI,
+      c: colors[Math.floor(Math.random() * colors.length)],
+    }));
+    let t = 0;
+    const step = () => {
+      t++;
+      g.clearRect(0, 0, cvs.width, cvs.height);
+      parts.forEach((p) => {
+        p.vy += 0.42;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += 0.2;
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.r);
+        g.globalAlpha = Math.max(0, 1 - t / 70);
+        g.fillStyle = p.c;
+        g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+        g.restore();
+      });
+      if (t < 72) requestAnimationFrame(step);
+      else cvs.remove();
+    };
+    requestAnimationFrame(step);
+  };
+
+  /** Section header "01 // TITLE" with optional right-side node. */
+  UI.section = function (idx, title, right) {
+    return h(
+      "div",
+      { class: "section-head" },
+      h("div", { class: "h2" }, idx ? h("span", { class: "idx" }, idx) : null, title),
+      right || null,
+    );
+  };
+
+  /** Hexagon radar chart of topic ratings (SVG node). */
+  UI.radar = function (values, size) {
+    size = size || 320;
+    const n = values.length;
+    const cx = size / 2;
+    const cy = size / 2;
+    const R = size * 0.36;
+    const lo = 800;
+    const hi = 2400;
+    const pt = (i, r) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    };
+    const rings = [0.25, 0.5, 0.75, 1].map((f) => values.map((_, i) => pt(i, R * f).join(",")).join(" "));
+    const poly = values.map((v, i) => pt(i, R * U.clamp((v.value - lo) / (hi - lo), 0.04, 1)).join(",")).join(" ");
+    const svg = `
+<svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:${size}px;height:auto;display:block">
+  ${rings.map((r, k) => `<polygon points="${r}" fill="none" stroke="rgba(236,232,225,${k === 3 ? 0.18 : 0.07})" stroke-width="1"/>`).join("")}
+  ${values.map((_, i) => `<line x1="${cx}" y1="${cy}" x2="${pt(i, R)[0]}" y2="${pt(i, R)[1]}" stroke="rgba(236,232,225,0.07)"/>`).join("")}
+  <polygon points="${poly}" fill="rgba(255,70,85,0.22)" stroke="#FF4655" stroke-width="2.5" style="filter: drop-shadow(0 0 8px rgba(255,70,85,.5))"/>
+  ${values.map((v, i) => { const [x, y] = pt(i, R * U.clamp((v.value - lo) / (hi - lo), 0.04, 1)); return `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" transform="rotate(45 ${x} ${y})" fill="${v.color}"/>`; }).join("")}
+  ${values
+    .map((v, i) => {
+      const [x, y] = pt(i, R + 30);
+      return `<text x="${x}" y="${y - 4}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#93A4B3">${U.escape(v.label)}</text><text x="${x}" y="${y + 14}" text-anchor="middle" font-family="Bebas Neue, sans-serif" font-size="18" fill="${v.color}">${Math.round(v.value)}</text>`;
+    })
+    .join("")}
+</svg>`;
+    return h("div", { html: svg, style: { display: "flex", justifyContent: "center" } });
+  };
+
+  /** Sparkline / line chart for rating history. points: [{x (0..1), y (value)}] */
+  UI.lineChart = function (series, w, hgt) {
+    w = w || 640;
+    hgt = hgt || 200;
+    if (!series.length) return h("div", { class: "empty" }, "Play rated matches to see your rating curve.");
+    const ys = series.map((p) => p.y);
+    let lo = Math.min(...ys) - 40;
+    let hi = Math.max(...ys) + 40;
+    const X = (i) => 30 + (i / Math.max(1, series.length - 1)) * (w - 50);
+    const Y = (v) => 10 + (1 - (v - lo) / (hi - lo)) * (hgt - 30);
+    const d = series.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join(" ");
+    const area = `${d} L${X(series.length - 1)},${hgt - 20} L${X(0)},${hgt - 20} Z`;
+    const tierLines = ELO.TIERS.filter((t) => t.min > lo && t.min < hi)
+      .map((t) => `<line x1="30" x2="${w - 20}" y1="${Y(t.min)}" y2="${Y(t.min)}" stroke="${t.color}" stroke-opacity=".35" stroke-dasharray="4 6"/><text x="${w - 22}" y="${Y(t.min) - 4}" text-anchor="end" font-family="Bebas Neue" font-size="14" fill="${t.color}" fill-opacity=".8">${t.name}</text>`)
+      .join("");
+    const svg = `
+<svg width="100%" viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none" style="max-height:${hgt}px">
+  <defs><linearGradient id="lcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF4655" stop-opacity=".35"/><stop offset="1" stop-color="#FF4655" stop-opacity="0"/></linearGradient></defs>
+  ${tierLines}
+  <path d="${area}" fill="url(#lcg)"/>
+  <path d="${d}" fill="none" stroke="#FF4655" stroke-width="2.5"/>
+  <circle cx="${X(series.length - 1)}" cy="${Y(series[series.length - 1].y)}" r="5" fill="#ECE8E1"/>
+</svg>`;
+    return h("div", { html: svg });
+  };
+})();

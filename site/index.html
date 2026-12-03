@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>OPTIMAL// — Ranked DSA Training</title>
+  <meta name="description" content="Ranked, adaptive, interactive DSA training in Python. Climb from O(n!) to O(1)." />
+  <!-- add to home screen (phones) -->
+  <meta name="theme-color" content="#0F1923" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OPTIMAL//" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/optimal.css" />
+  <link rel="stylesheet" href="css/views.css" />
+  <link rel="stylesheet" href="css/range.css" />
+  <link rel="stylesheet" href="css/drills.css" />
+  <link rel="stylesheet" href="css/raids.css" />
+  <link rel="stylesheet" href="css/depth.css" /><!-- last: subtle lit-from-above finish on solid fills -->
+  <link rel="stylesheet" href="css/gems.css" /><!-- glossy 3D icon pills (their own lighting, after depth.css) -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 94,28 94,72 50,96 6,72 6,28' fill='%230F1923' stroke='%23FF4655' stroke-width='8'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-family='Impact' font-size='46' fill='%23ECE8E1'%3EO%3C/text%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/lobby" title="OPTIMAL// lobby">OPTIMAL<span class="slash">//</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="row" style="gap: 10px; flex-wrap: nowrap">
+      <div class="streak" id="streak" title="Daily streak"></div>
+      <div class="player-chip" id="player-chip" title="Career"></div>
+      <button class="icon-btn" id="settings-btn" title="Settings" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <footer class="site">OPTIMAL// · RANKED DSA TRAINING · PROGRESS IS SAVED IN THIS BROWSER — EXPORT IT FROM SETTINGS</footer>
+
+  <!-- content (data) -->
+  <script src="data/problems.js"></script>
+  <script src="data/placement.js"></script>
+  <script src="data/routine.js"></script>
+  <script src="data/drills.js"></script>
+  <script src="data/episodes/ep01.js"></script>
+  <script src="data/episodes/ep02.js"></script>
+  <script src="data/episodes/ep03.js"></script>
+  <script src="data/episodes/ep04.js"></script>
+  <script src="data/episodes/ep05.js"></script>
+  <script src="data/episodes/ep06.js"></script>
+  <!-- BOSS RAID build-up videos (series "raids": their own group on the Briefings page) -->
+  <script src="data/episodes/raid01.js"></script>
+  <script src="data/episodes/raid02.js"></script>
+  <script src="data/episodes/raid03.js"></script>
+  <!-- BOSS RAIDS: one data file per raid (see data/raids/SCHEMA.md) -->
+  <script src="data/raids/fence.js"></script>
+  <script src="data/raids/digits.js"></script>
+  <script src="data/raids/market.js"></script>
+  <!-- Range lab 04 (stress tests) + Drills: template sprints, CP idioms card -->
+  <script src="data/stress.js"></script>
+  <script src="data/templates.js"></script>
+  <script src="data/idioms.js"></script>
+
+  <!-- engine -->
+  <script src="js/core.js"></script>
+  <script src="js/pyrun.js"></script>
+  <script src="js/views/lobby.js"></script>
+  <script src="js/views/calibration.js"></script>
+  <script src="js/views/briefings.js"></script>
+  <script src="js/views/ranked.js"></script>
+  <script src="js/views/review.js"></script>
+  <script src="js/views/range.js"></script>
+  <script src="js/views/stress.js"></script>
+  <script src="js/views/drills.js"></script>
+  <script src="js/views/raids.js"></script>
+  <script src="js/views/career.js"></script>
+  <script src="js/views/plan.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

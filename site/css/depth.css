@@ -1,0 +1,169 @@
+/* ==========================================================================
+   DEPTH — Apple-style "lit from above" finish on solid colour fills.
+   Loaded LAST (after every other stylesheet). Nothing else needs to change:
+   it only adds background-IMAGE layers on top of each fill's own colour, so
+   every colour (brand tokens, topic colours, inline colours) keeps its hue.
+
+   How it works (the Apple Fitness bar trick, made subtle):
+     · warm, pale-yellow light on the top ~third  → the hue drifts toward the
+       light (cyan→mint, red→coral, amber→gold) and lifts slightly;
+     · cool, deep-blue shade on the bottom ~quarter → the hue drifts the other
+       way and deepens (cyan→blue, red→crimson);
+     · on shapes ≥ 18 px a 1 px bright rim on top and a 1 px dark rim below,
+       like light catching a rounded edge.
+   Nobody should "see a gradient" — fills should just read as solid objects.
+   Tiny dots and thin bars get the light only (no rims); 2–5 px lines stay flat.
+   ========================================================================== */
+:root {
+  --depth-light: linear-gradient(180deg,
+      rgb(255 248 200 / 0.18) 0%,
+      rgb(255 250 225 / 0.06) 34%,
+      rgb(255 255 255 / 0) 52%,
+      rgb(16 48 170 / 0.06) 78%,
+      rgb(16 48 170 / 0.15) 100%);
+  --depth-rims: linear-gradient(180deg, rgb(255 255 255 / 0.2) 0 1px, transparent 1px),
+                linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px);
+  --depth: var(--depth-rims), var(--depth-light);
+}
+
+/* ---- full depth: buttons, keys, badges, chips, nodes, cells, tags (≥ 18 px) ---- */
+.btn:not(.btn--ghost),
+.seg button.on,
+.option.correct .key, .option.wrong .key,
+.pill-num, .check.on, .tab-badge, .section-head .idx,
+.cp-pause, .cp-card.is-pre .cp-pause,
+.brief-fs-btn:hover, .brief-fs-btn:focus-visible,
+.rg-x:hover:not(:disabled), .xr-ib:hover:not(:disabled), .xr-ib.on,
+.dp-hdr.is-ref, .dp-cell.is-ans,
+.gr-pick, .gr-itemtag, .gr-seg,
+.dr-pb, .dr-pb--first, .dr-phase-n, .dr-bomb.phase2 .dr-phase-n, .dr-flag, .dr-plrow.lifted .dr-lift,
+.rd-mini:hover, .rd-tool:hover:not([disabled]),
+.rd-node--done .rd-node-mark, .rd-node--cur .rd-node-mark, .rd-node-mark--base,
+.rd-v-AC, .rd-v-WA, .rd-v-TLE, .rd-v-RE {
+  background-image: var(--depth) !important;
+}
+
+/* ---- light only: small dots, pips, LEDs, heatmap cells, slim progress bars ---- */
+.nav .badge-dot,
+.calib-pips span.ok, .calib-pips span.no,
+.dr-pips i.ok, .dr-pips i.bad,
+.rd-pip.on,
+.xr-dot--mint, .xr-dot--amber, .xr-dot--cyan, .xr-dot--red,
+.rd-py--loading .rd-py-dot, .rd-py--ready .rd-py-dot, .rd-py--failed .rd-py-dot,
+.dr-led, .dr-bomb.won .dr-led,
+.rg-tog.on i, .radar-dot, .lg--rep::before,
+.hm.l1, .hm.l2, .hm.l3, .hm.l4,
+.cp-diamond:not([style*="transparent"]),
+.dr-wire-strip,
+.bar > i, .dr-timebar i, .dr-timer.low .dr-timebar i {
+  background-image: var(--depth-light) !important;
+}
+
+/* Hairlines, underlines and 2–5 px accent bars (nav/tab underlines, .mode-bar, .rd-card-bar,
+   .season-node::before, .dr-fusebar, .rd-pip-link) stay flat on purpose: they are lines, not fills. */
+
+/* ==========================================================================
+   GLOW — seamless and subtle; only where the eye should go. Nothing here should
+   read as "an effect": light that is simply there, like a lit console.
+   ========================================================================== */
+:root { --aura: 255 70 85; }
+
+/* 1 · Every filled button is lit from within; hover brightens it a touch (no halo). */
+.btn:not(.btn--ghost) {
+  box-shadow: inset 0 0 20px rgb(255 255 255 / 0.07);
+  transition: transform 0.15s, filter 0.15s, box-shadow 0.3s ease;
+}
+.btn:not(.btn--ghost):hover { box-shadow: inset 0 0 26px rgb(255 255 255 / 0.17); }
+
+/* 2 · The ONE main action of a screen gets a soft aura. Buttons are cut with clip-path (which would clip
+       their own glow), so the aura sits on a wrapper: the lobby's .cta-aura, or a row that holds only it. */
+.cta-aura { display: inline-flex; }
+.cta-aura,
+.rd-progress-cta,
+.row:has(> .btn:not(.btn--ghost):only-child) {
+  filter: drop-shadow(0 4px 18px rgb(var(--aura) / 0.26)) drop-shadow(0 0 1px rgb(var(--aura) / 0.3));
+}
+.row:has(> .btn--mint:only-child) { --aura: 62 240 184; }
+.row:has(> .btn--amber:only-child) { --aura: 255 194 75; }
+.row:has(> .btn--cyan:only-child) { --aura: 79 209 255; }
+.row:has(> .btn:disabled:only-child) { filter: none; }
+@media (max-width: 760px), (max-height: 500px) and (max-width: 1000px) {
+  .lobby-hero .cta-aura { display: flex; width: 100%; }
+}
+
+/* 3 · Progress fills carry a soft point of light at their leading edge (a charging bar). */
+.bar > i::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 18px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.32));
+}
+
+/* 4 · Big type breathes a little light: page titles, your tier, hero numbers. */
+.h1 { text-shadow: 0 0 34px rgb(236 232 225 / 0.1); }
+.lobby-rank { text-shadow: 0 0 34px color-mix(in srgb, currentColor 32%, transparent); }
+.display { text-shadow: 0 0 22px rgb(236 232 225 / 0.1); }
+
+/* 5 · Ambient stage light: a faint warm wash from above and a cool one from the right,
+       so every screen feels lit rather than painted (scrolls away with the page top). */
+body {
+  background:
+    radial-gradient(1100px 520px at 46% -180px, rgb(255 70 85 / 0.075), transparent 72%),
+    radial-gradient(800px 480px at 104% -40px, rgb(79 209 255 / 0.04), transparent 70%),
+    var(--bg);
+}
+
+/* ==========================================================================
+   SOFT CUT — corners are softened chamfers drawn by the browser (corner-shape),
+   so borders, inset outlines and glows FOLLOW the cut instead of stopping at it.
+   Hover/selected borders use each card's OWN colour (mode / topic), not always red.
+   ========================================================================== */
+.card--hover:hover::after { box-shadow: inset 0 0 0 2px var(--hc, var(--mc, var(--tc, var(--red)))); }
+.card--hover:hover { box-shadow: 0 12px 34px -16px var(--hc, var(--mc, var(--tc, var(--red)))); }
+.mode-pick.on { box-shadow: inset 0 0 0 2px var(--mc), 0 12px 34px -16px var(--mc); }
+
+/* >>> SOFT-CUT (generated by tools/gen_softcut.py — do not edit by hand) >>> */
+/* 114 cut rules → soft cut (superellipse(0.45)); generated from optimal.css, views.css, range.css, drills.css, raids.css */
+.card, .brief-stage, .rg-manual, .xr-stage, .xr-predict, .dp-done, .rd-phase, .rd-node-card { clip-path: none; border-radius: 0 14px 0 14px; }
+.card, .brief-stage, .rg-manual, .xr-predict, .dp-done, .rd-phase, .rd-node-card { overflow: clip; }
+.sheet { clip-path: none; border-radius: 0 22px 0 0; }
+.modal, .cp-card, .flashcard { clip-path: none; border-radius: 0 24px 0 24px; }
+.flashcard { overflow: clip; }
+.player-chip, .icon-btn, .section-head .idx, .btn, .chip, .input, .textarea, .select, .seg, .seg button.on, .option, .feedback, .code, .toast, .pill-num, .check, .sheet-head, .sheet-item, .season-node, .brief-poster, .chapter, .cp-pause, .fc-a, .brief-fs-btn, .rg-x, .rg-tog, .xr-preset, .xr-editor, .xr-entry, .xr-msg, .xr-bar, .xr-ib, .xr-banner, .xr-pop, .xr-pin, .xr-choice, .xr-frame, .dp-pick, .dp-rstep, .dp-hud, .dp-hdr.is-ref, .dp-cell, .dp-entry, .dp-in, .dp-fb, .gr-tab, .gr-hint, .gr-side, .gr-verdict, .gr-hist, .gr-hist li, .gr-board, .gr-iv, .gr-lanet, .gr-tile, .gr-itemtag, .gr-bag, .gr-proof, .dr-pb, .dr-arch, .dr-bayitem, .dr-hud, .dr-fuse, .dr-intel, .dr-phase-n, .dr-codebox, .dr-wire, .dr-verdict-bar, .dr-asm-list, .dr-pl, .dr-flag, .dr-asm-slot, .dr-res-stats .stat, .dr-rv, .dr-lift, .dr-place, .rd-mini, .rd-progress, .rd-cons li, .rd-pre, .rd-hud, .rd-idea, .rd-practice, .rd-step, .rd-ord-list, .rd-pl, .rd-tool, .rd-ord-slot, .rd-hint, .rd-lockbox, .rd-clear, .rd-unlock, .rd-ed, .rd-vbar, .rd-tr, .rd-vchip, .rd-banner, .rd-details, .rd-cx, .rd-legend li, .rd-rref, .rd-final-scroll, .rd-kill-stats .stat, .rd-video-poster { clip-path: none; border-radius: 0 8px 0 8px; }
+@media (max-width: 760px), (max-height: 500px) and (max-width: 1000px) { .cp-card { clip-path: none; border-radius: 0 14px 0 14px; } }
+/* 9 full-size overlay pseudo-elements follow their parent's shape */
+.btn::before, .card--hover:hover::after, .gr-boardin::before, .rd-card::before, .rg-art::before, .rg-card:focus-visible::after, .xr-stage::before, body::after, body::before { border-radius: inherit; }
+@supports (corner-shape: superellipse(0.45)) {
+  .card, .brief-stage, .rg-manual, .xr-stage, .xr-predict, .dp-done, .rd-phase, .rd-node-card, .sheet, .modal, .cp-card, .flashcard, .player-chip, .icon-btn, .section-head .idx, .btn, .chip, .input, .textarea, .select, .seg, .seg button.on, .option, .feedback, .code, .toast, .pill-num, .check, .sheet-head, .sheet-item, .season-node, .brief-poster, .chapter, .cp-pause, .fc-a, .brief-fs-btn, .rg-x, .rg-tog, .xr-preset, .xr-editor, .xr-entry, .xr-msg, .xr-bar, .xr-ib, .xr-banner, .xr-pop, .xr-pin, .xr-choice, .xr-frame, .dp-pick, .dp-rstep, .dp-hud, .dp-hdr.is-ref, .dp-cell, .dp-entry, .dp-in, .dp-fb, .gr-tab, .gr-hint, .gr-side, .gr-verdict, .gr-hist, .gr-hist li, .gr-board, .gr-iv, .gr-lanet, .gr-tile, .gr-itemtag, .gr-bag, .gr-proof, .dr-pb, .dr-arch, .dr-bayitem, .dr-hud, .dr-fuse, .dr-intel, .dr-phase-n, .dr-codebox, .dr-wire, .dr-verdict-bar, .dr-asm-list, .dr-pl, .dr-flag, .dr-asm-slot, .dr-res-stats .stat, .dr-rv, .dr-lift, .dr-place, .rd-mini, .rd-progress, .rd-cons li, .rd-pre, .rd-hud, .rd-idea, .rd-practice, .rd-step, .rd-ord-list, .rd-pl, .rd-tool, .rd-ord-slot, .rd-hint, .rd-lockbox, .rd-clear, .rd-unlock, .rd-ed, .rd-vbar, .rd-tr, .rd-vchip, .rd-banner, .rd-details, .rd-cx, .rd-legend li, .rd-rref, .rd-final-scroll, .rd-kill-stats .stat, .rd-video-poster, .cp-card { corner-shape: superellipse(0.45); }
+  .btn::before, .card--hover:hover::after, .gr-boardin::before, .rd-card::before, .rg-art::before, .rg-card:focus-visible::after, .xr-stage::before, body::after, body::before { corner-shape: inherit; }
+}
+@media (max-width: 760px) and (orientation: portrait) { .brief-player:not(.is-fs) .brief-stage { border-radius: 0; } }
+/* <<< SOFT-CUT <<< */
+
+/* ==========================================================================
+   THUMBNAIL NUMBER — the big episode number sits on a softly blurred, dimmed
+   corner of the poster that fades back to sharp toward the centre (a blurred copy
+   of the poster, feathered with a radial mask — no hard edges, works everywhere).
+   The poster title stays crisp; only the bit of tagline under the number softens.
+   ========================================================================== */
+.brief-poster::after {
+  content: "";
+  position: absolute;
+  inset: -14px; /* bleed past the edges so the blur has no sharp fringe (clipped by the poster) */
+  background: var(--poster) center / cover no-repeat;
+  filter: blur(7px) brightness(0.5) saturate(1.1);
+  -webkit-mask-image: radial-gradient(50% 40% at 0% 100%, #000 55%, rgb(0 0 0 / 0.55) 78%, transparent 100%);
+  mask-image: radial-gradient(50% 40% at 0% 100%, #000 55%, rgb(0 0 0 / 0.55) 78%, transparent 100%);
+  pointer-events: none;
+}
+.brief-num {
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  padding: 6px 20px 2px 12px;
+  font-size: 46px;
+  line-height: 0.95;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.55);
+}
+.brief-dur { z-index: 2; }

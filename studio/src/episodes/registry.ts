@@ -1,0 +1,50 @@
+import type React from "react";
+import type { EpisodeLayout, EpisodeScript, SceneProps } from "../lib/timeline";
+
+import l1 from "./ep01/layout.json";
+import s1 from "./ep01/script.json";
+import { EP01_SCENES } from "./ep01/scenes";
+import l2 from "./ep02/layout.json";
+import s2 from "./ep02/script.json";
+import { EP02_SCENES } from "./ep02/scenes";
+import l3 from "./ep03/layout.json";
+import s3 from "./ep03/script.json";
+import { EP03_SCENES } from "./ep03/scenes";
+import l4 from "./ep04/layout.json";
+import s4 from "./ep04/script.json";
+import { EP04_SCENES } from "./ep04/scenes";
+import l5 from "./ep05/layout.json";
+import s5 from "./ep05/script.json";
+import { EP05_SCENES } from "./ep05/scenes";
+import l6 from "./ep06/layout.json";
+import s6 from "./ep06/script.json";
+import { EP06_SCENES } from "./ep06/scenes";
+import lr1 from "./raid01/layout.json";
+import sr1 from "./raid01/script.json";
+import { RAID01_SCENES } from "./raid01/scenes";
+import lr2 from "./raid02/layout.json";
+import sr2 from "./raid02/script.json";
+import { RAID02_SCENES } from "./raid02/scenes";
+import lr3 from "./raid03/layout.json";
+import sr3 from "./raid03/script.json";
+import { RAID03_SCENES } from "./raid03/scenes";
+
+export type EpisodeEntry = {
+  layout: EpisodeLayout;
+  script: EpisodeScript;
+  scenes: Record<string, React.FC<SceneProps>>;
+};
+
+export const EPISODES: Record<string, EpisodeEntry> = {
+  ep01: { layout: l1 as unknown as EpisodeLayout, script: s1 as unknown as EpisodeScript, scenes: EP01_SCENES },
+  ep02: { layout: l2 as unknown as EpisodeLayout, script: s2 as unknown as EpisodeScript, scenes: EP02_SCENES },
+  ep03: { layout: l3 as unknown as EpisodeLayout, script: s3 as unknown as EpisodeScript, scenes: EP03_SCENES },
+  ep04: { layout: l4 as unknown as EpisodeLayout, script: s4 as unknown as EpisodeScript, scenes: EP04_SCENES },
+  ep05: { layout: l5 as unknown as EpisodeLayout, script: s5 as unknown as EpisodeScript, scenes: EP05_SCENES },
+  // Season 02 (series "season02")
+  ep06: { layout: l6 as unknown as EpisodeLayout, script: s6 as unknown as EpisodeScript, scenes: EP06_SCENES },
+  // BOSS RAID build-up videos (series "raids")
+  raid01: { layout: lr1 as unknown as EpisodeLayout, script: sr1 as unknown as EpisodeScript, scenes: RAID01_SCENES },
+  raid02: { layout: lr2 as unknown as EpisodeLayout, script: sr2 as unknown as EpisodeScript, scenes: RAID02_SCENES },
+  raid03: { layout: lr3 as unknown as EpisodeLayout, script: sr3 as unknown as EpisodeScript, scenes: RAID03_SCENES },
+};

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gem icons — sample</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" />
+<link rel="stylesheet" href="../../site/css/optimal.css" />
+<link rel="stylesheet" href="../../site/css/gems.css" />
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--f-body); padding: 28px 16px 60px; }
+  .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
+  .smp { background: #2b2e35; border-radius: 34px; padding: 34px 20px 30px; text-align: center; }
+  .smp h2 { font: 600 22px/1 var(--f-body); margin: 0 0 30px; color: #fff; }
+  .grid2 { display: inline-grid; grid-template-columns: repeat(2, auto); gap: 24px 28px; justify-content: center; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .tile { background: var(--panel); padding: 18px; clip-path: var(--cut); display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  .tile b { font: 400 30px/1 var(--f-display); letter-spacing: 0.02em; display: block; }
+  .tile .txt span { color: var(--muted); font-size: 14px; }
+  .cap { font: 700 12px/1 var(--f-head); letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="cap">A · the reference layout (Bevel's sheet colours)</div>
+    <div class="smp">
+      <h2>Activity Status</h2>
+      <div class="grid2" id="ref"></div>
+    </div>
+  </div>
+  <div>
+    <div class="cap">B · in OPTIMAL// — lobby game modes, our palette</div>
+    <div class="tiles" id="modes"></div>
+  </div>
+  <div>
+    <div class="cap">C · sizes: xl · lg · md · sm · xs (and a dimmed one)</div>
+    <div class="row" id="sizes"></div>
+  </div>
+</div>
+<script>
+  const G = {
+    play: '<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>',
+    ranked: '<path d="M12 2.8l8 4.5v9.4l-8 4.5-8-4.5V7.3z"/><path d="M8.4 12.6L12 10.4l3.6 2.2"/>',
+    range: '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/>',
+    drills: '<path d="M13.2 2.6L5.4 13.4h5.8l-1 8 7.9-10.9h-5.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>',
+    review: '<path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><path d="M19.4 4.4v4.6h-4.6"/>',
+    raids: '<path d="M4.6 16.2l-1.1-8.8 4.9 3.6L12 4.6l3.6 6.4 4.9-3.6-1.1 8.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><path d="M4 19.6h16"/>',
+  };
+  const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${G[k]}</svg>`;
+  const gem = (k, c, size) => `<span class="gem ${size ? "gem--" + size : ""}" style="--gc:${c}">${svg(k)}</span>`;
+  document.getElementById("ref").innerHTML = [["drills", "#19b98a"], ["range", "#e5574a"], ["raids", "#f2b400"], ["play", "#4d68d9"]].map(([k, c]) => gem(k, c, "xl")).join("");
+  const M = [
+    ["ranked", "var(--red)", "RANKED", "Real LeetCode problems matched to your rating."],
+    ["play", "#4d68d9", "BRIEFINGS", "The video series, with checkpoints."],
+    ["range", "var(--cyan)", "THE RANGE", "4 labs: X-Ray, DP Lab, Break the Greedy, Stress Test."],
+    ["drills", "var(--amber)", "DRILLS", "6 three-minute arcade rounds."],
+    ["review", "var(--mint)", "REVIEW", "Flashcards, rematches and templates."],
+    ["raids", "var(--violet)", "BOSS RAIDS", "One hard problem, climbed rung by rung."],
+  ];
+  document.getElementById("modes").innerHTML = M.map(([k, c, t, d]) => `<div class="tile">${gem(k, c, "lg")}<div class="txt"><b>${t}</b><span>${d}</span></div></div>`).join("");
+  document.getElementById("sizes").innerHTML = ["xl", "lg", "", "sm", "xs"].map((s) => gem("drills", "var(--mint)", s)).join("") + `<span class="gem gem--off" style="--gc:var(--violet)">${svg("raids")}</span>`;
+</script>
+</body>
+</html>

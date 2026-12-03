@@ -1,0 +1,297 @@
+# OPTIMAL// work log
+
+## Afternoon block — 2026-11-17, 12:30 pm → 9:00 pm (quality over quantity)
+
+The user's requests for this block, in priority order:
+
+1. **Explainer videos that are easy to follow and smooth**
+   - Narration easier to understand: slower default pace (speed ≈ 0.85 instead of 0.92), longer pauses between
+     sentences and clauses, pick the clearest Kokoro voice (samples in `tools/tts/voice-samples`), regenerate.
+   - On-screen **key-phrase captions** synced to the voice (short phrases, not a wall of transcript) so the audio is
+     easy to follow; keep the full CC track in the site player.
+   - **60 fps smooth motion** without changing timing (time-remap so scene code keeps 30-fps frame units;
+     Sequence/audio offsets scaled; check spring/random helpers with fractional frames). Audit for abrupt pops /
+     teleporting elements (ffmpeg scene-change detection inside scenes + targeted stills) and long static stretches;
+     fix them. Re-render all five episodes; verify audio sync and durations.
+2. **End-to-end QA** of every site feature as a brand-new user (fresh save): onboarding → calibration → lobby/PLAY →
+   briefings (video, auto-pause checkpoints, captions, chapters, speed, resume, quiz mode, completion → flashcards) →
+   ranked (queue, match, hints, coach prompts, every outcome, rematch scheduling) → review → Range (X-Ray incl.
+   Pyodide + predict, DP Lab, Break the Greedy) → Drills (all four) → career → plan/missions/streak →
+   settings export/import/reset → phone width. Fix every bug; record results in `QA_REPORT.md`.
+   **+ Mobile (user request): make the app work great at phone aspect ratio** — portrait-first layouts, a
+   thumb-friendly nav, touch targets ≥ 44 px, Range/Drills touch controls; the briefing player must show checkpoint
+   questions even in full screen (custom full-screen container holding video + overlay; on iOS exit native
+   full screen when a checkpoint fires); make it reachable from the phone: `tools/serve.py --lan` serves on the home
+   network and prints the URL (+ QR code), progress sync between phone and PC through the local server
+   (small save API, newest-wins), and a web-app manifest for add-to-home-screen.
+3. **New section — BOSS RAIDS** (the user's words: take a problem that *seems impossible but is solvable* —
+   e.g. a hard Codeforces problem — and climb to it through much smaller problems, understanding each level
+   clearly, until the hard one becomes solvable).
+   - Bosses: genuinely hard problems (Codeforces ≈ 2000–2400 or AtCoder hard, e.g. Educational DP Contest
+     Z "Frog 3" — DP + convex hull trick; S "Digit Sum" — K has 10,000 digits; or a Codeforces interval-DP /
+     greedy+DP problem). **Verify every problem ID, title, link and rating online before using it**; paraphrase
+     statements (never copy them) and link to the original.
+   - Each raid = 4–6 rungs. Every rung is a much smaller problem that adds exactly ONE idea the boss needs, reuses
+     the previous rung, and has: a 1-minute explanation, a tiny worked example, an interactive check (predict /
+     fill the table / pick the transition / complete a line), hints, and XP. Rungs unlock in order; the final rung
+     assembles everything and beats the boss, with the "why brute force is impossible" moment up front.
+   - Every rung's and boss's reference solution is written in Python and tested against brute force on random
+     inputs before it goes in the site.
+   - Start with **three excellent raids** (mix DP / greedy / recursion; at least one from Codeforces). If time
+     allows, one short "build-up" explainer video for a raid.
+4. **Stretch:** Season 2 · Episode 06 (graphs: BFS/DFS on grids), following `docs/PRODUCTION.md` and
+   `studio/EPISODE_BUILD_GUIDE.md`.
+
+Rules: big independent chunks go to background subagents; check usage (`get_usage`) and pace to avoid the
+5-hour limit; keep this log updated; stop starting new work at 9 pm.
+
+## Status
+
+- [x] 1 · Clearer narration + key-phrase captions + 60 fps + smoothness audit + re-render (all five verified)
+- [x] 2 · End-to-end QA + fixes (`QA_REPORT.md`) + mobile aspect ratio, phone access, sync
+- [x] 3 · Boss Raids section (3 raids) + build-up video for THE FENCE (raid01)
+- [ ] 4 · Season 2 · E06 (stretch) — deferred: research now says start Season 2 with linear patterns (see docs/DSA_LEARNING_RESEARCH.md)
+
+## Log
+(times are local, EST; from 13:24 on they come from the system clock)
+- 04:00 — Season 01 complete: 5 episodes rendered, site + Range + Drills built, docs written. Block scheduled.
+- 04:10 — Added the user's requests: Boss Raids section, easier-to-follow narration with captions.
+- 12:33 — Block started. Usage 5 % (window resets 13:10). Machine: Ryzen 7 9800X3D, 16 threads.
+- 12:40 — Raids pre-registered (nav entry, index.html tags, placeholders) + data contract `site/data/raids/SCHEMA.md`.
+  Bosses chosen: **fence** = Codeforces 448C Painting Fence (recursion), **digits** = AtCoder EDPC S Digit Sum
+  (digit DP), **market** = Codeforces 865D Buy Low Sell High (greedy + heap regret). Agents verify online.
+- 12:42 — 60 fps foundation: `studio/src/lib/time.ts` (scene frames stay 30-fps units; `useCurrentFrame` returns
+  fractional scene frames; `toReal()` for Sequences), EpisodeShell/Root/dev entries at 60 fps, frames.mjs prints
+  60-fps frames. Verified in-between frames animate. 1080p60 renders at ~35 frames/s (600 frames in 17 s).
+- 12:45 — Background agents (file ownership split so nobody collides):
+  1. site QA + mobile + LAN/sync + manifest (owns core/app/existing views/CSS/index.html/serve.py)
+  2. raids engine UI + Pyodide judge (owns views/raids.js, css/raids.css, worker)
+  3–5. raid content fence / digits / market (own data/raids/<id>.js + tools/raids/<id>/verify.py)
+  6. narration: speed 0.85, sentence-level synthesis + gaps, sentence `segments` → exact `T.word`, per-sentence
+     site captions, key-phrase caption chips (`key` per beat), EP03 cues re-derived (owns tts, timeline.ts, scripts)
+  7. motion: fractional-frame safety + measured pop/static audit (`tools/motion_audit.py`) + scene fixes
+  Then: final 1080p60 renders of all five episodes (~1 h) + verification.
+- 12:58 — `tools/verify_media.py` written: probes codec/size/fps/duration and MEASURES A/V sync by correlating the
+  rendered audio with the layout-placed beat WAVs (sanity-checked: reports 0 ms on EP05, catches a fake 60 ms shift).
+- 13:10 — Raid **fence** done (CF 448C, rating 1900 verified via page + API): 5 rungs, 21 judge tests, verify.py
+  26 groups pass (independent exact solvers, 9 wrong-solution mutants caught). Raid **market** done (CF 865D,
+  rating 2400 verified): 4 rungs ("undo ticket" regret trick), 16 tests, all checks pass. I re-ran both verifiers
+  (fence also `--online`) and read every rung's text. SCHEMA.md got a Clarifications section (inline code in every
+  prose field, 1-based labels, stdin, deep recursion) and the engine agent was told.
+- 13:17 — Heartbeat. Usage 15 % six minutes into the new window (≈ 2.5 %/min with 5 agents → would stall work
+  until 18:10). Paused the QA agent gracefully (progress → QA_REPORT.md) so narration + motion (which gate the
+  CPU-only renders) get the budget; asked all agents to work economically. Resume QA when the video agents finish.
+- 13:20 — QA agent paused cleanly: desktop QA of every flow done, ~20 bugs fixed, bottom tab bar + MORE sheet,
+  touch targets ≥ 44 px, full-screen checkpoints (incl. iPhone path), LAN serve + `/api/save` sync (21/21 API
+  checks), manifest + icons. Left: two-device sync test, fresh-install 404, final screenshots, docs.
+  Usage still ≈ 2.7 %/min (23 %) → also pausing the raids engine (priority 3) so narration + motion can finish.
+  WRAP-UP TODO: delete test data in `leetcode/save/` before the owner's first real use.
+- 13:21 — Raids engine paused cleanly (notes in `site/data/raids/ENGINE_STATUS.md`): hub, raid page, climb tower,
+  all 5 check types (order by tap/up-down/drag), hints/XP caps, unlocks, persistence, Pyodide judge (AC/WA/RE/TLE
+  with worker restart) all verified at 1440 px. Real raids pass in-browser: fence 21/21 (5,000-deep staircase
+  1.16 s), market 16/16, digits 16/16. Left: lobby RAIDS card, 375 px pass, console sweep. Usage 26 %.
+- 13:22 — Narration DONE (agent): speed 0.80 (0.85 measured 159 wpm), sentence-level synthesis with 0.32/0.44/0.22 s
+  gaps, matched clause pauses +0.1 s, word onsets per sentence → `T.word` exact at sentence starts; per-sentence
+  site captions; EP03 cues auto-re-measured; 96 key-phrase chips (48 % of beats, dropped where the words are already
+  on screen). wpm while speaking 161–176 → 132–144; episodes 29.4 → 35.6 min total. 836/836 synced phrases still
+  found; 40 sync stills + key contact sheets checked (I reviewed `studio/out/narration-qa/final_keys_01.png`).
+  Launched two fresh, cheap (Sonnet) finishing agents instead of resuming the 450–500k-token paused ones:
+  QA remainder (sync test, fresh-install 404, phone pass, docs) and raids remainder (lobby card, phone pass).
+- 13:27 — Raid **digits** done (AtCoder EDPC S "THE ODOMETER"; no official/estimated rating exists — contest is
+  unrated — so 1800 is a labelled estimate, compared with CF 1036C=1900 and 628D=2200): 4 rungs, 16 tests, I re-ran
+  verify (760 assertions). Added optional `boss.ratingIsEstimate` (SCHEMA + digits build/verify) → UI shows "≈1800 EST.".
+- 13:28 — QA remainder DONE: two-origin sync test passed (adopt, newest-wins, stale-never-wins, 409 conflict path,
+  first-sync keeps local progress, RESTORE IT); fresh-install console error fixed (`GET /api/save` → 200 null);
+  375 px pass on every route: no overflow, no console errors, tab bar never covers content; README/SITE_GUIDE updated.
+  WRAP-UP TODO: stop leftover test servers (:8765 old serve.py, :8766, :8798, :8799) so PLAY.bat can bind 8765.
+- 13:24 — Raids remainder DONE: lobby BOSS RAIDS card, phone pass at 375/390 (no overflow, all targets ≥ 44 px,
+  INDENT/DEDENT buttons for the editor on phones), zero console errors; "≈1800 EST." marker for estimated ratings.
+- 13:25 — Motion DONE: fractional-frame hazard fixed (`frameSeed()` for rand jitter, 7 sites); measured audit
+  (`tools/motion_audit.py`, `docs/MOTION_AUDIT.md`): clearly visible pops 80 → 11 (7 deliberate), root-cause fixes in
+  CodeBlock/CallStack/LinkedList/Tree/ArrayRow/Cards/Frame/CheckpointCard + scenes; 11 full-res 60 fps spot checks
+  with 0 pops / 0 flicker / 0 half-frame glitches. tsc passes.
+- 13:26 — FINAL RENDERS started (1080p60, crf 20, all five + posters; log `tools/render_log.txt`). Usage 34 %.
+- 13:27 — Launched the raid build-up explainer video agent: "BOSS RAID 01 · THE FENCE" (raid01, series "raids"),
+  built from the verified fence raid content, plus site integration (own briefings group, raid page button).
+  Season 2 E06 is dropped for today (budget) — quality first.
+- 13:31 — Render queue made robust: the bash loop could be cut by the 10-min tool limit, so ep02–ep05 now run in a
+  detached PowerShell queue (`tools/render_queue.ps1 -Episodes "ep02,ep03,ep04,ep05"`, per-episode output in
+  `tools/render_out/`); ep01 keeps rendering in its own process. Checked the raids section myself at 375 px (hub,
+  cards incl. ≈1800 EST., fence wall/constraints/examples, climb tower, rung 1) — clean, no overflow.
+- 13:47 — Heartbeat. ep02 rendered (647 s, 89 MB) and VERIFIED: h264 1080p 60 fps, 436.65 s = layout, A/V sync
+  worst 0 ms over 42 beats; 8-frame contact sheet looks right (3¹⁰ counter settles at 59,049). The orphaned ep01
+  render had died without output → re-queued ep01 (detached) alongside ep03 → ep04 → ep05. Usage 42 %.
+- 14:25 — All five 1080p60 renders DONE and VERIFIED with tools/verify_media.py: ep01 473.45 s, ep02 436.65 s,
+  ep03 417.07 s, ep04 432.53 s, ep05 374.02 s — every one matches its layout and A/V sync worst = 0 ms on every beat.
+  Final ep03 motion audit: 7 visible pops (was 32; the big "flicker" at 0:45.9 is the deliberate glitch counter).
+  Contact sheets look right. Website player + new ep05 video: checkpoint paused at exactly pauseAt 150.70 s, overlay
+  shown; 112 per-sentence captions. Found 7 scene OPENINGS with 2.5–6.5 s of near-empty stage while the narrator talks
+  (slower narration stretched them) → launched a scoped fix agent; those episodes get re-rendered after. Usage 58 %.
+- 14:31 — Opening-gap fix DONE (agent): each of the 7 openings now shows its main visual ghosted from the beat start
+  (ep01 stack slots + count sweep, ep02 ghost fib tree + memo window, ep03 IN/OUT pair + ghost candidates/target,
+  ep04 both editors, ep05 jump row); every original cue unchanged; tsc passes; I reviewed the ep01 + ep03 sheets.
+  Re-render of all five queued (detached); raid01 video agent is rendering its own episode in parallel.
+- 14:45 — Heartbeat. ep01 re-render done + verified (473.45 s, sync 0 ms / 52 beats); ep02–ep05 rendering. raid01.mp4
+  exists (agent still finishing). Usage 68 % with 3 h 25 m left in this window → keeping my turns lean until 18:10.
+- 14:52 — Raid explainer video DONE: "BOSS RAID 01 · THE FENCE" (raid01, 7.50 min, 873 words, 141 wpm, 4 checkpoints,
+  35 key chips, 8 scenes: the wall → R1–R5 → boss code wired to rungs → your turn). Every number from fence.js; the
+  on-screen boss code passes all 21 judge tests. I re-ran verify_media: OK, 450.05 s, sync 0 ms / 58 beats; final
+  motion audit 2 borderline pops; I reviewed contact sheet final_02. Site: `OPT.episodeIds()` = Season 01 only,
+  new `OPT.raidVideoIds()/raidVideoFor()`, BOSS RAID BRIEFINGS group, "WATCH THE BUILD-UP (7.5 MIN)" on the fence raid.
+- 15:16 — Heartbeat. Re-renders with filled openings: ep01–ep04 done + VERIFIED (sync 0 ms on every beat, durations
+  match); ep05 finishing. No agents running. Usage 71 % (resets 18:10).
+- 15:22 — ep05 re-render VERIFIED (374.02 s, sync 0 ms / 33 beats). Re-scan of all six final videos for empty stage
+  while speaking: ep03 clean; the few remaining hits are the intentionally dim "ghost" establishing visuals (checked
+  by eye: stack slots, memo window, both editors, jump row, raid staircase). VIDEO WORK COMPLETE.
+- 15:30 — My regression pass after the raid-video agent's core.js/briefings.js changes: 14 routes (incl. 3 raid
+  pages, ep01 + raid01 players) render with 0 JS errors, 0 console errors, no overflow; `OPT.episodeIds()` = Season 01
+  only, `raidVideoIds()` = [raid01]; phone width: BOSS RAID BRIEFINGS group + raid01 player look right; a cleared
+  device adopted the server save (sync working). Cleanup: stopped the 3 leftover test servers (8765/8766/8799) so
+  PLAY.bat can bind 8765; `leetcode/save/` does not exist (no test data). WRAP-UP TODOs done.
+- 15:36 — README updated (Boss Raids row, 60 fps / key phrases / CC in Briefings, raid video, new tools + folder map).
+  PLAN for the rest of the block: usage 72 % until the 18:10 reset, so no new agent before then (it would hit the cap).
+  At the 18:12 heartbeat: launch a build-up video for THE MARKET (raid02; content already verified; same proven
+  pipeline as raid01) → render → verify_media/motion_audit → my review → wrap-up by 21:00.
+  Season 2 E06 stays out of scope today: it needs a new "graphs" topic across ratings/calibration/ranked/radar,
+  too much to do well in the time left.
+- 15:46 — Changed plan: launched THE MARKET video agent now (raid03, modelled on raid01) instead of waiting — unused
+  window budget expires at 18:10 anyway; if the agent hits the cap it stops and I resume it after the reset. Usage 77 %.
+- 16:15 — Heartbeat. raid03 agent has script/narration/layout + scenes (75 KB) after 30 min. Usage 89 % → likely cap
+  ~16:40. AT 18:12: if the raid03 agent stopped on the usage limit, resume it (SendMessage) and then review its output.
+- 16:45 — Heartbeat. raid03 first full render exists (16:39, 88 MB); agent is fixing motion-audit findings. Usage 98 % → cap imminent; resume at 18:12.
+- 17:15 — Heartbeat. raid03 agent DONE (7:12, sync 0 ms, 16/16 boss tests, site wired). Usage at 100 % until 18:10 → my own review of raid03 + final wrap-up after the reset.
+- 17:45 — Heartbeat: waiting for the 18:10 usage reset (100 %); nothing running.
+- 18:10 — Window reset. NEW USER REQUEST (with Apple Fitness + Valorant screenshots): Apple-style subtle 3D gradient on
+  solid fills; a subtle, seamless glow where it matters most; the Valorant player-name font and role-based fonts;
+  "our app should be an immersive experience".
+- 18:40 — FINISH LAYER DONE (site): `site/css/depth.css` (loaded last). Depth = universal "lit from above" overlay
+  (warm pale-yellow light on top → hue drifts toward the light, cool deep-blue shade below, 1 px rims on shapes
+  ≥ 18 px) on ~70 inventoried solid fills; light-only on dots/pips/slim bars; hairlines stay flat. Prototyped and
+  tuned against flat versions first. Glow = inner luminance on filled buttons (+hover), a soft aura only around each
+  screen's main action (lobby CTA wrapper `.cta-aura`; rows holding a single button), light at the tip of progress
+  fills, faint light on titles/tier/hero numbers, ambient stage light at the top of pages. Type system = Valorant's
+  roles: DISPLAY Bebas Neue (Tungsten role, unchanged — also matches the videos), HEAD/BODY = DIN via Windows'
+  Bahnschrift (SemiCondensed for labels so widths hold; Barlow fallback on phones); player name = mixed-case DIN;
+  stat values = DIN tabular numbers. Valorant's DIN Next/Tungsten are licensed, so not bundled. Verified: 12 routes
+  at 1280 and 375 px — no overflow, no JS errors; lobby/career visuals checked. SITE_GUIDE.md documents it.
+- 18:45 — raid03 (THE MARKET video) VERIFIED by me: verify_media OK (432.51 s, sync 0 ms / 48 beats), 8-frame sheet
+  from the final mp4 looks right. Told the user where the videos are (site/media; PLAY.bat → Briefings).
+- 18:46 — Heartbeat. All block items done (E06 deferred). Waiting on the user's answer about giving the videos the same finish (~80 min of re-renders). Saved the user's design taste + project state to memory. Usage 7 % (fresh window).
+- 18:47 — User: "Yes, videos too". VIDEO FINISH: `studio/src/lib/finish.css` (same lit-from-above light on every SOLID
+  palette fill, matched via the serialised inline style `background: rgb(...)`; light only, no rims) imported in
+  Root + all dev entries + posters; glow on the HUD progress line and the slash-wipe blade (Frame.tsx). Proven on a
+  frame (scene-number box: flat red → lit coral/crimson). Fonts in videos unchanged (would shift timed layouts).
+  18:49 — all 7 videos re-rendering in two detached queues (ep01,ep03,ep05,raid03 | ep02,ep04,raid01).
+- 18:52 — User: cut-corner borders look broken ("endings of the box cut"), hover border should use the card's OWN
+  colour (not red), and the cuts feel too sharp — wants SAMPLES before implementation. Found Chrome 156 supports CSS
+  `corner-shape` (bevel / superellipse): borders + glows follow the cut natively. Built 4 options from clones of the
+  real cards (A now · B clean cut · C soft cut · D round) → `docs/samples/corner-options.png`, sent for approval.
+- 18:57 — User chose C · SOFT CUT. `tools/gen_softcut.py` parses all site CSS (incl. @media) and generates the soft-cut
+  block in depth.css: 114 cut rules → clip-path none + border-radius on the cut corners + corner-shape
+  superellipse(0.45) (rounded fallback elsewhere); card-sized cuts get overflow:clip EXCEPT scroll containers (modal,
+  MORE sheet, checkpoint card keep scrolling — caught before shipping); 9 full-size overlay pseudo-elements follow the
+  shape; 1 phone media reset kept square. Hover border now uses the card's own colour (+ soft glow); selected mode card
+  glows in its colour. Verified: hovered Market card = mint border following the soft corners; Standard selected =
+  red border around the corners; Focus hover = its own cyan; 11 routes at 1280 and 375 px: no overflow, no errors;
+  MORE sheet still scrolls.
+- 19:15 — Heartbeat. Finish re-render: ep01 + ep02 done and VERIFIED (sync 0 ms; 473.45 s / 436.65 s); the finish is visible in the real video (lit scene-number box). ep03/ep04 rendering, then ep05/raid01, raid03 (~19:40).
+- 19:21 — User: briefing thumbnails look off — the big "01/02" overlay sits on the poster's tagline. Fixes: (1) the number
+  is now the episode's own number (it showed the list position: E05 said "02"); (2) a feathered, dimmed blur of the
+  poster's bottom-left corner sits behind the number (a blurred copy of the poster via `--poster` + radial mask; a
+  first try with backdrop-filter showed hard edges on phones and also blurred the title — replaced), capped below the
+  poster's red line so titles stay crisp. Verified at 1100 and 375 px.
+- 19:36 — FINISH RE-RENDER COMPLETE: all 7 videos (ep01–ep05, raid01, raid03) re-rendered with the depth finish + glow
+  and VERIFIED with verify_media: durations = layout, A/V sync worst 0 ms on every beat of every video. Spot frames:
+  lit scene-number boxes, glowing progress line, fence planks with the subtle depth.
+- 19:45 — Heartbeat. Final regression pass after the evening's CSS changes: 12 routes at 1280 px — no overflow, 0 errors; checkpoint overlay on ep04 paused at its time (237.05 vs 236.83 s), question shown on the soft-cut card (still scrollable). (An ep02 test didn't pause only because that test profile already answered ep02 — by design.)
+- 19:50 — User: "research heavily on the best approach to learn DSA ... whatever can help us and our app". Launched 3 parallel research agents (verified sources only): A CS-education science of DSA (recursion/DP/greedy, tracing→writing, visualization, metacognition) · B adaptive practice tech (FSRS vs SM-2, Elo per Pelánek, knowledge tracing, mastery, difficulty, gamification) · C practitioner/competitive training (USACO Guide, Codeforces practice rules, NeetCode/Grind/Blind roadmaps, UMPIRE, editorial policy, Season 2 order). Raw notes → docs/research/; synthesis → docs/DSA_LEARNING_RESEARCH.md.
+- 20:14 — Heartbeat. Research C (practitioner methods, 25 sources) done → docs/research/C_practitioner_methods.md; A (CS-ed science) and B (adaptive practice) still running; synthesis follows.
+- 20:19 — RESEARCH DONE (3 verified passes, 140+ references): docs/research/A_cs_education.md (14 findings),
+  B_adaptive_practice.md (FSRS-6 spec + test vectors, Elo v2, mastery gate), C_practitioner_methods.md (25 sources,
+  Season 2 order, daily protocol). Synthesis: docs/DSA_LEARNING_RESEARCH.md — 10 principles, the learner's protocol,
+  what the app already gets right, and ONE deduplicated 17-item roadmap in 3 phases. Fixed a real bug the research
+  found: SRS.gradeFromScore mapped struggled wins (≥0.85) to "Easy" → now clean=Good, struggled/1 hint=Hard,
+  2+ hints/solution/forfeit=Again. README links the new doc.
+- 21:00 — BLOCK END. Final checks: all 7 videos pass verify_media (sync 0 ms) and load + play in the browser
+  (1920×1080); 10 routes load with 0 errors; heartbeat cron 2bfe7c67 cancelled; test servers stopped (port 8765 free
+  for PLAY.bat); no test data in save/. QA_REPORT.md has an evening section.
+
+## Block summary (12:30 → 21:00)
+Done: 60 fps re-renders with calmer narration (~140 wpm), key-phrase chips, per-sentence CC, smoothness fixes and
+filled scene openings · full site QA (~20 bugs) + phone layout, LAN play and sync, home-screen app · Boss Raids
+(fence / digits / market, verified vs brute force) + build-up videos for fence and market · finish layer (depth,
+glow, DIN typography, soft-cut corners, own-colour borders, thumbnail fix) on site and videos · DSA learning research
+(3 verified passes) + roadmap; SRS grade bug fixed.
+Left: research roadmap Phase 1–3 (awaiting go-ahead) · Season 2 (linear patterns first) · digits raid video ·
+real-device phone testing.
+- 21:05 — User approved: start Phase 1 of the research roadmap NEXT SESSION (docs/DSA_LEARNING_RESEARCH.md §4, items 1–6). Recorded in memory.
+- 21:15 — User direction: "teach like a top coder (tourist or more), best ROI". Wrote docs/TOP_CODER_ROI.md (the solver's loop, constraint→complexity table, ROI-ranked skills, core templates, app additions: Constraint Flick, Stress Test Lab, Template Sprints, Python idioms card). Forwarded to the optimal-next session (after Phase 1, before raid02); saved to memory; README links it.
+
+## Next session — 2026-11-17 (late): research Phase 1 → raid02 video → Season 2
+- 22:15 — Started. Usage 80 % (window resets 23:10) → no subagents; read the worklog, the three research reports
+  and the site code first.
+- 22:55 — **PHASE 1 DONE + VERIFIED** (items 1–6 of docs/DSA_LEARNING_RESEARCH.md §4; QA_REPORT.md "Research roadmap
+  Phase 1"; Node unit test 26/26; browser at 1280 + 375 px, 0 console errors):
+  1. Only a problem's FIRST attempt is rated (`OPT.player.rate` without `k`); rematches and replays are UNRATED
+     (found screen, HUD label, result card, "—" in histories); matchmaking prefers unseen problems.
+  2. Hint ladder v2: 5-min "new idea?" check-ins (two no's → next hint early), a required one-line self-explanation
+     before the next hint, live coach prompts in TUTOR MODE (hints/questions only; code review after the match).
+  3. Editorial mode: 4 staged reveals with "try again first?" → wins locked (STUDIED, 15 %) → blank editor, paste
+     blocked → ACCEPTED (self-reported LeetCode verdict, needs 3+ typed lines) → required missing-insight note →
+     flashcard `i:<pid>` due tomorrow + hint 1 of the rematch. Optional insight line on other hard results.
+  4. Predict-first: X-Ray PREDICT on at every visit (watch mode = this visit only); DP Lab REVEAL needs a guess;
+     AUTO-PLAY → WATCH MODE; Trace Shot trace tables for 9 snippets (`tools/trace_tables.py`, values from
+     sys.settrace runs) before the options, shot clock starts after CHECK.
+  5. Elo v2: K = 20 + 44·u, u −1/40 per rated first attempt, +1/30 per day away (B §2.2); migration u = 1 − games/40;
+     calibration u = 0.95; checkpoints / raid bosses keep their fixed K and don't touch u. Not done: B's time
+     multiplier, and per-problem topic weights (`rate({topics})` supports them; no problem uses them yet).
+  6. Streaks derived from the activity log: ≤ 2 rest weekdays (default Sunday) bridge the chain; a missed day can be
+     repaired within 48 h by one extra session on a single day; lobby banner, hollow flame "n!", Plan → STREAK card.
+  Also: career "Win rate" → "Unaided win rate" (it already counted only hint-free wins), routine hint-ladder text,
+  two new "why it works" principles (Bastani et al. 2025; Koriat & Bjork 2005/2006 + Marwan et al. 2019).
+- 22:58 — Peer session forwarded the owner's new direction ("teach like a top coder, best ROI", docs/TOP_CODER_ROI.md):
+  build its §3 additions BEFORE raid02, highest ROI first. Paused at 93 % usage until the 23:10 reset.
+- 23:35 — **TOP_CODER_ROI ADDITIONS DONE + VERIFIED** (QA_REPORT.md "TOP_CODER_ROI additions"; 1280 + 375 px, 0 errors):
+  1. **Stress Test Lab** (Range lab 04, `js/views/stress.js`): generator + brute force + fast solution, sizes 1…n with
+     100 tests each in Pyodide through the new shared runner `js/pyrun.js` (the raid judge worker; killed and restarted on a
+     15 s time limit); the first mismatch = the smallest failing input. 5 bugged presets (Kadane init, first-True range,
+     greedy coins, sliding-window left edge, meetings sorted by start) + YOUR OWN. `tools/check_stress.py` runs the same
+     driver over 200 seeds: every bug caught at its smallest size, every fix passes 800/800.
+  2. **Constraint Flick** (drill 5): n + time limit → the slowest class that still fits, Python-calibrated (≈ 10⁷ steps/s);
+     20 curated cases, served only when the call is clear (Node test); feedback shows the step counts; budget table.
+  3. **Template Sprint** (drill 6): 14 core templates (subagent-written `data/templates.js`, verified by
+     `tools/check_templates.py` against brute force on 400 random inputs each) typed from memory, paste off, hidden tests
+     in Pyodide, graded like flashcards (`t:<id>`); new ones are studied first; Review → TEMPLATES tab.
+  4. **Python CP idioms card** (`data/idioms.js`, 12 snippets, outputs are real stdout) in the Drills hub + sprint briefing.
+  5. Match protocol step 1 = CONSTRAINTS → budget (routine, Plan, match HUD budget field → coach prompts + note).
+  Three bugs found and fixed in QA (printed "null", uppercase O(N²), sprint times sharing `best`).
+- 2026-11-18 01:40 — **raid02 THE ODOMETER BUILD-UP VIDEO DONE + VERIFIED** (QA_REPORT.md "raid02"; built by a background
+  agent 23:40 → 01:21, then re-checked here). 7:57 at 1080p60, 7 scenes (The Wall, rungs 1–4, The Boss, Your Turn),
+  53 beats, 4 checkpoints (a pre-question + 3), 6 flashcards. First video built on the **solver's loop**: a 7-step ring
+  in the corner lights the current step (constraints → brute force → small cases → reduce → prove → template → stress
+  test); the stress-test scene catches a draft that forgot "K itself" (test 8, K = 1616, D = 7: 227 vs 228; shrunk to
+  K = 1, D = 1). Every on-screen number comes from `studio/src/episodes/raid02/compute_numbers.py` → `numbers.json`
+  (ALL NUMBERS CHECKED; digits.js untouched). My own independent check (fresh brute force + top-down DP): 31/31, including
+  the on-screen boss code against all 19 verified cases. verify_media: sync worst 0 ms over 53 beats; motion audit
+  2 pops / 7 flickers / 0 static (two are the intended stamp slams). Site: Briefings R2, player checkpoints, raid page
+  "WATCH THE BUILD-UP", Review cards; 1280 + 375 px, 0 console errors. Fixed in QA: Briefings showed the estimated
+  rating as a plain "1800" → "≈1800 EST." like the raid page. PRODUCTION.md "Built so far" updated.
+  Not done: nobody has listened to the narration yet (only the spoken-text rewrites were checked).
+
+## Season 02 starts — 2026-11-22
+- 17:20 — **S02 · E06 "SQUEEZE & SLIDE" (two pointers & sliding window) DONE + VERIFIED** (QA_REPORT.md "S02 · E06").
+  The first Season 02 episode, built on the solver's loop (the 7-step ring lights each step): constraints (LC 167,
+  3·10⁴ numbers → 4.5·10⁸ pairs ≈ 45 s in Python → budget O(n)) → brute force oracle → small cases (a 15-pair grid
+  where each check deletes a row or column: 5 checks) → reduce → prove / break (the discard argument; unsorted
+  [1, 3, 2] breaks it; Container With Most Water → 49) → slide (LC 3, monotone validity, the last-seen map) →
+  two templates → stress test (a draft without `max` fails first at size 4, 'baab', 3 vs 2 — the same bug as the
+  Stress Test Lab preset). 7:57 at 1080p60, 140 wpm, 4 checkpoints, 6 flashcards; built by a background agent from
+  my brief, numbers in `studio/src/episodes/ep06/compute_numbers.py` (ALL NUMBERS CHECKED).
+  Fixed after review, then re-rendered once: all four checkpoint answers were option B (my brief listed them that
+  way) → now C, D, B, A (the 0/1/3/4 one keeps numeric order); a ~2 s empty stage before the variant cards → the
+  finished window trace now holds until they arrive. Site: Season 02 group on Briefings, the lobby track shows the
+  season of your next briefing (E07–E10 as dimmed SOON placeholders), `OPT.SEASONS` in core.js; 6 new ranked
+  problems (125, 167, 567, 424, 42, 76 — each final hint checked against brute force on 3,000 random inputs) and
+  3, 11, 15, 121 tagged to the episode: 76 problems, all rated under Foundations (ratings, calibration and the
+  hexagon unchanged). CURRICULUM.md: Season 02 reordered to research C(b) (linear patterns → trees → graphs).
+  Not done: nobody has listened to the narration; motion audit still lists 4 weak pops and 3 low-motion stretches.

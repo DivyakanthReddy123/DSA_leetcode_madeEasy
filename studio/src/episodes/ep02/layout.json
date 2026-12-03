@@ -1,0 +1,1326 @@
+{
+ "id": "ep02",
+ "fps": 30,
+ "durationInFrames": 13099,
+ "seconds": 436.633,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "Cold Open",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 1094,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 118,
+     "audio": "audio/ep02/open-a.wav",
+     "text": "Season one, episode two. The explosion.",
+     "segments": [
+      {
+       "text": "Season one, episode two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 19.1, 36.0, 58.1]
+      },
+      {
+       "text": "The explosion.",
+       "c": 25,
+       "from": 79,
+       "durationInFrames": 37,
+       "w": [79.2, 85.4]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 157,
+     "durationInFrames": 222,
+     "audio": "audio/ep02/open-b.wav",
+     "text": "Here's a function with three lines. It computes the n-th Fibonacci number, and it looks completely innocent.",
+     "segments": [
+      {
+       "text": "Here's a function with three lines.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 63,
+       "w": [0.6, 10.7, 15.8, 33.4, 41.0, 51.1]
+      },
+      {
+       "text": "It computes the n-th Fibonacci number, and it looks completely innocent.",
+       "c": 36,
+       "from": 75,
+       "durationInFrames": 145,
+       "w": [75.5, 80.0, 100.7, 105.3, 112.2, 135.2, 159.6, 166.7, 171.4, 180.8, 204.3]
+      }
+     ],
+     "key": {
+      "text": "looks completely innocent",
+      "at": 171
+     }
+    },
+    {
+     "id": "c",
+     "from": 397,
+     "durationInFrames": 221,
+     "audio": "audio/ep02/open-c.wav",
+     "text": "Call it on thirty. Before I tell you what happens, guess. How many function calls does fib of thirty make?",
+     "segments": [
+      {
+       "text": "Call it on thirty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 41,
+       "w": [0.6, 13.2, 19.4, 25.7]
+      },
+      {
+       "text": "Before I tell you what happens, guess.",
+       "c": 19,
+       "from": 53,
+       "durationInFrames": 64,
+       "w": [53.1, 67.9, 72.8, 80.2, 87.6, 95.0, 109.8]
+      },
+      {
+       "text": "How many function calls does fib of thirty make?",
+       "c": 58,
+       "from": 129,
+       "durationInFrames": 90,
+       "w": [128.8, 136.4, 146.4, 163.9, 176.4, 183.9, 191.5, 196.5, 209.0]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 861,
+     "durationInFrames": 194,
+     "audio": "audio/ep02/open-d.wav",
+     "text": "Two point seven million calls. For a three-line function. Let's find out where they come from.",
+     "segments": [
+      {
+       "text": "Two point seven million calls.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 8.2, 20.8, 33.3, 48.5]
+      },
+      {
+       "text": "For a three-line function.",
+       "c": 31,
+       "from": 73,
+       "durationInFrames": 51,
+       "w": [72.7, 82.4, 87.3, 106.6]
+      },
+      {
+       "text": "Let's find out where they come from.",
+       "c": 58,
+       "from": 135,
+       "durationInFrames": 57,
+       "w": [135.3, 144.3, 155.7, 162.4, 169.2, 176.0, 182.8]
+      }
+     ],
+     "key": {
+      "text": "For a three-line function",
+      "at": 73
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 636,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "label": "Two Calls Make a Tree",
+   "index": 1,
+   "from": 1094,
+   "durationInFrames": 1434,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 230,
+     "audio": "audio/ep02/tree-a.wav",
+     "text": "In episode one, every function called itself once, so the calls formed a straight line, like the theater.",
+     "segments": [
+      {
+       "text": "In episode one, every function called itself once, so the calls formed a straight line, like the theater.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 227,
+       "w": [0.6, 7.0, 29.5, 48.3, 58.3, 75.7, 88.2, 103.1, 128.4, 135.5, 140.3, 152.1, 166.4, 171.1, 185.4, 198.9, 209.5, 214.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 269,
+     "durationInFrames": 198,
+     "audio": "audio/ep02/tree-b.wav",
+     "text": "But fib calls itself twice. And two calls per call doesn't make a line. It makes a tree.",
+     "segments": [
+      {
+       "text": "But fib calls itself twice.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 8.4, 16.1, 29.1, 44.6]
+      },
+      {
+       "text": "And two calls per call doesn't make a line.",
+       "c": 28,
+       "from": 69,
+       "durationInFrames": 79,
+       "w": [69.3, 76.3, 83.2, 94.8, 101.8, 111.1, 125.0, 134.3, 138.9]
+      },
+      {
+       "text": "It makes a tree.",
+       "c": 72,
+       "from": 160,
+       "durationInFrames": 36,
+       "w": [159.9, 165.4, 179.3, 184.8]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 485,
+     "durationInFrames": 424,
+     "audio": "audio/ep02/tree-c.wav",
+     "text": "Let's grow the tree for fib of five. Fib of five needs fib of four and fib of three. Fib of four needs fib of three and fib of two. And so on, down to the base cases, zero and one.",
+     "segments": [
+      {
+       "text": "Let's grow the tree for fib of five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 69,
+       "w": [0.6, 10.9, 21.2, 26.3, 36.6, 46.9, 54.6, 59.8]
+      },
+      {
+       "text": "Fib of five needs fib of four and fib of three.",
+       "c": 37,
+       "from": 82,
+       "durationInFrames": 108,
+       "w": [81.7, 91.0, 97.1, 109.4, 124.8, 134.0, 140.1, 152.4, 161.6, 170.9, 177.0]
+      },
+      {
+       "text": "Fib of four needs fib of three and fib of two.",
+       "c": 85,
+       "from": 201,
+       "durationInFrames": 99,
+       "w": [200.8, 209.6, 215.4, 227.0, 241.5, 250.3, 256.1, 267.7, 276.4, 285.1, 291.0]
+      },
+      {
+       "text": "And so on, down to the base cases, zero and one.",
+       "c": 132,
+       "from": 311,
+       "durationInFrames": 111,
+       "w": [311.2, 320.7, 330.2, 345.3, 355.2, 362.7, 367.6, 377.6, 392.5, 407.4, 414.8]
+      }
+     ],
+     "key": {
+      "text": "down to the base cases",
+      "at": 345
+     }
+    },
+    {
+     "id": "d",
+     "from": 927,
+     "durationInFrames": 235,
+     "audio": "audio/ep02/tree-d.wav",
+     "text": "Python explores this tree depth first. It goes all the way down the left side before it ever touches the right.",
+     "segments": [
+      {
+       "text": "Python explores this tree depth first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 82,
+       "w": [0.6, 16.6, 40.5, 48.5, 59.1, 69.8]
+      },
+      {
+       "text": "It goes all the way down the left side before it ever touches the right.",
+       "c": 39,
+       "from": 95,
+       "durationInFrames": 138,
+       "w": [94.7, 100.1, 111.0, 119.1, 124.5, 132.6, 143.5, 148.9, 159.7, 170.6, 186.8, 192.2, 200.4, 216.6, 222.0]
+      }
+     ],
+     "key": {
+      "text": "depth first",
+      "at": 59
+     }
+    },
+    {
+     "id": "e",
+     "from": 1180,
+     "durationInFrames": 215,
+     "audio": "audio/ep02/tree-e.wav",
+     "text": "And answers bubble up from the leaves. Each node adds its two children. One, one, two, three, five.",
+     "segments": [
+      {
+       "text": "And answers bubble up from the leaves.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 70,
+       "w": [0.6, 8.7, 22.3, 35.9, 41.3, 52.1, 57.5]
+      },
+      {
+       "text": "Each node adds its two children.",
+       "c": 39,
+       "from": 83,
+       "durationInFrames": 65,
+       "w": [82.8, 93.2, 103.6, 111.4, 119.2, 127.0]
+      },
+      {
+       "text": "One, one, two, three, five.",
+       "c": 72,
+       "from": 159,
+       "durationInFrames": 53,
+       "w": [159.5, 168.8, 178.2, 187.6, 200.1]
+      }
+     ],
+     "key": {
+      "text": "answers bubble up",
+      "at": 9
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "count",
+   "label": "Counting the Damage",
+   "index": 2,
+   "from": 2528,
+   "durationInFrames": 2145,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 201,
+     "audio": "audio/ep02/count-a.wav",
+     "text": "Now count the nodes. Every level has up to twice as many calls as the level above it.",
+     "segments": [
+      {
+       "text": "Now count the nodes.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 41,
+       "w": [0.6, 8.9, 22.7, 28.2]
+      },
+      {
+       "text": "Every level has up to twice as many calls as the level above it.",
+       "c": 21,
+       "from": 54,
+       "durationInFrames": 146,
+       "w": [53.7, 65.8, 81.0, 90.1, 96.2, 105.3, 120.5, 126.5, 138.7, 153.8, 159.9, 166.0, 181.1, 193.3]
+      }
+     ],
+     "key": {
+      "text": "twice as many calls",
+      "at": 105
+     }
+    },
+    {
+     "id": "b",
+     "from": 240,
+     "durationInFrames": 367,
+     "audio": "audio/ep02/count-b.wav",
+     "text": "Here's a rule of thumb you'll use for the rest of your career. If a recursion branches b ways at each call, and goes d levels deep, it makes roughly b to the d calls.",
+     "segments": [
+      {
+       "text": "Here's a rule of thumb you'll use for the rest of your career.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 114,
+       "w": [0.6, 11.2, 16.6, 27.2, 32.5, 40.5, 51.1, 61.7, 72.4, 77.7, 88.3, 93.6, 101.6]
+      },
+      {
+       "text": "If a recursion branches b ways at each call, and goes d levels deep, it makes roughly b to the d calls.",
+       "c": 63,
+       "from": 126,
+       "durationInFrames": 239,
+       "w": [126.4, 131.5, 136.6, 157.1, 177.5, 185.2, 195.5, 200.6, 210.8, 232.7, 240.1, 249.8, 257.2, 271.9, 294.4, 299.4, 312.1, 324.8, 332.4, 340.0, 345.1, 352.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 625,
+     "durationInFrames": 254,
+     "audio": "audio/ep02/count-c.wav",
+     "text": "Fibonacci branches two ways and goes about n levels deep. That's on the order of two to the n. Exponential.",
+     "segments": [
+      {
+       "text": "Fibonacci branches two ways and goes about n levels deep.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 130,
+       "w": [0.6, 27.2, 48.4, 56.4, 67.0, 75.0, 85.6, 98.9, 104.2, 120.2]
+      },
+      {
+       "text": "That's on the order of two to the n.",
+       "c": 58,
+       "from": 142,
+       "durationInFrames": 64,
+       "w": [141.9, 152.3, 157.4, 162.6, 175.5, 180.6, 188.4, 196.1, 201.3]
+      },
+      {
+       "text": "Exponential.",
+       "c": 95,
+       "from": 218,
+       "durationInFrames": 34,
+       "w": [218.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 897,
+     "durationInFrames": 465,
+     "audio": "audio/ep02/count-d.wav",
+     "text": "Watch what that means. Fib of ten: a hundred seventy-seven calls. Fib of twenty: about twenty-two thousand. Fib of thirty: two point seven million. Fib of forty: three hundred thirty million.",
+     "segments": [
+      {
+       "text": "Watch what that means.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 43,
+       "w": [0.6, 14.1, 22.1, 30.2]
+      },
+      {
+       "text": "Fib of ten: a hundred seventy-seven calls.",
+       "c": 23,
+       "from": 55,
+       "durationInFrames": 102,
+       "w": [55.4, 66.7, 74.3, 96.0, 100.7, 117.1, 145.2]
+      },
+      {
+       "text": "Fib of twenty: about twenty-two thousand.",
+       "c": 66,
+       "from": 168,
+       "durationInFrames": 95,
+       "w": [168.3, 177.2, 183.2, 212.7, 224.7, 246.1]
+      },
+      {
+       "text": "Fib of thirty: two point seven million.",
+       "c": 108,
+       "from": 275,
+       "durationInFrames": 85,
+       "w": [274.5, 283.8, 290.0, 317.0, 323.7, 334.9, 346.1]
+      },
+      {
+       "text": "Fib of forty: three hundred thirty million.",
+       "c": 148,
+       "from": 371,
+       "durationInFrames": 92,
+       "w": [371.3, 380.6, 386.8, 417.0, 425.4, 440.1, 450.5]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1380,
+     "durationInFrames": 229,
+     "audio": "audio/ep02/count-e.wav",
+     "text": "Every time n goes up by ten, the work multiplies by more than a hundred. That's the explosion.",
+     "segments": [
+      {
+       "text": "Every time n goes up by ten, the work multiplies by more than a hundred.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 169,
+       "w": [0.6, 14.0, 27.3, 34.0, 47.4, 54.1, 64.1, 87.3, 92.0, 101.4, 125.0, 132.1, 141.5, 148.6, 153.3]
+      },
+      {
+       "text": "That's the explosion.",
+       "c": 73,
+       "from": 181,
+       "durationInFrames": 46,
+       "w": [181.2, 192.6, 198.4]
+      }
+     ],
+     "key": {
+      "text": "multiplies by more than a hundred",
+      "at": 101
+     }
+    },
+    {
+     "id": "f",
+     "from": 1627,
+     "durationInFrames": 31,
+     "audio": "audio/ep02/count-f.wav",
+     "text": "Quick check.",
+     "segments": [
+      {
+       "text": "Quick check.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 28,
+       "w": [0.6, 14.6]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1901,
+     "durationInFrames": 205,
+     "audio": "audio/ep02/count-g.wav",
+     "text": "Three to the tenth. About fifty-nine thousand. Branching factor, to the power of depth.",
+     "segments": [
+      {
+       "text": "Three to the tenth.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 37,
+       "w": [0.6, 12.0, 20.5, 26.1]
+      },
+      {
+       "text": "About fifty-nine thousand.",
+       "c": 20,
+       "from": 49,
+       "durationInFrames": 56,
+       "w": [49.2, 62.4, 86.2]
+      },
+      {
+       "text": "Branching factor, to the power of depth.",
+       "c": 47,
+       "from": 116,
+       "durationInFrames": 86,
+       "w": [116.4, 139.9, 164.8, 172.4, 177.5, 187.6, 192.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1676,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "repeats",
+   "label": "Spot the Repeats",
+   "index": 3,
+   "from": 4673,
+   "durationInFrames": 838,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 124,
+     "audio": "audio/ep02/repeats-a.wav",
+     "text": "But here's what should really bother you. Look at the tree again.",
+     "segments": [
+      {
+       "text": "But here's what should really bother you.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 68,
+       "w": [0.6, 8.5, 19.0, 26.9, 34.7, 47.8, 61.0]
+      },
+      {
+       "text": "Look at the tree again.",
+       "c": 42,
+       "from": 81,
+       "durationInFrames": 41,
+       "w": [80.6, 88.8, 94.4, 99.9, 110.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 163,
+     "durationInFrames": 429,
+     "audio": "audio/ep02/repeats-b.wav",
+     "text": "Fib of three appears twice. Fib of two, three times. Fib of one, five times. We're solving the exact same problem, again and again, and throwing the answer away every time.",
+     "segments": [
+      {
+       "text": "Fib of three appears twice.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 58,
+       "w": [0.6, 9.7, 15.8, 27.9, 43.0]
+      },
+      {
+       "text": "Fib of two, three times.",
+       "c": 28,
+       "from": 70,
+       "durationInFrames": 59,
+       "w": [69.9, 80.3, 87.2, 101.7, 113.9]
+      },
+      {
+       "text": "Fib of one, five times.",
+       "c": 53,
+       "from": 140,
+       "durationInFrames": 64,
+       "w": [140.2, 151.5, 159.0, 170.3, 185.4]
+      },
+      {
+       "text": "We're solving the exact same problem, again and again, and throwing the answer away every time.",
+       "c": 77,
+       "from": 216,
+       "durationInFrames": 211,
+       "w": [215.6, 222.9, 239.9, 244.8, 259.4, 269.1, 299.6, 312.4, 322.1, 349.1, 357.7, 375.0, 380.7, 392.2, 403.7, 415.2]
+      }
+     ],
+     "key": {
+      "text": "the exact same problem",
+      "at": 240
+     }
+    },
+    {
+     "id": "c",
+     "from": 610,
+     "durationInFrames": 189,
+     "audio": "audio/ep02/repeats-c.wav",
+     "text": "This has a name. Overlapping subproblems. And whenever you see it, there's a fix.",
+     "segments": [
+      {
+       "text": "This has a name.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6, 9.0, 17.5, 23.1]
+      },
+      {
+       "text": "Overlapping subproblems.",
+       "c": 17,
+       "from": 46,
+       "durationInFrames": 59,
+       "w": [46.1, 71.1]
+      },
+      {
+       "text": "And whenever you see it, there's a fix.",
+       "c": 42,
+       "from": 116,
+       "durationInFrames": 71,
+       "w": [115.8, 121.8, 134.0, 140.0, 146.1, 158.8, 170.1, 175.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "memo",
+   "label": "Write It Down",
+   "index": 4,
+   "from": 5511,
+   "durationInFrames": 2508,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 187,
+     "audio": "audio/ep02/memo-a.wav",
+     "text": "The fix is almost embarrassingly simple. Write the answer down the first time you compute it.",
+     "segments": [
+      {
+       "text": "The fix is almost embarrassingly simple.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 84,
+       "w": [0.6, 5.7, 15.9, 21.0, 41.3, 69.3]
+      },
+      {
+       "text": "Write the answer down the first time you compute it.",
+       "c": 41,
+       "from": 96,
+       "durationInFrames": 90,
+       "w": [96.3, 105.7, 110.4, 119.9, 129.3, 134.0, 145.8, 155.2, 162.3, 181.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 226,
+     "durationInFrames": 385,
+     "audio": "audio/ep02/memo-b.wav",
+     "text": "Keep a dictionary called memo. Before computing fib of n, check whether it's already in memo. If it is, return it instantly. If not, compute it, store it, then return it.",
+     "segments": [
+      {
+       "text": "Keep a dictionary called memo.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 9.8, 14.4, 35.0, 46.4]
+      },
+      {
+       "text": "Before computing fib of n, check whether it's already in memo.",
+       "c": 31,
+       "from": 70,
+       "durationInFrames": 122,
+       "w": [69.6, 84.1, 108.3, 115.6, 120.4, 136.2, 145.0, 153.8, 160.4, 175.7, 180.1]
+      },
+      {
+       "text": "If it is, return it instantly.",
+       "c": 94,
+       "from": 203,
+       "durationInFrames": 72,
+       "w": [202.8, 210.1, 217.4, 232.3, 247.4, 252.5]
+      },
+      {
+       "text": "If not, compute it, store it, then return it.",
+       "c": 125,
+       "from": 287,
+       "durationInFrames": 96,
+       "w": [286.8, 291.0, 299.3, 315.9, 328.4, 342.8, 352.5, 360.7, 377.2]
+      }
+     ],
+     "key": {
+      "text": "check whether it's already in memo",
+      "at": 136
+     }
+    },
+    {
+     "id": "c",
+     "from": 629,
+     "durationInFrames": 291,
+     "audio": "audio/ep02/memo-c.wav",
+     "text": "Watch the tree now. Going down the left side, we compute fib of two, then three, then four, storing each answer as it returns.",
+     "segments": [
+      {
+       "text": "Watch the tree now.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 39,
+       "w": [0.6, 14.4, 19.9, 30.9]
+      },
+      {
+       "text": "Going down the left side, we compute fib of two, then three, then four, storing each answer as it returns.",
+       "c": 20,
+       "from": 51,
+       "durationInFrames": 239,
+       "w": [50.9, 62.4, 71.6, 76.2, 85.4, 105.9, 114.7, 138.1, 146.8, 152.7, 161.4, 170.2, 181.9, 190.7, 214.6, 234.8, 246.4, 257.9, 263.7, 269.5]
+      }
+     ],
+     "key": {
+      "text": "storing each answer",
+      "at": 215
+     }
+    },
+    {
+     "id": "d",
+     "from": 938,
+     "durationInFrames": 293,
+     "audio": "audio/ep02/memo-d.wav",
+     "text": "And every time the right side asks for something we've already seen, it's an instant lookup. The entire subtree underneath just disappears.",
+     "segments": [
+      {
+       "text": "And every time the right side asks for something we've already seen, it's an instant lookup.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 183,
+       "w": [0.6, 8.1, 18.0, 27.9, 32.9, 42.8, 52.8, 62.7, 72.6, 87.5, 97.5, 114.9, 138.8, 146.6, 151.8, 170.1]
+      },
+      {
+       "text": "The entire subtree underneath just disappears.",
+       "c": 93,
+       "from": 195,
+       "durationInFrames": 97,
+       "w": [194.6, 200.0, 216.1, 235.0, 256.5, 269.9]
+      }
+     ],
+     "key": {
+      "text": "an instant lookup",
+      "at": 147
+     }
+    },
+    {
+     "id": "e",
+     "from": 1249,
+     "durationInFrames": 185,
+     "audio": "audio/ep02/memo-e.wav",
+     "text": "The tree collapses into a single path. About two n calls, instead of two to the n.",
+     "segments": [
+      {
+       "text": "The tree collapses into a single path.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 78,
+       "w": [0.6, 6.0, 16.8, 38.3, 49.1, 54.5, 70.7]
+      },
+      {
+       "text": "About two n calls, instead of two to the n.",
+       "c": 39,
+       "from": 90,
+       "durationInFrames": 93,
+       "w": [90.2, 104.9, 113.8, 119.6, 144.7, 157.5, 161.8, 168.2, 174.7, 179.0]
+      }
+     ],
+     "key": {
+      "text": "a single path",
+      "at": 49
+     }
+    },
+    {
+     "id": "f",
+     "from": 1452,
+     "durationInFrames": 146,
+     "audio": "audio/ep02/memo-f.wav",
+     "text": "So, after memoization, how many calls does fib of thirty make?",
+     "segments": [
+      {
+       "text": "So, after memoization, how many calls does fib of thirty make?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 143,
+       "w": [0.6, 9.7, 21.9, 69.9, 77.6, 87.8, 100.6, 108.2, 115.9, 121.0, 133.8]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1841,
+     "durationInFrames": 301,
+     "audio": "audio/ep02/memo-g.wav",
+     "text": "About sixty. Each value is computed once, plus one instant lookup per value. Two point seven million, down to fifty-nine.",
+     "segments": [
+      {
+       "text": "About sixty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 35,
+       "w": [0.6, 16.7]
+      },
+      {
+       "text": "Each value is computed once, plus one instant lookup per value.",
+       "c": 13,
+       "from": 48,
+       "durationInFrames": 144,
+       "w": [47.7, 56.9, 70.8, 75.4, 98.5, 118.7, 129.1, 136.9, 155.1, 168.1, 175.9]
+      },
+      {
+       "text": "Two point seven million, down to fifty-nine.",
+       "c": 77,
+       "from": 203,
+       "durationInFrames": 96,
+       "w": [203.0, 210.1, 222.0, 233.9, 259.7, 269.6, 277.0]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 2160,
+     "durationInFrames": 309,
+     "audio": "audio/ep02/memo-h.wav",
+     "text": "In Python, you don't even need the dictionary. Put at cache, from func tools, on top of the function, and Python remembers every answer for you.",
+     "segments": [
+      {
+       "text": "In Python, you don't even need the dictionary.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 90,
+       "w": [0.6, 7.8, 41.1, 46.4, 55.1, 63.9, 70.9, 74.4]
+      },
+      {
+       "text": "Put at cache, from func tools, on top of the function, and Python remembers every answer for you.",
+       "c": 47,
+       "from": 102,
+       "durationInFrames": 206,
+       "w": [101.9, 110.4, 116.0, 124.5, 135.9, 147.2, 161.4, 167.0, 178.4, 184.0, 189.7, 224.1, 231.9, 247.6, 268.6, 279.0, 289.5, 300.0]
+      }
+     ],
+     "key": {
+      "text": "Python remembers every answer",
+      "at": 232
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1616,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "dp",
+   "label": "Hello, DP",
+   "index": 5,
+   "from": 8019,
+   "durationInFrames": 1317,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 136,
+     "audio": "audio/ep02/dp-a.wav",
+     "text": "What you just did has a famous name. Dynamic programming.",
+     "segments": [
+      {
+       "text": "What you just did has a famous name.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 8.1, 15.6, 28.1, 35.6, 43.2, 48.2, 63.2]
+      },
+      {
+       "text": "Dynamic programming.",
+       "c": 37,
+       "from": 85,
+       "durationInFrames": 49,
+       "w": [84.9, 106.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 175,
+     "durationInFrames": 258,
+     "audio": "audio/ep02/dp-b.wav",
+     "text": "Strip away the scary name, and D P is just this. Recursion, plus memory, used when subproblems overlap.",
+     "segments": [
+      {
+       "text": "Strip away the scary name, and D P is just this.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 109,
+       "w": [0.6, 13.3, 23.5, 28.6, 41.4, 63.8, 70.9, 78.1, 85.3, 90.1, 102.0]
+      },
+      {
+       "text": "Recursion, plus memory, used when subproblems overlap.",
+       "c": 49,
+       "from": 121,
+       "durationInFrames": 135,
+       "w": [120.9, 156.4, 166.5, 193.1, 204.7, 211.7, 239.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 451,
+     "durationInFrames": 426,
+     "audio": "audio/ep02/dp-c.wav",
+     "text": "There are two ways to run it. Top down: the recursive version with a cache, which is what we just built. And bottom up: skip the recursion, and fill a table from the smallest answer to the biggest.",
+     "segments": [
+      {
+       "text": "There are two ways to run it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 7.8, 15.0, 22.2, 31.8, 39.0, 46.2]
+      },
+      {
+       "text": "Top down: the recursive version with a cache, which is what we just built.",
+       "c": 30,
+       "from": 63,
+       "durationInFrames": 155,
+       "w": [62.7, 76.8, 101.4, 106.7, 127.7, 143.5, 151.4, 156.7, 176.2, 184.1, 188.0, 193.9, 199.8, 209.6]
+      },
+      {
+       "text": "And bottom up: skip the recursion, and fill a table from the smallest answer to the biggest.",
+       "c": 105,
+       "from": 229,
+       "durationInFrames": 195,
+       "w": [229.2, 236.7, 251.7, 269.1, 280.9, 286.8, 321.3, 328.5, 335.6, 340.4, 354.7, 364.2, 369.0, 388.1, 397.7, 404.8, 409.6]
+      }
+     ],
+     "key": {
+      "text": "two ways to run it",
+      "at": 15
+     }
+    },
+    {
+     "id": "d",
+     "from": 895,
+     "durationInFrames": 383,
+     "audio": "audio/ep02/dp-d.wav",
+     "text": "Bottom up, each cell is the sum of the two cells before it. And since you only ever look back two cells, you can throw the table away and keep just two variables. Constant space.",
+     "segments": [
+      {
+       "text": "Bottom up, each cell is the sum of the two cells before it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 121,
+       "w": [0.6, 19.2, 36.8, 47.0, 54.8, 59.9, 65.0, 72.8, 77.9, 83.1, 90.8, 101.1, 116.5]
+      },
+      {
+       "text": "And since you only ever look back two cells, you can throw the table away and keep just two variables.",
+       "c": 60,
+       "from": 133,
+       "durationInFrames": 196,
+       "w": [133.4, 140.9, 151.0, 158.6, 171.2, 178.7, 186.3, 193.9, 201.4, 224.9, 231.7, 238.5, 247.7, 252.2, 265.9, 275.1, 281.9, 291.0, 302.5, 309.3]
+      },
+      {
+       "text": "Constant space.",
+       "c": 163,
+       "from": 341,
+       "durationInFrames": 40,
+       "w": [340.9, 366.7]
+      }
+     ],
+     "key": {
+      "text": "keep just two variables",
+      "at": 282
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "stairs",
+   "label": "Climbing Stairs",
+   "index": 6,
+   "from": 9336,
+   "durationInFrames": 2169,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 212,
+     "audio": "audio/ep02/stairs-a.wav",
+     "text": "Now let's catch a disguised Fibonacci in the wild. LeetCode seventy. Climbing Stairs.",
+     "segments": [
+      {
+       "text": "Now let's catch a disguised Fibonacci in the wild.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 104,
+       "w": [0.6, 8.4, 18.9, 29.3, 34.5, 55.4, 81.5, 86.7, 92.0]
+      },
+      {
+       "text": "LeetCode seventy.",
+       "c": 51,
+       "from": 116,
+       "durationInFrames": 45,
+       "w": [116.3, 140.5]
+      },
+      {
+       "text": "Climbing Stairs.",
+       "c": 69,
+       "from": 170,
+       "durationInFrames": 39,
+       "w": [170.3, 193.3]
+      }
+     ],
+     "key": {
+      "text": "a disguised Fibonacci",
+      "at": 29,
+      "pos": "top"
+     }
+    },
+    {
+     "id": "b",
+     "from": 251,
+     "durationInFrames": 232,
+     "audio": "audio/ep02/stairs-b.wav",
+     "text": "You're climbing n stairs. Each move, you take one step, or two. How many different ways can you reach the top?",
+     "segments": [
+      {
+       "text": "You're climbing n stairs.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 51,
+       "w": [0.6, 9.7, 30.9, 36.9]
+      },
+      {
+       "text": "Each move, you take one step, or two.",
+       "c": 26,
+       "from": 64,
+       "durationInFrames": 80,
+       "w": [63.8, 75.2, 86.6, 95.2, 106.6, 115.1, 126.6, 135.1]
+      },
+      {
+       "text": "How many different ways can you reach the top?",
+       "c": 64,
+       "from": 155,
+       "durationInFrames": 75,
+       "w": [155.4, 161.8, 170.4, 185.3, 193.9, 200.3, 206.7, 217.4, 221.7]
+      }
+     ],
+     "key": {
+      "text": "one step, or two",
+      "at": 107,
+      "pos": "top"
+     }
+    },
+    {
+     "id": "c",
+     "from": 501,
+     "durationInFrames": 186,
+     "audio": "audio/ep02/stairs-c.wav",
+     "text": "Here's the trick that unlocks almost every D P problem. Think about the last move.",
+     "segments": [
+      {
+       "text": "Here's the trick that unlocks almost every D P problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 122,
+       "w": [0.6, 11.2, 16.5, 27.1, 35.0, 53.6, 74.7, 85.3, 93.3, 101.2]
+      },
+      {
+       "text": "Think about the last move.",
+       "c": 56,
+       "from": 134,
+       "durationInFrames": 50,
+       "w": [134.1, 144.5, 157.5, 162.8, 173.2]
+      }
+     ],
+     "key": {
+      "text": "unlocks almost every D P problem",
+      "at": 35,
+      "pos": "top"
+     }
+    },
+    {
+     "id": "d",
+     "from": 705,
+     "durationInFrames": 370,
+     "audio": "audio/ep02/stairs-d.wav",
+     "text": "To stand on stair n, your last move was either a single step from stair n minus one, or a double step from stair n minus two. There's no other way to get there.",
+     "segments": [
+      {
+       "text": "To stand on stair n, your last move was either a single step from stair n minus one, or a double step from stair n minus two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 296,
+       "w": [0.6, 9.2, 23.6, 29.3, 40.8, 59.9, 67.7, 78.2, 88.6, 96.5, 106.9, 112.1, 127.8, 138.3, 148.7, 159.2, 164.4, 180.1, 205.2, 213.5, 219.0, 232.9, 244.0, 255.0, 266.1, 271.6, 288.2]
+      },
+      {
+       "text": "There's no other way to get there.",
+       "c": 126,
+       "from": 308,
+       "durationInFrames": 60,
+       "w": [307.8, 318.7, 326.9, 335.1, 343.3, 351.5, 359.7]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1093,
+     "durationInFrames": 405,
+     "audio": "audio/ep02/stairs-e.wav",
+     "text": "So the ways to reach n are the ways to reach n minus one, plus the ways to reach n minus two. That's the Fibonacci recurrence. Same tree, same explosion, same fix.",
+     "segments": [
+      {
+       "text": "So the ways to reach n are the ways to reach n minus one, plus the ways to reach n minus two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 220,
+       "w": [0.6, 8.7, 14.1, 24.8, 32.9, 46.3, 51.7, 59.8, 65.2, 75.9, 84.0, 97.5, 102.8, 119.0, 142.7, 153.4, 158.7, 169.4, 177.5, 190.9, 196.2, 212.3]
+      },
+      {
+       "text": "That's the Fibonacci recurrence.",
+       "c": 94,
+       "from": 232,
+       "durationInFrames": 63,
+       "w": [232.0, 242.2, 247.2, 272.5]
+      },
+      {
+       "text": "Same tree, same explosion, same fix.",
+       "c": 127,
+       "from": 307,
+       "durationInFrames": 96,
+       "w": [306.9, 319.6, 341.2, 352.4, 380.3, 391.4]
+      }
+     ],
+     "key": {
+      "text": "Same tree, same explosion, same fix",
+      "at": 307,
+      "pos": "top"
+     }
+    },
+    {
+     "id": "f",
+     "from": 1516,
+     "durationInFrames": 61,
+     "audio": "audio/ep02/stairs-f.wav",
+     "text": "Last check for this episode.",
+     "segments": [
+      {
+       "text": "Last check for this episode.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 58,
+       "w": [0.6, 11.2, 21.7, 32.3, 40.2]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1820,
+     "durationInFrames": 310,
+     "audio": "audio/ep02/stairs-g.wav",
+     "text": "Your last move could now be one, two, or three stairs, so you add three subproblems. Think about the last move, and the recurrence writes itself.",
+     "segments": [
+      {
+       "text": "Your last move could now be one, two, or three stairs, so you add three subproblems.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 183,
+       "w": [0.6, 8.2, 18.3, 28.4, 35.9, 43.5, 51.1, 68.1, 76.9, 85.7, 97.5, 124.3, 131.8, 139.2, 144.2, 154.1]
+      },
+      {
+       "text": "Think about the last move, and the recurrence writes itself.",
+       "c": 85,
+       "from": 195,
+       "durationInFrames": 114,
+       "w": [194.8, 204.1, 215.7, 220.4, 229.7, 249.6, 256.7, 261.5, 282.9, 294.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1595,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Pattern Card",
+   "index": 7,
+   "from": 11505,
+   "durationInFrames": 1594,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 145,
+     "audio": "audio/ep02/outro-a.wav",
+     "text": "Pattern card. If your recursion tree repeats itself, cache it.",
+     "segments": [
+      {
+       "text": "Pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 17.0]
+      },
+      {
+       "text": "If your recursion tree repeats itself, cache it.",
+       "c": 14,
+       "from": 45,
+       "durationInFrames": 98,
+       "w": [45.0, 49.6, 56.5, 75.0, 84.3, 100.4, 123.0, 135.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 184,
+     "durationInFrames": 318,
+     "audio": "audio/ep02/outro-b.wav",
+     "text": "Signals to look for: the problem asks for a count, a minimum, or a maximum, and the answer for n depends on answers for smaller n.",
+     "segments": [
+      {
+       "text": "Signals to look for: the problem asks for a count, a minimum, or a maximum, and the answer for n depends on answers for smaller n.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 315,
+       "w": [0.6, 17.0, 24.1, 31.1, 56.7, 61.2, 79.4, 88.5, 97.6, 102.2, 124.7, 130.4, 150.4, 158.9, 164.6, 203.6, 211.8, 217.3, 228.2, 239.2, 244.7, 263.9, 269.4, 283.1, 294.1, 310.6]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 520,
+     "durationInFrames": 533,
+     "audio": "audio/ep02/outro-c.wav",
+     "text": "Your matches: Fibonacci Number, Climbing Stairs, and Min Cost Climbing Stairs. A bonus round, N-th Tribonacci, which you basically just solved. And a stretch match: Decode Ways, where the last move is either one digit, or two.",
+     "segments": [
+      {
+       "text": "Your matches: Fibonacci Number, Climbing Stairs, and Min Cost Climbing Stairs.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 180,
+       "w": [0.6, 9.8, 40.2, 63.5, 84.9, 104.6, 118.7, 127.1, 135.6, 146.8, 166.5]
+      },
+      {
+       "text": "A bonus round, N-th Tribonacci, which you basically just solved.",
+       "c": 79,
+       "from": 192,
+       "durationInFrames": 151,
+       "w": [191.8, 197.2, 213.4, 234.6, 242.4, 285.7, 294.5, 301.2, 318.8, 329.9]
+      },
+      {
+       "text": "And a stretch match: Decode Ways, where the last move is either one digit, or two.",
+       "c": 144,
+       "from": 355,
+       "durationInFrames": 176,
+       "w": [354.8, 361.7, 366.4, 380.2, 400.9, 420.7, 442.6, 450.4, 455.6, 465.9, 476.3, 481.5, 491.9, 499.7, 515.3, 523.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1071,
+     "durationInFrames": 424,
+     "audio": "audio/ep02/outro-d.wav",
+     "text": "Next episode, we go back to trees. But this time, we explore every possible choice. Subsets, permutations, and the most forgotten line in all of recursion. Backtracking.",
+     "segments": [
+      {
+       "text": "Next episode, we go back to trees.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 83,
+       "w": [0.6, 14.7, 43.4, 50.4, 57.4, 64.4, 71.4]
+      },
+      {
+       "text": "But this time, we explore every possible choice.",
+       "c": 35,
+       "from": 95,
+       "durationInFrames": 108,
+       "w": [94.8, 103.1, 111.4, 133.2, 140.7, 160.5, 170.5, 190.4]
+      },
+      {
+       "text": "Subsets, permutations, and the most forgotten line in all of recursion.",
+       "c": 84,
+       "from": 214,
+       "durationInFrames": 165,
+       "w": [214.2, 247.8, 293.4, 300.5, 305.3, 317.2, 333.8, 343.3, 348.1, 355.2, 360.0]
+      },
+      {
+       "text": "Backtracking.",
+       "c": 156,
+       "from": 391,
+       "durationInFrames": 32,
+       "w": [390.7]
+      }
+     ],
+     "key": {
+      "text": "the most forgotten line",
+      "at": 300
+     }
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "open",
+   "frame": 636
+  },
+  {
+   "id": "cp2",
+   "sceneId": "count",
+   "frame": 4204
+  },
+  {
+   "id": "cp3",
+   "sceneId": "memo",
+   "frame": 7127
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stairs",
+   "frame": 10931
+  }
+ ]
+}

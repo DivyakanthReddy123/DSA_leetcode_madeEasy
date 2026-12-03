@@ -1,0 +1,29 @@
+# OPTIMAL// — what stays out of git
+
+# your progress, its backups and anything machine-specific
+save/
+*.local.*
+.env
+
+# environments and dependencies (re-created by setup)
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# build and render outputs (re-created by the tools)
+studio/out/
+studio/dist/
+tools/render_out/
+tools/render_log.txt
+tools/tts/.cache/
+
+# large binaries — re-created or re-downloaded, see README "What isn't in git"
+tools/models/
+site/media/*.mp4
+studio/public/audio/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

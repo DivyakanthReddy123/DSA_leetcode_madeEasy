@@ -1,0 +1,124 @@
+/* GEMS — glossy, lit-from-above icon pills (a soft "gel" material), modelled on the status buttons in Apple-style
+ * health apps. Used for the big tappable choices: lobby game modes, drill modes, the phone MORE sheet.
+ *
+ *   OPT.ui.gem("drills", "var(--amber)", "lg")   →   <span class="gem gem--lg" style="--gc: var(--amber)"><svg…/></span>
+ *
+ * How the 3D look is built (all CSS, no images), back to front:
+ *   1. a coloured aura around the shape, a pool of glow below it and a tight contact shadow
+ *   2. the body: a vertical gradient — light top, saturated middle, a slightly deeper band, saturated bottom
+ *   3. light inside the gel: a glow rising from the bottom edge and a soft white sheen over the top
+ *   4. rims: a bright 1.5 px line on top and a faint coloured rim all round (light catching the edge)
+ *   5. a white glyph, embossed: a deep coloured drop shadow below it and a soft white bloom around it
+ * --gc is the hue; every other colour is mixed from it, so one variable re-tints the whole gem.
+ * The shape is OUR soft cut (depth.css): chamfered top-right and bottom-left corners via border-radius +
+ * corner-shape, so the glow and rims follow the cut; browsers without corner-shape show rounded corners. */
+
+.gem {
+  --gc: var(--red);
+  --gw: 76px;
+  --gh: 58px;
+  --g-cut: 16px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--gw);
+  height: var(--gh);
+  border-radius: 3px var(--g-cut) 3px var(--g-cut);
+  corner-shape: superellipse(0.45);
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(95% 60% at 50% -6%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 46%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(72% 52% at 50% 108%, color-mix(in oklab, var(--gc) 50%, white) 0%, color-mix(in oklab, var(--gc) 100%, transparent) 78%),
+    linear-gradient(180deg, color-mix(in oklab, var(--gc) 58%, white) 0%, var(--gc) 32%, color-mix(in oklab, var(--gc) 90%, black) 68%, var(--gc) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1.5px color-mix(in srgb, color-mix(in oklab, var(--gc) 50%, white) 55%, transparent),
+    inset 0 7px 12px -8px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 14px -8px color-mix(in oklab, var(--gc) 40%, white),
+    0 0 28px 2px color-mix(in srgb, var(--gc) 50%, transparent),
+    0 14px 30px -12px color-mix(in srgb, var(--gc) 75%, transparent),
+    0 2px 3px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.18s var(--ease, ease),
+    box-shadow 0.25s var(--ease, ease),
+    filter 0.25s;
+}
+/* the sheen: soft white light over the top half, no hard edge */
+.gem::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 50% 0;
+  background: radial-gradient(70% 90% at 50% 0%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+.gem > svg {
+  position: relative;
+  z-index: 1;
+  width: 44%;
+  height: auto;
+  color: #fff;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1.2px 0.6px color-mix(in oklab, var(--gc) 40%, black)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+/* glyph sets drawn on other grids get a matching stroke weight */
+.gem--s24 > svg { stroke-width: 2.3px; }
+.gem--s48 > svg { stroke-width: 4px; }
+
+/* sizes */
+.gem--xl { --gw: 128px; --gh: 98px; --g-cut: 26px; }
+.gem--lg { --gw: 96px; --gh: 74px; --g-cut: 20px; }
+.gem--sm { --gw: 46px; --gh: 36px; --g-cut: 10px; }
+.gem--xs { --gw: 34px; --gh: 27px; --g-cut: 8px; }
+.gem--sm > svg,
+.gem--xs > svg {
+  width: 50%;
+  filter: drop-shadow(0 1px 0.4px color-mix(in oklab, var(--gc) 40%, black)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+}
+.gem--xs {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1px color-mix(in srgb, color-mix(in oklab, var(--gc) 50%, white) 55%, transparent),
+    inset 0 -5px 8px -6px color-mix(in oklab, var(--gc) 40%, white),
+    0 0 12px 0 color-mix(in srgb, var(--gc) 45%, transparent),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* the phone MORE sheet's icon column is 28 px; gems there need a little more room */
+.sheet-ico--gem { width: 36px; align-items: center; }
+
+/* inside a hoverable card or button, the gem brightens and presses in with it */
+.gem--btn { cursor: pointer; }
+.gem--btn:hover,
+.card--hover:hover .gem,
+.sheet-item:hover .gem {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.66),
+    inset 0 0 0 1.5px color-mix(in srgb, color-mix(in oklab, var(--gc) 45%, white) 65%, transparent),
+    inset 0 7px 12px -8px rgba(255, 255, 255, 0.6),
+    inset 0 -8px 14px -8px color-mix(in oklab, var(--gc) 36%, white),
+    0 0 36px 4px color-mix(in srgb, var(--gc) 58%, transparent),
+    0 16px 32px -12px color-mix(in srgb, var(--gc) 82%, transparent),
+    0 2px 3px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.05);
+}
+.gem--btn:active,
+.card--hover:active .gem,
+.sheet-item:active .gem { transform: scale(0.95); filter: brightness(0.97); }
+/* dimmed: locked or not built yet */
+.gem--off {
+  filter: saturate(0.3) brightness(0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gem { transition: none; }
+  .gem--btn:active,
+  .card--hover:active .gem,
+  .sheet-item:active .gem { transform: none; }
+}

@@ -1,0 +1,48 @@
+// Isolated entry for episode posters: imports only the scripts (never the scenes), so it always bundles.
+// Usage (from studio/): npx remotion still src/dev/posters.tsx poster-ep01 ../site/media/ep01.jpg --image-format=jpeg
+import React from "react";
+import { Folder, registerRoot, Still } from "remotion";
+import { PosterView } from "../components/Poster";
+import type { EpisodeScript } from "../lib/timeline";
+import s1 from "../episodes/ep01/script.json";
+import s2 from "../episodes/ep02/script.json";
+import s3 from "../episodes/ep03/script.json";
+import s4 from "../episodes/ep04/script.json";
+import s5 from "../episodes/ep05/script.json";
+import s6 from "../episodes/ep06/script.json";
+import sr1 from "../episodes/raid01/script.json";
+import { RaidPoster } from "../episodes/raid01/poster";
+import sr2 from "../episodes/raid02/script.json";
+import { OdometerPoster } from "../episodes/raid02/poster";
+import sr3 from "../episodes/raid03/script.json";
+import { MarketPoster } from "../episodes/raid03/poster";
+import "../lib/finish.css";
+
+const SCRIPTS: Record<string, EpisodeScript> = {
+  ep01: s1 as unknown as EpisodeScript,
+  ep02: s2 as unknown as EpisodeScript,
+  ep03: s3 as unknown as EpisodeScript,
+  ep04: s4 as unknown as EpisodeScript,
+  ep05: s5 as unknown as EpisodeScript,
+  ep06: s6 as unknown as EpisodeScript,
+  raid01: sr1 as unknown as EpisodeScript,
+  raid02: sr2 as unknown as EpisodeScript,
+  raid03: sr3 as unknown as EpisodeScript,
+};
+// series "raids" (Boss Raid build-ups) get their own posters: the boss itself is the star
+const RAID_POSTERS: Record<string, React.FC<{ s: EpisodeScript }>> = { raid01: RaidPoster, raid02: OdometerPoster, raid03: MarketPoster };
+const Poster: React.FC<{ ep: string }> = ({ ep }) => {
+  const s = SCRIPTS[ep];
+  if ((s as unknown as { series?: string }).series !== "raids") return <PosterView s={s} />;
+  const P = RAID_POSTERS[ep] ?? RaidPoster;
+  return <P s={s} />;
+};
+
+const Root: React.FC = () => (
+  <Folder name="Posters">
+    {Object.keys(SCRIPTS).map((ep) => (
+      <Still key={ep} id={`poster-${ep}`} component={Poster} width={1920} height={1080} defaultProps={{ ep }} />
+    ))}
+  </Folder>
+);
+registerRoot(Root);

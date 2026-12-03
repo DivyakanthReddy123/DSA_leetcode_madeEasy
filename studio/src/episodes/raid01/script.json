@@ -1,0 +1,486 @@
+{
+  "id": "raid01",
+  "series": "raids",
+  "raid": "fence",
+  "code": "RAID 01",
+  "title": "The Fence",
+  "tagline": "A 1900-rated boss, taken down by five small rungs.",
+  "topic": "recursion",
+  "level": 5,
+  "ratingBand": [
+    1700,
+    1900
+  ],
+  "voice": "af_heart",
+  "objectives": [
+    "Prove the flat-fence answer min(n, h) with the either/or argument",
+    "Paint the bottom band and split the fence at its walls into independent pieces",
+    "Write paint(lo, hi, floor) with Base, Trust, Build — and keep the cheaper plan for every piece",
+    "Bound the work (n(n+1)/2 plank visits on a staircase) and the depth (raise the recursion limit)"
+  ],
+  "matches": [],
+  "patternCard": {
+    "name": "SPLIT AT THE WALLS",
+    "rules": [
+      "BAND — paint what is unbroken everywhere: the shortest height, minus the floor",
+      "SPLIT — the finished planks are walls; the pieces between them never share a stroke",
+      "RECURSE + MIN — same function on each piece, one floor up; keep the cheaper plan"
+    ],
+    "template": "def paint(lo, hi, floor):\n    if lo == hi:\n        return 0                     # BASE\n    low = min(heights[lo:hi])\n    plan_b = low - floor             # the band\n    for piece in pieces_between_walls(lo, hi, low):\n        plan_b += paint(*piece, low) # TRUST\n    return min(hi - lo, plan_b)      # cheaper plan"
+  },
+  "flashcards": [
+    {
+      "q": "A flat fence: n planks, all h tall. Fewest strokes — and why can't a mix do better?",
+      "a": "min(n, h). If some row has no horizontal stroke, every plank needs its own vertical stroke there: at least n. If every row has one: at least h."
+    },
+    {
+      "q": "After the bottom band is painted, what splits the fence into independent pieces?",
+      "a": "The planks exactly as tall as the shortest one. They're finished, with empty air above, and a horizontal stroke can't cross air — so no stroke serves two pieces."
+    },
+    {
+      "q": "What does paint(lo, hi, floor) return, and what is its base case?",
+      "a": "The fewest strokes for planks lo … hi−1 when everything up to height floor is already painted. BASE: an empty piece (lo == hi) costs 0."
+    },
+    {
+      "q": "Which two plans does every piece compare in the Painting Fence solution?",
+      "a": "All vertical: hi − lo strokes. Or its band (low − floor) plus the best of each sub-piece. Keep the min — R1's either/or on the band proves the local choice is optimal."
+    },
+    {
+      "q": "Why does a 5000-plank staircase need sys.setrecursionlimit, and why is @cache useless?",
+      "a": "Each call peels off one plank, so the calls nest 5000 deep (Python's default limit is 1000). No piece is ever solved twice, so a cache saves nothing: divide and conquer, not overlapping subproblems."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Seven planks: 1 4 4 1 4 4 1. One vertical stroke per plank costs 7. Painting row by row also costs 7. What's the fewest strokes?",
+      "options": [
+        "7: the two pure plans can't be beaten",
+        "6",
+        "5",
+        "4"
+      ],
+      "answer": 2,
+      "explain": "5. One horizontal stroke along row 1, then two vertical strokes on each 4-4 pair. Both pure plans lose. The five rungs show how to find the best mix for any fence, and why nothing beats it."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · FIND THE WALLS",
+      "prompt": "Fence 2 4 2 2 7 7 2 5 3. After the bottom band, which pieces are left (heights as given)?",
+      "options": [
+        "[4] · [7 7] · [5]",
+        "[4] · [] · [7 7] · [5 3]",
+        "[4] · [7 7] · [5 3]",
+        "[4] · [7 7] · [5] · [3]"
+      ],
+      "answer": 2,
+      "explain": "The shortest plank is 2, so only the four 2-planks are finished walls. The 3 is not a wall: its third row is still unpainted. Back-to-back walls leave nothing between them, so there is no empty piece."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · THE CHEAPER PLAN",
+      "prompt": "Both kinds of strokes allowed. Fence 2 2 5 5 2 2. What is the fewest strokes?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "answer": 2,
+      "explain": "The band costs 2. The piece [5 5] stands on floor 2: 2 vertical strokes beat a band of 3, so it keeps 2. Total 4 — cheaper than all vertical (6) and all horizontal (5)."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · HOW DEEP, HOW LONG",
+      "prompt": "Staircase 1 2 3 … 5000. How many plank visits does paint make in total — and how deep do the calls nest?",
+      "options": [
+        "5,000 visits · 5,000 deep",
+        "12,502,500 visits · 5,000 deep",
+        "12,502,500 visits · about 13 deep",
+        "25,000,000 visits · 1,000 deep"
+      ],
+      "answer": 1,
+      "explain": "The calls look at 5000, 4999, …, 1 planks: 5000 · 5001 / 2 = 12,502,500 — fine. But each call peels off one plank, so they nest 5,000 deep, past Python's default limit of 1,000: raise it with sys.setrecursionlimit."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Wall",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Boss raid one. The fence.",
+          "v": "Title slam: RAID 01 // THE FENCE"
+        },
+        {
+          "id": "b",
+          "say": "Here's the boss: a fence of planks, and a brush exactly one plank wide.",
+          "key": "exactly one plank wide",
+          "v": "Fence 3 5 1 4 4 1 2 rises plank by plank; brush icon"
+        },
+        {
+          "id": "c",
+          "say": "Each stroke paints one straight strip: up a single plank, or along one row, until a shorter plank breaks it.",
+          "key": "one straight strip",
+          "v": "A vertical stroke sweeps up plank 2; a horizontal stroke sweeps along row 1; a row-3 stroke stops at the short plank"
+        },
+        {
+          "id": "d",
+          "say": "Paint it all, with the fewest strokes.",
+          "v": "Stroke counter"
+        },
+        {
+          "id": "e",
+          "say": "The catch: up to five thousand planks, each up to a billion rows tall.",
+          "key": "up to a billion rows tall",
+          "v": "Counters 5,000 PLANKS · 10⁹ ROWS; the fence becomes a skyline"
+        },
+        {
+          "id": "f",
+          "say": "That's five trillion squares. Even at a hundred million a second, just looking at them takes about fourteen hours. You get one second.",
+          "v": "5 × 10¹² squares; 14 HOURS vs 1 SECOND; THE WALL"
+        },
+        {
+          "id": "g",
+          "say": "It's rated nineteen hundred on Codeforces. Don't fight it head on. Climb five small rungs.",
+          "key": "Climb five small rungs",
+          "v": "Boss card CF 448C · 1900; a five-rung ladder"
+        },
+        {
+          "id": "h",
+          "say": "First, a gut check. Seven planks: one, four, four, one, four, four, one. One stroke per plank costs seven. So does row by row. Can you beat seven?",
+          "checkpoint": "cp1",
+          "v": "Fence 1 4 4 1 4 4 1; two pure plans both = 7; question mark"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "label": "Rung 1 · Flat Fence",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung one. The flattest fence: four planks, all six tall.",
+          "key": "four planks, all six tall",
+          "v": "Flat fence 4 x 6, n = 4, h = 6"
+        },
+        {
+          "id": "b",
+          "say": "Plan A: one vertical stroke per plank. Four strokes. That works on any fence.",
+          "key": "works on any fence",
+          "v": "Four vertical sweeps, count 4"
+        },
+        {
+          "id": "c",
+          "say": "Plan B: one horizontal stroke per row. Six strokes.",
+          "v": "Six horizontal sweeps on a second copy, count 6"
+        },
+        {
+          "id": "d",
+          "say": "Could a mix beat both? Check any plan, row by row.",
+          "key": "Check any plan, row by row",
+          "v": "Mixed plan: rows 1-2 horizontal"
+        },
+        {
+          "id": "e",
+          "say": "If some row has no horizontal stroke, each plank needs its own vertical stroke there. That's four, at least.",
+          "key": "four, at least",
+          "v": "Row 3 amber: no horizontal stroke; four vertical strokes through it"
+        },
+        {
+          "id": "f",
+          "say": "If every row has one, that's six, at least. Either way, the best is the smaller plan: min of n and h.",
+          "key": "Either way",
+          "v": "Two case cards -> min(n, h) = 4; code flat_fence"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "label": "Rung 2 · The Bottom Band",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung two. Any fence now: three, five, one, four, four, one, two.",
+          "v": "Fence 3 5 1 4 4 1 2"
+        },
+        {
+          "id": "b",
+          "say": "The shortest plank is one tall. So row one is unbroken, and one horizontal stroke paints that whole bottom band.",
+          "key": "that whole bottom band",
+          "v": "Band sweeps along row 1"
+        },
+        {
+          "id": "c",
+          "say": "The two planks exactly one tall are finished. Above them is empty air.",
+          "key": "empty air",
+          "v": "Planks 3 and 6 glow mint: WALL"
+        },
+        {
+          "id": "d",
+          "say": "A horizontal stroke can't cross air. So these walls cut the fence into pieces that never share a stroke.",
+          "key": "pieces that never share a stroke",
+          "v": "A row-2 stroke is blocked at the wall; pieces [3 5] [4 4] [2] bracketed"
+        },
+        {
+          "id": "e",
+          "say": "Solve each piece on its own, then add.",
+          "key": "Solve each piece on its own",
+          "v": "1 + best([3 5]) + best([4 4]) + best([2])"
+        },
+        {
+          "id": "f",
+          "say": "Your turn to cut.",
+          "checkpoint": "cp2",
+          "v": "Fence 2 4 2 2 7 7 2 5 3"
+        },
+        {
+          "id": "g",
+          "say": "Four, then seven seven, then five three. Only planks exactly two tall are walls. The three still has a row to paint.",
+          "key": "Only planks exactly two tall",
+          "v": "Band 2, walls glow, pieces [4] [7 7] [5 3]"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "label": "Rung 3 · A Higher Floor",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung three. For now, horizontal strokes only.",
+          "v": "Chip HORIZONTAL STROKES ONLY"
+        },
+        {
+          "id": "b",
+          "say": "Take two, three, one, three. The band costs one stroke, and the wall leaves two pieces.",
+          "key": "the wall leaves two pieces",
+          "v": "Fence 2 3 1 3; band; wall; two pieces"
+        },
+        {
+          "id": "c",
+          "say": "Look at a piece. It's just a smaller fence, on a floor at height one instead of zero. Same problem, higher floor.",
+          "key": "Same problem, higher floor",
+          "v": "Pieces lift onto a raised floor FLOOR 1"
+        },
+        {
+          "id": "d",
+          "say": "So one function paints the fence and every piece. Give it a piece, lo to hi, and the floor it stands on.",
+          "key": "one function",
+          "v": "paint(lo, hi, floor) promise card; code types in"
+        },
+        {
+          "id": "e",
+          "say": "Now use the contract from episode one. Base: an empty piece costs zero.",
+          "key": "an empty piece costs zero",
+          "v": "Code BASE lines"
+        },
+        {
+          "id": "f",
+          "say": "Trust: paint on each piece returns that piece's answer. Don't trace inside it.",
+          "key": "Don't trace inside it",
+          "v": "Cyan TRUST boxes paint(0, 2, 1) and paint(3, 4, 1) return 2 and 2"
+        },
+        {
+          "id": "g",
+          "say": "Build: pay this piece's band, its shortest height minus the floor, plus what each piece returns. One, plus two, plus two. Five.",
+          "v": "1 + 2 + 2 = 5; code BUILD"
+        },
+        {
+          "id": "h",
+          "say": "It always ends: every call raises the floor, and drops a plank.",
+          "key": "It always ends",
+          "v": "Nested frames: floor 0 -> 1 -> 2, planks 4 -> 2 -> 1"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "label": "Rung 4 · The Cheaper Plan",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung four. Vertical strokes are back, so every piece has two plans.",
+          "key": "two plans",
+          "v": "min() scale appears"
+        },
+        {
+          "id": "b",
+          "say": "Plan A: one vertical stroke per plank. Plan B: its band, plus its pieces. Keep the cheaper one.",
+          "key": "Keep the cheaper one",
+          "v": "Pans: A = hi - lo, B = band + pieces"
+        },
+        {
+          "id": "c",
+          "say": "Six short planks, then a spike, a billion tall. For the spike: one vertical stroke, or a band of almost a billion? It keeps the one.",
+          "v": "Spike fence; scale 1 vs 999,999,999 -> keeps 1"
+        },
+        {
+          "id": "d",
+          "say": "For the whole fence: seven vertical strokes, or the band plus that one, which is two. It keeps two.",
+          "key": "It keeps two",
+          "v": "Scale 7 vs 2 -> keeps 2"
+        },
+        {
+          "id": "e",
+          "say": "Why is choosing per piece safe? Use rung one's either-or, on the piece's band.",
+          "key": "rung one's either-or",
+          "v": "Piece band rows highlighted"
+        },
+        {
+          "id": "f",
+          "say": "If some band row has no horizontal stroke, each plank needs a vertical stroke there. And one per plank already finishes the piece.",
+          "v": "Case 1 card -> plan A"
+        },
+        {
+          "id": "g",
+          "say": "If every band row has one, you pay the band, and each piece above still needs its own best. Either way, the cheaper plan wins.",
+          "key": "the cheaper plan wins",
+          "v": "Case 2 card -> plan B; best = min(A, B)"
+        },
+        {
+          "id": "h",
+          "say": "And the gut check? Band one, then each four, four pair keeps two vertical strokes. Five.",
+          "v": "Fence 1 4 4 1 4 4 1 solved: 1 + 2 + 2 = 5"
+        },
+        {
+          "id": "i",
+          "say": "Now you try one.",
+          "checkpoint": "cp3",
+          "v": "Fence 2 2 5 5 2 2"
+        },
+        {
+          "id": "j",
+          "say": "Four. Two for the band, then the five, five piece keeps two vertical strokes over a band of three.",
+          "key": "Two for the band",
+          "v": "Band 2; piece [5 5] scale 2 vs 3 -> 2; total 4"
+        }
+      ]
+    },
+    {
+      "id": "r5",
+      "label": "Rung 5 · How Deep",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Rung five. Each call looks at its own planks once, so the total work is all the piece sizes added up.",
+          "key": "all the piece sizes added up",
+          "v": "Visits counter"
+        },
+        {
+          "id": "b",
+          "say": "The worst fence is a staircase: one, two, three, four. Each call peels off just one plank.",
+          "key": "peels off just one plank",
+          "v": "Staircase 1 2 3 4; call stack pushes"
+        },
+        {
+          "id": "c",
+          "say": "Four, plus three, plus two, plus one. Ten plank visits, and four calls deep.",
+          "v": "4 + 3 + 2 + 1 = 10; depth 4"
+        },
+        {
+          "id": "d",
+          "say": "Now make it five thousand steps.",
+          "checkpoint": "cp4",
+          "v": "Staircase 1..5000 silhouette"
+        },
+        {
+          "id": "e",
+          "say": "About twelve and a half million visits. That's fine. The danger is depth: five thousand calls, and Python stops at one thousand.",
+          "key": "The danger is depth",
+          "v": "12,502,500 visits; tower crosses the 1000 line -> RecursionError"
+        },
+        {
+          "id": "f",
+          "say": "So raise the limit first, with sys.setrecursionlimit.",
+          "key": "raise the limit first",
+          "v": "Code line sys.setrecursionlimit(10000); limit line moves up"
+        },
+        {
+          "id": "g",
+          "say": "And @cache? Useless here. No piece is ever solved twice. That's divide and conquer, not overlapping subproblems.",
+          "key": "No piece is ever solved twice",
+          "v": "@cache struck out"
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "label": "The Boss",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Now the boss. Every line comes from a rung you've climbed.",
+          "key": "a rung you've climbed",
+          "v": "Ladder of five rungs on the left; code window on the right"
+        },
+        {
+          "id": "b",
+          "say": "Raise the recursion limit: rung five.",
+          "v": "Lines 1-3 type in; R5 tag"
+        },
+        {
+          "id": "c",
+          "say": "One function for every piece, with the empty piece as its base: rung three.",
+          "v": "Lines 4-6; R3 tag"
+        },
+        {
+          "id": "d",
+          "say": "The band costs the shortest height minus the floor, and the shortest planks become walls: rung two.",
+          "v": "Lines 7-11; R2 tag"
+        },
+        {
+          "id": "e",
+          "say": "Trust paint on every piece, one floor higher: rung three again.",
+          "v": "Lines 12-14; R3 tag"
+        },
+        {
+          "id": "f",
+          "say": "One stroke per plank always works: rung one. And each piece keeps the cheaper plan: rung four.",
+          "v": "Lines 15-16; R1 and R4 tags"
+        },
+        {
+          "id": "g",
+          "say": "Worst case, O(n²) time and O(n) stack. Five small ideas. One boss down.",
+          "key": "Five small ideas",
+          "v": "Complexity badges; BOSS DOWN stamp"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card SPLIT AT THE WALLS"
+        },
+        {
+          "id": "b",
+          "say": "Paint what's unbroken. Let the finished planks split the rest. Solve each piece the same way, and keep the cheaper plan.",
+          "v": "Rules highlight one by one"
+        },
+        {
+          "id": "c",
+          "say": "Your turn. The fence raid on the site has every rung, and a judge that runs your Python in the browser.",
+          "key": "a judge that runs your Python",
+          "v": "Raid page card: five rungs + in-browser judge"
+        },
+        {
+          "id": "d",
+          "say": "Write the boss from memory, then land the final blow: a staircase, five thousand calls deep.",
+          "key": "Write the boss from memory",
+          "v": "FINAL BLOW: staircase 1..5000"
+        },
+        {
+          "id": "e",
+          "say": "See you at the next raid.",
+          "v": "End card"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+# OPTIMAL// — QA report (end-to-end + mobile)
+
+Status: **COMPLETE (2026-11-17)** — see "Final pass" at the bottom.
+Tested in the built-in Chromium browser pane (desktop 1104–1280 px, tablet 768×1024, phone 375×590 / 375×812
+with touch emulation, landscape 780×380) and in a second automation browser (Playwright) as a "second device".
+QA ran on a separate origin/port (`127.0.0.1:8799`, save folder in a scratch dir) so other agents' tabs on
+`localhost:8765` and the real `leetcode/save/` were not touched.
+
+## Results
+
+| Area | Test | Result | Fix |
+|---|---|---|---|
+| Onboarding | Fresh save → welcome modal, callsign, time budget, START CALIBRATION | PASS | — |
+| Calibration | 12 rounds, adaptive ±200/±120 estimates, rank reveal, recommended episode | PASS | — |
+| Lobby | PLAY picks CALIBRATE → PLAY BRIEFING → RESUME MATCH / WARM UP / FIND MATCH correctly | PASS | — |
+| Briefings | Video plays, seeking (HTTP Range 206), auto-pause at checkpoint, answer by key 1–4, Enter → resume at `resumeAt` | PASS | — |
+| Briefings | Chapter jump; seeking past a checkpoint marks it SKIPPED | PASS | — |
+| Briefings | A SKIPPED checkpoint could never be taken again (clicking it in the list replayed the explanation only) | **BUG** | Skipped checkpoints now fire again when playback reaches them; resume logic still never clamps to a skipped one |
+| Briefings | Quiz mode answer for a skipped checkpoint was not recorded | **BUG** | Recorded now (same fix) |
+| Briefings | Captions toggle (52 cues), speed 1/1.25/1.5×, resume position + toast | PASS | Speed is now remembered (profile.playbackRate) and 0.75× added |
+| Briefings | Completion → +120 XP, 5 flashcards enrolled, debrief, `episodes` logged | PASS | — |
+| Briefings | Full screen hid the checkpoint questions (overlay lived outside the full-screen element) | **BUG** | Custom full-screen button (and F / double-click) full-screens a container holding video + overlay; native button hidden (`controlslist=nofullscreen`); overlay moves into the container while full screen; iPhone: native video full screen, and `webkitExitFullscreen()` when a checkpoint fires; Android: tries landscape lock in full screen |
+| Briefings | Phone width: debrief pattern-card `<pre>` widened the page to 527 px (layout zoomed out) | **BUG** | Grid tracks use `minmax(0,1fr)` (optimal.css + views.css) |
+| Briefings | Phone: tab bar covered the bottom of the checkpoint card | **BUG** (new shell) | Overlay z-index above the tab bar; card scrolls; big full-width CONTINUE; key hints hidden on touch |
+| Briefings | Landscape phone: video taller than the screen / under the tab bar | **BUG** (new shell) | Video sized to fit above the tab bar |
+| Ranked | Queue → search → found → accept → HUD (clock, phases), contract/notes persist across reload, RESUME MATCH | PASS | — |
+| Ranked | Hint ladder (early-hint confirm, cap 75% shown), outcomes VICTORY / ASSISTED WIN / STUDIED / DEFEAT, rematch scheduled (3d/5d/1d/10d) | PASS | — |
+| Ranked | "Match found" timeout survived navigation (sound + render on another page) | **BUG** | Timeout cleared in the view cleanup |
+| Ranked / Career | Copy coach prompt: on a phone over plain-http LAN there is no Clipboard API; failure toast said "select the text manually" with nothing to select | **BUG** | iOS-safe legacy copy + `OPT.ui.copyText` fallback modal with the text selectable |
+| Review | Flashcards: Space reveal, 1–4 grade, intervals AGAIN 1d / HARD 1d / GOOD 3d / EASY 5d, badge clears | PASS | — |
+| Range | X-Ray presets, Pyodide "YOUR CODE" (gcd) on CPython 3.14 via Pyodide, predict mode 3/3 | PASS | Touch wording ("tap a call", "pinch") |
+| Range | DP Lab by touch (tap cell, type, ENTER button), answer cell, TABLE CLEARED | PASS | 44 px cells on touch; touch wording |
+| Range | Break the Greedy: coins broken (1 3 4 / 6); intervals by tap + drag with touch pointer events | PASS | — |
+| Drills | Pattern Flick, Defuse, Code Assembly, Trace Shot full rounds; results + PBs; FULL LOADOUT award | PASS | — |
+| Drills | Code Assembly could only be re-ordered by drag & drop or Alt+↑↓ (impossible on a phone) | **BUG** | ⇅ handle on each solution line → "PLACE HERE" slots (tap-to-place); verified solve on touch |
+| Drills | Slide-in animation widened a phone page to 395 px (page zoomed out) | **BUG** | `.view { overflow-x: clip }` |
+| Drills | Sticky HUD offset assumed a 68 px top bar | **BUG** (tablet/phone) | `--sticky-top` per breakpoint |
+| Career | Heatmap drew a cell for tomorrow and started columns on Monday | **BUG** | Starts on a Sunday, ends today |
+| Plan | Missions, budget switch, daily-complete bonus (+100 XP once) | PASS | — |
+| Plan | "Briefing" mission showed tomorrow's episode ticked as done | **BUG** | Shows "Briefing cleared: <today's episode>" |
+| Settings | Callsign, budget, sound, captions, export JSON, import (valid + invalid file) | PASS | Callsign also saves on change (Esc no longer loses it) |
+| Settings | Import left the form open with the OLD callsign — pressing SAVE overwrote the import | **BUG** | Modal closes after import; same file can be re-imported |
+| Settings | RESET dropped the user in the lobby as "ROOKIE" with no onboarding | **BUG** | Onboarding opens after reset |
+| Shell (desktop) | At ≤ 1360 px PLAN/CAREER were scrolled out of the top nav (no visible way to reach them) | **BUG** | Compressed nav ≤ 1360 px; two-row top bar ≤ 1100 px (all 9 items visible at 768) |
+| Mobile | Bottom tab bar PLAY · BRIEFINGS · RANKED · RAIDS · REVIEW(badge) · MORE sheet (RANGE, DRILLS, CAREER, PLAN, SETTINGS, player card); safe areas; compact top bar | DONE | new |
+| Mobile | No horizontal page scroll on every route at 375 px (lobby, briefings, player, ranked, raids, review, range ×4, drills ×5, career, plan) | PASS | — |
+| Mobile | Touch targets ≥ 44 px (audit script on every route) | PASS except Greedy interval bars (41 px) and 2D DP cells (40 px, kept smaller so a row fits) | many |
+| Mobile | Body text ≥ 15 px on phones | PASS (13–14 px inline copy bumped on phones) | — |
+| Server | `serve.py`: `/api/info`, `/api/save` GET/PUT, 409 on stale base, 400 invalid JSON/version, 413 > 2 MB, atomic write, 5 rolling + "keep" backups on XP regression, Range requests still 206 — **21/21 black-box checks** | PASS | new |
+| Server | Starting a second server on the same port silently shared it on Windows (SO_REUSEADDR) | **BUG** | `allow_reuse_address` off on Windows → clear "already running" message, opens the browser on the running one |
+| Server | `--lan` IP detection (UDP connect, no packets) → 192.168.86.32 (not the WSL 172.x adapter); banner text | PASS (not started with --lan, by request) | new `PLAY-PHONE.bat` |
+| Sync | Saves from before this update had `updatedAt = 0` → first upload rejected (status "error") | **BUG** (found in my own new code) | Stamp on first push |
+| Sync | Brand-new device (second browser) adopts the PC copy and skips onboarding | PASS | — |
+| Manifest | `manifest.webmanifest`, 192/512 + maskable icons, 180 apple-touch-icon, theme-color, viewport-fit=cover (icons drawn by `tools/make_icons.py`, stdlib only) | DONE | new |
+
+Not verifiable here: real full screen (both automation browsers refuse it — verified by simulating the browser's
+`:fullscreen` styles + `fullscreenchange`; the iPhone path by faking `webkitDisplayingFullscreen`), real phones
+(iPhone Safari / Android Chrome), Firefox, the Windows Firewall prompt for `--lan`.
+
+## Final pass (2026-11-17)
+| Area | Test | Result |
+|---|---|---|
+| Sync | Two origins (`127.0.0.1:8799` vs `localhost:8799`) on one server save: brand-new device adopts the server copy; +100 XP on B appears on A after reload; A keeps the replaced copy | PASS |
+| Sync | Stale local edit (older stamp) after the other device pushed: discarded, newer server copy kept | PASS |
+| Sync | Newer local edit with stale base: 409 -> resolved, local wins, server updated | PASS |
+| Sync | Device with progress doing its first sync pushes its own copy; server kept an auto/keep backup | PASS |
+| Sync | Settings "RESTORE IT": local becomes the replaced copy, backup dropped, pushed to server | PASS |
+| Install | Brand-new install on a fresh server: no console error. Server now answers `GET /api/save` with 200 `{"updatedAt":0,"state":null}` instead of 404 (client already treated an unusable body as "no server copy") | FIXED |
+| Phone 375x812 | lobby, briefings, briefing player, ranked, raids hub, raid page, range, drills, review, career, plan, MORE sheet, Settings modal: scrollWidth = 375, no JS errors, content ends above the tab bar (tab bar top 750 px, content bottom <= 629 px) | PASS |
+| Desktop | Same routes: no horizontal overflow (page width equals viewport minus scrollbar), no console errors | PASS |
+
+Not verified: real phones, real Windows Firewall prompt / `--lan` (never started), real full screen, Firefox.
+Test servers on :8799 (scratch save dir) can be killed; `leetcode/save/` did not exist during this pass.
+
+## Files changed so far
+`site/js/core.js`, `site/js/app.js`, `site/js/views/{briefings,ranked,career,plan,lobby,drills,range}.js`,
+`site/css/{optimal,views,drills,range}.css`, `site/index.html`, `tools/serve.py`;
+new: `PLAY-PHONE.bat`, `site/manifest.webmanifest`, `site/icons/*.png`, `tools/make_icons.py`, `QA_REPORT.md`.
+
+---
+
+## Evening pass — 2026-11-17, 18:10–21:00 (verified at block end, 20:59–21:02)
+
+| Area | Test | Result | Notes / fix |
+|---|---|---|---|
+| Finish layer | Apple-style depth on ~70 solid fills, subtle glow (CTA aura, button luminance, bar tips, titles), ambient light | ✅ | `site/css/depth.css`; before/after crops compared |
+| Typography | DIN (Windows Bahnschrift) for labels/body/names/stats; Bebas display; Barlow fallback on phones | ✅ | 12 routes at 1280 + 375 px: no overflow, 0 errors |
+| Soft cut | 114 cut rules → `corner-shape: superellipse(0.45)`; borders/glows follow the cut; hover border = card's own colour | ✅ | `tools/gen_softcut.py`; caught & fixed: scroll containers (modal, MORE sheet, checkpoint card) keep scrolling |
+| Thumbnails | Episode number = real episode number; feathered blurred corner behind it; poster title stays crisp | ✅ | First backdrop-filter attempt had hard edges on phones → replaced with masked blurred poster copy |
+| Checkpoints | ep04 cp2 auto-pauses at its time (237.05 vs 236.83 s); overlay + soft-cut card scrollable | ✅ | |
+| Videos | All 7 (ep01–05, raid01, raid03) re-rendered with depth + glow; `tools/verify_media.py` OK (sync 0 ms every beat); load + play in the browser at 1920×1080 | ✅ | |
+| Reviews | SRS grade mapping bug (struggled wins scheduled as "Easy") | ✅ fixed | clean→Good, struggled/1 hint→Hard, 2+ hints/solution/forfeit→Again |
+| Final sweep | 10 routes load with 0 JS errors and an empty error console | ✅ | test servers stopped; port 8765 free; no test data in `save/` |
+
+**Still not verified:** real iPhone/Android hardware, Safari/Firefox (Safari may show rounded corners instead of the
+soft cut — intended fallback), the Windows Firewall prompt for `PLAY-PHONE.bat`, listening tests of the narration.
+**Left to do:** the research roadmap in `docs/DSA_LEARNING_RESEARCH.md` (Phase 1 awaits the owner's go-ahead),
+Season 2 (re-ordered per the research), a build-up video for the Digit Sum raid.
+
+---
+
+## Research roadmap Phase 1 — 2026-11-17, 22:15–23:00 (docs/DSA_LEARNING_RESEARCH.md §4 items 1–6)
+
+Tested on a QA server (`:8799`, scratch save dir, never `--lan`) in the built-in browser at 1280×820 and 375×812
+(mobile emulation), with a seeded save (calibrated, one earlier match on #206 with a missing-insight note, yesterday
+missed). Logic also unit-tested in Node (`core_test.js` in the session scratchpad, 26 assertions).
+
+| # | Area | Test | Result |
+|---|---|---|---|
+| 1 | First-attempt rating | Unplayed #21: found screen "MATCH FOUND · +23 / −41 · K 64"; HUD "RANKED · RATED"; the editorial result was rated: Δ −31 = 64 × (0.15 − 0.64) | ✅ |
+| 1 | Rematch unrated | #206 from REVIEW → "REMATCH · UNRATED"; CLEAN WIN with 1 hint → "ASSISTED WIN · UNRATED", rating AND uncertainty unchanged, record `rated:false, delta 0`; history / lobby / career show "—" | ✅ |
+| 1 | Matchmaking | played problems weighted ×0.02 (recent ×0.004), so first attempts come first; a replay shows "PRACTICE · UNRATED" | ✅ (code + label) |
+| 5 | Elo v2 K | K 64/53/42/31/20 after 0/10/20/30/40 games (= research B §2.2.2); 15 days away re-opens u 0 → 0.5 (K 42); fixed-K callers (checkpoints k 8, raid boss k 24) leave u alone; old saves migrate u = 1 − games/40; calibration sets u 0.95; queue shows "GP · K" per topic | ✅ Node + UI |
+| 2 | 5-min check-in | due after 5 min (amber card + tick); "NO NEW IDEA" ×2 → toast "HINT 1 READY", button "READY (NO NEW IDEA × 2)" with no confirm; YES resets; after hint 3, two no's pulse EDITORIAL MODE | ✅ |
+| 2 | Self-explanation gate | after a hint the next one reads "FIRST: ONE LINE ON WHAT HINT 1 TOLD YOU" (disabled) until ≥ 8 chars; the lines show on the result ("WHAT YOUR HINTS TOLD YOU") and go into the coach prompts | ✅ |
+| 2 | Tutor-mode coach | live prompts SOCRATIC NUDGE / SMALLEST NEXT HINT / CHECK MY PLAN all open with the TUTOR MODE rule (no code); REVIEW MY CODE / TEACH IT BACK only on the result screen | ✅ |
+| 3 | Editorial mode | stage gates ask "One more idea first?" (I'LL TRY AGAIN goes back); after stage 1 the win buttons lock ("Off — you opened the editorial"), cap "RESULT: STUDIED · 15%"; I'M UNSTUCK hides the stages and opens a blank editor; `paste` and `beforeinput insertFromPaste` blocked (toast PASTE IS OFF); ACCEPTED unlocks only after 3+ typed lines; required missing insight (≥ 10 chars) → FINISH · STUDIED | ✅ |
+| 3 | Insight → card + hint | `insights[21]` saved; flashcard `i:21` due tomorrow (reviewed GOOD → +3 d); the rematch's hint 1 = "YOUR MISSING INSIGHT FROM LAST TIME" + the original nudge; optional insight line on DEFEAT / assisted results | ✅ |
+| 4 | X-Ray predict-first | PREDICT on even with a stored `predict:false`; turning it off = WATCH MODE toast, lasts this visit only | ✅ |
+| 4 | DP Lab predict-first | REVEAL CELL without a guess → "GUESS FIRST"; after one wrong guess it reveals; AUTO-PLAY renamed WATCH MODE (no XP, as before) | ✅ |
+| 4 | Trace tables | 9 Trace Shot items carry a table computed by `tools/trace_tables.py` (sys.settrace of the snippet itself; asserts each snippet still prints its marked answer); options hidden and shot clock frozen until CHECK TABLE (25 → 25), then it runs (25 → 24); digits typed in cells don't pick options; wrong cells turn red showing the right value; first table shows a "HOW TO TRACE" note; `drills.trace.ttCells/ttOk` saved | ✅ |
+| 6 | Streak repair | missed Monday → lobby banner "STREAK AT RISK · 3 DAYS · REPAIR BY WED … Today: 0/2", hollow flame "3!"; two sessions today → `repairs{Mon: Tue}`, streak 4, toast; two missed days need 3 sessions; > 48 h is final (Node) | ✅ |
+| 6 | Rest days | Plan → STREAK card: SUN…SAT toggles (44 px), max 2 (a third → "TWO REST DAYS MAX"), default Sunday; an untrained rest day bridges the chain, a trained one counts | ✅ |
+| — | Phone 375 px | lobby (banner), plan (rest toggles fit), found, match with check-in due, editorial editor, result, trace table: scrollWidth 375, no target < 44 px | ✅ |
+| — | Regression | 14 routes at 1280 px: no overflow, no "Something broke", 0 console errors | ✅ |
+
+Environment note: the browser pane renders throttled, so `requestAnimationFrame` never fires there (shot clocks and
+the page fade-in freeze); the clock checks above patched rAF to a 16 ms timer inside the page.
+Not verified: real phones; real LeetCode submissions (ACCEPTED is self-reported — ranked problems have no judge).
+
+---
+
+## TOP_CODER_ROI additions — 2026-11-17, 23:10–23:35 (docs/TOP_CODER_ROI.md §3)
+
+Same QA server and verification bar. Content checked offline first: `tools/check_stress.py` (ALL OK), `tools/check_templates.py`
+(ALL OK · 14 templates × 400 random brute-force cross-checks, 12 idioms with real stdout), Node budget test (20 cases,
+all clear, all 9 classes).
+
+| Area | Test | Result |
+|---|---|---|
+| Stress Test Lab | Range hub shows 4 labs in a 2 × 2 grid (key 4 opens it); real Pyodide run 1.6 s; Maximum subarray caught at SIZE 1 `[-3]` (brute −3, fast 0); fixed FAST → "✓ 800 TESTS PASSED", +30 XP, BUG FIXED + STRESS TESTED, lesson + one correct FAST revealed; coins caught at size 2; window caught at size 4 (`'baab'`) | ✅ |
+| Stress Test Lab | syntax error → "FAST DIDN'T LOAD · SyntaxError … line 1"; `while True` → TIME LIMIT · 15 S, worker killed, next run recovered in 1.3 s; stats `range.stress.{runs,tests,found,fixed}` | ✅ |
+| Stress Test Lab | bug found during QA: `replaceChildren(null)` printed the text "null" in the status line → nulls filtered | ✅ fixed |
+| Constraint Flick | hub shows 6 drills + idioms tile; key 5 opens it; briefing budget table (n ≤ 9 → n!, 19 → 2ⁿ·n, 36 → 2^(n/2), 215 → n³ …); 10-item round, feedback shows step counts ("O(n³) 1.0·10⁹ steps ≈ 100 s ✗"), results + shot log saved | ✅ |
+| Constraint Flick | bug found: uppercase chips showed "O(N²)" → Big-O spans keep lowercase n | ✅ fixed |
+| Template Sprint | new template: study card → GOT IT hides it → blank editor (paste blocked) → hidden tests pass → HARD, due tomorrow (new templates always come back next day); wrong code → "2/7 TESTS PASS · min_capacity([1..10], 5) → got 55 · want 15"; GIVE UP → AGAIN; syntax error with line; results log with next-review dates | ✅ |
+| Template Sprint | Review → TEMPLATES tab lists due templates, nav badge counts them; bug found: per-template best times shared `drills.sprint.best` with the round bests → moved to `.times` | ✅ fixed |
+| Idioms card | modal with 12 cards (title, when, code, stdin, real PRINTS output, gotcha); scrolls; 351 px wide on a phone | ✅ |
+| Protocol step 1 | Plan shows 7 steps starting with CONSTRAINTS; the match HUD's first card "1 · CONSTRAINTS → BUDGET" (+ "PRACTISE IT →" to Constraint Flick), phase "CONSTRAINTS → COMPLEXITY BUDGET" in minute 1, the budget goes into coach prompts and the result note | ✅ |
+| Phone 375 px | drills hub, idioms modal, constraint briefing + card + feedback, sprint briefing / study / write, stress lab, range hub (1 column), review templates: scrollWidth 375, no target < 44 px, code editors 16 px (no iOS zoom) | ✅ |
+| Regression | 18 routes at 1280 px (incl. range?lab=stress, all drills modes, review templates): no overflow, nothing broken, 0 console errors | ✅ |
+
+## raid02 THE ODOMETER build-up video — 2026-11-17 23:40 → 2026-11-18 01:40
+
+Built by a background agent (its own checks: `compute_numbers.py` ALL NUMBERS CHECKED, `npx tsc --noEmit` clean, a site
+check on port 8797), then re-checked here on the QA server (port 8799, scratch save dir, no `--lan`).
+
+| Area | Test | Result |
+|---|---|---|
+| Render | `verify_media.py raid02` (re-run): `[OK ] raid02: 477.01s  layout 477.00s  sync worst 0 ms over 53 beats` | ✅ |
+| Motion | `motion_audit.py` on the final mp4: pops 2 · flicker 7 · static 0 (two flickers are the intended THE WALL / BOSS DOWN stamp slams, the rest weak 5.4–7.5; raid01 was 2 / 5 / 0) | ✅ |
+| Frames | 8-frame contact sheet (`studio/out/raid02-contact-sheet.png`): all 7 scenes, same HUD look as raid01 / raid03, solver's-loop ring lit on the right step | ✅ |
+| Numbers | `compute_numbers.py` re-run reproduces `numbers.json` (only the measured run time moves); an independent check written from scratch (brute force + top-down digit DP, not the episode's code): 31/31, incl. brute(25, 5) = 4, the K = 254 table (free 1 1 0 → 9 8 8 → 85 85 84, count 84), 25 two-dial codes for D = 4, the exact 10,000-dial count for D = 7 (head, tail, mod 1e9+7), the seed-1 stress rows (first mismatch test 8: K = 1616, D = 7, 227 vs 228) and the on-screen boss code against all 19 verified cases (3 examples + 16 final tests) | ✅ |
+| Numbers | worst case (10,000 digits, D = 100) of the on-screen code: 0.48 s for the whole process; the narration says "about half a second" | ✅ |
+| Narration | script read beat by beat against the numbers: every claim matches; the rating is called an estimate ("no official rating; we estimate about eighteen hundred") | ✅ |
+| Briefings 1280 | R2 THE ODOMETER listed between R1 and R3 (7:57, 4 checkpoints, poster); player loads `raid02.mp4` (477.013 s); chapters + checkpoint list | ✅ |
+| Checkpoints | pre-question pauses at 81.40 s (pauseAt 81.233, one timeupdate later in the throttled pane), key 3 → GOOD INSTINCT, Enter resumes at resumeAt; last checkpoint answered wrong → NOT QUITE + the explanation, correct option shown; video end → watched, 6 flashcards `f:raid02:0–5` enrolled, end card "CLIMB THE RAID ▸" | ✅ |
+| Raid page | `#/raids?id=digits` shows "▶ WATCH THE BUILD-UP (8 MIN)" → `#/briefings?ep=raid02`; after watching: "BRIEFING WATCHED · REWATCH ANY TIME" | ✅ |
+| Bug found | the Briefings card chip and "THE RAID FOR THIS BRIEFING" showed the estimated rating as a plain "1800" / "rated 1800" → "≈1800 EST." / "rated about 1800 (estimate)", matching the raid page | ✅ fixed |
+| Phone 375 px | Briefings card, checkpoint overlay (fills the screen, CONTINUE reachable after scrolling), raid page build-up card (button 311 × 56), Review shows the raid02 cards: scrollWidth 375 everywhere | ✅ |
+| Console | 0 messages across every page above | ✅ |
+| Not covered | nobody has listened to the narration (TTS pronunciation); only the spoken-text rewrites were checked (e.g. "ways[s]" is read "ways of s"). No real-device test. | — |
+
+## S02 · E06 "Squeeze & Slide" + Season 02 on the site — 2026-11-22, 15:50 → 17:20
+
+Video built by a background agent from my brief (its checks: `compute_numbers.py` ALL NUMBERS CHECKED with ~80 assertions,
+tsc clean, all 140 `T.word` phrases found, stills of every scene / card / key chip). Site side and the re-checks below are
+mine, on the QA server (port 8799, scratch save dir, no `--lan`).
+
+| Area | Test | Result |
+|---|---|---|
+| Content (before the build) | the examples in Python: 167 trace 12 → 9 → 11 → 9 → 10 (5 checks vs 15 pairs, unique answer); unsorted [1, 3, 2] target 4 is missed by the squeeze; container [1,8,6,2,5,4,8,3,7] → 49 (brute agrees); "abcabcbb" → 3; stress test seed 1, sizes 1–8 over 'ab': first mismatch test 314, 'baab' (draft 3, brute 2); the fix passes every string over 'abc' up to length 8 | ✅ |
+| New problems | hint-3 solution of 125, 167, 42, 424, 567, 76 vs brute force: 3,000 random cases each + LeetCode examples; bank: 76 problems, no duplicate ids, every field present; `studio/src/lib/problems.ts` (33 entries) matches the bank exactly | ✅ |
+| Review fixes | all four checkpoint answers were option B → C, D, B, A (cp3 keeps 0/1/3/4); empty ~2 s stage before the variant cards → trace holds until they arrive. Stills of the 3 reordered cards + the handover checked; `build_audio.py` re-synthesised 0 sentences, `layout.json` byte-identical, `compute_numbers.py` still ALL NUMBERS CHECKED | ✅ fixed |
+| Render | `verify_media.py ep06` on the final file: `[OK ] ep06: 477.33s  layout 477.33s  sync worst 0 ms over 48 beats` | ✅ |
+| Motion | final file: pops 4 (weak ease-in entrances, 6.2–7.8) · flicker 1 (the house stamp slam) · static 3 (small moving elements below the detector's threshold) — the same as the agent's final render, nothing new from the fix | ✅ |
+| Narration | read beat by beat: every number matches the verified examples; constraint math (3·10⁴ → 4.5·10⁸ pairs ≈ 45 s; 5·10⁴ chars → over a billion substrings) | ✅ |
+| Season grouping | with Season 01 only: lobby and Briefings identical to before; Briefings now SEASON 01 → SEASON 02 → BOSS RAIDS; the lobby track shows the season of the next briefing (S01 until it's done, then S02 with E06 + E07–E10 dimmed SOON; a built episode replaces its placeholder — tested with a temporary E07) | ✅ |
+| Episode page 1280 | card "06 · S02 · E06 · LEVEL 6 · 1300–1800 · 4 CHECKPOINTS · 10 RANKED MATCHES" with its poster; player loads `ep06.mp4` (477.33 s), topic chip FOUNDATIONS, ◀ PREV to E05; pre-question pauses at 81.83 (pauseAt 81.8), C → GOOD INSTINCT; checkpoint 2 answered A → NOT QUITE, D marked correct; end → watched, 6 flashcards `f:ep06:0–5`, the 10 ranked matches listed | ✅ |
+| Matchmaking | after E06 is watched the queue opens with 125, 121, 167 (64–76 % win chance at a 1400 Foundations rating); FIND MATCH with FND → "#125 · S02 · E06 · VALID PALINDROME · 1200 (EST.) · 76 %" | ✅ |
+| Review | the ep06 cards render ("S02 · E06 · SQUEEZE & SLIDE — Two Sum II (LC 167)…", answer and grades) | ✅ |
+| Phone 375 px | lobby S02 track (2 columns), Briefings S02 card (343 px), checkpoint 4 with its code block (options 58 px tall, CONTINUE reachable after scrolling), ranked found card: scrollWidth 375 everywhere | ✅ |
+| Console | one `ERR_CONNECTION_REFUSED` from the minutes my previous test server was stopped while the tab stayed open (a background sync GET); after reloading, no failed requests and no new messages | ✅ |
+| Not covered | nobody has listened to the narration (the agent checked the letter names with Kokoro's phonemizer); no real-device test; a learner's own Stress Test Lab run uses a random seed, so it won't necessarily hit test 314 | — |
+
+**Second re-check by the main session (2026-11-18 01:45), using different methods again:** `verify_media.py raid02` OK
+(0 ms over 53 beats; ffprobe h264 1920×1080 60/1, 477.0 s, AAC). A third implementation (brute force, a right-to-left
+*suffix* digit DP, and cyclic polynomial powers (1+x+…+x⁹)¹⁰⁰⁰⁰ mod (x⁷−1) for the exact 10,000-dial count) checks every
+value in `numbers.json`: **49/49**, including the K = 254 trace step by step, the seed-1 stress rows, the on-screen boss code
+against brute force (K < 400, D ≤ 30), against the suffix DP (300 random K up to 41 digits), the 16 final tests and the
+3 AtCoder examples; worst case 0.44 s. 12 frames reviewed: no layout faults (the near-empty moment at 1:52 is the
+3-second lead-in before the tally table fades in). QA server (port 8799, scratch save): Briefings chip "≈1800 EST.",
+poster 1920×1080, raid page → `#/briefings?ep=raid02`, video plays (readyState 4, 1920×1080, 477.013 s), 0 console errors.

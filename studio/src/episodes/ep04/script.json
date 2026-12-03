@@ -1,0 +1,139 @@
+{
+  "id": "ep04",
+  "code": "S01 · E04",
+  "title": "The DP Recipe",
+  "tagline": "State · Transition · Base · Order · Answer — five steps that crack almost any DP problem.",
+  "topic": "dp",
+  "level": 4,
+  "ratingBand": [1600, 1800],
+  "voice": "af_heart",
+  "objectives": [
+    "See why 'take the biggest coin' fails and brute force explodes",
+    "Apply the 5-step recipe: State, Transition, Base, Order, Answer",
+    "Solve House Robber and Coin Change with a table, by hand and in code",
+    "Choose between top-down memo and bottom-up tables"
+  ],
+  "matches": [746, 198, 213, 322, 139],
+  "patternCard": {
+    "name": "THE DP RECIPE",
+    "rules": ["STATE — one sentence: dp[i] means …", "TRANSITION — think about the LAST move", "BASE — the states you know for free", "ORDER — small states before big ones", "ANSWER — which state is the answer; time = states × work per state"],
+    "template": "def solve(n):\n    dp = [INF] * (n + 1)       # STATE: dp[i] = best for i\n    dp[0] = 0                  # BASE\n    for i in range(1, n + 1):  # ORDER: small -> big\n        for k in moves:        # TRANSITION: last move k\n            if k <= i:\n                dp[i] = min(dp[i], dp[i - k] + 1)\n    return dp[n]               # ANSWER"
+  },
+  "flashcards": [
+    {"q": "The 5 steps of the DP recipe?", "a": "State (what dp[i] means), Transition (last move), Base, Order (small → big), Answer (+ complexity = states × work per state)."},
+    {"q": "House Robber transition?", "a": "dp[i] = max(dp[i−1], nums[i] + dp[i−2]) — skip house i, or rob it and skip its neighbour."},
+    {"q": "Coin Change transition and base?", "a": "dp[a] = 1 + min(dp[a − c]) over coins c ≤ a; dp[0] = 0; unreachable stays ∞ → return −1."},
+    {"q": "Why does greedy fail for coins [1,3,4], amount 6?", "a": "Greedy takes 4+1+1 = 3 coins; optimal is 3+3 = 2. Locally biggest ≠ globally best."},
+    {"q": "Top-down vs bottom-up — when would you pick bottom-up?", "a": "Deep inputs (recursion limit), when you want space optimisation (keep only the last few states), or when every state is needed anyway."}
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION",
+      "prompt": "Coins [1, 3, 4], amount 6. Greedy (biggest coin first) gives 4 + 1 + 1 = 3 coins. What's the true minimum?",
+      "options": ["3 — greedy is right", "2", "1", "6"],
+      "answer": 1,
+      "explain": "3 + 3 = 6: two coins. Taking the biggest coin first looked smart — and lost."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · YOUR TURN",
+      "prompt": "Houses [2, 7, 9, 3, 1]. So far dp = [2, 7, 11, ?, ?]. What is dp[3]?",
+      "code": "dp[i] = max(dp[i - 1],            # skip house i\n            nums[i] + dp[i - 2])  # rob house i",
+      "options": ["10", "11", "12", "14"],
+      "answer": 1,
+      "explain": "Rob house 3: 3 + dp[1] = 3 + 7 = 10. Skip it: dp[2] = 11. max(10, 11) = 11."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · FILL THE CELL",
+      "prompt": "Coins [1, 3, 4]. dp = [0, 1, 2, 1, 1, 2, ?]. What is dp[6]?",
+      "code": "dp[a] = 1 + min(dp[a - c] for c in coins if c <= a)",
+      "options": ["1", "2", "3", "4"],
+      "answer": 1,
+      "explain": "6−1 → dp[5]=2 → 3 coins.  6−3 → dp[3]=1 → 2 coins.  6−4 → dp[2]=2 → 3 coins.  Minimum: 2 (3 + 3)."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "Cold Open",
+      "beats": [
+        {"id": "a", "say": "Season one, episode four. The recipe.", "v": "Title slam S01 · E04 // THE DP RECIPE"},
+        {"id": "b", "say": "You run a vending machine with coins worth one, three, and four. A customer needs six in change, and you want to hand back as few coins as possible.", "v": "Three coin tokens 1, 3, 4; target 6"},
+        {"id": "c", "say": "The obvious move: grab the biggest coin that fits. Four. Then one. Then one. Three coins.", "key": "the obvious move", "v": "Greedy picks 4, 1, 1 into a tray: 3 COINS"},
+        {"id": "d", "say": "Pre-question. Is three really the minimum?", "checkpoint": "cp1", "v": "?? over the tray"},
+        {"id": "e", "say": "Two. Three plus three. The greedy move looked smart, and lost. Brute force would find the answer, but it explodes. We need something better. A recipe.", "key": "looked smart, and lost", "v": "3 + 3 appears; greedy tray stamped BROKEN"}
+      ]
+    },
+    {
+      "id": "lastmove",
+      "label": "The Last Move",
+      "beats": [
+        {"id": "a", "say": "Remember the trick from Climbing Stairs? Think about the last move.", "v": "Amount line 0..6"},
+        {"id": "b", "say": "Whatever the best way to make six is, it ends with some last coin. If that coin was a one, the rest is the best way to make five. If it was a three, the best way to make three. If it was a four, the best way to make two.", "key": "it ends with some last coin", "v": "Arcs from 5, 3, 2 into 6, labelled +1, +3, +4"},
+        {"id": "c", "say": "We don't know which last coin is best, so we try all three and keep the minimum. The best way to make six is one coin, plus the smallest of those three answers.", "key": "keep the minimum", "v": "Formula best(6) = 1 + min(best(5), best(3), best(2))"},
+        {"id": "d", "say": "And each of those is the same question on a smaller amount. That's recursion. And the subproblems overlap. So that's D P.", "key": "the subproblems overlap", "v": "Mini recursion tree with repeated nodes glowing amber"}
+      ]
+    },
+    {
+      "id": "recipe",
+      "label": "The 5-Step Recipe",
+      "beats": [
+        {"id": "a", "say": "Here's the recipe. Five steps, inspired by how M I T teaches dynamic programming.", "v": "Five empty loadout slots"},
+        {"id": "b", "say": "Step one. State. In one sentence, what does D P of i mean? For coins: D P of a is the fewest coins that make amount a.", "key": "in one sentence", "v": "Slot 1: STATE"},
+        {"id": "c", "say": "Step two. Transition. How does a state depend on smaller states? Think about the last move. D P of a is one, plus the minimum of D P of a minus c, over every coin c.", "key": "depend on smaller states", "v": "Slot 2: TRANSITION"},
+        {"id": "d", "say": "Step three. Base. The smallest states, which you know for free. Making zero takes zero coins.", "v": "Slot 3: BASE"},
+        {"id": "e", "say": "Step four. Order. Compute small states before the big ones that need them. Here, amounts from one, up to the target.", "v": "Slot 4: ORDER"},
+        {"id": "f", "say": "Step five. Answer. Which state is the final answer? D P of the target amount. And while you're there, the complexity: the number of states, times the work per state.", "v": "Slot 5: ANSWER"},
+        {"id": "g", "say": "State. Transition. Base. Order. Answer. Say it until it's boring.", "v": "All five slots lock in; acronym glows"}
+      ]
+    },
+    {
+      "id": "robber",
+      "label": "House Robber",
+      "beats": [
+        {"id": "a", "say": "Let's run the recipe on a classic. House Robber, LeetCode one ninety-eight. Houses in a row, each with some cash. Rob two neighbors, and the alarm goes off. Maximize the haul.", "key": "the alarm goes off", "v": "Five houses with cash 2, 7, 9, 3, 1; header LC 198"},
+        {"id": "b", "say": "State. D P of i is the most money you can take from the houses up to and including house i.", "v": "STATE chip"},
+        {"id": "c", "say": "Transition. Think about the last house, house i. Either you rob it, and get its cash plus D P of i minus two, because its neighbor is off-limits. Or you skip it, and keep D P of i minus one. Take the bigger.", "key": "its neighbor is off-limits", "v": "Two arrows into dp[i]: ROB (from i−2) and SKIP (from i−1)"},
+        {"id": "d", "say": "Base. D P of zero is the first house. D P of one is the better of the first two.", "key": "the better of the first two", "v": "dp[0]=2, dp[1]=7"},
+        {"id": "e", "say": "Order: left to right. Two. Seven. Then the third house: rob it for nine plus two, eleven, or skip it for seven. Eleven.", "key": "left to right", "v": "dp[2]=11 with arrows"},
+        {"id": "f", "say": "Your turn.", "checkpoint": "cp2", "v": "dp[3] cell pulses"},
+        {"id": "g", "say": "Eleven. Robbing the fourth house gives three plus seven, ten. Skipping keeps eleven. Then the last house: one plus eleven is twelve, versus eleven. Twelve.", "v": "dp[3]=11, dp[4]=12"},
+        {"id": "h", "say": "Answer: D P of the last house. Twelve. Two, plus nine, plus one. Linear time, and since we only ever look back two steps, constant space.", "v": "Houses 2, 9, 1 light up; badges O(n) time, O(1) space"}
+      ]
+    },
+    {
+      "id": "coins",
+      "label": "Coin Change, Solved",
+      "beats": [
+        {"id": "a", "say": "Back to the coins. Let's fill the table for amounts zero to six.", "v": "Empty dp row 0..6; coins 1, 3, 4"},
+        {"id": "b", "say": "D P of zero is zero. One: a single one-coin. Two: two ones. Three: one three-coin. Four: one four-coin.", "v": "Cells fill 0, 1, 2, 1, 1"},
+        {"id": "c", "say": "Five. Try each last coin. Five minus one is four: that's one coin, plus one, two. Five minus three is two: two coins, plus one, three. Five minus four is one: plus one, two. Minimum: two.", "key": "try each last coin", "v": "dp[5]: three dependency arcs, min = 2"},
+        {"id": "d", "say": "Checkpoint.", "checkpoint": "cp3", "v": "dp[6] pulses"},
+        {"id": "e", "say": "Two. Six minus three is three, which takes one coin, plus our last coin. Three plus three. The table found exactly what greedy missed.", "key": "exactly what greedy missed", "v": "dp[6]=2, arc from 3 highlighted"},
+        {"id": "f", "say": "Here's the code. A table filled with infinity, zero for amount zero, and two loops: amounts, then coins. If the final cell is still infinity, the amount is impossible, so return minus one.", "key": "the amount is impossible", "v": "coinChange code"},
+        {"id": "g", "say": "Complexity: amount, times the number of coins. That's the states, times the work per state, straight from step five.", "key": "straight from step five", "v": "O(amount × coins)"}
+      ]
+    },
+    {
+      "id": "twoways",
+      "label": "Two Directions",
+      "beats": [
+        {"id": "a", "say": "You can cook the same recipe two ways. Top down: write the recursion straight from the transition, and add at cache. Bottom up: fill the table in order.", "key": "the same recipe two ways", "v": "Split: @cache recursion vs table loop"},
+        {"id": "b", "say": "Top down is often easier to write, and it only touches the states it actually needs. Bottom up avoids recursion limits, and makes space savings easy to spot.", "v": "Pros listed under each side"},
+        {"id": "c", "say": "In an interview, either is fine. What matters is that you can say the state and the transition out loud.", "v": "STATE + TRANSITION glow"}
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Pattern Card",
+      "beats": [
+        {"id": "a", "say": "Pattern card. State. Transition. Base. Order. Answer.", "v": "Pattern card with template"},
+        {"id": "b", "say": "Signals: minimum, maximum, number of ways, can you reach, and choices at each step whose effects add up. When greedy feels risky, run the recipe.", "v": "Signal chips"},
+        {"id": "c", "say": "Matches queued. Min Cost Climbing Stairs, House Robber, House Robber Two, and Coin Change. Stretch match: Word Break.", "v": "Five match cards"},
+        {"id": "d", "say": "Next episode, the season finale. Greedy algorithms. When is the obvious move provably right? And how do you prove it in thirty seconds, before you bet your interview on it?", "key": "provably right", "v": "Teaser NEXT · S01 · E05 // PROVE IT OR LOSE IT"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1650 @@
+{
+ "id": "ep01",
+ "fps": 30,
+ "durationInFrames": 14203,
+ "seconds": 473.433,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "Cold Open",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 1171,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 123,
+     "audio": "audio/ep01/open-a.wav",
+     "text": "Season one, episode one. Trust the recursion.",
+     "segments": [
+      {
+       "text": "Season one, episode one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 66,
+       "w": [0.6, 18.9, 36.0, 57.6]
+      },
+      {
+       "text": "Trust the recursion.",
+       "c": 25,
+       "from": 79,
+       "durationInFrames": 43,
+       "w": [78.6, 92.9, 98.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 162,
+     "durationInFrames": 157,
+     "audio": "audio/ep01/open-b.wav",
+     "text": "You already know how to reverse a linked list. A loop, three pointers, done.",
+     "segments": [
+      {
+       "text": "You already know how to reverse a linked list.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 85,
+       "w": [0.6, 7.7, 24.3, 31.4, 38.5, 45.6, 59.8, 64.5, 76.3]
+      },
+      {
+       "text": "A loop, three pointers, done.",
+       "c": 47,
+       "from": 98,
+       "durationInFrames": 58,
+       "w": [97.5, 103.3, 114.9, 126.5, 146.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 337,
+     "durationInFrames": 291,
+     "audio": "audio/ep01/open-c.wav",
+     "text": "So here's the challenge. Could you reverse it with no loop at all? No while. No for. Just a function that calls itself.",
+     "segments": [
+      {
+       "text": "So here's the challenge.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 9.0, 20.2, 25.9]
+      },
+      {
+       "text": "Could you reverse it with no loop at all?",
+       "c": 25,
+       "from": 60,
+       "durationInFrames": 69,
+       "w": [60.0, 67.1, 74.2, 88.5, 93.2, 100.4, 107.5, 117.0, 121.7]
+      },
+      {
+       "text": "No while.",
+       "c": 67,
+       "from": 144,
+       "durationInFrames": 27,
+       "w": [144.2, 155.7]
+      },
+      {
+       "text": "No for.",
+       "c": 77,
+       "from": 180,
+       "durationInFrames": 28,
+       "w": [179.8, 191.7]
+      },
+      {
+       "text": "Just a function that calls itself.",
+       "c": 85,
+       "from": 219,
+       "durationInFrames": 69,
+       "w": [219.2, 231.6, 236.5, 253.9, 261.3, 273.7]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 646,
+     "durationInFrames": 261,
+     "audio": "audio/ep01/open-d.wav",
+     "text": "Before I show you, take a guess. Even a wrong guess makes the explanation stick better. It's called the pretesting effect.",
+     "segments": [
+      {
+       "text": "Before I show you, take a guess.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 62,
+       "w": [0.6, 15.1, 20.0, 27.2, 38.3, 48.9, 54.2]
+      },
+      {
+       "text": "Even a wrong guess makes the explanation stick better.",
+       "c": 33,
+       "from": 74,
+       "durationInFrames": 111,
+       "w": [73.8, 87.7, 93.3, 101.6, 110.0, 123.9, 129.4, 162.8, 174.0]
+      },
+      {
+       "text": "It's called the pretesting effect.",
+       "c": 88,
+       "from": 197,
+       "durationInFrames": 62,
+       "w": [196.8, 204.2, 216.6, 221.5, 246.2]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 925,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "label": "Why It Feels Hard",
+   "index": 1,
+   "from": 1171,
+   "durationInFrames": 1069,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 251,
+     "audio": "audio/ep01/why-a.wav",
+     "text": "First, why does recursion feel so hard? Because most of us learn it by tracing every single call in our heads.",
+     "segments": [
+      {
+       "text": "First, why does recursion feel so hard?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 93,
+       "w": [0.6, 26.2, 34.0, 41.7, 62.3, 72.6, 80.3]
+      },
+      {
+       "text": "Because most of us learn it by tracing every single call in our heads.",
+       "c": 40,
+       "from": 108,
+       "durationInFrames": 141,
+       "w": [108.5, 121.7, 135.0, 140.3, 145.6, 156.2, 161.5, 169.4, 188.0, 198.6, 214.5, 225.1, 230.4, 238.4]
+      }
+     ],
+     "key": {
+      "text": "tracing every single call",
+      "at": 169
+     }
+    },
+    {
+     "id": "b",
+     "from": 290,
+     "durationInFrames": 323,
+     "audio": "audio/ep01/why-b.wav",
+     "text": "Reverse of node one calls reverse of node two, which calls reverse of node three. By the fourth level, you've lost track of who's waiting for what.",
+     "segments": [
+      {
+       "text": "Reverse of node one calls reverse of node two, which calls reverse of node three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 188,
+       "w": [0.6, 18.6, 24.6, 36.5, 45.5, 60.5, 78.5, 84.5, 96.5, 120.0, 131.0, 144.8, 161.3, 166.8, 177.8]
+      },
+      {
+       "text": "By the fourth level, you've lost track of who's waiting for what.",
+       "c": 82,
+       "from": 200,
+       "durationInFrames": 121,
+       "w": [200.3, 207.3, 212.0, 223.7, 248.4, 257.8, 267.2, 276.5, 281.2, 290.6, 304.6, 314.0]
+      }
+     ],
+     "key": {
+      "text": "you've lost track",
+      "at": 248
+     }
+    },
+    {
+     "id": "c",
+     "from": 631,
+     "durationInFrames": 256,
+     "audio": "audio/ep01/why-c.wav",
+     "text": "That's not a talent problem. Working memory holds roughly four chunks at a time, and deep recursion overflows it.",
+     "segments": [
+      {
+       "text": "That's not a talent problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 10.1, 19.6, 24.3, 38.5]
+      },
+      {
+       "text": "Working memory holds roughly four chunks at a time, and deep recursion overflows it.",
+       "c": 29,
+       "from": 69,
+       "durationInFrames": 186,
+       "w": [69.2, 84.8, 100.5, 116.2, 129.2, 139.7, 155.4, 160.6, 165.8, 189.5, 197.0, 207.1, 227.3, 250.0]
+      }
+     ],
+     "key": {
+      "text": "not a talent problem",
+      "at": 10
+     }
+    },
+    {
+     "id": "d",
+     "from": 905,
+     "durationInFrames": 125,
+     "audio": "audio/ep01/why-d.wav",
+     "text": "So in this episode, we stop tracing, and start trusting.",
+     "segments": [
+      {
+       "text": "So in this episode, we stop tracing, and start trusting.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 122,
+       "w": [0.6, 9.3, 15.1, 23.7, 56.1, 62.6, 73.3, 88.4, 94.9, 107.8]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "theater",
+   "label": "The Theater",
+   "index": 2,
+   "from": 2240,
+   "durationInFrames": 1886,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 184,
+     "audio": "audio/ep01/theater-a.wav",
+     "text": "Picture a dark movie theater. You want to know which row you're in, but it's too dark to count.",
+     "segments": [
+      {
+       "text": "Picture a dark movie theater.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 58,
+       "w": [0.6, 15.9, 20.9, 33.7, 46.4]
+      },
+      {
+       "text": "You want to know which row you're in, but it's too dark to count.",
+       "c": 30,
+       "from": 71,
+       "durationInFrames": 111,
+       "w": [70.8, 77.2, 85.8, 92.3, 98.7, 107.3, 113.8, 120.2, 136.0, 142.3, 148.6, 154.9, 165.4, 171.7]
+      }
+     ],
+     "key": {
+      "text": "which row you're in",
+      "at": 99
+     }
+    },
+    {
+     "id": "b",
+     "from": 223,
+     "durationInFrames": 128,
+     "audio": "audio/ep01/theater-b.wav",
+     "text": "So you tap the person in front of you and ask: what row are you in?",
+     "segments": [
+      {
+       "text": "So you tap the person in front of you and ask: what row are you in?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 126,
+       "w": [0.6, 7.4, 14.1, 20.9, 25.4, 38.9, 43.4, 54.7, 59.2, 66.0, 72.7, 91.3, 98.8, 106.3, 113.7, 121.2]
+      }
+     ],
+     "key": {
+      "text": "tap the person in front",
+      "at": 14
+     }
+    },
+    {
+     "id": "c",
+     "from": 369,
+     "durationInFrames": 214,
+     "audio": "audio/ep01/theater-c.wav",
+     "text": "They don't know either. So they ask the person in front of them, and so on, all the way to the front.",
+     "segments": [
+      {
+       "text": "They don't know either.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 8.6, 21.8, 29.8]
+      },
+      {
+       "text": "So they ask the person in front of them, and so on, all the way to the front.",
+       "c": 24,
+       "from": 52,
+       "durationInFrames": 159,
+       "w": [52.1, 59.0, 65.9, 72.8, 77.4, 91.2, 95.8, 107.3, 111.9, 132.3, 142.2, 152.1, 169.4, 176.4, 181.1, 188.1, 195.1, 199.8]
+      }
+     ],
+     "key": {
+      "text": "all the way to the front",
+      "at": 169
+     }
+    },
+    {
+     "id": "d",
+     "from": 601,
+     "durationInFrames": 257,
+     "audio": "audio/ep01/theater-d.wav",
+     "text": "The person in the front row doesn't need to ask anyone. They just know. Row one. That's the base case.",
+     "segments": [
+      {
+       "text": "The person in the front row doesn't need to ask anyone.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 117,
+       "w": [0.6, 6.2, 22.9, 28.5, 34.1, 48.0, 56.4, 73.1, 84.3, 92.6, 101.0]
+      },
+      {
+       "text": "They just know.",
+       "c": 56,
+       "from": 129,
+       "durationInFrames": 32,
+       "w": [129.4, 138.2, 152.7]
+      },
+      {
+       "text": "Row one.",
+       "c": 72,
+       "from": 173,
+       "durationInFrames": 27,
+       "w": [173.1, 186.4]
+      },
+      {
+       "text": "That's the base case.",
+       "c": 81,
+       "from": 212,
+       "durationInFrames": 43,
+       "w": [211.5, 223.9, 230.1, 242.5]
+      }
+     ],
+     "key": {
+      "text": "doesn't need to ask anyone",
+      "at": 56
+     }
+    },
+    {
+     "id": "e",
+     "from": 876,
+     "durationInFrames": 400,
+     "audio": "audio/ep01/theater-e.wav",
+     "text": "Now the answers flow back. Each person takes the answer they heard, adds one, and passes it back. Two. Three. Four. Five. You're in row five.",
+     "segments": [
+      {
+       "text": "Now the answers flow back.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 10.6, 17.3, 34.0, 47.3]
+      },
+      {
+       "text": "Each person takes the answer they heard, adds one, and passes it back.",
+       "c": 27,
+       "from": 69,
+       "durationInFrames": 158,
+       "w": [69.0, 79.1, 94.3, 107.0, 112.0, 122.2, 129.8, 152.4, 164.3, 187.5, 196.6, 211.7, 217.8]
+      },
+      {
+       "text": "Two.",
+       "c": 98,
+       "from": 239,
+       "durationInFrames": 19,
+       "w": [238.6]
+      },
+      {
+       "text": "Three.",
+       "c": 103,
+       "from": 266,
+       "durationInFrames": 21,
+       "w": [266.2]
+      },
+      {
+       "text": "Four.",
+       "c": 110,
+       "from": 296,
+       "durationInFrames": 20,
+       "w": [296.1]
+      },
+      {
+       "text": "Five.",
+       "c": 116,
+       "from": 325,
+       "durationInFrames": 22,
+       "w": [324.6]
+      },
+      {
+       "text": "You're in row five.",
+       "c": 122,
+       "from": 358,
+       "durationInFrames": 40,
+       "w": [358.2, 368.1, 374.7, 384.7]
+      }
+     ],
+     "key": {
+      "text": "adds one, and passes it back",
+      "at": 152
+     }
+    },
+    {
+     "id": "f",
+     "from": 1294,
+     "durationInFrames": 285,
+     "audio": "audio/ep01/theater-f.wav",
+     "text": "Here's the key. Nobody counted the whole theater. Each person did one tiny step, and trusted the person in front to do theirs.",
+     "segments": [
+      {
+       "text": "Here's the key.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 32,
+       "w": [0.6, 14.9, 22.0]
+      },
+      {
+       "text": "Nobody counted the whole theater.",
+       "c": 16,
+       "from": 44,
+       "durationInFrames": 67,
+       "w": [44.4, 64.9, 82.9, 88.0, 98.3]
+      },
+      {
+       "text": "Each person did one tiny step, and trusted the person in front to do theirs.",
+       "c": 50,
+       "from": 123,
+       "durationInFrames": 161,
+       "w": [122.7, 134.3, 151.7, 160.4, 169.1, 183.7, 208.0, 214.5, 229.6, 233.9, 246.8, 251.1, 261.9, 268.4, 274.8]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1597,
+     "durationInFrames": 250,
+     "audio": "audio/ep01/theater-g.wav",
+     "text": "In code, that's three lines. If you're in the front, return one. Otherwise, return the row in front of you, plus one.",
+     "segments": [
+      {
+       "text": "In code, that's three lines.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 56,
+       "w": [0.6, 6.5, 18.2, 30.0, 41.7]
+      },
+      {
+       "text": "If you're in the front, return one.",
+       "c": 29,
+       "from": 68,
+       "durationInFrames": 63,
+       "w": [68.0, 73.5, 81.7, 87.2, 92.6, 106.3, 122.7]
+      },
+      {
+       "text": "Otherwise, return the row in front of you, plus one.",
+       "c": 65,
+       "from": 143,
+       "durationInFrames": 106,
+       "w": [142.6, 173.9, 185.7, 189.7, 195.6, 199.5, 209.4, 213.3, 226.4, 238.9]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "contract",
+   "label": "The Contract",
+   "index": 3,
+   "from": 4126,
+   "durationInFrames": 1270,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 157,
+     "audio": "audio/ep01/contract-a.wav",
+     "text": "Every recursive function you'll ever write answers the same three questions.",
+     "segments": [
+      {
+       "text": "Every recursive function you'll ever write answers the same three questions.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 155,
+       "w": [0.6, 12.1, 35.1, 55.2, 66.7, 75.3, 86.8, 101.2, 107.0, 118.5, 130.0]
+      }
+     ],
+     "key": {
+      "text": "the same three questions",
+      "at": 101
+     }
+    },
+    {
+     "id": "b",
+     "from": 196,
+     "durationInFrames": 211,
+     "audio": "audio/ep01/contract-b.wav",
+     "text": "One. The base case. What's the smallest input I can answer instantly, with no help?",
+     "segments": [
+      {
+       "text": "One.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 18,
+       "w": [0.6]
+      },
+      {
+       "text": "The base case.",
+       "c": 5,
+       "from": 31,
+       "durationInFrames": 36,
+       "w": [30.6, 37.8, 52.3]
+      },
+      {
+       "text": "What's the smallest input I can answer instantly, with no help?",
+       "c": 20,
+       "from": 78,
+       "durationInFrames": 131,
+       "w": [78.3, 88.2, 93.1, 112.9, 125.3, 130.2, 137.7, 147.5, 180.8, 189.2, 197.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 425,
+     "durationInFrames": 350,
+     "audio": "audio/ep01/contract-c.wav",
+     "text": "Two. The trust. If my function already works on a smaller input, what exactly does it hand back? Say that promise out loud, in one sentence.",
+     "segments": [
+      {
+       "text": "Two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 19,
+       "w": [0.6]
+      },
+      {
+       "text": "The trust.",
+       "c": 5,
+       "from": 28,
+       "durationInFrames": 27,
+       "w": [28.2, 35.8]
+      },
+      {
+       "text": "If my function already works on a smaller input, what exactly does it hand back?",
+       "c": 16,
+       "from": 66,
+       "durationInFrames": 171,
+       "w": [66.4, 71.5, 79.0, 96.6, 114.2, 126.8, 131.8, 136.9, 152.0, 178.8, 186.4, 206.7, 214.3, 219.4, 229.5]
+      },
+      {
+       "text": "Say that promise out loud, in one sentence.",
+       "c": 97,
+       "from": 252,
+       "durationInFrames": 96,
+       "w": [252.4, 259.9, 267.3, 284.5, 291.9, 312.6, 318.5, 327.3]
+      }
+     ],
+     "key": {
+      "text": "Say that promise out loud",
+      "at": 252
+     }
+    },
+    {
+     "id": "d",
+     "from": 793,
+     "durationInFrames": 217,
+     "audio": "audio/ep01/contract-d.wav",
+     "text": "Three. The build. How do I turn that smaller answer into my answer, with a little extra work?",
+     "segments": [
+      {
+       "text": "Three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 21,
+       "w": [0.6]
+      },
+      {
+       "text": "The build.",
+       "c": 7,
+       "from": 30,
+       "durationInFrames": 25,
+       "w": [30.4, 38.8]
+      },
+      {
+       "text": "How do I turn that smaller answer into my answer, with a little extra work?",
+       "c": 18,
+       "from": 67,
+       "durationInFrames": 148,
+       "w": [67.2, 74.8, 82.5, 87.6, 97.7, 105.4, 120.7, 130.8, 141.0, 148.7, 171.6, 178.1, 182.4, 193.3, 206.3]
+      }
+     ],
+     "key": {
+      "text": "a little extra work",
+      "at": 178
+     }
+    },
+    {
+     "id": "e",
+     "from": 1028,
+     "durationInFrames": 203,
+     "audio": "audio/ep01/contract-e.wav",
+     "text": "Base. Trust. Build. That's the recursion contract. Let's use it.",
+     "segments": [
+      {
+       "text": "Base.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 22,
+       "w": [0.6]
+      },
+      {
+       "text": "Trust.",
+       "c": 6,
+       "from": 31,
+       "durationInFrames": 22,
+       "w": [31.2]
+      },
+      {
+       "text": "Build.",
+       "c": 13,
+       "from": 62,
+       "durationInFrames": 21,
+       "w": [62.3]
+      },
+      {
+       "text": "That's the recursion contract.",
+       "c": 20,
+       "from": 95,
+       "durationInFrames": 60,
+       "w": [95.1, 105.5, 110.6, 131.3]
+      },
+      {
+       "text": "Let's use it.",
+       "c": 51,
+       "from": 166,
+       "durationInFrames": 34,
+       "w": [166.3, 180.1, 193.8]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "sum",
+   "label": "Warm-Up: Sum",
+   "index": 4,
+   "from": 5396,
+   "durationInFrames": 2109,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 99,
+     "audio": "audio/ep01/sum-a.wav",
+     "text": "Warm-up. Add up a list, recursively.",
+     "segments": [
+      {
+       "text": "Warm-up.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 24,
+       "w": [0.6]
+      },
+      {
+       "text": "Add up a list, recursively.",
+       "c": 9,
+       "from": 36,
+       "durationInFrames": 61,
+       "w": [35.9, 42.0, 48.1, 54.3, 66.5]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 138,
+     "durationInFrames": 92,
+     "audio": "audio/ep01/sum-b.wav",
+     "text": "Base: an empty list adds up to zero.",
+     "segments": [
+      {
+       "text": "Base: an empty list adds up to zero.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 89,
+       "w": [0.6, 25.6, 30.8, 43.5, 53.8, 61.4, 66.5, 74.2]
+      }
+     ],
+     "key": {
+      "text": "adds up to zero",
+      "at": 54
+     }
+    },
+    {
+     "id": "c",
+     "from": 248,
+     "durationInFrames": 282,
+     "audio": "audio/ep01/sum-c.wav",
+     "text": "Trust: total of the rest of the list gives me the sum of everything after the first element. I don't trace it. I trust it.",
+     "segments": [
+      {
+       "text": "Trust: total of the rest of the list gives me the sum of everything after the first element.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 189,
+       "w": [0.6, 27.3, 43.3, 48.6, 54.0, 64.7, 70.0, 75.3, 86.0, 96.7, 104.7, 110.0, 118.0, 123.3, 142.0, 152.7, 158.0, 171.4]
+      },
+      {
+       "text": "I don't trace it.",
+       "c": 93,
+       "from": 202,
+       "durationInFrames": 36,
+       "w": [201.7, 206.8, 219.6, 232.4]
+      },
+      {
+       "text": "I trust it.",
+       "c": 111,
+       "from": 249,
+       "durationInFrames": 31,
+       "w": [249.3, 256.2, 273.5]
+      }
+     ],
+     "key": {
+      "text": "I trust it",
+      "at": 249
+     }
+    },
+    {
+     "id": "d",
+     "from": 548,
+     "durationInFrames": 148,
+     "audio": "audio/ep01/sum-d.wav",
+     "text": "Build: my answer is the first element, plus that trusted total.",
+     "segments": [
+      {
+       "text": "Build: my answer is the first element, plus that trusted total.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 146,
+       "w": [0.6, 25.2, 33.3, 44.0, 49.4, 54.8, 68.2, 97.4, 107.1, 114.4, 131.5]
+      }
+     ],
+     "key": {
+      "text": "plus that trusted total",
+      "at": 97
+     }
+    },
+    {
+     "id": "e",
+     "from": 714,
+     "durationInFrames": 173,
+     "audio": "audio/ep01/sum-e.wav",
+     "text": "Now let's watch it run on three, one, four. Just once, to see the machinery.",
+     "segments": [
+      {
+       "text": "Now let's watch it run on three, one, four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 90,
+       "w": [0.6, 7.8, 17.5, 29.6, 34.4, 41.6, 46.4, 64.1, 75.2]
+      },
+      {
+       "text": "Just once, to see the machinery.",
+       "c": 44,
+       "from": 102,
+       "durationInFrames": 70,
+       "w": [101.9, 116.1, 135.8, 142.1, 148.4, 152.6]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 905,
+     "durationInFrames": 190,
+     "audio": "audio/ep01/sum-f.wav",
+     "text": "Each call pushes a new frame onto the call stack, and waits for the call above it to finish.",
+     "segments": [
+      {
+       "text": "Each call pushes a new frame onto the call stack, and waits for the call above it to finish.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 188,
+       "w": [0.6, 11.0, 21.3, 34.3, 39.4, 47.2, 60.2, 73.1, 78.3, 88.6, 113.1, 120.2, 131.9, 141.3, 146.0, 155.5, 164.9, 169.6, 176.6]
+      }
+     ],
+     "key": {
+      "text": "pushes a new frame",
+      "at": 21
+     }
+    },
+    {
+     "id": "g",
+     "from": 1113,
+     "durationInFrames": 382,
+     "audio": "audio/ep01/sum-g.wav",
+     "text": "The empty list hits the base case and returns zero. Then the stack unwinds, and every waiting frame finishes its one line of work. Four. Five. Eight.",
+     "segments": [
+      {
+       "text": "The empty list hits the base case and returns zero.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 109,
+       "w": [0.6, 5.9, 19.2, 29.9, 40.5, 45.8, 56.5, 67.1, 75.1, 93.7]
+      },
+      {
+       "text": "Then the stack unwinds, and every waiting frame finishes its one line of work.",
+       "c": 52,
+       "from": 121,
+       "durationInFrames": 169,
+       "w": [121.4, 130.9, 137.3, 150.1, 189.2, 196.5, 206.4, 221.2, 233.5, 250.7, 258.1, 265.5, 275.3, 280.3]
+      },
+      {
+       "text": "Four.",
+       "c": 131,
+       "from": 302,
+       "durationInFrames": 20,
+       "w": [301.5]
+      },
+      {
+       "text": "Five.",
+       "c": 137,
+       "from": 330,
+       "durationInFrames": 22,
+       "w": [330.0]
+      },
+      {
+       "text": "Eight.",
+       "c": 143,
+       "from": 361,
+       "durationInFrames": 19,
+       "w": [360.6]
+      }
+     ],
+     "key": {
+      "text": "the stack unwinds",
+      "at": 131
+     }
+    },
+    {
+     "id": "h",
+     "from": 1513,
+     "durationInFrames": 31,
+     "audio": "audio/ep01/sum-h.wav",
+     "text": "Quick check.",
+     "segments": [
+      {
+       "text": "Quick check.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 28,
+       "w": [0.6, 14.6]
+      }
+     ]
+    },
+    {
+     "id": "i",
+     "from": 1787,
+     "durationInFrames": 283,
+     "audio": "audio/ep01/sum-i.wav",
+     "text": "Three calls. Five two, then two, then the empty list, which is the base case doing its job. And it returns seven.",
+     "segments": [
+      {
+       "text": "Three calls.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 32,
+       "w": [0.6, 15.0]
+      },
+      {
+       "text": "Five two, then two, then the empty list, which is the base case doing its job.",
+       "c": 13,
+       "from": 45,
+       "durationInFrames": 180,
+       "w": [44.7, 60.5, 72.3, 84.2, 106.6, 114.2, 119.3, 131.9, 153.9, 163.6, 168.5, 173.3, 183.1, 192.8, 205.0, 212.2]
+      },
+      {
+       "text": "And it returns seven.",
+       "c": 92,
+       "from": 236,
+       "durationInFrames": 46,
+       "w": [235.6, 243.6, 249.0, 267.8]
+      }
+     ],
+     "key": {
+      "text": "the base case doing its job",
+      "at": 168
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1562,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "reverse",
+   "label": "Boss: Reverse a List",
+   "index": 5,
+   "from": 7505,
+   "durationInFrames": 3574,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 162,
+     "audio": "audio/ep01/reverse-a.wav",
+     "text": "Now, the boss of this episode. Reverse a linked list, recursively.",
+     "segments": [
+      {
+       "text": "Now, the boss of this episode.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 71,
+       "w": [0.6, 24.4, 30.0, 38.4, 44.0, 52.3]
+      },
+      {
+       "text": "Reverse a linked list, recursively.",
+       "c": 31,
+       "from": 84,
+       "durationInFrames": 76,
+       "w": [83.5, 97.6, 102.3, 114.1, 130.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 201,
+     "durationInFrames": 268,
+     "audio": "audio/ep01/reverse-b.wav",
+     "text": "Step one, always: write the promise. Reverse of head reverses the list that starts at head, and returns the new head.",
+     "segments": [
+      {
+       "text": "Step one, always: write the promise.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 84,
+       "w": [0.6, 12.2, 20.9, 52.1, 61.9, 66.9]
+      },
+      {
+       "text": "Reverse of head reverses the list that starts at head, and returns the new head.",
+       "c": 37,
+       "from": 96,
+       "durationInFrames": 170,
+       "w": [95.9, 112.5, 118.1, 126.4, 148.6, 154.2, 165.3, 173.7, 193.1, 198.7, 220.5, 228.1, 245.8, 250.8, 258.4]
+      }
+     ],
+     "key": {
+      "text": "write the promise",
+      "at": 52
+     }
+    },
+    {
+     "id": "c",
+     "from": 487,
+     "durationInFrames": 229,
+     "audio": "audio/ep01/reverse-c.wav",
+     "text": "Base case. If the list is empty, or has just one node, it's already reversed. Return head.",
+     "segments": [
+      {
+       "text": "Base case.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 17.3]
+      },
+      {
+       "text": "If the list is empty, or has just one node, it's already reversed.",
+       "c": 11,
+       "from": 46,
+       "durationInFrames": 139,
+       "w": [45.8, 51.8, 57.8, 69.8, 75.8, 102.3, 109.3, 116.4, 128.1, 135.2, 144.6, 151.6, 168.1]
+      },
+      {
+       "text": "Return head.",
+       "c": 78,
+       "from": 196,
+       "durationInFrames": 31,
+       "w": [196.0, 216.7]
+      }
+     ],
+     "key": {
+      "text": "it's already reversed",
+      "at": 145
+     }
+    },
+    {
+     "id": "d",
+     "from": 734,
+     "durationInFrames": 244,
+     "audio": "audio/ep01/reverse-d.wav",
+     "text": "Trust. Call reverse on head dot next. By the promise, everything after node one comes back reversed.",
+     "segments": [
+      {
+       "text": "Trust.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 22,
+       "w": [0.6]
+      },
+      {
+       "text": "Call reverse on head dot next.",
+       "c": 7,
+       "from": 35,
+       "durationInFrames": 63,
+       "w": [34.6, 45.2, 60.9, 66.2, 74.0, 84.5]
+      },
+      {
+       "text": "By the promise, everything after node one comes back reversed.",
+       "c": 38,
+       "from": 109,
+       "durationInFrames": 133,
+       "w": [109.3, 117.1, 122.3, 150.9, 171.0, 182.5, 193.9, 202.5, 214.0, 222.6]
+      }
+     ],
+     "key": {
+      "text": "comes back reversed",
+      "at": 202
+     }
+    },
+    {
+     "id": "e",
+     "from": 996,
+     "durationInFrames": 287,
+     "audio": "audio/ep01/reverse-e.wav",
+     "text": "Four points to three, three points to two, and we get node four back as the new head. We didn't trace any of that. We trusted it.",
+     "segments": [
+      {
+       "text": "Four points to three, three points to two, and we get node four back as the new head.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 174,
+       "w": [0.6, 11.1, 26.9, 34.8, 57.0, 66.8, 81.6, 88.9, 109.1, 115.6, 122.2, 128.8, 137.5, 146.3, 152.9, 157.2, 161.6, 168.2]
+      },
+      {
+       "text": "We didn't trace any of that.",
+       "c": 86,
+       "from": 186,
+       "durationInFrames": 50,
+       "w": [186.3, 193.5, 205.4, 217.4, 224.5, 229.3]
+      },
+      {
+       "text": "We trusted it.",
+       "c": 115,
+       "from": 248,
+       "durationInFrames": 37,
+       "w": [248.1, 257.4, 279.0]
+      }
+     ],
+     "key": {
+      "text": "We trusted it",
+      "at": 248
+     }
+    },
+    {
+     "id": "f",
+     "from": 1301,
+     "durationInFrames": 273,
+     "audio": "audio/ep01/reverse-f.wav",
+     "text": "But look closely. Node one still points to node two. And node two is now the tail of the reversed part, pointing at nothing.",
+     "segments": [
+      {
+       "text": "But look closely.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 37,
+       "w": [0.6, 9.2, 17.8]
+      },
+      {
+       "text": "Node one still points to node two.",
+       "c": 18,
+       "from": 50,
+       "durationInFrames": 65,
+       "w": [49.5, 59.1, 66.3, 75.9, 90.3, 97.5, 107.1]
+      },
+      {
+       "text": "And node two is now the tail of the reversed part, pointing at nothing.",
+       "c": 53,
+       "from": 126,
+       "durationInFrames": 145,
+       "w": [126.0, 134.2, 145.0, 153.2, 158.6, 166.8, 172.2, 183.1, 188.6, 194.0, 213.0, 237.8, 254.5, 259.3]
+      }
+     ],
+     "key": {
+      "text": "still points to node two",
+      "at": 66
+     }
+    },
+    {
+     "id": "g",
+     "from": 1592,
+     "durationInFrames": 70,
+     "audio": "audio/ep01/reverse-g.wav",
+     "text": "So which line of code repairs this?",
+     "segments": [
+      {
+       "text": "So which line of code repairs this?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 68,
+       "w": [0.6, 8.4, 18.8, 29.2, 34.4, 44.8, 60.4]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 1905,
+     "durationInFrames": 265,
+     "audio": "audio/ep01/reverse-h.wav",
+     "text": "It's head dot next dot next equals head. Head dot next is still node two, so this makes node two point back to node one.",
+     "segments": [
+      {
+       "text": "It's head dot next dot next equals head.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 86,
+       "w": [0.6, 8.2, 15.8, 26.0, 38.7, 48.9, 61.6, 79.4]
+      },
+      {
+       "text": "Head dot next is still node two, so this makes node two point back to node one.",
+       "c": 41,
+       "from": 99,
+       "durationInFrames": 164,
+       "w": [98.7, 106.9, 117.8, 131.4, 136.8, 147.7, 158.6, 179.2, 186.2, 193.1, 204.7, 213.9, 220.9, 232.4, 239.4, 246.3, 255.6]
+      }
+     ],
+     "key": {
+      "text": "point back to node one",
+      "at": 221
+     }
+    },
+    {
+     "id": "i",
+     "from": 2188,
+     "durationInFrames": 300,
+     "audio": "audio/ep01/reverse-i.wav",
+     "text": "Careful with the trap answer, new head dot next. New head is node four, the front of the reversed list. Wiring four to one would wreck it.",
+     "segments": [
+      {
+       "text": "Careful with the trap answer, new head dot next.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 102,
+       "w": [0.6, 16.7, 24.7, 30.0, 40.7, 63.1, 71.0, 78.8, 89.3]
+      },
+      {
+       "text": "New head is node four, the front of the reversed list.",
+       "c": 49,
+       "from": 113,
+       "durationInFrames": 109,
+       "w": [113.4, 122.5, 131.7, 137.8, 150.1, 174.7, 179.0, 189.8, 194.1, 198.4, 213.5]
+      },
+      {
+       "text": "Wiring four to one would wreck it.",
+       "c": 104,
+       "from": 233,
+       "durationInFrames": 65,
+       "w": [233.4, 251.6, 262.0, 269.8, 277.6, 285.4, 293.1]
+      }
+     ]
+    },
+    {
+     "id": "j",
+     "from": 2506,
+     "durationInFrames": 214,
+     "audio": "audio/ep01/reverse-j.wav",
+     "text": "Then cut node one's old pointer. Head dot next equals None. Node one becomes the new tail.",
+     "segments": [
+      {
+       "text": "Then cut node one's old pointer.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 66,
+       "w": [0.6, 8.8, 17.0, 27.9, 38.8, 49.8]
+      },
+      {
+       "text": "Head dot next equals None.",
+       "c": 33,
+       "from": 78,
+       "durationInFrames": 61,
+       "w": [77.7, 86.0, 97.1, 111.0, 130.3]
+      },
+      {
+       "text": "Node one becomes the new tail.",
+       "c": 60,
+       "from": 150,
+       "durationInFrames": 62,
+       "w": [150.3, 161.7, 170.1, 187.1, 192.8, 201.3]
+      }
+     ],
+     "key": {
+      "text": "cut node one's old pointer",
+      "at": 9
+     }
+    },
+    {
+     "id": "k",
+     "from": 2738,
+     "durationInFrames": 165,
+     "audio": "audio/ep01/reverse-k.wav",
+     "text": "Return new head. Three lines of real logic, and not a single loop.",
+     "segments": [
+      {
+       "text": "Return new head.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 36,
+       "w": [0.6, 18.4, 27.4]
+      },
+      {
+       "text": "Three lines of real logic, and not a single loop.",
+       "c": 17,
+       "from": 48,
+       "durationInFrames": 115,
+       "w": [48.0, 59.2, 73.2, 78.8, 92.9, 125.0, 130.9, 138.9, 142.9, 154.9]
+      }
+     ]
+    },
+    {
+     "id": "l",
+     "from": 2921,
+     "durationInFrames": 90,
+     "audio": "audio/ep01/reverse-l.wav",
+     "text": "One more. What if we forget that cut?",
+     "segments": [
+      {
+       "text": "One more.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 26,
+       "w": [0.6, 11.6]
+      },
+      {
+       "text": "What if we forget that cut?",
+       "c": 10,
+       "from": 38,
+       "durationInFrames": 50,
+       "w": [38.0, 45.8, 51.0, 58.9, 71.9, 79.8]
+      }
+     ]
+    },
+    {
+     "id": "m",
+     "from": 3254,
+     "durationInFrames": 281,
+     "audio": "audio/ep01/reverse-m.wav",
+     "text": "Nodes one and two would point at each other. A cycle. Anything that walks the list would loop forever. That's why the cut matters.",
+     "segments": [
+      {
+       "text": "Nodes one and two would point at each other.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 78,
+       "w": [0.6, 13.1, 20.6, 28.1, 35.6, 43.1, 55.6, 60.6, 70.6]
+      },
+      {
+       "text": "A cycle.",
+       "c": 45,
+       "from": 90,
+       "durationInFrames": 27,
+       "w": [89.8, 96.7]
+      },
+      {
+       "text": "Anything that walks the list would loop forever.",
+       "c": 54,
+       "from": 129,
+       "durationInFrames": 87,
+       "w": [128.8, 144.6, 152.5, 165.6, 170.9, 181.4, 189.3, 199.8]
+      },
+      {
+       "text": "That's why the cut matters.",
+       "c": 103,
+       "from": 227,
+       "durationInFrames": 52,
+       "w": [226.9, 239.2, 248.4, 254.5, 263.7]
+      }
+     ],
+     "key": {
+      "text": "why the cut matters",
+      "at": 239
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1680,
+     "durationInFrames": 210
+    },
+    {
+     "id": "cp4",
+     "from": 3029,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "label": "What It Costs",
+   "index": 6,
+   "from": 11079,
+   "durationInFrames": 1375,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 246,
+     "audio": "audio/ep01/cost-a.wav",
+     "text": "What does this cost? Each call does constant work, and we make one call per node. So time is O(n).",
+     "segments": [
+      {
+       "text": "What does this cost?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 9.8, 19.1, 28.3]
+      },
+      {
+       "text": "Each call does constant work, and we make one call per node.",
+       "c": 21,
+       "from": 56,
+       "durationInFrames": 127,
+       "w": [56.0, 66.2, 76.3, 84.0, 107.0, 128.4, 135.3, 142.1, 151.3, 158.1, 167.3, 174.1]
+      },
+      {
+       "text": "So time is O(n).",
+       "c": 82,
+       "from": 195,
+       "durationInFrames": 49,
+       "w": [195.0, 204.8, 217.8, 224.3]
+      }
+     ],
+     "key": {
+      "text": "one call per node",
+      "at": 151,
+      "pos": "top"
+     }
+    },
+    {
+     "id": "b",
+     "from": 285,
+     "durationInFrames": 285,
+     "audio": "audio/ep01/cost-b.wav",
+     "text": "But every call waits on the stack until the call above it returns. So we also use O(n) extra space, just for the call stack.",
+     "segments": [
+      {
+       "text": "But every call waits on the stack until the call above it returns.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 135,
+       "w": [0.6, 9.0, 20.3, 31.5, 45.5, 51.2, 56.8, 68.0, 82.1, 87.7, 98.9, 110.2, 115.8]
+      },
+      {
+       "text": "So we also use O(n) extra space, just for the call stack.",
+       "c": 67,
+       "from": 146,
+       "durationInFrames": 136,
+       "w": [146.5, 153.8, 161.2, 175.9, 185.7, 200.5, 215.2, 238.0, 249.8, 259.2, 263.9, 273.4]
+      }
+     ],
+     "key": {
+      "text": "just for the call stack",
+      "at": 238,
+      "pos": "top"
+     }
+    },
+    {
+     "id": "c",
+     "from": 588,
+     "durationInFrames": 262,
+     "audio": "audio/ep01/cost-c.wav",
+     "text": "In plain Python, the default recursion limit is about a thousand frames. Go deeper, and you get a recursion error.",
+     "segments": [
+      {
+       "text": "In plain Python, the default recursion limit is about a thousand frames.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 161,
+       "w": [0.6, 6.7, 21.9, 52.5, 57.6, 72.8, 93.1, 105.8, 110.8, 123.5, 128.6, 146.3]
+      },
+      {
+       "text": "Go deeper, and you get a recursion error.",
+       "c": 73,
+       "from": 173,
+       "durationInFrames": 87,
+       "w": [173.0, 183.2, 212.0, 218.6, 225.2, 231.8, 236.2, 253.8]
+      }
+     ],
+     "key": {
+      "text": "the default recursion limit",
+      "at": 52,
+      "pos": "top"
+     }
+    },
+    {
+     "id": "d",
+     "from": 868,
+     "durationInFrames": 468,
+     "audio": "audio/ep01/cost-d.wav",
+     "text": "So in an interview, write the recursive version for clarity, then add one sentence: the iterative version does the same thing in constant space. That sentence shows you understand what recursion costs.",
+     "segments": [
+      {
+       "text": "So in an interview, write the recursive version for clarity, then add one sentence: the iterative version does the same thing in constant space.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 336,
+       "w": [0.6, 8.6, 13.9, 19.2, 53.3, 63.1, 68.1, 87.8, 102.6, 112.5, 139.8, 151.2, 158.8, 170.2, 216.9, 222.3, 244.0, 260.3, 268.5, 273.9, 284.7, 292.9, 298.3, 322.7]
+      },
+      {
+       "text": "That sentence shows you understand what recursion costs.",
+       "c": 145,
+       "from": 348,
+       "durationInFrames": 118,
+       "w": [347.8, 356.2, 375.9, 387.2, 395.7, 421.0, 429.5, 452.0]
+      }
+     ],
+     "key": {
+      "text": "write the recursive version for clarity",
+      "at": 53
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "outro",
+   "label": "Pattern Card",
+   "index": 7,
+   "from": 12454,
+   "durationInFrames": 1749,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep01/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 367,
+     "audio": "audio/ep01/outro-b.wav",
+     "text": "Base: the smallest input you can answer instantly. Trust: the promise your function makes, used on a smaller input. Build: one small step to finish the job.",
+     "segments": [
+      {
+       "text": "Base: the smallest input you can answer instantly.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 106,
+       "w": [0.6, 27.0, 31.7, 50.5, 62.2, 69.2, 76.3, 85.7]
+      },
+      {
+       "text": "Trust: the promise your function makes, used on a smaller input.",
+       "c": 51,
+       "from": 118,
+       "durationInFrames": 143,
+       "w": [118.5, 145.3, 149.6, 164.4, 170.7, 185.5, 208.9, 222.0, 227.3, 232.5, 248.2]
+      },
+      {
+       "text": "Build: one small step to finish the job.",
+       "c": 116,
+       "from": 273,
+       "durationInFrames": 92,
+       "w": [273.0, 298.2, 305.6, 317.9, 327.7, 335.1, 347.4, 352.3]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 476,
+     "durationInFrames": 443,
+     "audio": "audio/ep01/outro-c.wav",
+     "text": "Your ranked matches are queued. Reverse Linked List. Merge Two Sorted Lists. And a stretch match: Pow of x and n, where one recursive call on half of n gets you a logarithmic solution.",
+     "segments": [
+      {
+       "text": "Your ranked matches are queued.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 8.4, 21.4, 37.0, 44.8]
+      },
+      {
+       "text": "Reverse Linked List.",
+       "c": 32,
+       "from": 69,
+       "durationInFrames": 44,
+       "w": [69.4, 87.2, 102.0]
+      },
+      {
+       "text": "Merge Two Sorted Lists.",
+       "c": 53,
+       "from": 126,
+       "durationInFrames": 51,
+       "w": [125.6, 138.4, 146.1, 164.1]
+      },
+      {
+       "text": "And a stretch match: Pow of x and n, where one recursive call on half of n gets you a logarithmic solution.",
+       "c": 77,
+       "from": 189,
+       "durationInFrames": 252,
+       "w": [188.7, 195.4, 199.9, 213.3, 237.5, 247.8, 254.7, 265.1, 275.4, 294.0, 302.0, 310.0, 331.4, 342.1, 347.4, 355.4, 360.8, 366.1, 376.8, 384.8, 390.1, 419.5]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 937,
+     "durationInFrames": 267,
+     "audio": "audio/ep01/outro-d.wav",
+     "text": "For each one, write the promise in one sentence before you write any code. That habit alone will change how recursion feels.",
+     "segments": [
+      {
+       "text": "For each one, write the promise in one sentence before you write any code.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 146,
+       "w": [0.6, 10.1, 19.7, 37.7, 47.4, 52.2, 69.2, 74.1, 81.4, 98.4, 113.0, 120.3, 130.0, 137.3]
+      },
+      {
+       "text": "That habit alone will change how recursion feels.",
+       "c": 75,
+       "from": 158,
+       "durationInFrames": 107,
+       "w": [158.2, 166.5, 180.2, 194.0, 202.2, 221.5, 229.7, 251.7]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1222,
+     "durationInFrames": 319,
+     "audio": "audio/ep01/outro-e.wav",
+     "text": "Next episode: what happens when a function calls itself twice. The recursion tree explodes, and the fix for that explosion has a famous name.",
+     "segments": [
+      {
+       "text": "Next episode: what happens when a function calls itself twice.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 138,
+       "w": [0.6, 16.2, 50.9, 58.0, 72.3, 79.5, 84.2, 100.9, 112.8, 127.1]
+      },
+      {
+       "text": "The recursion tree explodes, and the fix for that explosion has a famous name.",
+       "c": 63,
+       "from": 150,
+       "durationInFrames": 168,
+       "w": [150.1, 155.4, 176.5, 187.1, 223.6, 230.4, 235.0, 244.2, 253.4, 260.3, 283.2, 290.1, 294.7, 308.4]
+      }
+     ],
+     "key": {
+      "text": "calls itself twice",
+      "at": 101
+     }
+    },
+    {
+     "id": "f",
+     "from": 1559,
+     "durationInFrames": 91,
+     "audio": "audio/ep01/outro-f.wav",
+     "text": "Dynamic programming. See you there.",
+     "segments": [
+      {
+       "text": "Dynamic programming.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 49,
+       "w": [0.6, 22.5]
+      },
+      {
+       "text": "See you there.",
+       "c": 21,
+       "from": 61,
+       "durationInFrames": 28,
+       "w": [61.5, 70.7, 79.9]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "open",
+   "frame": 925
+  },
+  {
+   "id": "cp2",
+   "sceneId": "sum",
+   "frame": 6958
+  },
+  {
+   "id": "cp3",
+   "sceneId": "reverse",
+   "frame": 9185
+  },
+  {
+   "id": "cp4",
+   "sceneId": "reverse",
+   "frame": 10534
+  }
+ ]
+}

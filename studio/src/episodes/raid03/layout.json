@@ -1,0 +1,1572 @@
+{
+ "id": "raid03",
+ "fps": 30,
+ "durationInFrames": 12975,
+ "seconds": 432.5,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Wall",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2440,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 81,
+     "audio": "audio/raid03/open-a.wav",
+     "text": "Boss raid three. The market.",
+     "segments": [
+      {
+       "text": "Boss raid three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 11.4, 25.9]
+      },
+      {
+       "text": "The market.",
+       "c": 17,
+       "from": 52,
+       "durationInFrames": 27,
+       "w": [51.8, 57.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 120,
+     "durationInFrames": 172,
+     "audio": "audio/raid03/open-b.wav",
+     "text": "Here's the boss. A crystal ball shows you a stock's price for every day ahead.",
+     "segments": [
+      {
+       "text": "Here's the boss.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6, 15.9, 23.5]
+      },
+      {
+       "text": "A crystal ball shows you a stock's price for every day ahead.",
+       "c": 17,
+       "from": 47,
+       "durationInFrames": 124,
+       "w": [46.7, 51.8, 69.8, 80.1, 90.4, 98.2, 103.3, 118.8, 131.6, 141.9, 152.2, 160.0]
+      }
+     ],
+     "key": {
+      "text": "price for every day ahead",
+      "at": 119
+     }
+    },
+    {
+     "id": "c",
+     "from": 310,
+     "durationInFrames": 191,
+     "audio": "audio/raid03/open-c.wav",
+     "text": "Each day, you get one move. Buy one share. Sell one share. Or sit out.",
+     "segments": [
+      {
+       "text": "Each day, you get one move.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 58,
+       "w": [0.6, 12.2, 20.9, 29.6, 38.2, 46.9]
+      },
+      {
+       "text": "Buy one share.",
+       "c": 28,
+       "from": 70,
+       "durationInFrames": 33,
+       "w": [70.2, 81.1, 91.9]
+      },
+      {
+       "text": "Sell one share.",
+       "c": 43,
+       "from": 114,
+       "durationInFrames": 34,
+       "w": [114.5, 125.7, 136.9]
+      },
+      {
+       "text": "Or sit out.",
+       "c": 59,
+       "from": 160,
+       "durationInFrames": 29,
+       "w": [159.8, 169.6, 179.4]
+      }
+     ],
+     "key": {
+      "text": "you get one move",
+      "at": 21
+     }
+    },
+    {
+     "id": "d",
+     "from": 519,
+     "durationInFrames": 213,
+     "audio": "audio/raid03/open-d.wav",
+     "text": "You can hold many shares at once. But by the last day, you must hold none. Make the most money.",
+     "segments": [
+      {
+       "text": "You can hold many shares at once.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 63,
+       "w": [0.6, 8.1, 15.7, 28.3, 38.3, 48.4, 53.4]
+      },
+      {
+       "text": "But by the last day, you must hold none.",
+       "c": 34,
+       "from": 75,
+       "durationInFrames": 81,
+       "w": [74.5, 81.7, 88.9, 93.7, 103.3, 122.1, 128.8, 137.8, 149.1]
+      },
+      {
+       "text": "Make the most money.",
+       "c": 75,
+       "from": 168,
+       "durationInFrames": 43,
+       "w": [167.5, 179.1, 184.8, 199.3]
+      }
+     ],
+     "key": {
+      "text": "you must hold none",
+      "at": 122
+     }
+    },
+    {
+     "id": "e",
+     "from": 750,
+     "durationInFrames": 90,
+     "audio": "audio/raid03/open-e.wav",
+     "text": "The catch: up to three hundred thousand days.",
+     "segments": [
+      {
+       "text": "The catch: up to three hundred thousand days.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 88,
+       "w": [0.6, 7.8, 31.1, 35.3, 41.7, 50.2, 65.1, 80.0]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 858,
+     "durationInFrames": 391,
+     "audio": "audio/raid03/open-f.wav",
+     "text": "Three moves a day means three to the N move lists. At just forty days, that's twelve billion billion. At full size, the count alone has a hundred and forty-three thousand digits.",
+     "segments": [
+      {
+       "text": "Three moves a day means three to the N move lists.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 92,
+       "w": [0.6, 10.0, 21.9, 26.6, 33.7, 45.5, 54.9, 62.0, 66.7, 71.4, 80.9]
+      },
+      {
+       "text": "At just forty days, that's twelve billion billion.",
+       "c": 51,
+       "from": 104,
+       "durationInFrames": 105,
+       "w": [104.4, 108.7, 119.5, 132.5, 153.5, 164.1, 177.3, 193.2]
+      },
+      {
+       "text": "At full size, the count alone has a hundred and forty-three thousand digits.",
+       "c": 102,
+       "from": 221,
+       "durationInFrames": 169,
+       "w": [220.6, 228.5, 240.3, 268.2, 272.9, 284.8, 296.7, 303.8, 308.6, 325.2, 332.3, 356.0, 372.6]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1267,
+     "durationInFrames": 375,
+     "audio": "audio/raid03/open-g.wav",
+     "text": "Even dynamic programming, over each day and shares held, visits over twenty-two billion states. In Python, that's over half an hour. You get two seconds.",
+     "segments": [
+      {
+       "text": "Even dynamic programming, over each day and shares held, visits over twenty-two billion states.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 225,
+       "w": [0.6, 12.9, 32.6, 70.0, 80.2, 90.3, 97.9, 105.6, 115.7, 139.6, 156.2, 167.2, 192.1, 208.6]
+      },
+      {
+       "text": "In Python, that's over half an hour.",
+       "c": 96,
+       "from": 236,
+       "durationInFrames": 80,
+       "w": [236.0, 242.8, 272.1, 283.0, 293.9, 302.0, 307.5]
+      },
+      {
+       "text": "You get two seconds.",
+       "c": 133,
+       "from": 327,
+       "durationInFrames": 45,
+       "w": [327.3, 335.8, 344.4, 352.9]
+      }
+     ],
+     "key": {
+      "text": "You get two seconds",
+      "at": 327
+     }
+    },
+    {
+     "id": "h",
+     "from": 1660,
+     "durationInFrames": 213,
+     "audio": "audio/raid03/open-h.wav",
+     "text": "It's rated twenty-four hundred on Codeforces. Don't fight it head on. Climb four small rungs.",
+     "segments": [
+      {
+       "text": "It's rated twenty-four hundred on Codeforces.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 93,
+       "w": [0.6, 7.8, 22.1, 45.9, 62.6, 67.4]
+      },
+      {
+       "text": "Don't fight it head on.",
+       "c": 46,
+       "from": 105,
+       "durationInFrames": 44,
+       "w": [105.1, 118.7, 129.6, 135.0, 143.2]
+      },
+      {
+       "text": "Climb four small rungs.",
+       "c": 70,
+       "from": 160,
+       "durationInFrames": 51,
+       "w": [160.3, 174.5, 185.9, 200.1]
+      }
+     ],
+     "key": {
+      "text": "Climb four small rungs",
+      "at": 160
+     }
+    },
+    {
+     "id": "i",
+     "from": 1891,
+     "durationInFrames": 285,
+     "audio": "audio/raid03/open-i.wav",
+     "text": "First, a gut check. Four days: one, two, ten, ten. One move a day, and you end with no shares. What's the best profit?",
+     "segments": [
+      {
+       "text": "First, a gut check.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 17.6, 24.5, 34.7]
+      },
+      {
+       "text": "Four days: one, two, ten, ten.",
+       "c": 20,
+       "from": 60,
+       "durationInFrames": 67,
+       "w": [60.0, 72.2, 88.2, 98.0, 107.8, 117.6]
+      },
+      {
+       "text": "One move a day, and you end with no shares.",
+       "c": 51,
+       "from": 139,
+       "durationInFrames": 86,
+       "w": [139.0, 146.3, 155.9, 160.8, 178.6, 186.0, 193.4, 200.8, 208.2, 215.6]
+      },
+      {
+       "text": "What's the best profit?",
+       "c": 95,
+       "from": 237,
+       "durationInFrames": 46,
+       "w": [237.0, 247.9, 253.3, 264.2]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 2194,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "label": "Rung 1 · One Trade",
+   "index": 1,
+   "from": 2440,
+   "durationInFrames": 1289,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 158,
+     "audio": "audio/raid03/r1-a.wav",
+     "text": "Rung one. Just one trade: buy one share, and sell it on a later day.",
+     "segments": [
+      {
+       "text": "Rung one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 25,
+       "w": [0.6, 13.3]
+      },
+      {
+       "text": "Just one trade: buy one share, and sell it on a later day.",
+       "c": 10,
+       "from": 38,
+       "durationInFrames": 118,
+       "w": [37.7, 50.1, 57.6, 82.6, 90.2, 97.8, 105.4, 113.0, 120.6, 125.6, 130.7, 135.8, 148.4]
+      }
+     ],
+     "key": {
+      "text": "sell it on a later day",
+      "at": 113
+     }
+    },
+    {
+     "id": "b",
+     "from": 197,
+     "durationInFrames": 208,
+     "audio": "audio/raid03/r1-b.wav",
+     "text": "Fix the sell day first. If you sell today, your best buy is the cheapest price before today.",
+     "segments": [
+      {
+       "text": "Fix the sell day first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 51,
+       "w": [0.6, 12.6, 18.6, 27.6, 36.6]
+      },
+      {
+       "text": "If you sell today, your best buy is the cheapest price before today.",
+       "c": 24,
+       "from": 63,
+       "durationInFrames": 142,
+       "w": [63.3, 68.7, 76.9, 85.1, 111.0, 118.5, 128.4, 135.9, 140.9, 145.9, 165.8, 178.3, 193.2]
+      }
+     ],
+     "key": {
+      "text": "the cheapest price before today",
+      "at": 141
+     }
+    },
+    {
+     "id": "c",
+     "from": 423,
+     "durationInFrames": 184,
+     "audio": "audio/raid03/r1-c.wav",
+     "text": "So walk left to right, and carry one variable: low, the cheapest price so far.",
+     "segments": [
+      {
+       "text": "So walk left to right, and carry one variable: low, the cheapest price so far.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 182,
+       "w": [0.6, 8.0, 17.8, 27.6, 34.9, 52.4, 59.4, 68.9, 75.9, 112.1, 132.8, 137.3, 155.3, 166.5, 173.3]
+      }
+     ],
+     "key": {
+      "text": "carry one variable",
+      "at": 59
+     }
+    },
+    {
+     "id": "d",
+     "from": 625,
+     "durationInFrames": 411,
+     "audio": "audio/raid03/r1-d.wav",
+     "text": "Four. Then two: a new low. Nine: sell for nine minus two, seven. Then one: a lower low, but too late. Five minus one is only four. Best: seven.",
+     "segments": [
+      {
+       "text": "Four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 20,
+       "w": [0.6]
+      },
+      {
+       "text": "Then two: a new low.",
+       "c": 6,
+       "from": 32,
+       "durationInFrames": 54,
+       "w": [32.1, 43.5, 62.5, 68.4, 77.2]
+      },
+      {
+       "text": "Nine: sell for nine minus two, seven.",
+       "c": 27,
+       "from": 98,
+       "durationInFrames": 87,
+       "w": [97.6, 125.1, 132.2, 141.7, 151.2, 165.4, 172.5]
+      },
+      {
+       "text": "Then one: a lower low, but too late.",
+       "c": 65,
+       "from": 196,
+       "durationInFrames": 79,
+       "w": [196.1, 205.5, 224.4, 229.7, 240.3, 248.2, 256.1, 264.1]
+      },
+      {
+       "text": "Five minus one is only four.",
+       "c": 102,
+       "from": 286,
+       "durationInFrames": 69,
+       "w": [286.4, 297.9, 315.3, 324.0, 329.8, 344.2]
+      },
+      {
+       "text": "Best: seven.",
+       "c": 131,
+       "from": 368,
+       "durationInFrames": 42,
+       "w": [367.5, 389.6]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1054,
+     "durationInFrames": 196,
+     "audio": "audio/raid03/r1-e.wav",
+     "text": "One pass, O(n). And keep this shape: every sale wants the cheapest earlier buy.",
+     "segments": [
+      {
+       "text": "One pass, O(n).",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 47,
+       "w": [0.6, 12.3, 24.1]
+      },
+      {
+       "text": "And keep this shape: every sale wants the cheapest earlier buy.",
+       "c": 16,
+       "from": 59,
+       "durationInFrames": 135,
+       "w": [59.3, 66.7, 76.6, 84.0, 106.2, 117.6, 128.9, 143.1, 148.8, 171.5, 185.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "r2",
+   "label": "Rung 2 · Every Rise Counts",
+   "index": 2,
+   "from": 3729,
+   "durationInFrames": 1903,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 162,
+     "audio": "audio/raid03/r2-a.wav",
+     "text": "Rung two. Trade as often as you like, but hold one share at a time.",
+     "segments": [
+      {
+       "text": "Rung two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 29,
+       "w": [0.6, 15.1]
+      },
+      {
+       "text": "Trade as often as you like, but hold one share at a time.",
+       "c": 10,
+       "from": 41,
+       "durationInFrames": 119,
+       "w": [41.2, 53.8, 58.9, 69.0, 74.0, 81.6, 102.3, 110.2, 123.4, 131.2, 139.1, 144.4, 149.7]
+      }
+     ],
+     "key": {
+      "text": "hold one share at a time",
+      "at": 110
+     }
+    },
+    {
+     "id": "b",
+     "from": 201,
+     "durationInFrames": 217,
+     "audio": "audio/raid03/r2-b.wav",
+     "text": "Prices two, five, nine, four, six. One trade: buy at two, sell at nine. Seven.",
+     "segments": [
+      {
+       "text": "Prices two, five, nine, four, six.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 86,
+       "w": [0.6, 19.9, 36.9, 49.2, 61.5, 73.8]
+      },
+      {
+       "text": "One trade: buy at two, sell at nine.",
+       "c": 35,
+       "from": 98,
+       "durationInFrames": 84,
+       "w": [97.8, 107.2, 135.3, 143.5, 149.1, 157.4, 165.6, 171.2]
+      },
+      {
+       "text": "Seven.",
+       "c": 72,
+       "from": 194,
+       "durationInFrames": 21,
+       "w": [193.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 436,
+     "durationInFrames": 183,
+     "audio": "audio/raid03/r2-c.wav",
+     "text": "Now split it. Sell at five, then buy right back at five. Still seven.",
+     "segments": [
+      {
+       "text": "Now split it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6, 10.9, 28.1]
+      },
+      {
+       "text": "Sell at five, then buy right back at five.",
+       "c": 14,
+       "from": 47,
+       "durationInFrames": 91,
+       "w": [46.7, 56.4, 62.8, 84.5, 92.8, 101.2, 112.3, 120.7, 126.3]
+      },
+      {
+       "text": "Still seven.",
+       "c": 57,
+       "from": 149,
+       "durationInFrames": 33,
+       "w": [148.7, 163.2]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 637,
+     "durationInFrames": 266,
+     "audio": "audio/raid03/r2-d.wav",
+     "text": "The fives cancel. Selling and buying back at the same price changes nothing. It's a no-op. Pin it to the wall.",
+     "segments": [
+      {
+       "text": "The fives cancel.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 7.3, 24.1]
+      },
+      {
+       "text": "Selling and buying back at the same price changes nothing.",
+       "c": 18,
+       "from": 56,
+       "durationInFrames": 113,
+       "w": [56.0, 69.1, 77.0, 90.1, 98.0, 103.3, 108.6, 119.1, 132.2, 155.9]
+      },
+      {
+       "text": "It's a no-op.",
+       "c": 77,
+       "from": 181,
+       "durationInFrames": 35,
+       "w": [180.7, 190.4, 196.8]
+      },
+      {
+       "text": "Pin it to the wall.",
+       "c": 91,
+       "from": 228,
+       "durationInFrames": 36,
+       "w": [227.8, 235.6, 240.8, 248.6, 253.8]
+      }
+     ],
+     "key": {
+      "text": "It's a no-op",
+      "at": 181
+     }
+    },
+    {
+     "id": "e",
+     "from": 921,
+     "durationInFrames": 209,
+     "audio": "audio/raid03/r2-e.wav",
+     "text": "So any trade is a chain of one-day steps. Take every step up. Skip every step down.",
+     "segments": [
+      {
+       "text": "So any trade is a chain of one-day steps.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 87,
+       "w": [0.6, 8.5, 16.4, 29.6, 34.8, 40.1, 53.2, 58.5, 74.3]
+      },
+      {
+       "text": "Take every step up.",
+       "c": 42,
+       "from": 99,
+       "durationInFrames": 46,
+       "w": [99.2, 112.4, 125.6, 138.8]
+      },
+      {
+       "text": "Skip every step down.",
+       "c": 62,
+       "from": 157,
+       "durationInFrames": 50,
+       "w": [157.1, 169.6, 182.2, 194.7]
+      }
+     ],
+     "key": {
+      "text": "Take every step up",
+      "at": 99
+     }
+    },
+    {
+     "id": "f",
+     "from": 1148,
+     "durationInFrames": 93,
+     "audio": "audio/raid03/r2-f.wav",
+     "text": "Three, plus four, plus two. Nine.",
+     "segments": [
+      {
+       "text": "Three, plus four, plus two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 58,
+       "w": [0.6, 12.9, 25.1, 37.4, 49.6]
+      },
+      {
+       "text": "Nine.",
+       "c": 28,
+       "from": 71,
+       "durationInFrames": 21,
+       "w": [70.5]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1259,
+     "durationInFrames": 30,
+     "audio": "audio/raid03/r2-g.wav",
+     "text": "Your turn.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 1532,
+     "durationInFrames": 332,
+     "audio": "audio/raid03/r2-h.wav",
+     "text": "Buy back at seven, and sell at twelve. Seven minus three, plus twelve minus seven, is nine, the same as holding. Buying back undoes the sale.",
+     "segments": [
+      {
+       "text": "Buy back at seven, and sell at twelve.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 84,
+       "w": [0.6, 9.5, 18.3, 24.2, 47.6, 56.1, 64.7, 70.4]
+      },
+      {
+       "text": "Seven minus three, plus twelve minus seven, is nine, the same as holding.",
+       "c": 39,
+       "from": 96,
+       "durationInFrames": 162,
+       "w": [96.3, 108.8, 123.7, 144.9, 154.0, 165.4, 179.1, 199.7, 205.3, 216.5, 222.1, 233.3, 238.9]
+      },
+      {
+       "text": "Buying back undoes the sale.",
+       "c": 113,
+       "from": 270,
+       "durationInFrames": 60,
+       "w": [270.2, 285.9, 295.3, 311.0, 317.3]
+      }
+     ],
+     "key": {
+      "text": "Buying back undoes the sale",
+      "at": 270
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1307,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "label": "Rung 3 · Cheapest Offer First",
+   "index": 3,
+   "from": 5632,
+   "durationInFrames": 1994,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 150,
+     "audio": "audio/raid03/r3-a.wav",
+     "text": "Rung three. Now the market comes to you, one event at a time.",
+     "segments": [
+      {
+       "text": "Rung three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 30,
+       "w": [0.6, 13.3]
+      },
+      {
+       "text": "Now the market comes to you, one event at a time.",
+       "c": 12,
+       "from": 42,
+       "durationInFrames": 106,
+       "w": [42.0, 48.9, 53.5, 69.6, 78.8, 85.7, 105.5, 113.5, 126.9, 132.3, 137.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 189,
+     "durationInFrames": 240,
+     "audio": "audio/raid03/r3-b.wav",
+     "text": "An offer: you may buy one share at its price. A customer: they pay their price, and you must hand over a share.",
+     "segments": [
+      {
+       "text": "An offer: you may buy one share at its price.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 94,
+       "w": [0.6, 8.9, 32.4, 39.9, 47.4, 54.9, 62.4, 69.8, 74.8, 82.3]
+      },
+      {
+       "text": "A customer: they pay their price, and you must hand over a share.",
+       "c": 46,
+       "from": 106,
+       "durationInFrames": 131,
+       "w": [106.3, 112.4, 144.7, 152.5, 160.3, 168.1, 189.2, 195.5, 201.8, 210.2, 218.6, 227.0, 231.2]
+      }
+     ],
+     "key": {
+      "text": "you must hand over a share",
+      "at": 196
+     }
+    },
+    {
+     "id": "c",
+     "from": 447,
+     "durationInFrames": 136,
+     "audio": "audio/raid03/r3-c.wav",
+     "text": "Which share does a customer get? The cheapest offer still open.",
+     "segments": [
+      {
+       "text": "Which share does a customer get?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 10.9, 18.6, 26.3, 31.4, 49.4]
+      },
+      {
+       "text": "The cheapest offer still open.",
+       "c": 33,
+       "from": 72,
+       "durationInFrames": 61,
+       "w": [72.5, 78.0, 100.4, 108.8, 120.0]
+      }
+     ],
+     "key": {
+      "text": "The cheapest offer still open",
+      "at": 72
+     }
+    },
+    {
+     "id": "d",
+     "from": 601,
+     "durationInFrames": 437,
+     "audio": "audio/raid03/r3-d.wav",
+     "text": "Why is that safe? Say a best plan gives this customer a pricier share. Swap in the cheapest. If a later customer had it, give them the pricier one. Still legal, never more expensive.",
+     "segments": [
+      {
+       "text": "Why is that safe?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 11.1, 18.0, 28.5]
+      },
+      {
+       "text": "Say a best plan gives this customer a pricier share.",
+       "c": 18,
+       "from": 58,
+       "durationInFrames": 104,
+       "w": [57.8, 65.7, 71.0, 81.6, 92.2, 102.9, 110.8, 129.4, 134.7, 153.3]
+      },
+      {
+       "text": "Swap in the cheapest.",
+       "c": 71,
+       "from": 173,
+       "durationInFrames": 45,
+       "w": [172.8, 186.1, 191.4, 196.7]
+      },
+      {
+       "text": "If a later customer had it, give them the pricier one.",
+       "c": 93,
+       "from": 230,
+       "durationInFrames": 115,
+       "w": [229.7, 234.8, 239.9, 252.8, 270.8, 278.5, 295.7, 303.9, 312.1, 317.5, 336.7]
+      },
+      {
+       "text": "Still legal, never more expensive.",
+       "c": 148,
+       "from": 356,
+       "durationInFrames": 78,
+       "w": [356.4, 367.5, 392.5, 402.4, 412.3]
+      }
+     ],
+     "key": {
+      "text": "Swap in the cheapest",
+      "at": 173
+     }
+    },
+    {
+     "id": "e",
+     "from": 1056,
+     "durationInFrames": 305,
+     "audio": "audio/raid03/r3-e.wav",
+     "text": "The open offers keep changing, so don't scan them every time. A min-heap keeps the cheapest at the front. Push and pop cost O(log n).",
+     "segments": [
+      {
+       "text": "The open offers keep changing, so don't scan them every time.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 131,
+       "w": [0.6, 6.0, 19.4, 30.1, 40.8, 75.5, 82.7, 94.9, 104.6, 111.8, 121.5]
+      },
+      {
+       "text": "A min-heap keeps the cheapest at the front.",
+       "c": 62,
+       "from": 143,
+       "durationInFrames": 81,
+       "w": [142.9, 147.8, 165.0, 177.2, 182.1, 201.6, 206.5, 211.4]
+      },
+      {
+       "text": "Push and pop cost O(log n).",
+       "c": 106,
+       "from": 235,
+       "durationInFrames": 68,
+       "w": [235.3, 245.0, 254.6, 267.5, 280.4, 296.4]
+      }
+     ],
+     "key": {
+      "text": "don't scan them every time",
+      "at": 83
+     }
+    },
+    {
+     "id": "f",
+     "from": 1379,
+     "durationInFrames": 576,
+     "audio": "audio/raid03/r3-f.wav",
+     "text": "Offers at five, two and eight. A customer pays six: pop the two. Plus four. An offer at three. A customer pays one, and you must sell: pop the three. Minus two. A customer pays nine: pop the five. Profit, six.",
+     "segments": [
+      {
+       "text": "Offers at five, two and eight.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 64,
+       "w": [0.6, 14.0, 20.7, 34.1, 44.1, 54.2]
+      },
+      {
+       "text": "A customer pays six: pop the two.",
+       "c": 31,
+       "from": 76,
+       "durationInFrames": 82,
+       "w": [75.9, 81.4, 100.5, 111.5, 130.8, 143.1, 149.2]
+      },
+      {
+       "text": "Plus four.",
+       "c": 65,
+       "from": 170,
+       "durationInFrames": 29,
+       "w": [170.0, 184.5]
+      },
+      {
+       "text": "An offer at three.",
+       "c": 76,
+       "from": 211,
+       "durationInFrames": 43,
+       "w": [210.8, 218.6, 230.3, 238.1]
+      },
+      {
+       "text": "A customer pays one, and you must sell: pop the three.",
+       "c": 95,
+       "from": 265,
+       "durationInFrames": 112,
+       "w": [265.4, 270.2, 287.3, 297.0, 304.3, 311.6, 318.9, 328.7, 347.4, 359.5, 365.6]
+      },
+      {
+       "text": "Minus two.",
+       "c": 150,
+       "from": 389,
+       "durationInFrames": 35,
+       "w": [389.4, 413.0]
+      },
+      {
+       "text": "A customer pays nine: pop the five.",
+       "c": 161,
+       "from": 437,
+       "durationInFrames": 90,
+       "w": [436.5, 442.0, 461.3, 472.3, 494.9, 507.3, 513.6]
+      },
+      {
+       "text": "Profit, six.",
+       "c": 197,
+       "from": 537,
+       "durationInFrames": 37,
+       "w": [537.2, 560.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "r4",
+   "label": "Rung 4 · The Undo Ticket",
+   "index": 4,
+   "from": 7626,
+   "durationInFrames": 2455,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 156,
+     "audio": "audio/raid03/r4-a.wav",
+     "text": "Rung four. Same events, but now every customer is optional.",
+     "segments": [
+      {
+       "text": "Rung four.",
+       "c": 0,
+       "from": 0,
+       "durationInFrames": 30,
+       "w": [0.4, 13.3]
+      },
+      {
+       "text": "Same events, but now every customer is optional.",
+       "c": 11,
+       "from": 42,
+       "durationInFrames": 112,
+       "w": [42.2, 54.4, 84.8, 92.5, 100.2, 110.5, 128.6, 133.7]
+      }
+     ],
+     "key": {
+      "text": "every customer is optional",
+      "at": 100
+     }
+    },
+    {
+     "id": "b",
+     "from": 195,
+     "durationInFrames": 452,
+     "audio": "audio/raid03/r4-b.wav",
+     "text": "The obvious greedy sells whenever it makes money. An offer at one. A customer pays two: sell, plus one. A customer pays ten: nothing left. Total, one. But the best is nine.",
+     "segments": [
+      {
+       "text": "The obvious greedy sells whenever it makes money.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 98,
+       "w": [0.6, 6.0, 25.0, 41.2, 52.1, 68.3, 73.7, 87.3]
+      },
+      {
+       "text": "An offer at one.",
+       "c": 50,
+       "from": 110,
+       "durationInFrames": 38,
+       "w": [109.8, 117.4, 128.9, 136.6]
+      },
+      {
+       "text": "A customer pays two: sell, plus one.",
+       "c": 67,
+       "from": 160,
+       "durationInFrames": 92,
+       "w": [159.7, 165.3, 184.7, 195.8, 215.5, 226.5, 241.2]
+      },
+      {
+       "text": "A customer pays ten: nothing left.",
+       "c": 104,
+       "from": 264,
+       "durationInFrames": 88,
+       "w": [263.9, 269.6, 289.8, 301.4, 320.0, 337.9]
+      },
+      {
+       "text": "Total, one.",
+       "c": 139,
+       "from": 364,
+       "durationInFrames": 29,
+       "w": [363.8, 383.4]
+      },
+      {
+       "text": "But the best is nine.",
+       "c": 151,
+       "from": 405,
+       "durationInFrames": 45,
+       "w": [404.9, 413.8, 419.8, 431.7, 437.6]
+      }
+     ],
+     "key": {
+      "text": "But the best is nine",
+      "at": 405
+     }
+    },
+    {
+     "id": "c",
+     "from": 665,
+     "durationInFrames": 242,
+     "audio": "audio/raid03/r4-c.wav",
+     "text": "The fix: never make a sale final. After you sell at two, push two onto the heap. That's an undo ticket.",
+     "segments": [
+      {
+       "text": "The fix: never make a sale final.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 6.2, 17.4, 28.6, 39.8, 45.4, 56.6]
+      },
+      {
+       "text": "After you sell at two, push two onto the heap.",
+       "c": 34,
+       "from": 85,
+       "durationInFrames": 93,
+       "w": [85.1, 96.8, 105.6, 114.4, 120.2, 140.6, 147.2, 153.8, 164.9, 169.3]
+      },
+      {
+       "text": "That's an undo ticket.",
+       "c": 81,
+       "from": 190,
+       "durationInFrames": 51,
+       "w": [189.9, 202.5, 208.9, 224.7]
+      }
+     ],
+     "key": {
+      "text": "never make a sale final",
+      "at": 17
+     }
+    },
+    {
+     "id": "d",
+     "from": 925,
+     "durationInFrames": 214,
+     "audio": "audio/raid03/r4-d.wav",
+     "text": "The customer paying ten finds the ticket on top. Pop it: plus eight. Total, nine.",
+     "segments": [
+      {
+       "text": "The customer paying ten finds the ticket on top.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 111,
+       "w": [0.6, 6.8, 28.4, 43.9, 53.2, 71.7, 77.9, 93.4, 99.5]
+      },
+      {
+       "text": "Pop it: plus eight.",
+       "c": 49,
+       "from": 123,
+       "durationInFrames": 45,
+       "w": [123.0, 136.9, 143.9, 157.8]
+      },
+      {
+       "text": "Total, nine.",
+       "c": 69,
+       "from": 180,
+       "durationInFrames": 32,
+       "w": [179.9, 199.3]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1157,
+     "durationInFrames": 286,
+     "audio": "audio/raid03/r4-e.wav",
+     "text": "Is that legal? Two minus one, plus ten minus two, is ten minus one. The twos cancel: rung two's no-op.",
+     "segments": [
+      {
+       "text": "Is that legal?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 36,
+       "w": [0.6, 7.1, 16.8]
+      },
+      {
+       "text": "Two minus one, plus ten minus two, is ten minus one.",
+       "c": 15,
+       "from": 52,
+       "durationInFrames": 134,
+       "w": [51.6, 59.4, 75.1, 92.7, 102.9, 110.5, 125.7, 143.0, 149.0, 158.0, 176.1]
+      },
+      {
+       "text": "The twos cancel: rung two's no-op.",
+       "c": 68,
+       "from": 196,
+       "durationInFrames": 88,
+       "w": [196.4, 202.3, 214.0, 243.4, 252.8, 265.3]
+      }
+     ],
+     "key": {
+      "text": "rung two's no-op",
+      "at": 243
+     }
+    },
+    {
+     "id": "f",
+     "from": 1461,
+     "durationInFrames": 294,
+     "audio": "audio/raid03/r4-f.wav",
+     "text": "The customer at two gets skipped, and the share you bought at one goes to the customer at ten. Every number the code prints is a real plan.",
+     "segments": [
+      {
+       "text": "The customer at two gets skipped, and the share you bought at one goes to the customer at ten.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 184,
+       "w": [0.6, 6.6, 27.4, 33.4, 42.3, 54.2, 84.2, 91.5, 96.4, 103.7, 111.1, 120.9, 125.8, 133.1, 142.9, 150.2, 155.1, 172.3, 177.2]
+      },
+      {
+       "text": "Every number the code prints is a real plan.",
+       "c": 95,
+       "from": 196,
+       "durationInFrames": 96,
+       "w": [196.2, 207.5, 221.7, 227.3, 238.6, 255.6, 261.2, 266.9, 281.0]
+      }
+     ],
+     "key": {
+      "text": "gets skipped",
+      "at": 42
+     }
+    },
+    {
+     "id": "g",
+     "from": 1773,
+     "durationInFrames": 30,
+     "audio": "audio/raid03/r4-g.wav",
+     "text": "Your turn.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 2046,
+     "durationInFrames": 370,
+     "audio": "audio/raid03/r4-h.wav",
+     "text": "Six. The customer paying three takes the one: plus two. The customer paying six cashes in that ticket: plus three. Then five takes the four: plus one.",
+     "segments": [
+      {
+       "text": "Six.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 22,
+       "w": [0.6]
+      },
+      {
+       "text": "The customer paying three takes the one: plus two.",
+       "c": 5,
+       "from": 34,
+       "durationInFrames": 105,
+       "w": [33.9, 38.7, 55.5, 67.4, 77.0, 89.0, 93.8, 113.4, 128.0]
+      },
+      {
+       "text": "The customer paying six cashes in that ticket: plus three.",
+       "c": 56,
+       "from": 151,
+       "durationInFrames": 122,
+       "w": [150.6, 155.8, 174.0, 187.0, 197.4, 210.4, 215.6, 223.4, 247.4, 260.1]
+      },
+      {
+       "text": "Then five takes the four: plus one.",
+       "c": 115,
+       "from": 285,
+       "durationInFrames": 83,
+       "w": [284.6, 293.0, 304.2, 318.2, 323.8, 345.5, 358.1]
+      }
+     ],
+     "key": {
+      "text": "cashes in that ticket",
+      "at": 197
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1821,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "label": "The Boss",
+   "index": 5,
+   "from": 10081,
+   "durationInFrames": 1916,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 209,
+     "audio": "audio/raid03/boss-a.wav",
+     "text": "Now the boss. Every day is two events at one price: first a customer, then an offer.",
+     "segments": [
+      {
+       "text": "Now the boss.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 12.9, 21.1]
+      },
+      {
+       "text": "Every day is two events at one price: first a customer, then an offer.",
+       "c": 14,
+       "from": 45,
+       "durationInFrames": 162,
+       "w": [44.8, 55.5, 63.5, 68.8, 76.8, 92.8, 98.2, 106.2, 134.2, 147.7, 153.1, 181.6, 191.0, 197.3]
+      }
+     ],
+     "key": {
+      "text": "first a customer, then an offer",
+      "at": 134
+     }
+    },
+    {
+     "id": "b",
+     "from": 248,
+     "durationInFrames": 130,
+     "audio": "audio/raid03/boss-b.wav",
+     "text": "One heap holds every price you could still buy at: rung three.",
+     "segments": [
+      {
+       "text": "One heap holds every price you could still buy at: rung three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 128,
+       "w": [0.6, 7.8, 17.5, 31.9, 41.5, 53.6, 60.8, 68.0, 77.7, 84.9, 101.8, 113.2]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 396,
+     "durationInFrames": 144,
+     "audio": "audio/raid03/boss-c.wav",
+     "text": "If the cheapest is below today's price, sell against it: rung one.",
+     "segments": [
+      {
+       "text": "If the cheapest is below today's price, sell against it: rung one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 141,
+       "w": [0.6, 5.7, 10.8, 31.2, 36.4, 49.1, 64.4, 77.2, 84.9, 100.2, 117.9, 129.8]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 558,
+     "durationInFrames": 127,
+     "audio": "audio/raid03/boss-d.wav",
+     "text": "Then push today's price as an undo ticket: rung four.",
+     "segments": [
+      {
+       "text": "Then push today's price as an undo ticket: rung four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 124,
+       "w": [0.6, 8.9, 17.1, 33.6, 47.4, 52.9, 58.4, 72.2, 98.1, 109.5]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 703,
+     "durationInFrames": 312,
+     "audio": "audio/raid03/boss-e.wav",
+     "text": "And push it once more, as today's offer. Sold and bought on one day? Same price, so it's rung two's no-op. Still one move a day.",
+     "segments": [
+      {
+       "text": "And push it once more, as today's offer.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 88,
+       "w": [0.6, 7.9, 15.1, 20.0, 29.6, 50.6, 57.4, 77.9]
+      },
+      {
+       "text": "Sold and bought on one day?",
+       "c": 41,
+       "from": 100,
+       "durationInFrames": 54,
+       "w": [99.9, 113.3, 121.4, 132.1, 137.5, 145.5]
+      },
+      {
+       "text": "Same price, so it's rung two's no-op.",
+       "c": 69,
+       "from": 169,
+       "durationInFrames": 88,
+       "w": [168.9, 181.8, 206.7, 214.7, 222.6, 230.6, 241.2]
+      },
+      {
+       "text": "Still one move a day.",
+       "c": 107,
+       "from": 269,
+       "durationInFrames": 41,
+       "w": [268.8, 279.2, 286.9, 297.3, 302.4]
+      }
+     ],
+     "key": {
+      "text": "Still one move a day",
+      "at": 269
+     }
+    },
+    {
+     "id": "f",
+     "from": 1033,
+     "durationInFrames": 596,
+     "audio": "audio/raid03/boss-f.wav",
+     "text": "Back to the gut check: one, two, ten, ten. Day one is an offer. Day two sells against it, plus one, and pushes two twice: a ticket and an offer. Day three cashes in the ticket: plus eight. Day four takes the offer: plus eight. Seventeen.",
+     "segments": [
+      {
+       "text": "Back to the gut check: one, two, ten, ten.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 94,
+       "w": [0.6, 7.9, 15.2, 20.0, 27.3, 49.5, 60.9, 72.2, 83.6]
+      },
+      {
+       "text": "Day one is an offer.",
+       "c": 43,
+       "from": 107,
+       "durationInFrames": 47,
+       "w": [106.6, 117.5, 128.3, 135.5, 142.8]
+      },
+      {
+       "text": "Day two sells against it, plus one, and pushes two twice: a ticket and an offer.",
+       "c": 64,
+       "from": 165,
+       "durationInFrames": 183,
+       "w": [165.3, 173.1, 180.8, 191.2, 206.8, 220.1, 231.9, 240.9, 249.8, 264.7, 273.6, 304.1, 310.0, 324.8, 333.6, 339.6]
+      },
+      {
+       "text": "Day three cashes in the ticket: plus eight.",
+       "c": 145,
+       "from": 360,
+       "durationInFrames": 95,
+       "w": [360.1, 368.4, 379.3, 393.1, 398.6, 404.0, 430.0, 444.4]
+      },
+      {
+       "text": "Day four takes the offer: plus eight.",
+       "c": 189,
+       "from": 467,
+       "durationInFrames": 85,
+       "w": [466.8, 475.4, 486.8, 501.1, 506.8, 526.5, 541.1]
+      },
+      {
+       "text": "Seventeen.",
+       "c": 227,
+       "from": 564,
+       "durationInFrames": 30,
+       "w": [563.7]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1647,
+     "durationInFrames": 230,
+     "audio": "audio/raid03/boss-g.wav",
+     "text": "At most three heap operations a day: O(n log n). Four small ideas. One boss down.",
+     "segments": [
+      {
+       "text": "At most three heap operations a day: O(n log n).",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 122,
+       "w": [0.6, 4.7, 14.9, 23.0, 31.2, 53.6, 57.6, 77.5, 97.6, 112.7]
+      },
+      {
+       "text": "Four small ideas.",
+       "c": 49,
+       "from": 134,
+       "durationInFrames": 44,
+       "w": [134.4, 146.2, 161.0]
+      },
+      {
+       "text": "One boss down.",
+       "c": 67,
+       "from": 190,
+       "durationInFrames": 38,
+       "w": [190.5, 201.8, 213.2]
+      }
+     ],
+     "key": {
+      "text": "Four small ideas",
+      "at": 134
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 6,
+   "from": 11997,
+   "durationInFrames": 978,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/raid03/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 242,
+     "audio": "audio/raid03/outro-b.wav",
+     "text": "Sell against the cheapest price so far. Push an undo ticket after every sale. And push every day as an offer.",
+     "segments": [
+      {
+       "text": "Sell against the cheapest price so far.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 7.7, 21.8, 26.5, 45.3, 57.0, 64.1]
+      },
+      {
+       "text": "Push an undo ticket after every sale.",
+       "c": 40,
+       "from": 85,
+       "durationInFrames": 82,
+       "w": [85.2, 94.3, 100.3, 115.5, 130.6, 142.7, 154.8]
+      },
+      {
+       "text": "And push every day as an offer.",
+       "c": 78,
+       "from": 179,
+       "durationInFrames": 61,
+       "w": [178.7, 187.9, 197.1, 209.3, 218.5, 224.7, 230.8]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 351,
+     "durationInFrames": 239,
+     "audio": "audio/raid03/outro-c.wav",
+     "text": "Your turn. The market raid on the site has every rung, and a judge that runs your Python in the browser.",
+     "segments": [
+      {
+       "text": "Your turn.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 12.2]
+      },
+      {
+       "text": "The market raid on the site has every rung, and a judge that runs your Python in the browser.",
+       "c": 11,
+       "from": 39,
+       "durationInFrames": 197,
+       "w": [39.5, 45.5, 66.5, 78.5, 84.5, 90.5, 102.5, 111.5, 123.5, 147.8, 155.2, 160.1, 172.5, 179.9, 189.8, 197.3, 212.1, 217.1, 222.0]
+      }
+     ],
+     "key": {
+      "text": "a judge that runs your Python",
+      "at": 155
+     }
+    },
+    {
+     "id": "d",
+     "from": 608,
+     "durationInFrames": 203,
+     "audio": "audio/raid03/outro-d.wav",
+     "text": "Write the boss from memory, then land the final blow: twelve thousand days, against the clock.",
+     "segments": [
+      {
+       "text": "Write the boss from memory, then land the final blow: twelve thousand days, against the clock.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 200,
+       "w": [0.6, 10.8, 15.9, 23.6, 33.9, 59.7, 67.5, 77.9, 83.1, 98.8, 123.3, 136.6, 155.3, 166.0, 182.0, 187.4]
+      }
+     ],
+     "key": {
+      "text": "Write the boss from memory",
+      "at": 1
+     }
+    },
+    {
+     "id": "e",
+     "from": 829,
+     "durationInFrames": 50,
+     "audio": "audio/raid03/outro-e.wav",
+     "text": "See you at the next raid.",
+     "segments": [
+      {
+       "text": "See you at the next raid.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 47,
+       "w": [0.6, 8.1, 15.6, 20.6, 25.5, 38.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "open",
+   "frame": 2194
+  },
+  {
+   "id": "cp2",
+   "sceneId": "r2",
+   "frame": 5036
+  },
+  {
+   "id": "cp3",
+   "sceneId": "r4",
+   "frame": 9447
+  }
+ ]
+}

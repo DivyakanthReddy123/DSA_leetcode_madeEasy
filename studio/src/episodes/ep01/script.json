@@ -1,0 +1,171 @@
+{
+  "id": "ep01",
+  "code": "S01 · E01",
+  "title": "Trust the Recursion",
+  "tagline": "The three-question contract that makes recursion click.",
+  "topic": "recursion",
+  "level": 1,
+  "ratingBand": [1300, 1500],
+  "voice": "af_heart",
+  "objectives": [
+    "Explain recursion as a contract: Base, Trust, Build",
+    "Read a call stack: frames push on the way down, return values flow on the way up",
+    "Reverse a linked list recursively and explain every pointer move"
+  ],
+  "matches": [206, 21, 50],
+  "patternCard": {
+    "name": "THE RECURSION CONTRACT",
+    "rules": ["BASE — the smallest input you can answer instantly", "TRUST — write the promise; call it on a smaller input", "BUILD — one small step turns the smaller answer into yours"],
+    "template": "def solve(x):\n    if is_smallest(x):          # BASE\n        return answer_for(x)\n    sub = solve(smaller(x))     # TRUST the promise\n    return build(x, sub)        # BUILD"
+  },
+  "flashcards": [
+    {"q": "Name the three parts of the recursion contract.", "a": "Base (smallest input, answered instantly) · Trust (the function's promise, used on a smaller input) · Build (turn that smaller answer into yours)."},
+    {"q": "In recursive reverseList, why is head.next.next = head correct?", "a": "After reversing the rest, head.next is still node 2 — now the TAIL of the reversed part. Pointing its .next at head attaches node 1 to the end."},
+    {"q": "What breaks if you forget head.next = None in recursive reverseList?", "a": "Nodes 1 and 2 point at each other → a cycle. Anything walking the list loops forever."},
+    {"q": "Time and extra space of recursive linked-list reversal?", "a": "O(n) time, O(n) space for the call stack (n frames). The iterative version is O(1) space."},
+    {"q": "How does recursive Pow(x, n) get O(log n)?", "a": "half = pow(x, n // 2); return half*half (times x if n is odd). One recursive call on n/2 per level → log n levels. Handle n < 0 with 1 / pow(x, -n)."}
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION",
+      "prompt": "Without any loop, how could reverse(head) possibly work?",
+      "options": [
+        "Reverse everything after the first node, then fix the one link between node 1 and the rest",
+        "Swap the first and last values, then repeat on the middle",
+        "It can't be done without a loop",
+        "Copy the values into a Python list and rebuild the nodes"
+      ],
+      "answer": 0,
+      "explain": "That's exactly the move: let recursion reverse the rest, then repair ONE link. A wrong guess still helps — guessing first primes you for the explanation (the pretesting effect)."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · CALL COUNT",
+      "prompt": "With this total() function, how many calls happen for total([5, 2]) — and what does it return?",
+      "code": "def total(nums):\n    if not nums:\n        return 0\n    rest = total(nums[1:])\n    return nums[0] + rest",
+      "options": ["2 calls, returns 7", "3 calls, returns 7", "3 calls, returns 5", "2 calls, returns 5"],
+      "answer": 1,
+      "explain": "total([5,2]) → total([2]) → total([]). The empty-list call counts too — that's the base case doing its job. Then 0 → 2 → 7 on the way back up."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · FIX THE LINK",
+      "prompt": "The rest is reversed (4→3→2) but node 1 still points to node 2. Which line makes node 2 point back to node 1?",
+      "code": "def reverseList(head):\n    if head is None or head.next is None:\n        return head\n    new_head = reverseList(head.next)\n    ____________________\n    head.next = None\n    return new_head",
+      "options": ["head.next = head", "head.next.next = head", "new_head.next = head", "head = head.next"],
+      "answer": 1,
+      "explain": "head.next is still node 2 — the tail of the reversed part — so head.next.next = head makes 2 → 1. new_head is node 4, so new_head.next = head would wire 4 → 1 and break the list."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · BUG HUNT",
+      "prompt": "What happens if you delete the line  head.next = None ?",
+      "options": ["Nothing — it still works", "RecursionError", "Nodes 1 and 2 point at each other: a cycle", "It returns None"],
+      "answer": 2,
+      "explain": "We just wired 2 → 1, and 1 → 2 was never cut. Anything that walks the list will loop forever."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "Cold Open",
+      "beats": [
+        {"id": "a", "say": "Season one, episode one. Trust the recursion.", "v": "Title slam: S01 · E01 // TRUST THE RECURSION, red slash wipe"},
+        {"id": "b", "say": "You already know how to reverse a linked list. A loop, three pointers, done.", "v": "Linked list 1→2→3→4→None appears; ghost of iterative loop code (prev, cur) on the right"},
+        {"id": "c", "say": "So here's the challenge. Could you reverse it with no loop at all? No while. No for. Just a function that calls itself.", "v": "Loop code gets struck through; red stamp NO LOOPS"},
+        {"id": "d", "say": "Before I show you, take a guess. Even a wrong guess makes the explanation stick better. It's called the pretesting effect.", "checkpoint": "cp1", "v": "Question mark pulses over the list"}
+      ]
+    },
+    {
+      "id": "why",
+      "label": "Why It Feels Hard",
+      "beats": [
+        {"id": "a", "say": "First, why does recursion feel so hard? Because most of us learn it by tracing every single call in our heads.", "key": "tracing every single call", "v": "Call frames start stacking: reverse(1)"},
+        {"id": "b", "say": "Reverse of node one calls reverse of node two, which calls reverse of node three. By the fourth level, you've lost track of who's waiting for what.", "key": "you've lost track", "v": "Frames reverse(2), reverse(3), reverse(4) pile up; a WORKING MEMORY meter with 4 slots fills"},
+        {"id": "c", "say": "That's not a talent problem. Working memory holds roughly four chunks at a time, and deep recursion overflows it.", "key": "not a talent problem", "v": "Meter overflows, turns red: OVERFLOW"},
+        {"id": "d", "say": "So in this episode, we stop tracing, and start trusting.", "v": "Frames dissolve; the word TRUST locks in"}
+      ]
+    },
+    {
+      "id": "theater",
+      "label": "The Theater",
+      "beats": [
+        {"id": "a", "say": "Picture a dark movie theater. You want to know which row you're in, but it's too dark to count.", "key": "which row you're in", "v": "Five theater rows seen from the side; YOU marked in the back row"},
+        {"id": "b", "say": "So you tap the person in front of you and ask: what row are you in?", "key": "tap the person in front", "v": "Question arrow from YOU to the row in front, bubble 'ROW?'"},
+        {"id": "c", "say": "They don't know either. So they ask the person in front of them, and so on, all the way to the front.", "key": "all the way to the front", "v": "Question arrows ripple forward to row 1"},
+        {"id": "d", "say": "The person in the front row doesn't need to ask anyone. They just know. Row one. That's the base case.", "key": "doesn't need to ask anyone", "v": "Front row glows mint: BASE CASE → 1"},
+        {"id": "e", "say": "Now the answers flow back. Each person takes the answer they heard, adds one, and passes it back. Two. Three. Four. Five. You're in row five.", "key": "adds one, and passes it back", "v": "Answers ripple back with +1 each; YOU = 5"},
+        {"id": "f", "say": "Here's the key. Nobody counted the whole theater. Each person did one tiny step, and trusted the person in front to do theirs.", "v": "Each person shows their single '+1' step"},
+        {"id": "g", "say": "In code, that's three lines. If you're in the front, return one. Otherwise, return the row in front of you, plus one.", "v": "Code: def row(person): if person.in_front: return 1 / return row(person.ahead) + 1"}
+      ]
+    },
+    {
+      "id": "contract",
+      "label": "The Contract",
+      "beats": [
+        {"id": "a", "say": "Every recursive function you'll ever write answers the same three questions.", "key": "the same three questions", "v": "Three cards slide in face-down"},
+        {"id": "b", "say": "One. The base case. What's the smallest input I can answer instantly, with no help?", "v": "Card 1 flips: BASE"},
+        {"id": "c", "say": "Two. The trust. If my function already works on a smaller input, what exactly does it hand back? Say that promise out loud, in one sentence.", "key": "say that promise out loud", "v": "Card 2 flips: TRUST — the promise"},
+        {"id": "d", "say": "Three. The build. How do I turn that smaller answer into my answer, with a little extra work?", "key": "a little extra work", "v": "Card 3 flips: BUILD"},
+        {"id": "e", "say": "Base. Trust. Build. That's the recursion contract. Let's use it.", "v": "All three cards glow; label THE CONTRACT"}
+      ]
+    },
+    {
+      "id": "sum",
+      "label": "Warm-Up: Sum",
+      "beats": [
+        {"id": "a", "say": "Warm-up. Add up a list, recursively.", "v": "Code block total(nums) types in"},
+        {"id": "b", "say": "Base: an empty list adds up to zero.", "key": "adds up to zero", "v": "Highlight lines 2-3, tag BASE"},
+        {"id": "c", "say": "Trust: total of the rest of the list gives me the sum of everything after the first element. I don't trace it. I trust it.", "key": "I trust it", "v": "Highlight total(nums[1:]) with cyan TRUST glow"},
+        {"id": "d", "say": "Build: my answer is the first element, plus that trusted total.", "key": "plus that trusted total", "v": "Highlight return line, tag BUILD"},
+        {"id": "e", "say": "Now let's watch it run on three, one, four. Just once, to see the machinery.", "v": "Call stack panel appears on the right"},
+        {"id": "f", "say": "Each call pushes a new frame onto the call stack, and waits for the call above it to finish.", "key": "pushes a new frame", "v": "Frames push: total([3,1,4]) → total([1,4]) → total([4]) → total([])"},
+        {"id": "g", "say": "The empty list hits the base case and returns zero. Then the stack unwinds, and every waiting frame finishes its one line of work. Four. Five. Eight.", "key": "the stack unwinds", "v": "Frames pop with mint return values 0, 4, 5, 8"},
+        {"id": "h", "say": "Quick check.", "checkpoint": "cp2", "v": "Hold"},
+        {"id": "i", "say": "Three calls. Five two, then two, then the empty list, which is the base case doing its job. And it returns seven.", "key": "the base case doing its job", "v": "Mini stack replay for [5,2]: 3 frames, returns 7"}
+      ]
+    },
+    {
+      "id": "reverse",
+      "label": "Boss: Reverse a List",
+      "beats": [
+        {"id": "a", "say": "Now, the boss of this episode. Reverse a linked list, recursively.", "v": "Linked list 1→2→3→4→None, header LC 206 · REVERSE LINKED LIST"},
+        {"id": "b", "say": "Step one, always: write the promise. Reverse of head reverses the list that starts at head, and returns the new head.", "key": "write the promise", "v": "Promise card appears above the list"},
+        {"id": "c", "say": "Base case. If the list is empty, or has just one node, it's already reversed. Return head.", "key": "it's already reversed", "v": "Code lines 1-3 appear, tag BASE"},
+        {"id": "d", "say": "Trust. Call reverse on head dot next. By the promise, everything after node one comes back reversed.", "key": "comes back reversed", "v": "Cyan TRUST box wraps nodes 2-3-4; code line new_head = reverseList(head.next)"},
+        {"id": "e", "say": "Four points to three, three points to two, and we get node four back as the new head. We didn't trace any of that. We trusted it.", "key": "we trusted it", "v": "Inside the box arrows flip to 4→3→2; label new_head on node 4"},
+        {"id": "f", "say": "But look closely. Node one still points to node two. And node two is now the tail of the reversed part, pointing at nothing.", "key": "still points to node two", "v": "Amber highlight on arrow 1→2; node 2 → None"},
+        {"id": "g", "say": "So which line of code repairs this?", "checkpoint": "cp3", "v": "Blank line pulses in the code"},
+        {"id": "h", "say": "It's head dot next dot next equals head. Head dot next is still node two, so this makes node two point back to node one.", "key": "point back to node one", "v": "Line fills in; arrow 2→1 animates"},
+        {"id": "i", "say": "Careful with the trap answer, new head dot next. New head is node four, the front of the reversed list. Wiring four to one would wreck it.", "v": "Option 'new_head.next = head' crossed out in red"},
+        {"id": "j", "say": "Then cut node one's old pointer. Head dot next equals None. Node one becomes the new tail.", "key": "cut node one's old pointer", "v": "Arrow 1→2 snaps; 1→None"},
+        {"id": "k", "say": "Return new head. Three lines of real logic, and not a single loop.", "v": "Final list 4→3→2→1→None; full code"},
+        {"id": "l", "say": "One more. What if we forget that cut?", "checkpoint": "cp4", "v": "Line head.next = None flickers"},
+        {"id": "m", "say": "Nodes one and two would point at each other. A cycle. Anything that walks the list would loop forever. That's why the cut matters.", "key": "why the cut matters", "v": "Cycle animation between nodes 1 and 2, red warning"}
+      ]
+    },
+    {
+      "id": "cost",
+      "label": "What It Costs",
+      "beats": [
+        {"id": "a", "say": "What does this cost? Each call does constant work, and we make one call per node. So time is O(n).", "key": "one call per node", "keyPos": "top", "v": "n frames in a row; TIME O(n)"},
+        {"id": "b", "say": "But every call waits on the stack until the call above it returns. So we also use O(n) extra space, just for the call stack.", "key": "just for the call stack", "keyPos": "top", "v": "Stack tower of height n; SPACE O(n)"},
+        {"id": "c", "say": "In plain Python, the default recursion limit is about a thousand frames. Go deeper, and you get a recursion error.", "key": "the default recursion limit", "keyPos": "top", "v": "Tower hits a red line labelled 1000 → RecursionError"},
+        {"id": "d", "say": "So in an interview, write the recursive version for clarity, then add one sentence: the iterative version does the same thing in constant space. That sentence shows you understand what recursion costs.", "key": "write the recursive version for clarity", "v": "Comparison: recursive O(n) space vs iterative O(1) space"}
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Pattern Card",
+      "beats": [
+        {"id": "a", "say": "Here's your pattern card.", "v": "Pattern card THE RECURSION CONTRACT with template"},
+        {"id": "b", "say": "Base: the smallest input you can answer instantly. Trust: the promise your function makes, used on a smaller input. Build: one small step to finish the job.", "v": "Rules highlight one by one"},
+        {"id": "c", "say": "Your ranked matches are queued. Reverse Linked List. Merge Two Sorted Lists. And a stretch match: Pow of x and n, where one recursive call on half of n gets you a logarithmic solution.", "v": "Three match cards with ratings"},
+        {"id": "d", "say": "For each one, write the promise in one sentence before you write any code. That habit alone will change how recursion feels.", "v": "Promise sentence highlight"},
+        {"id": "e", "say": "Next episode: what happens when a function calls itself twice. The recursion tree explodes, and the fix for that explosion has a famous name.", "key": "calls itself twice", "v": "Teaser: exploding tree silhouette, NEXT · S01 · E02"},
+        {"id": "f", "say": "Dynamic programming. See you there.", "v": "End card"}
+      ]
+    }
+  ]
+}

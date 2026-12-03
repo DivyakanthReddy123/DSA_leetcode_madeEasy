@@ -1,0 +1,1399 @@
+{
+ "id": "ep03",
+ "fps": 30,
+ "durationInFrames": 12512,
+ "seconds": 417.067,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "Cold Open",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 1662,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 180,
+     "audio": "audio/ep03/open-a.wav",
+     "text": "Season one, episode three. Choose. Explore. Unchoose.",
+     "segments": [
+      {
+       "text": "Season one, episode three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 19.2, 36.0, 56.1]
+      },
+      {
+       "text": "Choose.",
+       "c": 27,
+       "from": 79,
+       "durationInFrames": 24,
+       "w": [79.3]
+      },
+      {
+       "text": "Explore.",
+       "c": 35,
+       "from": 112,
+       "durationInFrames": 28,
+       "w": [112.4]
+      },
+      {
+       "text": "Unchoose.",
+       "c": 44,
+       "from": 149,
+       "durationInFrames": 29,
+       "w": [149.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 219,
+     "durationInFrames": 306,
+     "audio": "audio/ep03/open-b.wav",
+     "text": "You're in a maze. At every fork you pick a path and follow it to the end. If it's a dead end, you walk back to the last fork, and try the next path.",
+     "segments": [
+      {
+       "text": "You're in a maze.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6, 9.8, 16.0, 22.2]
+      },
+      {
+       "text": "At every fork you pick a path and follow it to the end.",
+       "c": 18,
+       "from": 46,
+       "durationInFrames": 98,
+       "w": [46.2, 51.0, 60.6, 72.6, 79.7, 86.9, 91.7, 98.9, 106.1, 120.5, 125.3, 132.5, 137.3]
+      },
+      {
+       "text": "If it's a dead end, you walk back to the last fork, and try the next path.",
+       "c": 74,
+       "from": 156,
+       "durationInFrames": 148,
+       "w": [156.2, 161.7, 169.9, 175.5, 183.7, 204.9, 211.8, 221.0, 227.9, 234.8, 239.4, 248.6, 263.7, 270.8, 280.4, 285.1, 297.1]
+      }
+     ],
+     "key": {
+      "text": "walk back to the last fork",
+      "at": 212
+     }
+    },
+    {
+     "id": "c",
+     "from": 543,
+     "durationInFrames": 390,
+     "audio": "audio/ep03/open-c.wav",
+     "text": "That walking back is called backtracking. It's how you generate every subset, every permutation, every valid sudoku board. And it's the part everyone forgets to code.",
+     "segments": [
+      {
+       "text": "That walking back is called backtracking.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 81,
+       "w": [0.6, 9.3, 26.6, 35.2, 41.0, 55.5]
+      },
+      {
+       "text": "It's how you generate every subset, every permutation, every valid sudoku board.",
+       "c": 42,
+       "from": 93,
+       "durationInFrames": 201,
+       "w": [92.8, 100.1, 107.4, 114.7, 136.6, 146.3, 171.3, 181.2, 227.5, 239.0, 253.3, 279.2]
+      },
+      {
+       "text": "And it's the part everyone forgets to code.",
+       "c": 123,
+       "from": 305,
+       "durationInFrames": 83,
+       "w": [305.2, 312.7, 320.2, 325.2, 337.7, 355.2, 370.2, 377.7]
+      }
+     ],
+     "key": {
+      "text": "the part everyone forgets",
+      "at": 320
+     }
+    },
+    {
+     "id": "d",
+     "from": 951,
+     "durationInFrames": 179,
+     "audio": "audio/ep03/open-d.wav",
+     "text": "Pre-question. An array has twenty numbers. How many different subsets does it have?",
+     "segments": [
+      {
+       "text": "Pre-question.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6]
+      },
+      {
+       "text": "An array has twenty numbers.",
+       "c": 14,
+       "from": 47,
+       "durationInFrames": 53,
+       "w": [46.7, 51.7, 61.8, 69.4, 84.6]
+      },
+      {
+       "text": "How many different subsets does it have?",
+       "c": 43,
+       "from": 111,
+       "durationInFrames": 66,
+       "w": [111.5, 118.2, 127.3, 143.1, 158.9, 165.7, 170.2]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1373,
+     "durationInFrames": 250,
+     "audio": "audio/ep03/open-e.wav",
+     "text": "About a million. Each number is either in, or out. Two choices, twenty times. Two to the twentieth.",
+     "segments": [
+      {
+       "text": "About a million.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 13.2, 18.3]
+      },
+      {
+       "text": "Each number is either in, or out.",
+       "c": 17,
+       "from": 45,
+       "durationInFrames": 69,
+       "w": [45.2, 55.6, 68.7, 74.0, 84.5, 93.6, 103.8]
+      },
+      {
+       "text": "Two choices, twenty times.",
+       "c": 51,
+       "from": 126,
+       "durationInFrames": 67,
+       "w": [125.7, 134.7, 163.1, 179.2]
+      },
+      {
+       "text": "Two to the twentieth.",
+       "c": 78,
+       "from": 204,
+       "durationInFrames": 44,
+       "w": [204.3, 212.6, 220.8, 226.4]
+      }
+     ],
+     "key": {
+      "text": "Two choices, twenty times",
+      "at": 126
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 1148,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "label": "The Decision Tree",
+   "index": 1,
+   "from": 1662,
+   "durationInFrames": 1458,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 170,
+     "audio": "audio/ep03/tree-a.wav",
+     "text": "That in-or-out idea is the whole algorithm. Let's draw it for one, two, three.",
+     "segments": [
+      {
+       "text": "That in-or-out idea is the whole algorithm.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 100,
+       "w": [0.6, 9.7, 34.1, 49.3, 55.4, 61.5, 73.7]
+      },
+      {
+       "text": "Let's draw it for one, two, three.",
+       "c": 44,
+       "from": 113,
+       "durationInFrames": 55,
+       "w": [112.8, 121.9, 131.0, 135.6, 144.7, 151.6, 158.4]
+      }
+     ],
+     "key": {
+      "text": "the whole algorithm",
+      "at": 55
+     }
+    },
+    {
+     "id": "b",
+     "from": 209,
+     "durationInFrames": 202,
+     "audio": "audio/ep03/tree-b.wav",
+     "text": "At the top, we decide about the number one. Take it, or skip it. That's two branches.",
+     "segments": [
+      {
+       "text": "At the top, we decide about the number one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 87,
+       "w": [0.6, 7.6, 14.6, 38.0, 44.2, 56.7, 67.2, 71.4, 81.8]
+      },
+      {
+       "text": "Take it, or skip it.",
+       "c": 44,
+       "from": 100,
+       "durationInFrames": 45,
+       "w": [99.7, 111.8, 117.8, 126.8, 138.9]
+      },
+      {
+       "text": "That's two branches.",
+       "c": 65,
+       "from": 157,
+       "durationInFrames": 44,
+       "w": [156.6, 168.2, 177.0]
+      }
+     ],
+     "key": {
+      "text": "Take it, or skip it",
+      "at": 100
+     }
+    },
+    {
+     "id": "c",
+     "from": 429,
+     "durationInFrames": 264,
+     "audio": "audio/ep03/tree-c.wav",
+     "text": "Each branch then decides about the number two. Then three. Three decisions, two options each. Eight leaves.",
+     "segments": [
+      {
+       "text": "Each branch then decides about the number two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 90,
+       "w": [0.6, 10.9, 26.4, 34.1, 52.1, 65.0, 70.1, 83.0]
+      },
+      {
+       "text": "Then three.",
+       "c": 47,
+       "from": 102,
+       "durationInFrames": 30,
+       "w": [102.5, 115.1]
+      },
+      {
+       "text": "Three decisions, two options each.",
+       "c": 59,
+       "from": 144,
+       "durationInFrames": 77,
+       "w": [143.6, 154.4, 184.6, 192.3, 210.3]
+      },
+      {
+       "text": "Eight leaves.",
+       "c": 94,
+       "from": 232,
+       "durationInFrames": 30,
+       "w": [232.1, 243.4]
+      }
+     ],
+     "key": {
+      "text": "Three decisions, two options each",
+      "at": 144
+     }
+    },
+    {
+     "id": "d",
+     "from": 711,
+     "durationInFrames": 438,
+     "audio": "audio/ep03/tree-d.wav",
+     "text": "And every leaf is a subset. One two three. One two. One three. One. Two three. Two. Three. And empty. All eight, none repeated, none missing.",
+     "segments": [
+      {
+       "text": "And every leaf is a subset.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 9.1, 20.4, 31.6, 37.3, 42.9]
+      },
+      {
+       "text": "One two three.",
+       "c": 28,
+       "from": 72,
+       "durationInFrames": 37,
+       "w": [71.5, 82.7, 93.8]
+      },
+      {
+       "text": "One two.",
+       "c": 43,
+       "from": 120,
+       "durationInFrames": 27,
+       "w": [120.3, 133.9]
+      },
+      {
+       "text": "One three.",
+       "c": 52,
+       "from": 156,
+       "durationInFrames": 29,
+       "w": [156.1, 168.4]
+      },
+      {
+       "text": "One.",
+       "c": 63,
+       "from": 193,
+       "durationInFrames": 18,
+       "w": [193.3]
+      },
+      {
+       "text": "Two three.",
+       "c": 68,
+       "from": 220,
+       "durationInFrames": 29,
+       "w": [220.3, 232.8]
+      },
+      {
+       "text": "Two.",
+       "c": 79,
+       "from": 258,
+       "durationInFrames": 19,
+       "w": [258.0]
+      },
+      {
+       "text": "Three.",
+       "c": 84,
+       "from": 286,
+       "durationInFrames": 21,
+       "w": [285.6]
+      },
+      {
+       "text": "And empty.",
+       "c": 91,
+       "from": 315,
+       "durationInFrames": 30,
+       "w": [315.4, 326.8]
+      },
+      {
+       "text": "All eight, none repeated, none missing.",
+       "c": 102,
+       "from": 357,
+       "durationInFrames": 79,
+       "w": [357.4, 365.9, 374.3, 382.7, 412.9, 421.8]
+      }
+     ],
+     "key": {
+      "text": "every leaf is a subset",
+      "at": 9
+     }
+    },
+    {
+     "id": "e",
+     "from": 1167,
+     "durationInFrames": 252,
+     "audio": "audio/ep03/tree-e.wav",
+     "text": "This is a decision tree. Every backtracking problem is a decision tree, and your code is just a walk through it.",
+     "segments": [
+      {
+       "text": "This is a decision tree.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 55,
+       "w": [0.6, 9.8, 15.9, 22.0, 43.4]
+      },
+      {
+       "text": "Every backtracking problem is a decision tree, and your code is just a walk through it.",
+       "c": 25,
+       "from": 67,
+       "durationInFrames": 183,
+       "w": [67.4, 78.0, 101.9, 123.2, 128.5, 133.8, 152.4, 177.6, 185.1, 192.6, 202.6, 207.6, 220.1, 225.1, 235.1, 245.1]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "template",
+   "label": "The Template",
+   "index": 2,
+   "from": 3120,
+   "durationInFrames": 2610,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 218,
+     "audio": "audio/ep03/template-a.wav",
+     "text": "Here's that walk in code. We keep a path, the choices we've made so far, and a list of results.",
+     "segments": [
+      {
+       "text": "Here's that walk in code.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.5, 21.4, 33.2, 39.1]
+      },
+      {
+       "text": "We keep a path, the choices we've made so far, and a list of results.",
+       "c": 26,
+       "from": 63,
+       "durationInFrames": 154,
+       "w": [62.7, 70.8, 81.5, 86.9, 107.3, 112.3, 129.9, 140.0, 150.1, 157.6, 177.2, 183.7, 188.1, 196.8, 201.2]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 257,
+     "durationInFrames": 209,
+     "audio": "audio/ep03/template-b.wav",
+     "text": "If we've decided about every number, the path is a finished subset. Save a copy, and return.",
+     "segments": [
+      {
+       "text": "If we've decided about every number, the path is a finished subset.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 138,
+       "w": [0.6, 5.1, 14.2, 32.2, 43.6, 52.6, 76.2, 82.1, 91.1, 97.0, 102.9, 120.8]
+      },
+      {
+       "text": "Save a copy, and return.",
+       "c": 68,
+       "from": 150,
+       "durationInFrames": 57,
+       "w": [150.2, 161.6, 167.2, 181.4, 189.8]
+      }
+     ],
+     "key": {
+      "text": "Save a copy",
+      "at": 150
+     }
+    },
+    {
+     "id": "c",
+     "from": 484,
+     "durationInFrames": 106,
+     "audio": "audio/ep03/template-c.wav",
+     "text": "Otherwise, choose. Append the number to the path.",
+     "segments": [
+      {
+       "text": "Otherwise, choose.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 23.9]
+      },
+      {
+       "text": "Append the number to the path.",
+       "c": 19,
+       "from": 52,
+       "durationInFrames": 52,
+       "w": [52.2, 65.1, 70.3, 83.2, 90.9, 96.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 608,
+     "durationInFrames": 129,
+     "audio": "audio/ep03/template-d.wav",
+     "text": "Explore. Recurse, to decide about the next number.",
+     "segments": [
+      {
+       "text": "Explore.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 28,
+       "w": [0.6]
+      },
+      {
+       "text": "Recurse, to decide about the next number.",
+       "c": 9,
+       "from": 40,
+       "durationInFrames": 87,
+       "w": [40.4, 74.1, 80.2, 92.5, 102.7, 106.8, 117.0]
+      }
+     ],
+     "key": {
+      "text": "decide about the next number",
+      "at": 80
+     }
+    },
+    {
+     "id": "e",
+     "from": 755,
+     "durationInFrames": 287,
+     "audio": "audio/ep03/template-e.wav",
+     "text": "Unchoose. Pop the number back off. This is the backtrack: we're walking back to the fork, so the path is clean for the other branch.",
+     "segments": [
+      {
+       "text": "Unchoose.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 29,
+       "w": [0.6]
+      },
+      {
+       "text": "Pop the number back off.",
+       "c": 10,
+       "from": 42,
+       "durationInFrames": 46,
+       "w": [41.6, 53.0, 58.7, 73.0, 81.6]
+      },
+      {
+       "text": "This is the backtrack: we're walking back to the fork, so the path is clean for the other branch.",
+       "c": 35,
+       "from": 99,
+       "durationInFrames": 186,
+       "w": [99.0, 107.9, 113.8, 119.8, 152.7, 159.4, 172.8, 179.5, 186.2, 190.7, 211.8, 219.2, 224.1, 231.4, 236.3, 248.6, 258.4, 263.3, 270.6]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 1060,
+     "durationInFrames": 92,
+     "audio": "audio/ep03/template-f.wav",
+     "text": "Then explore the skip branch, without the number.",
+     "segments": [
+      {
+       "text": "Then explore the skip branch, without the number.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 89,
+       "w": [0.6, 7.8, 26.9, 31.7, 41.3, 63.3, 75.5, 79.5]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1170,
+     "durationInFrames": 573,
+     "audio": "audio/ep03/template-g.wav",
+     "text": "Watch the path breathe as we walk the tree. Push. Push. Push. Save. Pop. Save. Pop. Push. Save. Pop. Save. That's every subset containing one, and the other half works the same way.",
+     "segments": [
+      {
+       "text": "Watch the path breathe as we walk the tree.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 78,
+       "w": [0.6, 13.5, 18.7, 26.5, 39.4, 44.5, 52.3, 62.6, 67.8]
+      },
+      {
+       "text": "Push.",
+       "c": 44,
+       "from": 90,
+       "durationInFrames": 21,
+       "w": [89.8]
+      },
+      {
+       "text": "Push.",
+       "c": 50,
+       "from": 119,
+       "durationInFrames": 21,
+       "w": [119.2]
+      },
+      {
+       "text": "Push.",
+       "c": 56,
+       "from": 149,
+       "durationInFrames": 21,
+       "w": [148.6]
+      },
+      {
+       "text": "Save.",
+       "c": 62,
+       "from": 178,
+       "durationInFrames": 21,
+       "w": [177.9]
+      },
+      {
+       "text": "Pop.",
+       "c": 68,
+       "from": 208,
+       "durationInFrames": 21,
+       "w": [207.9]
+      },
+      {
+       "text": "Save.",
+       "c": 73,
+       "from": 237,
+       "durationInFrames": 21,
+       "w": [237.0]
+      },
+      {
+       "text": "Pop.",
+       "c": 79,
+       "from": 267,
+       "durationInFrames": 21,
+       "w": [267.0]
+      },
+      {
+       "text": "Push.",
+       "c": 84,
+       "from": 296,
+       "durationInFrames": 21,
+       "w": [296.2]
+      },
+      {
+       "text": "Save.",
+       "c": 90,
+       "from": 325,
+       "durationInFrames": 21,
+       "w": [325.5]
+      },
+      {
+       "text": "Pop.",
+       "c": 96,
+       "from": 355,
+       "durationInFrames": 21,
+       "w": [355.5]
+      },
+      {
+       "text": "Save.",
+       "c": 101,
+       "from": 385,
+       "durationInFrames": 21,
+       "w": [384.6]
+      },
+      {
+       "text": "That's every subset containing one, and the other half works the same way.",
+       "c": 107,
+       "from": 418,
+       "durationInFrames": 153,
+       "w": [417.6, 429.2, 440.8, 458.2, 484.3, 505.9, 513.7, 518.9, 526.7, 534.5, 547.5, 552.7, 563.1]
+      }
+     ]
+    },
+    {
+     "id": "h",
+     "from": 1761,
+     "durationInFrames": 45,
+     "audio": "audio/ep03/template-h.wav",
+     "text": "Here's a subtle one.",
+     "segments": [
+      {
+       "text": "Here's a subtle one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 12.6, 18.6, 33.6]
+      }
+     ]
+    },
+    {
+     "id": "i",
+     "from": 2049,
+     "durationInFrames": 522,
+     "audio": "audio/ep03/template-i.wav",
+     "text": "Because path is one list that keeps changing. Save the list itself and you've only saved a reference to it. By the end, every entry points to the same list, which is now empty. You'd return eight empty lists. Always save a snapshot.",
+     "segments": [
+      {
+       "text": "Because path is one list that keeps changing.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 81,
+       "w": [0.6, 12.5, 19.6, 24.4, 31.5, 41.0, 48.2, 60.0]
+      },
+      {
+       "text": "Save the list itself and you've only saved a reference to it.",
+       "c": 46,
+       "from": 93,
+       "durationInFrames": 121,
+       "w": [93.2, 103.4, 108.6, 118.9, 134.3, 142.0, 152.3, 165.2, 178.0, 183.2, 201.2, 208.9]
+      },
+      {
+       "text": "By the end, every entry points to the same list, which is now empty.",
+       "c": 108,
+       "from": 226,
+       "durationInFrames": 153,
+       "w": [225.8, 234.7, 240.7, 259.7, 269.7, 282.2, 297.3, 304.8, 309.8, 319.8, 341.1, 352.0, 357.4, 365.6]
+      },
+      {
+       "text": "You'd return eight empty lists.",
+       "c": 177,
+       "from": 391,
+       "durationInFrames": 65,
+       "w": [390.9, 402.1, 419.0, 427.4, 441.5]
+      },
+      {
+       "text": "Always save a snapshot.",
+       "c": 209,
+       "from": 467,
+       "durationInFrames": 53,
+       "w": [467.3, 484.9, 494.9, 499.9]
+      }
+     ],
+     "key": {
+      "text": "Always save a snapshot",
+      "at": 467
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1824,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "perms",
+   "label": "Permutations",
+   "index": 3,
+   "from": 5730,
+   "durationInFrames": 1758,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 314,
+     "audio": "audio/ep03/perms-a.wav",
+     "text": "Same template, different decisions. For permutations, the question at each level isn't in or out. It's, which unused number goes next?",
+     "segments": [
+      {
+       "text": "Same template, different decisions.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 11.1, 40.4, 55.7]
+      },
+      {
+       "text": "For permutations, the question at each level isn't in or out.",
+       "c": 36,
+       "from": 85,
+       "durationInFrames": 143,
+       "w": [84.9, 93.9, 137.6, 142.8, 164.0, 169.3, 179.9, 193.1, 206.4, 211.7, 219.6]
+      },
+      {
+       "text": "It's, which unused number goes next?",
+       "c": 98,
+       "from": 239,
+       "durationInFrames": 73,
+       "w": [239.2, 247.0, 257.4, 275.6, 288.6, 299.0]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 353,
+     "durationInFrames": 291,
+     "audio": "audio/ep03/perms-b.wav",
+     "text": "At the top, three choices. Then two. Then one. Three times two times one. Six orderings. N factorial.",
+     "segments": [
+      {
+       "text": "At the top, three choices.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 55,
+       "w": [0.6, 6.3, 12.1, 23.6, 35.1]
+      },
+      {
+       "text": "Then two.",
+       "c": 27,
+       "from": 67,
+       "durationInFrames": 26,
+       "w": [66.9, 79.8]
+      },
+      {
+       "text": "Then one.",
+       "c": 37,
+       "from": 101,
+       "durationInFrames": 23,
+       "w": [101.4, 112.9]
+      },
+      {
+       "text": "Three times two times one.",
+       "c": 47,
+       "from": 136,
+       "durationInFrames": 59,
+       "w": [136.1, 147.9, 162.6, 171.5, 186.3]
+      },
+      {
+       "text": "Six orderings.",
+       "c": 74,
+       "from": 207,
+       "durationInFrames": 37,
+       "w": [206.8, 218.1]
+      },
+      {
+       "text": "N factorial.",
+       "c": 89,
+       "from": 252,
+       "durationInFrames": 37,
+       "w": [252.1, 258.4]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 662,
+     "durationInFrames": 311,
+     "audio": "audio/ep03/perms-c.wav",
+     "text": "In code, we track which numbers are used. Choose: mark it, and append it. Explore: recurse. Unchoose: unmark it, and pop it.",
+     "segments": [
+      {
+       "text": "In code, we track which numbers are used.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 86,
+       "w": [0.6, 7.7, 30.8, 37.4, 46.4, 55.3, 68.7, 75.4]
+      },
+      {
+       "text": "Choose: mark it, and append it.",
+       "c": 42,
+       "from": 98,
+       "durationInFrames": 61,
+       "w": [98.1, 111.9, 125.8, 131.4, 139.7, 153.6]
+      },
+      {
+       "text": "Explore: recurse.",
+       "c": 74,
+       "from": 171,
+       "durationInFrames": 48,
+       "w": [170.8, 198.4]
+      },
+      {
+       "text": "Unchoose: unmark it, and pop it.",
+       "c": 92,
+       "from": 231,
+       "durationInFrames": 78,
+       "w": [230.8, 265.3, 282.2, 287.1, 294.3, 304.0]
+      }
+     ],
+     "key": {
+      "text": "track which numbers are used",
+      "at": 37
+     }
+    },
+    {
+     "id": "d",
+     "from": 991,
+     "durationInFrames": 31,
+     "audio": "audio/ep03/perms-d.wav",
+     "text": "Quick check.",
+     "segments": [
+      {
+       "text": "Quick check.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 28,
+       "w": [0.6, 14.6]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1265,
+     "durationInFrames": 454,
+     "audio": "audio/ep03/perms-e.wav",
+     "text": "Every number stays marked as used. So after the first permutation, no branch can choose anything at all, and you get exactly one answer. The rule: unchoose must undo every single thing that choose did.",
+     "segments": [
+      {
+       "text": "Every number stays marked as used.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 72,
+       "w": [0.6, 11.2, 24.5, 37.8, 53.7, 59.0]
+      },
+      {
+       "text": "So after the first permutation, no branch can choose anything at all, and you get exactly one answer.",
+       "c": 35,
+       "from": 84,
+       "durationInFrames": 222,
+       "w": [84.0, 91.2, 100.8, 105.6, 117.7, 159.9, 167.5, 182.7, 190.2, 202.9, 218.1, 223.1, 245.1, 252.7, 260.2, 267.8, 288.0, 295.6]
+      },
+      {
+       "text": "The rule: unchoose must undo every single thing that choose did.",
+       "c": 137,
+       "from": 317,
+       "durationInFrames": 135,
+       "w": [317.4, 323.7, 349.3, 367.3, 377.6, 390.4, 400.6, 416.0, 423.7, 431.4, 444.3]
+      }
+     ],
+     "key": {
+      "text": "unchoose must undo every single thing",
+      "at": 349
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1040,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "prune",
+   "label": "Pruning",
+   "index": 4,
+   "from": 7488,
+   "durationInFrames": 2678,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 376,
+     "audio": "audio/ep03/prune-a.wav",
+     "text": "Now, the level up. Combination Sum, LeetCode thirty-nine. Find every combination of candidates that adds up to a target, and you're allowed to reuse numbers.",
+     "segments": [
+      {
+       "text": "Now, the level up.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 41,
+       "w": [0.6, 11.0, 17.9, 35.1]
+      },
+      {
+       "text": "Combination Sum, LeetCode thirty-nine.",
+       "c": 19,
+       "from": 54,
+       "durationInFrames": 93,
+       "w": [53.7, 84.8, 104.2, 124.3]
+      },
+      {
+       "text": "Find every combination of candidates that adds up to a target, and you're allowed to reuse numbers.",
+       "c": 58,
+       "from": 159,
+       "durationInFrames": 216,
+       "w": [158.5, 171.5, 181.9, 213.0, 218.2, 244.1, 251.9, 259.6, 264.8, 272.6, 277.8, 311.1, 318.1, 325.2, 336.9, 344.0, 360.4]
+      }
+     ],
+     "key": {
+      "text": "allowed to reuse numbers",
+      "at": 325
+     }
+    },
+    {
+     "id": "b",
+     "from": 415,
+     "durationInFrames": 369,
+     "audio": "audio/ep03/prune-b.wav",
+     "text": "Candidates two, three, six, seven. Target seven. Because numbers can repeat, this decision tree could grow forever. Two, plus two, plus two, plus two...",
+     "segments": [
+      {
+       "text": "Candidates two, three, six, seven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 75,
+       "w": [0.6, 25.1, 39.8, 50.9, 62.1]
+      },
+      {
+       "text": "Target seven.",
+       "c": 35,
+       "from": 88,
+       "durationInFrames": 35,
+       "w": [87.6, 108.0]
+      },
+      {
+       "text": "Because numbers can repeat, this decision tree could grow forever.",
+       "c": 49,
+       "from": 134,
+       "durationInFrames": 140,
+       "w": [134.3, 147.7, 163.8, 171.8, 199.3, 207.7, 227.2, 238.3, 246.7, 257.8]
+      },
+      {
+       "text": "Two, plus two, plus two, plus two...",
+       "c": 116,
+       "from": 286,
+       "durationInFrames": 81,
+       "w": [286.2, 296.1, 309.3, 326.9, 338.3, 346.9, 358.3]
+      }
+     ],
+     "key": {
+      "text": "could grow forever",
+      "at": 238
+     }
+    },
+    {
+     "id": "c",
+     "from": 802,
+     "durationInFrames": 454,
+     "audio": "audio/ep03/prune-c.wav",
+     "text": "So we prune. Sort the candidates, and the moment a candidate is bigger than what's left of the target, break out of the loop. Every candidate after it is even bigger, so that whole part of the tree is never built.",
+     "segments": [
+      {
+       "text": "So we prune.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 31,
+       "w": [0.6, 9.1, 17.6]
+      },
+      {
+       "text": "Sort the candidates, and the moment a candidate is bigger than what's left of the target, break out of the loop.",
+       "c": 13,
+       "from": 44,
+       "durationInFrames": 217,
+       "w": [43.5, 55.1, 59.8, 94.1, 100.9, 105.5, 121.4, 126.0, 146.5, 151.1, 160.2, 167.1, 176.2, 185.3, 189.9, 194.5, 222.5, 234.3, 241.3, 246.1, 250.8]
+      },
+      {
+       "text": "Every candidate after it is even bigger, so that whole part of the tree is never built.",
+       "c": 126,
+       "from": 272,
+       "durationInFrames": 180,
+       "w": [271.9, 282.7, 306.9, 317.7, 323.1, 328.4, 341.9, 366.6, 374.4, 382.2, 392.6, 405.6, 410.8, 416.0, 426.4, 431.6, 442.0]
+      }
+     ],
+     "key": {
+      "text": "break out of the loop",
+      "at": 222
+     }
+    },
+    {
+     "id": "d",
+     "from": 1274,
+     "durationInFrames": 516,
+     "audio": "audio/ep03/prune-d.wav",
+     "text": "And to avoid finding the same combination twice, like two two three and three two two, each call only considers candidates at or after its own index. Combinations come out in sorted order, so duplicates can't happen.",
+     "segments": [
+      {
+       "text": "And to avoid finding the same combination twice, like two two three and three two two, each call only considers candidates at or after its own index.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 359,
+       "w": [0.6, 8.4, 16.2, 29.1, 47.3, 52.5, 62.9, 94.0, 122.0, 133.8, 142.6, 151.5, 163.3, 172.2, 184.0, 192.9, 218.4, 229.3, 240.2, 253.8, 275.5, 302.7, 308.2, 316.3, 327.2, 335.4, 343.5]
+      },
+      {
+       "text": "Combinations come out in sorted order, so duplicates can't happen.",
+       "c": 150,
+       "from": 371,
+       "durationInFrames": 143,
+       "w": [371.2, 400.4, 407.2, 413.9, 418.4, 434.1, 457.3, 464.8, 492.1, 502.1]
+      }
+     ],
+     "key": {
+      "text": "at or after its own index",
+      "at": 303
+     }
+    },
+    {
+     "id": "e",
+     "from": 1808,
+     "durationInFrames": 87,
+     "audio": "audio/ep03/prune-e.wav",
+     "text": "The answers: two two three, and seven.",
+     "segments": [
+      {
+       "text": "The answers: two two three, and seven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 84,
+       "w": [0.6, 8.2, 36.6, 44.6, 52.6, 63.3, 71.3]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 1913,
+     "durationInFrames": 32,
+     "audio": "audio/ep03/prune-f.wav",
+     "text": "Checkpoint.",
+     "segments": [
+      {
+       "text": "Checkpoint.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 29,
+       "w": [0.6]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 2188,
+     "durationInFrames": 451,
+     "audio": "audio/ep03/prune-g.wav",
+     "text": "Passing i lets you reuse the same number. Never going back to earlier indices kills duplicate orderings. Change it to i plus one, and you get a different problem: each number used at most once.",
+     "segments": [
+      {
+       "text": "Passing i lets you reuse the same number.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 90,
+       "w": [0.6, 14.6, 20.3, 31.5, 39.9, 59.6, 65.2, 76.4]
+      },
+      {
+       "text": "Never going back to earlier indices kills duplicate orderings.",
+       "c": 42,
+       "from": 102,
+       "durationInFrames": 136,
+       "w": [102.1, 112.8, 126.1, 134.1, 142.0, 155.3, 176.6, 187.2, 213.8]
+      },
+      {
+       "text": "Change it to i plus one, and you get a different problem: each number used at most once.",
+       "c": 105,
+       "from": 249,
+       "durationInFrames": 200,
+       "w": [248.8, 269.7, 275.6, 284.6, 290.6, 302.5, 320.0, 325.4, 330.7, 336.1, 339.7, 352.2, 384.9, 395.2, 407.9, 420.7, 425.8, 438.5]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1963,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "label": "Brute Force, With Manners",
+   "index": 5,
+   "from": 10166,
+   "durationInFrames": 763,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 374,
+     "audio": "audio/ep03/cost-a.wav",
+     "text": "Is backtracking slow? Yes. It's exponential, and often that's unavoidable. If the answer has two to the n subsets, you have to write every one of them down.",
+     "segments": [
+      {
+       "text": "Is backtracking slow?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 49,
+       "w": [0.6, 7.1, 36.5]
+      },
+      {
+       "text": "Yes.",
+       "c": 22,
+       "from": 65,
+       "durationInFrames": 20,
+       "w": [64.8]
+      },
+      {
+       "text": "It's exponential, and often that's unavoidable.",
+       "c": 27,
+       "from": 96,
+       "durationInFrames": 100,
+       "w": [96.3, 104.0, 143.6, 150.7, 160.3, 169.9]
+      },
+      {
+       "text": "If the answer has two to the n subsets, you have to write every one of them down.",
+       "c": 75,
+       "from": 208,
+       "durationInFrames": 164,
+       "w": [207.9, 213.9, 219.9, 231.8, 240.8, 249.8, 258.7, 264.7, 270.7, 304.5, 311.5, 318.5, 325.5, 334.8, 344.2, 351.2, 355.8, 362.8]
+      }
+     ],
+     "key": {
+      "text": "often that's unavoidable",
+      "at": 151
+     }
+    },
+    {
+     "id": "b",
+     "from": 413,
+     "durationInFrames": 311,
+     "audio": "audio/ep03/cost-b.wav",
+     "text": "Think of backtracking as brute force with good manners. It never builds a path further than it needs to, and pruning is how you make it fast enough to pass.",
+     "segments": [
+      {
+       "text": "Think of backtracking as brute force with good manners.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 103,
+       "w": [0.6, 11.5, 16.9, 41.3, 46.8, 60.3, 73.9, 82.1, 90.2]
+      },
+      {
+       "text": "It never builds a path further than it needs to, and pruning is how you make it fast enough to pass.",
+       "c": 56,
+       "from": 115,
+       "durationInFrames": 195,
+       "w": [115.0, 120.0, 130.0, 142.4, 147.4, 154.9, 167.3, 174.8, 179.7, 192.2, 214.8, 222.3, 239.7, 244.7, 252.2, 259.7, 269.7, 274.7, 284.7, 294.6, 302.1]
+      }
+     ],
+     "key": {
+      "text": "fast enough to pass",
+      "at": 275
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "outro",
+   "label": "Pattern Card",
+   "index": 6,
+   "from": 10929,
+   "durationInFrames": 1583,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 250,
+     "audio": "audio/ep03/outro-a.wav",
+     "text": "Pattern card. Choose. Explore. Unchoose. Save a copy at the leaves. Prune early.",
+     "segments": [
+      {
+       "text": "Pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 17.0]
+      },
+      {
+       "text": "Choose.",
+       "c": 14,
+       "from": 42,
+       "durationInFrames": 24,
+       "w": [42.0]
+      },
+      {
+       "text": "Explore.",
+       "c": 22,
+       "from": 75,
+       "durationInFrames": 28,
+       "w": [75.0]
+      },
+      {
+       "text": "Unchoose.",
+       "c": 31,
+       "from": 112,
+       "durationInFrames": 29,
+       "w": [111.8]
+      },
+      {
+       "text": "Save a copy at the leaves.",
+       "c": 41,
+       "from": 153,
+       "durationInFrames": 54,
+       "w": [152.7, 163.6, 169.0, 182.6, 188.1, 193.5]
+      },
+      {
+       "text": "Prune early.",
+       "c": 68,
+       "from": 219,
+       "durationInFrames": 29,
+       "w": [218.9, 235.2]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 289,
+     "durationInFrames": 245,
+     "audio": "audio/ep03/outro-b.wav",
+     "text": "Signals: the problem says all, every, generate, or list all possible. That's your cue for backtracking.",
+     "segments": [
+      {
+       "text": "Signals: the problem says all, every, generate, or list all possible.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 172,
+       "w": [0.6, 32.4, 37.3, 56.9, 64.2, 82.2, 94.5, 126.3, 134.0, 144.3, 152.0]
+      },
+      {
+       "text": "That's your cue for backtracking.",
+       "c": 70,
+       "from": 184,
+       "durationInFrames": 59,
+       "w": [184.2, 194.1, 201.5, 211.4, 221.2]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 552,
+     "durationInFrames": 328,
+     "audio": "audio/ep03/outro-c.wav",
+     "text": "Matches queued. Subsets, Permutations, Letter Combinations of a Phone Number, and Combination Sum. Stretch match: Word Search.",
+     "segments": [
+      {
+       "text": "Matches queued.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 38,
+       "w": [0.6, 21.5]
+      },
+      {
+       "text": "Subsets, Permutations, Letter Combinations of a Phone Number, and Combination Sum.",
+       "c": 16,
+       "from": 51,
+       "durationInFrames": 203,
+       "w": [50.7, 71.8, 125.1, 134.6, 165.4, 170.1, 174.9, 184.3, 209.4, 216.8, 246.6]
+      },
+      {
+       "text": "Stretch match: Word Search.",
+       "c": 99,
+       "from": 265,
+       "durationInFrames": 60,
+       "w": [265.4, 284.4, 297.1, 309.8]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 898,
+     "durationInFrames": 586,
+     "audio": "audio/ep03/outro-d.wav",
+     "text": "Next episode. What if two different paths in the tree lead to the exact same situation? Then we're doing the same work twice, and you already know the fix. We're going full dynamic programming, with a five-step recipe that works on almost any D P problem.",
+     "segments": [
+      {
+       "text": "Next episode.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 38,
+       "w": [0.6, 16.2]
+      },
+      {
+       "text": "What if two different paths in the tree lead to the exact same situation?",
+       "c": 14,
+       "from": 50,
+       "durationInFrames": 153,
+       "w": [49.8, 57.8, 63.2, 71.2, 90.0, 100.7, 106.1, 111.4, 122.1, 132.8, 140.9, 146.2, 162.3, 173.0]
+      },
+      {
+       "text": "Then we're doing the same work twice, and you already know the fix.",
+       "c": 88,
+       "from": 217,
+       "durationInFrames": 125,
+       "w": [217.2, 224.8, 232.3, 244.9, 249.9, 260.0, 270.1, 294.0, 300.6, 307.2, 322.5, 329.1, 333.4]
+      },
+      {
+       "text": "We're going full dynamic programming, with a five-step recipe that works on almost any D P problem.",
+       "c": 156,
+       "from": 354,
+       "durationInFrames": 230,
+       "w": [353.8, 362.1, 375.9, 384.2, 406.4, 449.2, 456.5, 461.4, 481.1, 498.2, 505.6, 517.9, 522.8, 542.4, 549.8, 557.2, 564.5]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "open",
+   "frame": 1148
+  },
+  {
+   "id": "cp2",
+   "sceneId": "template",
+   "frame": 4944
+  },
+  {
+   "id": "cp3",
+   "sceneId": "perms",
+   "frame": 6770
+  },
+  {
+   "id": "cp4",
+   "sceneId": "prune",
+   "frame": 9451
+  }
+ ]
+}

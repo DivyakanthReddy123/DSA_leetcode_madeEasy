@@ -1,0 +1,439 @@
+{
+  "id": "ep06",
+  "series": "season02",
+  "code": "S02 · E06",
+  "title": "Squeeze & Slide",
+  "tagline": "Two pointers that never step back turn every pair into one pass.",
+  "topic": "foundations",
+  "level": 6,
+  "ratingBand": [
+    1300,
+    1800
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: 30,000 numbers rule out all pairs (≈ 4.5·10⁸ checks), so the budget is O(n)",
+    "Squeeze: close two pointers in from the ends of sorted data, and prove every discard (Two Sum II, Container With Most Water)",
+    "Slide: grow and shrink a window whose validity is monotone (Longest Substring Without Repeating Characters)",
+    "Stress test a window against brute force, smallest inputs first, and fix a left pointer that steps back"
+  ],
+  "matches": [
+    125,
+    121,
+    167,
+    11,
+    3,
+    567,
+    15,
+    424,
+    42,
+    76
+  ],
+  "patternCard": {
+    "name": "SQUEEZE & SLIDE",
+    "rules": [
+      "CONSTRAINTS FIRST — 3·10⁴ numbers: all pairs is too slow, budget O(n)",
+      "SQUEEZE — sorted pairs: close in from both ends, drop what can't fit",
+      "SLIDE — monotone validity: grow right, shrink left, never step back",
+      "STRESS TEST — tiny inputs first: the first failure is the smallest"
+    ],
+    "template": "# SQUEEZE · sorted a: the pair that sums to target\nleft, right = 0, len(a) - 1\nwhile left < right and a[left] + a[right] != target:\n    if a[left] + a[right] < target: left += 1\n    else: right -= 1\n# SLIDE · s: the longest window with no repeats\nlast, left, best = {}, 0, 0\nfor right, c in enumerate(s):\n    if c in last: left = max(left, last[c] + 1)\n    last[c] = right\n    best = max(best, right - left + 1)"
+  },
+  "flashcards": [
+    {
+      "q": "Two Sum II (LC 167): the array is sorted and can hold 3·10⁴ numbers. Why not check every pair, and what is the budget?",
+      "a": "All pairs is n(n−1)/2 ≈ 4.5·10⁸ checks: about 45 s in Python at ≈ 10⁷ simple steps a second. Budget O(n) or O(n log n). Two pointers from the ends need at most n − 1 checks."
+    },
+    {
+      "q": "Converging pointers: a[left] + a[right] is too big. Why can you drop right for good?",
+      "a": "Right's partner would have to be smaller than a[left], and every number left of `left` is already ruled out. So right is in no answer: right -= 1. Too small is the mirror image: left += 1. It only works because the array is sorted."
+    },
+    {
+      "q": "Container With Most Water (LC 11): which wall moves, and why?",
+      "a": "The shorter one. Every container that keeps the shorter wall is narrower and no taller, so none of them can beat the current area. Heights [1, 8, 6, 2, 5, 4, 8, 3, 7] → 49."
+    },
+    {
+      "q": "Longest substring without repeats (LC 3): why does the left edge only move right?",
+      "a": "Validity is monotone: shrink a window with no repeats and it still has none. So the best left end for each right end never moves left. Keep last[c] and set left = max(left, last[c] + 1)."
+    },
+    {
+      "q": "Squeeze or slide: how do you choose?",
+      "a": "Squeeze (from both ends, closing in): pairs in sorted data. Slide (both pointers moving right): a contiguous range whose validity is monotone; grow on the right, shrink on the left. A pointer never steps back, so it's at most 2n moves: O(n)."
+    },
+    {
+      "q": "A window draft writes left = last[c] + 1 (no max). What does a stress test find?",
+      "a": "Sizes 1–3 pass. The first failure is test 314, 'baab': the draft says 3, brute force says 2. At the last 'b', left jumps back from 2 to 1 and the window holds both a's. Fix: left = max(left, last[c] + 1); then all 800 tests pass."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Sorted [1, 3, 4, 6, 8, 11], target 10. L is on 1 and R is on 11: 1 + 11 = 12, too big. Which pairs can you rule out?",
+      "options": [
+        "Only the pair (1, 11)",
+        "Every pair that uses 1",
+        "Every pair that uses 11"
+      ],
+      "answer": 2,
+      "explain": "Every pair that uses 11. Its smallest partner is 1, and even 1 + 11 is too big, so every other partner makes the sum bigger still. The whole 11 column goes, and R steps left. Pairs with 1 can't go yet: 1 + 3 is only 4."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHICH WALL MOVES?",
+      "prompt": "Heights [1, 8, 6, 2, 5, 4, 8, 3, 7]. L is on height 1, R is on height 7: width 8, area 8. Which pointer moves?",
+      "options": [
+        "The right one: it's taller",
+        "Both at once",
+        "Whichever is farther from the middle",
+        "The left one, height 1"
+      ],
+      "answer": 3,
+      "explain": "The left one. Every container that keeps the height-1 wall is narrower and still at most 1 tall, so none can beat 8. Moving the taller wall keeps height 1 and only loses width. Drop the shorter wall."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHERE DOES L JUMP?",
+      "prompt": "s = \"abcabcbb\". R reaches index 3, the second 'a'. L is at 0, and the last 'a' was at index 0. Where does L jump?",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explain": "To 1, just past the last 'a': left = max(left, last['a'] + 1) = max(0, 1) = 1. The window becomes 'bca', still length 3."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "The draft says 3 for 'baab'. The brute force says 2. What went wrong?",
+      "code": "for right, c in enumerate(s):\n    if c in last:\n        left = last[c] + 1\n    last[c] = right\n    best = max(best, right - left + 1)",
+      "options": [
+        "left jumped backwards, from 2 to 1",
+        "The window never shrinks",
+        "The brute force double-counts",
+        "last[c] stores the wrong index"
+      ],
+      "answer": 0,
+      "explain": "At the second 'a', left moves to 2. At the last 'b', last['b'] is 0, so left = 0 + 1 = 1: it jumps back, and the window 'aab' holds both a's (length 3). Fix: left = max(left, last[c] + 1). Then all 800 tests pass."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode six. Squeeze, and slide.",
+          "v": "Title slam S02 · E06 // SQUEEZE & SLIDE"
+        },
+        {
+          "id": "b",
+          "say": "Here's the problem. A sorted list of numbers, and a target. Find the two numbers that add up to the target. It's LeetCode one sixty-seven.",
+          "key": "add up to the target",
+          "v": "Problem card LC 167 · TWO SUM II; sorted tiles 1 3 4 6 8 11; TARGET 10; ? + ? = 10"
+        },
+        {
+          "id": "c",
+          "say": "Strong solvers run the same loop on every problem. Seven steps, from constraints to stress test.",
+          "key": "the same loop on every problem",
+          "v": "THE SOLVER'S LOOP: seven labelled nodes on a ring; it docks in the top-right corner"
+        },
+        {
+          "id": "d",
+          "say": "Step one: constraints. The list can hold thirty thousand numbers. Checking every pair takes about four hundred fifty million checks. At ten million simple steps a second, that's forty-five seconds in Python. So the budget is linear, or n log n.",
+          "key": "the budget is linear",
+          "v": "Loop 1 lit; n ≤ 3·10⁴; n(n−1)/2 ≈ 4.5·10⁸; ÷ 10⁷ / s ≈ 45 s ✗; BUDGET O(n) · O(n log n) ✓"
+        },
+        {
+          "id": "e",
+          "say": "Step two: brute force, anyway. Two loops try every pair. It's slow, but it's obviously right. Keep it as your oracle.",
+          "key": "Keep it as your oracle",
+          "v": "Loop 2 lit; brute two_sum code; two_sum([1, 3, 4, 6, 8, 11], 10) → [3, 4] (4 + 6); ORACLE tag"
+        }
+      ]
+    },
+    {
+      "id": "squeeze",
+      "label": "Squeeze",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. One, three, four, six, eight, eleven, with target ten.",
+          "v": "Loop 3 lit; tiles 1 3 4 6 8 11; TARGET 10"
+        },
+        {
+          "id": "b",
+          "say": "Lay every pair out as a grid. That's fifteen pairs. The brute force checks them all.",
+          "key": "fifteen pairs",
+          "v": "Upper-triangle pair grid (rows 1 3 4 6 8, columns 3 4 6 8 11); a scan sweeps all 15 cells"
+        },
+        {
+          "id": "c",
+          "say": "Now put one pointer on each end. L on one. R on eleven. One plus eleven is twelve. Too big. Which pairs can you rule out?",
+          "checkpoint": "cp1",
+          "v": "L under 1, R under 11; cell (1, 11) reveals 12, TOO BIG"
+        },
+        {
+          "id": "d",
+          "say": "Every pair that uses eleven. Its smallest partner is one, and even that's too big. So eleven's whole column goes, and R steps left.",
+          "key": "eleven's whole column goes",
+          "v": "Column 11 struck (5 cells); R glides to 8"
+        },
+        {
+          "id": "e",
+          "say": "One plus eight is nine. Too small. Eight is the biggest partner one has left. So one's whole row goes, and L steps right.",
+          "key": "one's whole row goes",
+          "v": "Cell (1, 8) = 9 TOO SMALL; row 1 struck (4 cells); L glides to 3"
+        },
+        {
+          "id": "f",
+          "say": "Three plus eight: eleven, too big. Eight goes. Three plus six: nine, too small. Three goes. Four plus six: ten. Found it.",
+          "v": "(3, 8) = 11 → column 8 struck; (3, 6) = 9 → row 3 struck; (4, 6) = 10 ✓ mint"
+        },
+        {
+          "id": "g",
+          "say": "Five checks, instead of fifteen. Each check deletes a whole row or column. So it never takes more than n minus one.",
+          "key": "a whole row or column",
+          "v": "5 / 15 CHECKS; 5 + 4 + 3 + 2 + 1 = 15; AT MOST n − 1 CHECKS"
+        },
+        {
+          "id": "h",
+          "say": "Step four: reduce. The grid was only for thinking. The code keeps two indices. If the sum is too small, left steps right. If it's too big, right steps left.",
+          "key": "The code keeps two indices",
+          "v": "Loop 4 lit; grid gives way to the squeeze code (two_sum with left/right); lines light with the narration"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It · Break It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. Why can you throw away a whole column?",
+          "v": "Loop 5 lit; tiles with L on 3 and R on 8 (check three)"
+        },
+        {
+          "id": "b",
+          "say": "Say the sum is too big. Then the right number needs a partner smaller than the left one. But everything left of L is already ruled out. So the right number is in no answer. It can go.",
+          "key": "It can go",
+          "v": "3 + 8 = 11 > 10; 8 NEEDS 2 < 3; zone left of L dimmed ALREADY RULED OUT; 8 struck: IN NO ANSWER"
+        },
+        {
+          "id": "c",
+          "say": "Too small is the mirror image. Then the left number can go.",
+          "v": "3 + 6 = 9 < 10; 3 NEEDS 7 > 6; zone right of R ruled out; 3 struck"
+        },
+        {
+          "id": "d",
+          "say": "Now try to break it. Unsorted this time: one, three, two, with target four.",
+          "v": "Tiles 1 3 2; TARGET 4; UNSORTED tag"
+        },
+        {
+          "id": "e",
+          "say": "One plus two is three. Too small, so L moves. Three plus two is five. Too big, so R moves. The pointers meet. And they missed one plus three.",
+          "key": "they missed one plus three",
+          "v": "L 0 → 1, R 2 → 1; MISSED 1 + 3 = 4 arc"
+        },
+        {
+          "id": "f",
+          "say": "Sorting is what makes the discard safe. No order, no squeeze.",
+          "key": "No order, no squeeze",
+          "v": "Stamp SORTED = SAFE DISCARD"
+        },
+        {
+          "id": "g",
+          "say": "Same squeeze, new problem. LeetCode eleven: container with most water. Two walls hold water up to the shorter one, times the distance between them.",
+          "key": "up to the shorter one",
+          "v": "Bars 1 8 6 2 5 4 8 3 7; AREA = min(h[L], h[R]) × (R − L)"
+        },
+        {
+          "id": "h",
+          "say": "Start at both ends. Heights one and seven, eight apart. That's an area of eight. Which pointer should move?",
+          "checkpoint": "cp2",
+          "v": "L on height 1, R on height 7; water 1 tall, 8 wide; AREA 8"
+        },
+        {
+          "id": "i",
+          "say": "The left one: the shorter wall. Every container that keeps it is narrower, and no taller. None of them can beat eight. So drop it.",
+          "key": "narrower, and no taller",
+          "v": "Ghost containers keeping the height-1 wall (areas 1..7); all ≤ 8; left wall dropped"
+        },
+        {
+          "id": "j",
+          "say": "Keep moving the shorter wall. The best is forty-nine, and the brute force agrees.",
+          "key": "the brute force agrees",
+          "v": "Remaining steps 49 18 40 16 15 4 6; BEST 49 = BRUTE 49 ✓"
+        }
+      ]
+    },
+    {
+      "id": "slide",
+      "label": "Slide",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Now both pointers walk the same way. LeetCode three: the longest substring without repeating characters.",
+          "v": "Problem card LC 3; tiles a b c a b c b b; answer 3 (abc)"
+        },
+        {
+          "id": "b",
+          "say": "Brute force checks every substring. At fifty thousand characters, that's over a billion of them.",
+          "key": "over a billion",
+          "v": "Loop 2 lit; brute(s) code (every substring); 50,000 chars → 1,250,025,000 substrings ✗"
+        },
+        {
+          "id": "c",
+          "say": "Here's the key fact. Shrink a window with no repeats, and it still has none. So as the right end moves, the best left end only moves right.",
+          "key": "only moves right",
+          "v": "Loop 5 lit; window abc → bc → c, all ✓; L arrow only moves right"
+        },
+        {
+          "id": "d",
+          "say": "Watch it on A, B, C, A, B, C, B, B. Keep a map. For each character, the last place you saw it.",
+          "key": "the last place you saw it",
+          "v": "Loop 3 lit; tiles; LAST SEEN map panel"
+        },
+        {
+          "id": "e",
+          "say": "R walks right. A, B, C: no repeats yet, and the window grows to three.",
+          "v": "R 0 → 2, window abc, BEST 3; map a 0 b 1 c 2"
+        },
+        {
+          "id": "f",
+          "say": "Then R reaches the second A. L is at zero. And A's last spot was zero. Where does L jump?",
+          "checkpoint": "cp3",
+          "v": "R on index 3; last a = 0 highlighted; L = ?"
+        },
+        {
+          "id": "g",
+          "say": "To one. Just past A's last spot. L becomes the larger of L, and that spot plus one.",
+          "key": "Just past A's last spot",
+          "v": "L glides to 1; left = max(left, last[c] + 1)"
+        },
+        {
+          "id": "h",
+          "say": "The same rule handles every step. The window never beats three. So the answer is three.",
+          "v": "R 4 → 7; L 2, 3, 5, 7; BEST stays 3"
+        },
+        {
+          "id": "i",
+          "say": "Step four: reduce. Many problems are this same window with a different test.",
+          "key": "a different test",
+          "v": "Loop 4 lit; three variant cards"
+        },
+        {
+          "id": "j",
+          "say": "Longest repeating character replacement: the window minus its most common letter stays at most k. Permutation in string: a fixed window, and the counts must match. Minimum window substring: shrink while it's still valid, to find the shortest.",
+          "v": "Cards #424 · #567 · #76 light one by one with their validity tests"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Two Templates",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. There are two.",
+          "v": "Loop 6 lit; SQUEEZE and SLIDE code windows side by side"
+        },
+        {
+          "id": "b",
+          "say": "Squeeze, for pairs in sorted data. Start at both ends, and close in.",
+          "key": "pairs in sorted data",
+          "v": "Squeeze window lit; chip PAIRS · SORTED · BOTH ENDS"
+        },
+        {
+          "id": "c",
+          "say": "Slide, for a contiguous range, when shrinking keeps it valid. Grow on the right. Shrink on the left.",
+          "key": "Grow on the right",
+          "v": "Slide window lit; chip CONTIGUOUS RANGE · MONOTONE"
+        },
+        {
+          "id": "d",
+          "say": "In both, a pointer never steps back. Each moves at most n times: at most two n moves in all. That's O(n).",
+          "key": "a pointer never steps back",
+          "v": "Pointer tracks; ≤ 2n MOVES → O(n)"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft of the window. One line is different.",
+          "v": "Loop 7 lit; draft code; the left line glows amber"
+        },
+        {
+          "id": "b",
+          "say": "Test it against the brute force, on tiny random strings of A's and B's. Sizes one to eight. A hundred tests each.",
+          "key": "tiny random strings",
+          "v": "stress() harness code; terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "Sizes one to three all pass. The first failure is test three hundred fourteen: B, A, A, B. Small sizes run first, so it's already the smallest failing input.",
+          "key": "already the smallest failing input",
+          "v": "Terminal: size 1 ✓ size 2 ✓ size 3 ✓; test 314 'baab' ✗"
+        },
+        {
+          "id": "d",
+          "say": "The draft says three. The brute force says two. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "draft 3 ≠ brute 2"
+        },
+        {
+          "id": "e",
+          "say": "Left jumped backwards. At the second A, it moved to two. At the last B, it jumped back to one. Now the window holds both A's again.",
+          "key": "Left jumped backwards",
+          "v": "Trace b a a b: left 0 0 2 → 1 (red, backwards); window aab"
+        },
+        {
+          "id": "f",
+          "say": "The fix: left takes the larger of itself, and the new spot. It never moves back. Run it again: all eight hundred tests pass.",
+          "key": "all eight hundred tests pass",
+          "v": "Line edited to max(left, last[c] + 1); rerun 800 / 800 ✓"
+        },
+        {
+          "id": "g",
+          "say": "This exact bug is a preset in the Range: the Stress Test Lab. Go catch it yourself.",
+          "key": "Go catch it yourself",
+          "v": "Card RANGE → STRESS TEST LAB → LONGEST SUBSTRING WITHOUT REPEATS"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card SQUEEZE & SLIDE"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first. Squeeze sorted pairs from both ends. Slide when validity is monotone, and never step back. And stress test, smallest inputs first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Ten matches are queued, from Valid Palindrome at about twelve hundred, up to Minimum Window Substring at about nineteen hundred.",
+          "v": "Ten match cards in two rows"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: binary search, on the answer.",
+          "v": "Teaser NEXT · S02 · E07 // BINARY SEARCH THE ANSWER"
+        }
+      ]
+    }
+  ]
+}

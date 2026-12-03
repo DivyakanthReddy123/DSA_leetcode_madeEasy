@@ -1,0 +1,1692 @@
+{
+ "id": "ep06",
+ "fps": 30,
+ "durationInFrames": 14320,
+ "seconds": 477.333,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 1652,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 121,
+     "audio": "audio/ep06/open-a.wav",
+     "text": "Season two, episode six. Squeeze, and slide.",
+     "segments": [
+      {
+       "text": "Season two, episode six.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 19.8, 32.9, 53.7]
+      },
+      {
+       "text": "Squeeze, and slide.",
+       "c": 25,
+       "from": 77,
+       "durationInFrames": 42,
+       "w": [77.2, 95.1, 104.0]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 160,
+     "durationInFrames": 315,
+     "audio": "audio/ep06/open-b.wav",
+     "text": "Here's the problem. A sorted list of numbers, and a target. Find the two numbers that add up to the target. It's LeetCode one sixty-seven.",
+     "segments": [
+      {
+       "text": "Here's the problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 12.5, 18.4]
+      },
+      {
+       "text": "A sorted list of numbers, and a target.",
+       "c": 20,
+       "from": 54,
+       "durationInFrames": 86,
+       "w": [53.9, 58.6, 75.2, 84.7, 89.4, 113.4, 119.9, 124.2]
+      },
+      {
+       "text": "Find the two numbers that add up to the target.",
+       "c": 60,
+       "from": 151,
+       "durationInFrames": 85,
+       "w": [151.1, 163.1, 168.0, 175.2, 189.7, 197.0, 201.8, 206.6, 213.9, 218.7]
+      },
+      {
+       "text": "It's LeetCode one sixty-seven.",
+       "c": 108,
+       "from": 247,
+       "durationInFrames": 65,
+       "w": [247.4, 255.2, 276.1, 284.0]
+      }
+     ],
+     "key": {
+      "text": "add up to the target",
+      "at": 197
+     }
+    },
+    {
+     "id": "c",
+     "from": 493,
+     "durationInFrames": 223,
+     "audio": "audio/ep06/open-c.wav",
+     "text": "Strong solvers run the same loop on every problem. Seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "Strong solvers run the same loop on every problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 111,
+       "w": [0.6, 14.8, 34.7, 43.2, 48.9, 60.2, 71.6, 77.2, 88.6]
+      },
+      {
+       "text": "Seven steps, from constraints to stress test.",
+       "c": 51,
+       "from": 123,
+       "durationInFrames": 98,
+       "w": [123.0, 138.8, 162.2, 170.9, 194.8, 201.4, 212.2]
+      }
+     ],
+     "key": {
+      "text": "the same loop on every problem",
+      "at": 43
+     }
+    },
+    {
+     "id": "d",
+     "from": 734,
+     "durationInFrames": 564,
+     "audio": "audio/ep06/open-d.wav",
+     "text": "Step one: constraints. The list can hold thirty thousand numbers. Checking every pair takes about four hundred fifty million checks. At ten million simple steps a second, that's forty-five seconds in Python. So the budget is linear, or n log n.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "The list can hold thirty thousand numbers.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 80,
+       "w": [62.5, 67.5, 77.5, 84.9, 97.3, 109.8, 127.1]
+      },
+      {
+       "text": "Checking every pair takes about four hundred fifty million checks.",
+       "c": 66,
+       "from": 154,
+       "durationInFrames": 132,
+       "w": [153.8, 169.5, 180.1, 188.0, 201.1, 214.3, 224.8, 243.2, 256.4, 272.1]
+      },
+      {
+       "text": "At ten million simple steps a second, that's forty-five seconds in Python.",
+       "c": 133,
+       "from": 297,
+       "durationInFrames": 165,
+       "w": [297.0, 302.1, 309.7, 324.9, 340.2, 352.9, 358.0, 385.2, 395.8, 422.3, 440.8, 446.1]
+      },
+      {
+       "text": "So the budget is linear, or n log n.",
+       "c": 208,
+       "from": 473,
+       "durationInFrames": 89,
+       "w": [473.2, 480.1, 484.6, 498.4, 503.0, 526.6, 537.3, 544.4, 555.1]
+      }
+     ],
+     "key": {
+      "text": "the budget is linear",
+      "at": 480
+     }
+    },
+    {
+     "id": "e",
+     "from": 1316,
+     "durationInFrames": 297,
+     "audio": "audio/ep06/open-e.wav",
+     "text": "Step two: brute force, anyway. Two loops try every pair. It's slow, but it's obviously right. Keep it as your oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "Two loops try every pair.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 56,
+       "w": [85.8, 94.6, 109.3, 121.0, 132.8]
+      },
+      {
+       "text": "It's slow, but it's obviously right.",
+       "c": 57,
+       "from": 153,
+       "durationInFrames": 76,
+       "w": [153.3, 163.5, 185.3, 192.3, 199.3, 220.3]
+      },
+      {
+       "text": "Keep it as your oracle.",
+       "c": 94,
+       "from": 241,
+       "durationInFrames": 53,
+       "w": [241.3, 253.2, 259.2, 265.1, 274.0]
+      }
+     ],
+     "key": {
+      "text": "Keep it as your oracle",
+      "at": 241
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "squeeze",
+   "label": "Squeeze",
+   "index": 1,
+   "from": 1652,
+   "durationInFrames": 2703,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 186,
+     "audio": "audio/ep06/squeeze-a.wav",
+     "text": "Step three: small cases. One, three, four, six, eight, eleven, with target ten.",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "One, three, four, six, eight, eleven, with target ten.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 112,
+       "w": [72.5, 81.5, 93.6, 105.7, 117.8, 126.8, 144.9, 154.0, 175.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 225,
+     "durationInFrames": 187,
+     "audio": "audio/ep06/squeeze-b.wav",
+     "text": "Lay every pair out as a grid. That's fifteen pairs. The brute force checks them all.",
+     "segments": [
+      {
+       "text": "Lay every pair out as a grid.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 61,
+       "w": [0.6, 9.3, 20.9, 29.6, 38.3, 44.1, 49.9]
+      },
+      {
+       "text": "That's fifteen pairs.",
+       "c": 30,
+       "from": 73,
+       "durationInFrames": 45,
+       "w": [73.2, 85.2, 106.3]
+      },
+      {
+       "text": "The brute force checks them all.",
+       "c": 52,
+       "from": 130,
+       "durationInFrames": 55,
+       "w": [130.1, 134.8, 146.7, 158.6, 170.5, 177.7]
+      }
+     ],
+     "key": {
+      "text": "fifteen pairs",
+      "at": 85
+     }
+    },
+    {
+     "id": "c",
+     "from": 430,
+     "durationInFrames": 327,
+     "audio": "audio/ep06/squeeze-c.wav",
+     "text": "Now put one pointer on each end. L on one. R on eleven. One plus eleven is twelve. Too big. Which pairs can you rule out?",
+     "segments": [
+      {
+       "text": "Now put one pointer on each end.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 63,
+       "w": [0.6, 8.5, 16.5, 24.4, 40.3, 45.5, 56.1]
+      },
+      {
+       "text": "L on one.",
+       "c": 33,
+       "from": 76,
+       "durationInFrames": 28,
+       "w": [75.7, 83.7, 91.6]
+      },
+      {
+       "text": "R on eleven.",
+       "c": 43,
+       "from": 115,
+       "durationInFrames": 37,
+       "w": [115.2, 125.2, 131.8]
+      },
+      {
+       "text": "One plus eleven is twelve.",
+       "c": 56,
+       "from": 163,
+       "durationInFrames": 60,
+       "w": [163.5, 172.4, 184.3, 202.2, 208.2]
+      },
+      {
+       "text": "Too big.",
+       "c": 83,
+       "from": 234,
+       "durationInFrames": 27,
+       "w": [234.1, 247.4]
+      },
+      {
+       "text": "Which pairs can you rule out?",
+       "c": 92,
+       "from": 272,
+       "durationInFrames": 52,
+       "w": [272.5, 282.4, 292.4, 299.8, 307.3, 317.2]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1000,
+     "durationInFrames": 313,
+     "audio": "audio/ep06/squeeze-d.wav",
+     "text": "Every pair that uses eleven. Its smallest partner is one, and even that's too big. So eleven's whole column goes, and R steps left.",
+     "segments": [
+      {
+       "text": "Every pair that uses eleven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 12.8, 22.0, 31.2, 49.6]
+      },
+      {
+       "text": "Its smallest partner is one, and even that's too big.",
+       "c": 29,
+       "from": 80,
+       "durationInFrames": 108,
+       "w": [79.6, 86.7, 105.5, 122.0, 126.7, 144.6, 151.8, 163.9, 173.5, 180.7]
+      },
+      {
+       "text": "So eleven's whole column goes, and R steps left.",
+       "c": 83,
+       "from": 200,
+       "durationInFrames": 112,
+       "w": [199.6, 207.2, 224.9, 235.1, 250.2, 271.8, 279.7, 287.6, 300.7]
+      }
+     ],
+     "key": {
+      "text": "eleven's whole column goes",
+      "at": 207
+     }
+    },
+    {
+     "id": "e",
+     "from": 1331,
+     "durationInFrames": 280,
+     "audio": "audio/ep06/squeeze-e.wav",
+     "text": "One plus eight is nine. Too small. Eight is the biggest partner one has left. So one's whole row goes, and L steps right.",
+     "segments": [
+      {
+       "text": "One plus eight is nine.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 9.9, 22.4, 31.7, 38.0]
+      },
+      {
+       "text": "Too small.",
+       "c": 24,
+       "from": 62,
+       "durationInFrames": 28,
+       "w": [62.1, 72.7]
+      },
+      {
+       "text": "Eight is the biggest partner one has left.",
+       "c": 35,
+       "from": 102,
+       "durationInFrames": 81,
+       "w": [102.0, 110.1, 115.6, 121.0, 137.3, 156.3, 164.4, 172.6]
+      },
+      {
+       "text": "So one's whole row goes, and L steps right.",
+       "c": 78,
+       "from": 195,
+       "durationInFrames": 83,
+       "w": [195.1, 202.6, 212.6, 222.6, 230.0, 244.2, 251.5, 256.3, 268.4]
+      }
+     ],
+     "key": {
+      "text": "one's whole row goes",
+      "at": 203
+     }
+    },
+    {
+     "id": "f",
+     "from": 1629,
+     "durationInFrames": 367,
+     "audio": "audio/ep06/squeeze-f.wav",
+     "text": "Three plus eight: eleven, too big. Eight goes. Three plus six: nine, too small. Three goes. Four plus six: ten. Found it.",
+     "segments": [
+      {
+       "text": "Three plus eight: eleven, too big.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 83,
+       "w": [0.6, 12.5, 24.4, 44.9, 64.1, 73.8]
+      },
+      {
+       "text": "Eight goes.",
+       "c": 35,
+       "from": 95,
+       "durationInFrames": 32,
+       "w": [95.1, 108.7]
+      },
+      {
+       "text": "Three plus six: nine, too small.",
+       "c": 47,
+       "from": 138,
+       "durationInFrames": 82,
+       "w": [138.5, 149.5, 160.5, 180.9, 194.1, 203.9]
+      },
+      {
+       "text": "Three goes.",
+       "c": 80,
+       "from": 232,
+       "durationInFrames": 32,
+       "w": [232.1, 247.8]
+      },
+      {
+       "text": "Four plus six: ten.",
+       "c": 92,
+       "from": 275,
+       "durationInFrames": 53,
+       "w": [275.3, 289.4, 303.6, 317.7]
+      },
+      {
+       "text": "Found it.",
+       "c": 112,
+       "from": 340,
+       "durationInFrames": 25,
+       "w": [340.1, 357.8]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 2014,
+     "durationInFrames": 254,
+     "audio": "audio/ep06/squeeze-g.wav",
+     "text": "Five checks, instead of fifteen. Each check deletes a whole row or column. So it never takes more than n minus one.",
+     "segments": [
+      {
+       "text": "Five checks, instead of fifteen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 11.7, 25.6, 42.3, 47.9]
+      },
+      {
+       "text": "Each check deletes a whole row or column.",
+       "c": 33,
+       "from": 79,
+       "durationInFrames": 80,
+       "w": [79.1, 88.8, 98.5, 115.5, 120.3, 130.0, 137.3, 144.6]
+      },
+      {
+       "text": "So it never takes more than n minus one.",
+       "c": 75,
+       "from": 171,
+       "durationInFrames": 82,
+       "w": [170.9, 178.5, 183.6, 193.8, 206.6, 216.8, 224.4, 229.5, 244.8]
+      }
+     ],
+     "key": {
+      "text": "a whole row or column",
+      "at": 116
+     }
+    },
+    {
+     "id": "h",
+     "from": 2286,
+     "durationInFrames": 378,
+     "audio": "audio/ep06/squeeze-h.wav",
+     "text": "Step four: reduce. The grid was only for thinking. The code keeps two indices. If the sum is too small, left steps right. If it's too big, right steps left.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "The grid was only for thinking.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 67,
+       "w": [60.6, 66.2, 77.4, 85.8, 99.8, 111.0]
+      },
+      {
+       "text": "The code keeps two indices.",
+       "c": 51,
+       "from": 140,
+       "durationInFrames": 58,
+       "w": [139.5, 144.7, 155.2, 168.3, 176.2]
+      },
+      {
+       "text": "If the sum is too small, left steps right.",
+       "c": 79,
+       "from": 209,
+       "durationInFrames": 89,
+       "w": [208.8, 214.1, 219.4, 227.3, 232.6, 240.6, 263.0, 273.6, 286.8]
+      },
+      {
+       "text": "If it's too big, right steps left.",
+       "c": 122,
+       "from": 309,
+       "durationInFrames": 67,
+       "w": [309.2, 314.8, 323.2, 331.6, 340.0, 351.2, 365.3]
+      }
+     ],
+     "key": {
+      "text": "The code keeps two indices",
+      "at": 140
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 775,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "label": "Prove It · Break It",
+   "index": 2,
+   "from": 4355,
+   "durationInFrames": 2872,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 136,
+     "audio": "audio/ep06/prove-a.wav",
+     "text": "Step five: prove it. Why can you throw away a whole column?",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "Why can you throw away a whole column?",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 71,
+       "w": [62.6, 69.9, 77.3, 84.7, 94.6, 104.4, 109.3, 119.2]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 175,
+     "durationInFrames": 404,
+     "audio": "audio/ep06/prove-b.wav",
+     "text": "Say the sum is too big. Then the right number needs a partner smaller than the left one. But everything left of L is already ruled out. So the right number is in no answer. It can go.",
+     "segments": [
+      {
+       "text": "Say the sum is too big.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 46,
+       "w": [0.6, 9.3, 15.1, 23.8, 29.6, 38.3]
+      },
+      {
+       "text": "Then the right number needs a partner smaller than the left one.",
+       "c": 24,
+       "from": 59,
+       "durationInFrames": 122,
+       "w": [58.7, 66.6, 71.9, 82.5, 95.8, 109.1, 114.4, 133.0, 148.9, 156.9, 162.2, 172.8]
+      },
+      {
+       "text": "But everything left of L is already ruled out.",
+       "c": 89,
+       "from": 192,
+       "durationInFrames": 90,
+       "w": [192.3, 200.0, 218.0, 228.3, 233.5, 238.6, 243.8, 261.8, 274.7]
+      },
+      {
+       "text": "So the right number is in no answer.",
+       "c": 136,
+       "from": 294,
+       "durationInFrames": 68,
+       "w": [294.1, 302.2, 307.6, 318.4, 331.9, 337.3, 342.7, 350.8]
+      },
+      {
+       "text": "It can go.",
+       "c": 173,
+       "from": 373,
+       "durationInFrames": 29,
+       "w": [373.3, 380.5, 391.4]
+      }
+     ],
+     "key": {
+      "text": "It can go",
+      "at": 373
+     }
+    },
+    {
+     "id": "c",
+     "from": 597,
+     "durationInFrames": 133,
+     "audio": "audio/ep06/prove-c.wav",
+     "text": "Too small is the mirror image. Then the left number can go.",
+     "segments": [
+      {
+       "text": "Too small is the mirror image.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 9.8, 25.2, 31.4, 37.5, 49.9]
+      },
+      {
+       "text": "Then the left number can go.",
+       "c": 31,
+       "from": 77,
+       "durationInFrames": 54,
+       "w": [76.9, 85.0, 90.4, 101.2, 114.7, 122.8]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 748,
+     "durationInFrames": 181,
+     "audio": "audio/ep06/prove-d.wav",
+     "text": "Now try to break it. Unsorted this time: one, three, two, with target four.",
+     "segments": [
+      {
+       "text": "Now try to break it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 8.4, 18.9, 26.7, 39.8]
+      },
+      {
+       "text": "Unsorted this time: one, three, two, with target four.",
+       "c": 21,
+       "from": 57,
+       "durationInFrames": 122,
+       "w": [56.7, 80.2, 88.1, 111.2, 119.6, 130.8, 139.2, 147.6, 167.3]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 947,
+     "durationInFrames": 354,
+     "audio": "audio/ep06/prove-e.wav",
+     "text": "One plus two is three. Too small, so L moves. Three plus two is five. Too big, so R moves. The pointers meet. And they missed one plus three.",
+     "segments": [
+      {
+       "text": "One plus two is three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 49,
+       "w": [0.6, 9.8, 22.0, 31.2, 37.3]
+      },
+      {
+       "text": "Too small, so L moves.",
+       "c": 23,
+       "from": 61,
+       "durationInFrames": 49,
+       "w": [61.2, 69.4, 82.9, 91.1, 96.5]
+      },
+      {
+       "text": "Three plus two is five.",
+       "c": 46,
+       "from": 122,
+       "durationInFrames": 52,
+       "w": [121.8, 134.0, 146.3, 155.5, 161.6]
+      },
+      {
+       "text": "Too big, so R moves.",
+       "c": 70,
+       "from": 186,
+       "durationInFrames": 52,
+       "w": [185.6, 194.8, 204.0, 213.2, 222.4]
+      },
+      {
+       "text": "The pointers meet.",
+       "c": 91,
+       "from": 249,
+       "durationInFrames": 39,
+       "w": [249.5, 255.5, 276.5]
+      },
+      {
+       "text": "And they missed one plus three.",
+       "c": 110,
+       "from": 300,
+       "durationInFrames": 52,
+       "w": [300.2, 307.6, 315.1, 325.0, 332.5, 342.4]
+      }
+     ],
+     "key": {
+      "text": "they missed one plus three",
+      "at": 308
+     }
+    },
+    {
+     "id": "f",
+     "from": 1319,
+     "durationInFrames": 147,
+     "audio": "audio/ep06/prove-f.wav",
+     "text": "Sorting is what makes the discard safe. No order, no squeeze.",
+     "segments": [
+      {
+       "text": "Sorting is what makes the discard safe.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 82,
+       "w": [0.6, 19.2, 24.5, 32.5, 45.8, 51.1, 72.3]
+      },
+      {
+       "text": "No order, no squeeze.",
+       "c": 40,
+       "from": 95,
+       "durationInFrames": 50,
+       "w": [94.7, 103.5, 118.2, 127.1]
+      }
+     ],
+     "key": {
+      "text": "No order, no squeeze",
+      "at": 95
+     }
+    },
+    {
+     "id": "g",
+     "from": 1484,
+     "durationInFrames": 344,
+     "audio": "audio/ep06/prove-g.wav",
+     "text": "Same squeeze, new problem. LeetCode eleven: container with most water. Two walls hold water up to the shorter one, times the distance between them.",
+     "segments": [
+      {
+       "text": "Same squeeze, new problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 11.0, 26.5, 34.3]
+      },
+      {
+       "text": "LeetCode eleven: container with most water.",
+       "c": 27,
+       "from": 67,
+       "durationInFrames": 103,
+       "w": [66.8, 89.9, 120.3, 139.3, 146.4, 158.2]
+      },
+      {
+       "text": "Two walls hold water up to the shorter one, times the distance between them.",
+       "c": 71,
+       "from": 182,
+       "durationInFrames": 160,
+       "w": [181.8, 189.5, 202.3, 215.2, 228.0, 233.2, 240.9, 246.0, 261.4, 282.0, 294.4, 299.4, 316.7, 334.1]
+      }
+     ],
+     "key": {
+      "text": "up to the shorter one",
+      "at": 228
+     }
+    },
+    {
+     "id": "h",
+     "from": 1846,
+     "durationInFrames": 246,
+     "audio": "audio/ep06/prove-h.wav",
+     "text": "Start at both ends. Heights one and seven, eight apart. That's an area of eight. Which pointer should move?",
+     "segments": [
+      {
+       "text": "Start at both ends.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 16.4, 21.7, 32.2]
+      },
+      {
+       "text": "Heights one and seven, eight apart.",
+       "c": 20,
+       "from": 54,
+       "durationInFrames": 71,
+       "w": [54.5, 65.7, 72.5, 79.3, 99.6, 108.3]
+      },
+      {
+       "text": "That's an area of eight.",
+       "c": 56,
+       "from": 137,
+       "durationInFrames": 48,
+       "w": [137.2, 150.0, 156.4, 169.2, 175.7]
+      },
+      {
+       "text": "Which pointer should move?",
+       "c": 81,
+       "from": 197,
+       "durationInFrames": 47,
+       "w": [197.0, 208.0, 224.6, 232.9]
+      }
+     ]
+    },
+    {
+     "id": "i",
+     "from": 2335,
+     "durationInFrames": 305,
+     "audio": "audio/ep06/prove-i.wav",
+     "text": "The left one: the shorter wall. Every container that keeps it is narrower, and no taller. None of them can beat eight. So drop it.",
+     "segments": [
+      {
+       "text": "The left one: the shorter wall.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 68,
+       "w": [0.6, 6.8, 19.2, 36.9, 42.1, 57.7]
+      },
+      {
+       "text": "Every container that keeps it is narrower, and no taller.",
+       "c": 32,
+       "from": 80,
+       "durationInFrames": 115,
+       "w": [79.8, 89.6, 109.1, 116.5, 128.7, 133.6, 138.5, 163.8, 172.2, 180.7]
+      },
+      {
+       "text": "None of them can beat eight.",
+       "c": 90,
+       "from": 206,
+       "durationInFrames": 54,
+       "w": [206.4, 215.4, 221.4, 230.4, 239.4, 251.4]
+      },
+      {
+       "text": "So drop it.",
+       "c": 119,
+       "from": 272,
+       "durationInFrames": 31,
+       "w": [272.1, 281.3, 296.6]
+      }
+     ],
+     "key": {
+      "text": "narrower, and no taller",
+      "at": 138
+     }
+    },
+    {
+     "id": "j",
+     "from": 2658,
+     "durationInFrames": 175,
+     "audio": "audio/ep06/prove-j.wav",
+     "text": "Keep moving the shorter wall. The best is forty-nine, and the brute force agrees.",
+     "segments": [
+      {
+       "text": "Keep moving the shorter wall.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 53,
+       "w": [0.6, 10.2, 24.5, 29.3, 43.7]
+      },
+      {
+       "text": "The best is forty-nine, and the brute force agrees.",
+       "c": 30,
+       "from": 65,
+       "durationInFrames": 109,
+       "w": [65.0, 70.4, 81.2, 86.6, 126.3, 133.1, 137.6, 148.8, 160.1]
+      }
+     ],
+     "key": {
+      "text": "the brute force agrees",
+      "at": 133
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 2110,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "slide",
+   "label": "Slide",
+   "index": 3,
+   "from": 7227,
+   "durationInFrames": 3024,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 234,
+     "audio": "audio/ep06/slide-a.wav",
+     "text": "Now both pointers walk the same way. LeetCode three: the longest substring without repeating characters.",
+     "segments": [
+      {
+       "text": "Now both pointers walk the same way.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 74,
+       "w": [0.6, 8.8, 19.7, 38.8, 49.7, 55.2, 66.1]
+      },
+      {
+       "text": "LeetCode three: the longest substring without repeating characters.",
+       "c": 37,
+       "from": 86,
+       "durationInFrames": 146,
+       "w": [85.9, 110.0, 135.4, 140.4, 157.8, 177.6, 192.5, 212.4]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 273,
+     "durationInFrames": 210,
+     "audio": "audio/ep06/slide-b.wav",
+     "text": "Brute force checks every substring. At fifty thousand characters, that's over a billion of them.",
+     "segments": [
+      {
+       "text": "Brute force checks every substring.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 69,
+       "w": [0.6, 13.4, 26.3, 39.1, 49.4]
+      },
+      {
+       "text": "At fifty thousand characters, that's over a billion of them.",
+       "c": 36,
+       "from": 82,
+       "durationInFrames": 126,
+       "w": [81.6, 87.3, 101.5, 121.4, 157.3, 167.0, 176.6, 181.4, 195.9, 200.7]
+      }
+     ],
+     "key": {
+      "text": "over a billion",
+      "at": 167
+     }
+    },
+    {
+     "id": "c",
+     "from": 501,
+     "durationInFrames": 312,
+     "audio": "audio/ep06/slide-c.wav",
+     "text": "Here's the key fact. Shrink a window with no repeats, and it still has none. So as the right end moves, the best left end only moves right.",
+     "segments": [
+      {
+       "text": "Here's the key fact.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 14.1, 20.8, 30.9]
+      },
+      {
+       "text": "Shrink a window with no repeats, and it still has none.",
+       "c": 21,
+       "from": 56,
+       "durationInFrames": 106,
+       "w": [56.1, 67.7, 72.4, 86.3, 93.3, 100.3, 127.1, 134.1, 138.8, 148.2, 155.3]
+      },
+      {
+       "text": "So as the right end moves, the best left end only moves right.",
+       "c": 77,
+       "from": 174,
+       "durationInFrames": 136,
+       "w": [174.0, 181.7, 186.9, 192.1, 202.4, 210.1, 234.2, 239.8, 251.1, 262.4, 270.8, 285.0, 299.1]
+      }
+     ],
+     "key": {
+      "text": "only moves right",
+      "at": 271
+     }
+    },
+    {
+     "id": "d",
+     "from": 831,
+     "durationInFrames": 237,
+     "audio": "audio/ep06/slide-d.wav",
+     "text": "Watch it on A, B, C, A, B, C, B, B. Keep a map. For each character, the last place you saw it.",
+     "segments": [
+      {
+       "text": "Watch it on A, B, C, A, B, C, B, B.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 90,
+       "w": [0.6, 15.2, 21.0, 26.9, 32.7, 41.4, 50.2, 56.0, 64.8, 73.5, 82.3]
+      },
+      {
+       "text": "Keep a map.",
+       "c": 36,
+       "from": 102,
+       "durationInFrames": 28,
+       "w": [102.3, 114.9, 121.2]
+      },
+      {
+       "text": "For each character, the last place you saw it.",
+       "c": 48,
+       "from": 142,
+       "durationInFrames": 92,
+       "w": [142.4, 152.1, 161.9, 189.6, 194.4, 203.8, 215.7, 222.8, 229.9]
+      }
+     ],
+     "key": {
+      "text": "the last place you saw it",
+      "at": 190
+     }
+    },
+    {
+     "id": "e",
+     "from": 1086,
+     "durationInFrames": 185,
+     "audio": "audio/ep06/slide-e.wav",
+     "text": "R walks right. A, B, C: no repeats yet, and the window grows to three.",
+     "segments": [
+      {
+       "text": "R walks right.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 37,
+       "w": [0.6, 9.9, 25.4]
+      },
+      {
+       "text": "A, B, C: no repeats yet, and the window grows to three.",
+       "c": 15,
+       "from": 50,
+       "durationInFrames": 134,
+       "w": [49.5, 58.4, 71.8, 97.4, 104.5, 121.2, 128.3, 135.5, 140.3, 154.6, 166.5, 173.6]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 1289,
+     "durationInFrames": 242,
+     "audio": "audio/ep06/slide-f.wav",
+     "text": "Then R reaches the second A. L is at zero. And A's last spot was zero. Where does L jump?",
+     "segments": [
+      {
+       "text": "Then R reaches the second A.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 9.0, 17.5, 37.1, 42.8, 59.6]
+      },
+      {
+       "text": "L is at zero.",
+       "c": 29,
+       "from": 77,
+       "durationInFrames": 39,
+       "w": [77.0, 83.4, 89.8, 96.2]
+      },
+      {
+       "text": "And A's last spot was zero.",
+       "c": 43,
+       "from": 127,
+       "durationInFrames": 60,
+       "w": [127.2, 134.8, 142.3, 152.4, 165.0, 172.5]
+      },
+      {
+       "text": "Where does L jump?",
+       "c": 71,
+       "from": 199,
+       "durationInFrames": 41,
+       "w": [199.3, 208.7, 218.1, 224.4]
+      }
+     ]
+    },
+    {
+     "id": "g",
+     "from": 1774,
+     "durationInFrames": 222,
+     "audio": "audio/ep06/slide-g.wav",
+     "text": "To one. Just past A's last spot. L becomes the larger of L, and that spot plus one.",
+     "segments": [
+      {
+       "text": "To one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 23,
+       "w": [0.6, 12.1]
+      },
+      {
+       "text": "Just past A's last spot.",
+       "c": 8,
+       "from": 35,
+       "durationInFrames": 58,
+       "w": [35.3, 49.0, 60.1, 68.3, 79.4]
+      },
+      {
+       "text": "L becomes the larger of L, and that spot plus one.",
+       "c": 33,
+       "from": 105,
+       "durationInFrames": 115,
+       "w": [104.9, 110.3, 126.6, 132.0, 151.0, 156.4, 172.5, 180.5, 188.4, 201.7, 212.3]
+      }
+     ],
+     "key": {
+      "text": "Just past A's last spot",
+      "at": 35
+     }
+    },
+    {
+     "id": "h",
+     "from": 2014,
+     "durationInFrames": 203,
+     "audio": "audio/ep06/slide-h.wav",
+     "text": "The same rule handles every step. The window never beats three. So the answer is three.",
+     "segments": [
+      {
+       "text": "The same rule handles every step.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 72,
+       "w": [0.6, 6.3, 17.8, 29.2, 49.3, 60.7]
+      },
+      {
+       "text": "The window never beats three.",
+       "c": 34,
+       "from": 84,
+       "durationInFrames": 57,
+       "w": [83.9, 89.3, 105.5, 116.3, 129.9]
+      },
+      {
+       "text": "So the answer is three.",
+       "c": 64,
+       "from": 152,
+       "durationInFrames": 48,
+       "w": [152.4, 162.1, 168.6, 181.5, 187.9]
+      }
+     ]
+    },
+    {
+     "id": "i",
+     "from": 2235,
+     "durationInFrames": 175,
+     "audio": "audio/ep06/slide-i.wav",
+     "text": "Step four: reduce. Many problems are this same window with a different test.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "Many problems are this same window with a different test.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 112,
+       "w": [60.6, 70.6, 93.1, 100.5, 108.0, 118.0, 133.0, 140.5, 145.5, 163.0]
+      }
+     ],
+     "key": {
+      "text": "a different test",
+      "at": 140
+     }
+    },
+    {
+     "id": "j",
+     "from": 2428,
+     "durationInFrames": 557,
+     "audio": "audio/ep06/slide-j.wav",
+     "text": "Longest repeating character replacement: the window minus its most common letter stays at most k. Permutation in string: a fixed window, and the counts must match. Minimum window substring: shrink while it's still valid, to find the shortest.",
+     "segments": [
+      {
+       "text": "Longest repeating character replacement: the window minus its most common letter stays at most k.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 225,
+       "w": [0.6, 18.8, 39.5, 57.7, 104.7, 109.9, 125.3, 140.8, 148.5, 161.4, 176.9, 187.2, 200.1, 205.3, 218.2]
+      },
+      {
+       "text": "Permutation in string: a fixed window, and the counts must match.",
+       "c": 98,
+       "from": 237,
+       "durationInFrames": 146,
+       "w": [237.1, 269.6, 274.6, 300.3, 305.4, 318.1, 336.7, 344.1, 348.9, 363.6, 373.3]
+      },
+      {
+       "text": "Minimum window substring: shrink while it's still valid, to find the shortest.",
+       "c": 164,
+       "from": 394,
+       "durationInFrames": 161,
+       "w": [394.2, 412.6, 428.4, 463.7, 475.4, 484.8, 491.9, 501.3, 516.9, 523.3, 534.0, 538.3]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1549,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "template",
+   "label": "Two Templates",
+   "index": 4,
+   "from": 10251,
+   "durationInFrames": 867,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 97,
+     "audio": "audio/ep06/template-a.wav",
+     "text": "Step six: the template. There are two.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "There are two.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 29,
+       "w": [66.5, 76.0, 85.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 136,
+     "durationInFrames": 156,
+     "audio": "audio/ep06/template-b.wav",
+     "text": "Squeeze, for pairs in sorted data. Start at both ends, and close in.",
+     "segments": [
+      {
+       "text": "Squeeze, for pairs in sorted data.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 74,
+       "w": [0.6, 16.4, 26.9, 37.4, 42.7, 61.1]
+      },
+      {
+       "text": "Start at both ends, and close in.",
+       "c": 35,
+       "from": 86,
+       "durationInFrames": 68,
+       "w": [85.9, 101.6, 106.8, 117.2, 127.7, 135.5, 148.5]
+      }
+     ],
+     "key": {
+      "text": "pairs in sorted data",
+      "at": 27
+     }
+    },
+    {
+     "id": "c",
+     "from": 310,
+     "durationInFrames": 232,
+     "audio": "audio/ep06/template-c.wav",
+     "text": "Slide, for a contiguous range, when shrinking keeps it valid. Grow on the right. Shrink on the left.",
+     "segments": [
+      {
+       "text": "Slide, for a contiguous range, when shrinking keeps it valid.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 129,
+       "w": [0.6, 12.3, 21.7, 26.4, 52.2, 77.5, 84.6, 101.1, 112.8, 117.5]
+      },
+      {
+       "text": "Grow on the right.",
+       "c": 62,
+       "from": 141,
+       "durationInFrames": 38,
+       "w": [140.6, 153.2, 159.5, 165.8]
+      },
+      {
+       "text": "Shrink on the left.",
+       "c": 81,
+       "from": 190,
+       "durationInFrames": 39,
+       "w": [190.1, 205.3, 211.4, 217.4]
+      }
+     ],
+     "key": {
+      "text": "Grow on the right",
+      "at": 141
+     }
+    },
+    {
+     "id": "d",
+     "from": 560,
+     "durationInFrames": 268,
+     "audio": "audio/ep06/template-d.wav",
+     "text": "In both, a pointer never steps back. Each moves at most n times: at most two n moves in all. That's O(n).",
+     "segments": [
+      {
+       "text": "In both, a pointer never steps back.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 80,
+       "w": [0.6, 7.8, 26.2, 31.7, 48.0, 58.9, 72.5]
+      },
+      {
+       "text": "Each moves at most n times: at most two n moves in all.",
+       "c": 37,
+       "from": 92,
+       "durationInFrames": 126,
+       "w": [92.3, 102.9, 116.1, 121.4, 134.7, 140.0, 165.8, 170.6, 182.5, 189.6, 194.4, 206.3, 211.0]
+      },
+      {
+       "text": "That's O(n).",
+       "c": 93,
+       "from": 230,
+       "durationInFrames": 36,
+       "w": [229.9, 244.1]
+      }
+     ],
+     "key": {
+      "text": "a pointer never steps back",
+      "at": 26
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 5,
+   "from": 11118,
+   "durationInFrames": 2216,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 197,
+     "audio": "audio/ep06/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft of the window. One line is different.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft of the window.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 63,
+       "w": [71.7, 81.4, 86.2, 98.3, 110.4, 115.2, 120.0]
+      },
+      {
+       "text": "One line is different.",
+       "c": 61,
+       "from": 146,
+       "durationInFrames": 48,
+       "w": [146.2, 155.3, 167.4, 173.4]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 236,
+     "durationInFrames": 275,
+     "audio": "audio/ep06/stress-b.wav",
+     "text": "Test it against the brute force, on tiny random strings of A's and B's. Sizes one to eight. A hundred tests each.",
+     "segments": [
+      {
+       "text": "Test it against the brute force, on tiny random strings of A's and B's.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 155,
+       "w": [0.6, 9.4, 13.9, 27.2, 31.6, 42.6, 65.8, 71.6, 86.0, 103.3, 120.6, 126.4, 135.1, 143.7]
+      },
+      {
+       "text": "Sizes one to eight.",
+       "c": 72,
+       "from": 166,
+       "durationInFrames": 48,
+       "w": [166.4, 185.4, 195.0, 204.5]
+      },
+      {
+       "text": "A hundred tests each.",
+       "c": 92,
+       "from": 226,
+       "durationInFrames": 48,
+       "w": [225.8, 231.0, 249.5, 262.7]
+      }
+     ],
+     "key": {
+      "text": "tiny random strings",
+      "at": 72
+     }
+    },
+    {
+     "id": "c",
+     "from": 529,
+     "durationInFrames": 387,
+     "audio": "audio/ep06/stress-c.wav",
+     "text": "Sizes one to three all pass. The first failure is test three hundred fourteen: B, A, A, B. Small sizes run first, so it's already the smallest failing input.",
+     "segments": [
+      {
+       "text": "Sizes one to three all pass.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 18.4, 27.4, 36.3, 48.2, 57.1]
+      },
+      {
+       "text": "The first failure is test three hundred fourteen: B, A, A, B.",
+       "c": 29,
+       "from": 77,
+       "durationInFrames": 157,
+       "w": [77.3, 81.7, 92.7, 105.9, 110.3, 119.1, 127.9, 143.3, 174.8, 199.7, 209.5, 219.2]
+      },
+      {
+       "text": "Small sizes run first, so it's already the smallest failing input.",
+       "c": 91,
+       "from": 246,
+       "durationInFrames": 140,
+       "w": [245.6, 260.0, 277.2, 285.8, 313.1, 319.5, 325.8, 340.7, 344.9, 361.9, 374.6]
+      }
+     ],
+     "key": {
+      "text": "already the smallest failing input",
+      "at": 326
+     }
+    },
+    {
+     "id": "d",
+     "from": 934,
+     "durationInFrames": 149,
+     "audio": "audio/ep06/stress-d.wav",
+     "text": "The draft says three. The brute force says two. What went wrong?",
+     "segments": [
+      {
+       "text": "The draft says three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 6.9, 22.6, 32.0]
+      },
+      {
+       "text": "The brute force says two.",
+       "c": 22,
+       "from": 56,
+       "durationInFrames": 48,
+       "w": [56.2, 61.6, 75.0, 88.5, 96.5]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 48,
+       "from": 116,
+       "durationInFrames": 31,
+       "w": [116.2, 125.6, 138.0]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1326,
+     "durationInFrames": 318,
+     "audio": "audio/ep06/stress-e.wav",
+     "text": "Left jumped backwards. At the second A, it moved to two. At the last B, it jumped back to one. Now the window holds both A's again.",
+     "segments": [
+      {
+       "text": "Left jumped backwards.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.4, 30.1]
+      },
+      {
+       "text": "At the second A, it moved to two.",
+       "c": 23,
+       "from": 62,
+       "durationInFrames": 70,
+       "w": [62.4, 67.3, 72.3, 87.0, 100.5, 105.5, 117.9, 125.3]
+      },
+      {
+       "text": "At the last B, it jumped back to one.",
+       "c": 57,
+       "from": 144,
+       "durationInFrames": 83,
+       "w": [144.5, 150.2, 155.9, 167.4, 186.3, 191.2, 205.9, 213.2, 220.5]
+      },
+      {
+       "text": "Now the window holds both A's again.",
+       "c": 95,
+       "from": 240,
+       "durationInFrames": 77,
+       "w": [239.6, 247.8, 253.3, 269.8, 286.3, 297.3, 305.5]
+      }
+     ],
+     "key": {
+      "text": "Left jumped backwards",
+      "at": 1
+     }
+    },
+    {
+     "id": "f",
+     "from": 1662,
+     "durationInFrames": 296,
+     "audio": "audio/ep06/stress-f.wav",
+     "text": "The fix: left takes the larger of itself, and the new spot. It never moves back. Run it again: all eight hundred tests pass.",
+     "segments": [
+      {
+       "text": "The fix: left takes the larger of itself, and the new spot.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 134,
+       "w": [0.6, 7.8, 32.7, 42.0, 53.6, 58.3, 74.5, 79.2, 103.7, 110.7, 115.4, 122.5]
+      },
+      {
+       "text": "It never moves back.",
+       "c": 60,
+       "from": 146,
+       "durationInFrames": 45,
+       "w": [146.0, 152.4, 165.4, 181.7]
+      },
+      {
+       "text": "Run it again: all eight hundred tests pass.",
+       "c": 81,
+       "from": 203,
+       "durationInFrames": 91,
+       "w": [203.1, 212.3, 218.4, 243.5, 250.7, 258.0, 275.0, 287.2]
+      }
+     ],
+     "key": {
+      "text": "all eight hundred tests pass",
+      "at": 244
+     }
+    },
+    {
+     "id": "g",
+     "from": 1976,
+     "durationInFrames": 201,
+     "audio": "audio/ep06/stress-g.wav",
+     "text": "This exact bug is a preset in the Range: the Stress Test Lab. Go catch it yourself.",
+     "segments": [
+      {
+       "text": "This exact bug is a preset in the Range: the Stress Test Lab.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 139,
+       "w": [0.6, 8.3, 23.8, 31.6, 36.7, 41.9, 60.0, 65.1, 70.3, 99.8, 105.5, 119.7, 131.1]
+      },
+      {
+       "text": "Go catch it yourself.",
+       "c": 62,
+       "from": 151,
+       "durationInFrames": 48,
+       "w": [151.2, 159.6, 170.8, 176.4]
+      }
+     ],
+     "key": {
+      "text": "Go catch it yourself",
+      "at": 151
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1101,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 6,
+   "from": 13334,
+   "durationInFrames": 986,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep06/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 362,
+     "audio": "audio/ep06/outro-b.wav",
+     "text": "Constraints first. Squeeze sorted pairs from both ends. Slide when validity is monotone, and never step back. And stress test, smallest inputs first.",
+     "segments": [
+      {
+       "text": "Constraints first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 29.3]
+      },
+      {
+       "text": "Squeeze sorted pairs from both ends.",
+       "c": 19,
+       "from": 54,
+       "durationInFrames": 70,
+       "w": [54.0, 68.5, 85.3, 95.0, 104.6, 114.3]
+      },
+      {
+       "text": "Slide when validity is monotone, and never step back.",
+       "c": 56,
+       "from": 136,
+       "durationInFrames": 119,
+       "w": [135.6, 148.5, 156.2, 176.8, 182.0, 216.0, 224.3, 235.3, 246.3]
+      },
+      {
+       "text": "And stress test, smallest inputs first.",
+       "c": 110,
+       "from": 266,
+       "durationInFrames": 94,
+       "w": [266.0, 274.6, 289.0, 309.5, 330.9, 346.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 471,
+     "durationInFrames": 293,
+     "audio": "audio/ep06/outro-c.wav",
+     "text": "Ten matches are queued, from Valid Palindrome at about twelve hundred, up to Minimum Window Substring at about nineteen hundred.",
+     "segments": [
+      {
+       "text": "Ten matches are queued, from Valid Palindrome at about twelve hundred, up to Minimum Window Substring at about nineteen hundred.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 290,
+       "w": [0.6, 9.0, 25.9, 34.4, 60.1, 70.0, 82.2, 109.2, 114.0, 126.3, 138.6, 172.7, 177.6, 185.0, 202.2, 217.0, 236.8, 241.7, 254.0, 273.7]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 782,
+     "durationInFrames": 105,
+     "audio": "audio/ep06/outro-d.wav",
+     "text": "Next episode: binary search, on the answer.",
+     "segments": [
+      {
+       "text": "Next episode: binary search, on the answer.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 102,
+       "w": [0.6, 14.5, 46.8, 66.5, 80.5, 86.2, 91.8]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "squeeze",
+   "frame": 2427
+  },
+  {
+   "id": "cp2",
+   "sceneId": "prove",
+   "frame": 6465
+  },
+  {
+   "id": "cp3",
+   "sceneId": "slide",
+   "frame": 8776
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 12219
+  }
+ ]
+}
