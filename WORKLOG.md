@@ -311,3 +311,14 @@ real-device phone testing.
 - 22:00 → — **S02 · E07 "Binary Search the Answer"**: examples checked in Python (Koko [3, 6, 7, 11], h 8 → 4; the
   30-speed halving in 4 checks; the `hi = mid - 1` draft caught at test 8 on piles [7], h 4), 6 new ranked problems
   (74, 153, 981, 875, 1011, 410; hints checked against brute force), video being built by a background agent.
+
+## 2026-12-03 — E07 done, FSRS-6
+- 07:45 — Window reset; the E07 agent (stopped by the usage limit at 01:20) resumed and finished. New standing rule from
+  the owner: stop starting work at 50 % of the 5-hour window and resume automatically after the reset (a session
+  cron checks twice an hour; memory `feedback-auto-resume-after-limit`).
+- 08:30 — **S02 · E07 "Binary Search the Answer"** verified + committed (8:12, sync 0 ms, 0 pops; numbers re-checked;
+  the agent fixed three checkpoint options that had a second right answer). QA_REPORT.md "S02 · E07".
+- 08:35 — **Research Phase 2 #8 — FSRS-6** replaces SM-2-lite (`site/js/fsrs.js`, the research's test vectors pass in
+  `tools/check_fsrs.js`): at-risk-first queue, 90-day cap for problems, an append-only `state.revlog`, `forecast()`,
+  migration of existing cards on load. Not yet: retiring a problem after 3 clean solves (+ sibling problems), the
+  20-rematch calibration multiplier.

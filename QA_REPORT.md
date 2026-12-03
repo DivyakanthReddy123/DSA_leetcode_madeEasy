@@ -222,3 +222,18 @@ github.com/DivyakanthReddy123/DSA_leetcode_madeEasy); every item below is its ow
 | Career | PATTERN CALLS card: 50 %, "1 of 2 called right", most common confusion, per-family bars | ✅ |
 | Phone 375 px | the MATCH card: 343 px, 2 columns, choices 55 px tall, no overflow | ✅ |
 | Console | the only errors are `ERR_CONNECTION_REFUSED` "from an earlier page load" (the tab stayed open while the test server was stopped); none from the current pages | ✅ |
+
+## S02 · E07 "Binary Search the Answer" + FSRS-6 — 2026-12-03, 07:45 → 08:40
+
+Video built by a background agent from my brief (it hit the usage limit mid-check at 01:20 and was resumed after the
+reset); site side and the re-checks below are mine (QA server, port 8799, scratch save dir, no `--lan`).
+
+| Area | Test | Result |
+|---|---|---|
+| Render | `verify_media.py ep07`: `[OK ] ep07: 491.58s  layout 491.57s  sync worst 0 ms over 40 beats`; motion audit (agent's final): 0 pops, 6 flickers (2 stamp slams + fast marker glides), 9 narration-paced low-motion stretches | ✅ |
+| Numbers | `compute_numbers.py` ALL NUMBERS CHECKED; numbers.json matches my own Python run from before the build: hours 27 15 10 8 8 6 5 5 5 5 4 (first True 4), halving rows mid 15 / 23 / 27 / 29 → 30, every-speed cost 10¹³ steps ≈ 12 days vs 3·10⁵, LC 1011 capacities 10…20 → 15, LC 410 → 18, LC 153 → 0, stress test 8 on piles [7], h 4, fix 600/600 | ✅ |
+| Checkpoint fixes by the agent | three options in my brief had a second correct answer (e.g. only switching to `while lo <= hi` also fixes the draft — it becomes the other template); reworded so each has one answer; letters stay C, A, D, B; narration adds "never mix the two templates" | ✅ |
+| Site | Briefings: "07 · 08:11 · S02 · E07 · LEVEL 7 · 1400–1900 · 4 CHECKPOINTS · 8 RANKED MATCHES", poster 1920 px; lobby S02 track 1/2 with the real E07 node (its SOON placeholder gone); player loads `ep07.mp4` (491.58 s); pre-question pauses at 107.41 (pauseAt 107.4), C → GOOD INSTINCT; end → 6 flashcards `f:ep07:*`; ranked #875 then opens in LEARN MODE · LABELLED; checkpoint 4 at 375 px: 355 × 754, code 320 / 320, scrollWidth 375 | ✅ |
+| FSRS-6 | `node tools/check_fsrs.js`: every research test vector passes (new-card S / D / intervals, Good × 4 → 2 / 11 / 46 / 163 d, the S = 20 cases, R at S / 2S / 5S, intervals at r .90 / .85 / .80) | ✅ |
+| FSRS migration | the scratch save's 12 reviewed SM-2 cards → S = interval, D = 5, `last` turned from a timestamp into a day, `due` kept, 12 grade-0 revlog entries; never-reviewed cards stay new | ✅ |
+| FSRS in the app | Review buttons for a new card: AGAIN 1D · HARD 1D · GOOD 2D · EASY 8D; GOOD → S 2.307, D 2.118, due in 2 days, revlog entry; due queue ordered by recall (new cards first); 0 console errors | ✅ |
