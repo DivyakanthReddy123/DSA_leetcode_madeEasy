@@ -1,0 +1,1391 @@
+{
+ "id": "ep08",
+ "fps": 30,
+ "durationInFrames": 14108,
+ "seconds": 470.267,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2344,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 142,
+     "audio": "audio/ep08/open-a.wav",
+     "text": "Season two, episode eight. Stacks, and monotonic stacks.",
+     "segments": [
+      {
+       "text": "Season two, episode eight.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 20.7, 38.9, 58.7]
+      },
+      {
+       "text": "Stacks, and monotonic stacks.",
+       "c": 27,
+       "from": 79,
+       "durationInFrames": 61,
+       "w": [78.9, 92.1, 100.0, 126.4]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 181,
+     "durationInFrames": 463,
+     "audio": "audio/ep08/open-b.wav",
+     "text": "A warm-up first: brackets. Each closer must match the most recent opener that's still open. Push the openers. Each closer pops the top. When only the latest open item matters, use a stack.",
+     "segments": [
+      {
+       "text": "A warm-up first: brackets.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 69,
+       "w": [0.6, 5.8, 24.0, 45.3]
+      },
+      {
+       "text": "Each closer must match the most recent opener that's still open.",
+       "c": 27,
+       "from": 81,
+       "durationInFrames": 131,
+       "w": [81.2, 91.4, 106.8, 117.1, 127.3, 132.4, 145.3, 163.2, 178.6, 188.9, 199.1]
+      },
+      {
+       "text": "Push the openers.",
+       "c": 92,
+       "from": 224,
+       "durationInFrames": 41,
+       "w": [223.6, 233.1, 239.4]
+      },
+      {
+       "text": "Each closer pops the top.",
+       "c": 110,
+       "from": 276,
+       "durationInFrames": 58,
+       "w": [276.4, 287.4, 304.0, 317.8, 323.3]
+      },
+      {
+       "text": "When only the latest open item matters, use a stack.",
+       "c": 136,
+       "from": 346,
+       "durationInFrames": 116,
+       "w": [346.0, 353.2, 365.1, 369.9, 386.7, 398.6, 410.6, 434.2, 445.2, 450.7]
+      }
+     ],
+     "key": {
+      "text": "only the latest open item matters",
+      "at": 353
+     }
+    },
+    {
+     "id": "c",
+     "from": 662,
+     "durationInFrames": 448,
+     "audio": "audio/ep08/open-c.wav",
+     "text": "Now the problem. You get a temperature for each day. For each day: how many days until a warmer one? If none comes, the answer is zero. It's LeetCode seven thirty-nine, daily temperatures.",
+     "segments": [
+      {
+       "text": "Now the problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 39,
+       "w": [0.6, 9.5, 15.5]
+      },
+      {
+       "text": "You get a temperature for each day.",
+       "c": 17,
+       "from": 51,
+       "durationInFrames": 60,
+       "w": [51.0, 57.5, 64.0, 68.3, 87.7, 96.3, 105.0]
+      },
+      {
+       "text": "For each day: how many days until a warmer one?",
+       "c": 53,
+       "from": 123,
+       "durationInFrames": 98,
+       "w": [123.2, 132.1, 141.0, 160.3, 167.1, 176.0, 184.9, 196.1, 200.6, 214.0]
+      },
+      {
+       "text": "If none comes, the answer is zero.",
+       "c": 101,
+       "from": 236,
+       "durationInFrames": 82,
+       "w": [236.0, 243.0, 253.6, 277.7, 283.4, 294.9, 300.6]
+      },
+      {
+       "text": "It's LeetCode seven thirty-nine, daily temperatures.",
+       "c": 136,
+       "from": 330,
+       "durationInFrames": 117,
+       "w": [329.6, 337.6, 359.1, 372.6, 409.2, 421.7]
+      }
+     ],
+     "key": {
+      "text": "days until a warmer one",
+      "at": 176
+     }
+    },
+    {
+     "id": "d",
+     "from": 1128,
+     "durationInFrames": 172,
+     "audio": "audio/ep08/open-d.wav",
+     "text": "We'll run the solver's loop again. Seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop again.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 10.5, 18.0, 22.9, 40.3, 50.2]
+      },
+      {
+       "text": "Seven steps, from constraints to stress test.",
+       "c": 35,
+       "from": 72,
+       "durationInFrames": 98,
+       "w": [71.9, 87.6, 111.0, 119.7, 143.7, 150.2, 161.1]
+      }
+     ],
+     "key": {
+      "text": "from constraints to stress test",
+      "at": 111
+     }
+    },
+    {
+     "id": "e",
+     "from": 1318,
+     "durationInFrames": 614,
+     "audio": "audio/ep08/open-e.wav",
+     "text": "Step one: constraints. Up to a hundred thousand days. If no warmer day comes, each day scans to the end: n squared over two, five billion steps. At ten million steps a second, that's about five hundred seconds. The budget is O(n): one pass.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to a hundred thousand days.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 62,
+       "w": [62.5, 67.5, 75.0, 80.0, 97.5, 115.0]
+      },
+      {
+       "text": "If no warmer day comes, each day scans to the end: n squared over two, five billion steps.",
+       "c": 54,
+       "from": 137,
+       "durationInFrames": 228,
+       "w": [136.6, 142.2, 150.6, 167.4, 175.7, 194.2, 204.7, 212.5, 225.5, 233.3, 238.5, 265.9, 272.0, 290.0, 302.1, 314.5, 327.9, 347.9]
+      },
+      {
+       "text": "At ten million steps a second, that's about five hundred seconds.",
+       "c": 145,
+       "from": 376,
+       "durationInFrames": 136,
+       "w": [376.0, 381.3, 389.2, 405.1, 418.4, 423.7, 450.1, 459.3, 470.8, 480.0, 496.2]
+      },
+      {
+       "text": "The budget is O(n): one pass.",
+       "c": 211,
+       "from": 524,
+       "durationInFrames": 88,
+       "w": [523.5, 529.4, 547.1, 552.9, 583.8, 597.8]
+      }
+     ],
+     "key": {
+      "text": "The budget is O(n)",
+      "at": 524
+     }
+    },
+    {
+     "id": "f",
+     "from": 1950,
+     "durationInFrames": 355,
+     "audio": "audio/ep08/open-f.wav",
+     "text": "Step two: brute force, anyway. From each day, scan ahead to the first warmer day. Two loops: slow, but obviously right. Keep it as your oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "From each day, scan ahead to the first warmer day.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 105,
+       "w": [85.8, 94.8, 103.8, 121.9, 132.2, 142.3, 150.0, 155.1, 167.9, 183.2]
+      },
+      {
+       "text": "Two loops: slow, but obviously right.",
+       "c": 82,
+       "from": 202,
+       "durationInFrames": 85,
+       "w": [202.5, 210.6, 231.3, 242.6, 251.0, 276.4]
+      },
+      {
+       "text": "Keep it as your oracle.",
+       "c": 120,
+       "from": 299,
+       "durationInFrames": 53,
+       "w": [299.4, 311.3, 317.2, 323.1, 332.0]
+      }
+     ],
+     "key": {
+      "text": "Keep it as your oracle",
+      "at": 299
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2344,
+   "durationInFrames": 2349,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 266,
+     "audio": "audio/ep08/small-a.wav",
+     "text": "Step three: small cases. Same eight days. Walk forward, and keep a list of the days still waiting for a warmer day.",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Same eight days.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 35,
+       "w": [72.5, 85.1, 94.6]
+      },
+      {
+       "text": "Walk forward, and keep a list of the days still waiting for a warmer day.",
+       "c": 42,
+       "from": 119,
+       "durationInFrames": 145,
+       "w": [118.9, 129.7, 159.0, 165.9, 175.0, 179.6, 188.7, 193.3, 197.9, 207.0, 216.1, 229.9, 239.0, 243.6, 257.3]
+      }
+     ],
+     "key": {
+      "text": "still waiting for a warmer day",
+      "at": 207
+     }
+    },
+    {
+     "id": "b",
+     "from": 305,
+     "durationInFrames": 267,
+     "audio": "audio/ep08/small-b.wav",
+     "text": "Day zero waits. Day one is warmer, so it answers day zero: one day. Day two answers day one the same way.",
+     "segments": [
+      {
+       "text": "Day zero waits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 9.2, 26.5]
+      },
+      {
+       "text": "Day one is warmer, so it answers day zero: one day.",
+       "c": 16,
+       "from": 53,
+       "durationInFrames": 121,
+       "w": [52.7, 60.7, 68.7, 74.0, 90.0, 98.0, 103.3, 116.7, 124.7, 152.8, 163.4]
+      },
+      {
+       "text": "Day two answers day one the same way.",
+       "c": 68,
+       "from": 186,
+       "durationInFrames": 79,
+       "w": [185.7, 194.8, 204.0, 219.2, 228.3, 237.5, 243.6, 255.8]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 590,
+     "durationInFrames": 478,
+     "audio": "audio/ep08/small-c.wav",
+     "text": "Day three is colder: seventy-one. It waits. Day four is colder still: sixty-nine. It waits too. The list reads seventy-five, seventy-one, sixty-nine. It only goes down.",
+     "segments": [
+      {
+       "text": "Day three is colder: seventy-one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 86,
+       "w": [0.6, 9.5, 21.2, 27.2, 56.9]
+      },
+      {
+       "text": "It waits.",
+       "c": 34,
+       "from": 98,
+       "durationInFrames": 28,
+       "w": [98.4, 106.3]
+      },
+      {
+       "text": "Day four is colder still: sixty-nine.",
+       "c": 44,
+       "from": 138,
+       "durationInFrames": 95,
+       "w": [137.9, 145.9, 156.5, 161.9, 177.9, 201.2]
+      },
+      {
+       "text": "It waits too.",
+       "c": 82,
+       "from": 245,
+       "durationInFrames": 35,
+       "w": [244.8, 251.9, 269.6]
+      },
+      {
+       "text": "The list reads seventy-five, seventy-one, sixty-nine.",
+       "c": 96,
+       "from": 292,
+       "durationInFrames": 126,
+       "w": [291.9, 296.9, 307.0, 319.7, 359.6, 388.5]
+      },
+      {
+       "text": "It only goes down.",
+       "c": 150,
+       "from": 429,
+       "durationInFrames": 47,
+       "w": [428.7, 435.0, 450.8, 463.4]
+      }
+     ],
+     "key": {
+      "text": "It only goes down",
+      "at": 429
+     }
+    },
+    {
+     "id": "d",
+     "from": 1086,
+     "durationInFrames": 154,
+     "audio": "audio/ep08/small-d.wav",
+     "text": "Day five is seventy-two degrees. Which of the waiting days does it answer?",
+     "segments": [
+      {
+       "text": "Day five is seventy-two degrees.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 9.0, 20.3, 25.9, 54.0]
+      },
+      {
+       "text": "Which of the waiting days does it answer?",
+       "c": 33,
+       "from": 85,
+       "durationInFrames": 67,
+       "w": [84.9, 94.8, 99.8, 104.7, 119.5, 129.4, 136.8, 141.8]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1483,
+     "durationInFrames": 405,
+     "audio": "audio/ep08/small-e.wav",
+     "text": "Sixty-nine and seventy-one. Both are colder, so day five answers both: one day, and two days. Seventy-five is warmer, so it keeps waiting. Then day five joins the list.",
+     "segments": [
+      {
+       "text": "Sixty-nine and seventy-one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 26.2, 33.8]
+      },
+      {
+       "text": "Both are colder, so day five answers both: one day, and two days.",
+       "c": 28,
+       "from": 71,
+       "durationInFrames": 149,
+       "w": [71.1, 82.1, 90.4, 106.9, 115.1, 123.4, 134.4, 148.1, 173.4, 182.2, 191.1, 199.9, 208.7]
+      },
+      {
+       "text": "Seventy-five is warmer, so it keeps waiting.",
+       "c": 94,
+       "from": 232,
+       "durationInFrames": 96,
+       "w": [231.6, 260.5, 265.8, 292.6, 299.2, 303.7, 314.7]
+      },
+      {
+       "text": "Then day five joins the list.",
+       "c": 139,
+       "from": 340,
+       "durationInFrames": 64,
+       "w": [339.6, 348.3, 357.0, 368.6, 386.1, 391.9]
+      }
+     ],
+     "key": {
+      "text": "day five answers both",
+      "at": 115
+     }
+    },
+    {
+     "id": "f",
+     "from": 1906,
+     "durationInFrames": 404,
+     "audio": "audio/ep08/small-f.wav",
+     "text": "Day six, seventy-six, answers day five and day two: one day, and four. Days six and seven never see a warmer day, so they keep zero. Every answer matches the brute force.",
+     "segments": [
+      {
+       "text": "Day six, seventy-six, answers day five and day two: one day, and four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 172,
+       "w": [0.6, 9.4, 21.2, 57.8, 72.1, 80.7, 92.2, 100.8, 109.4, 131.7, 141.0, 150.4, 159.7]
+      },
+      {
+       "text": "Days six and seven never see a warmer day, so they keep zero.",
+       "c": 71,
+       "from": 184,
+       "durationInFrames": 128,
+       "w": [183.9, 193.4, 203.0, 210.1, 222.0, 231.5, 238.7, 243.5, 257.8, 275.3, 282.2, 289.1, 298.3]
+      },
+      {
+       "text": "Every answer matches the brute force.",
+       "c": 133,
+       "from": 324,
+       "durationInFrames": 79,
+       "w": [323.9, 335.9, 348.0, 366.2, 372.2, 387.3]
+      }
+     ],
+     "key": {
+      "text": "Every answer matches the brute force",
+      "at": 324
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 1258,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "label": "The Monotonic Stack",
+   "index": 2,
+   "from": 4693,
+   "durationInFrames": 1380,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 326,
+     "audio": "audio/ep08/reduce-a.wav",
+     "text": "Step four: reduce. You've seen this shape before: the brackets. A new day only ever looks at the most recent waiting day: the top of a stack.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "You've seen this shape before: the brackets.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 83,
+       "w": [60.6, 69.2, 77.9, 84.3, 93.0, 117.0, 123.0]
+      },
+      {
+       "text": "A new day only ever looks at the most recent waiting day: the top of a stack.",
+       "c": 64,
+       "from": 155,
+       "durationInFrames": 169,
+       "w": [155.4, 160.4, 168.0, 175.6, 188.2, 195.7, 205.8, 210.8, 215.9, 228.5, 246.1, 261.2, 283.6, 289.4, 301.0, 306.8, 312.6]
+      }
+     ],
+     "key": {
+      "text": "the top of a stack",
+      "at": 284
+     }
+    },
+    {
+     "id": "b",
+     "from": 365,
+     "durationInFrames": 337,
+     "audio": "audio/ep08/reduce-b.wav",
+     "text": "While the top is colder than today, pop it, and answer it: today minus that day. Stop at a warmer top, or an empty stack. Then push today.",
+     "segments": [
+      {
+       "text": "While the top is colder than today, pop it, and answer it: today minus that day.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 180,
+       "w": [0.6, 10.4, 15.2, 25.0, 29.9, 44.5, 51.8, 74.4, 86.3, 92.3, 101.2, 113.1, 134.8, 148.3, 164.5, 172.5]
+      },
+      {
+       "text": "Stop at a warmer top, or an empty stack.",
+       "c": 81,
+       "from": 192,
+       "durationInFrames": 91,
+       "w": [192.3, 203.7, 208.3, 212.9, 226.6, 246.2, 254.2, 259.5, 272.8]
+      },
+      {
+       "text": "Then push today.",
+       "c": 122,
+       "from": 295,
+       "durationInFrames": 39,
+       "w": [295.2, 306.0, 316.7]
+      }
+     ],
+     "key": {
+      "text": "pop it, and answer it",
+      "at": 74
+     }
+    },
+    {
+     "id": "c",
+     "from": 720,
+     "durationInFrames": 330,
+     "audio": "audio/ep08/reduce-c.wav",
+     "text": "Why stop at a warmer top? From bottom to top, the stack never gets warmer, so everything under it is at least as warm. It's a monotonic stack.",
+     "segments": [
+      {
+       "text": "Why stop at a warmer top?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 55,
+       "w": [0.6, 8.1, 20.6, 25.6, 30.6, 45.6]
+      },
+      {
+       "text": "From bottom to top, the stack never gets warmer, so everything under it is at least as warm.",
+       "c": 26,
+       "from": 71,
+       "durationInFrames": 197,
+       "w": [71.0, 81.2, 96.5, 104.2, 125.3, 130.5, 141.0, 151.6, 162.1, 189.3, 196.7, 214.0, 223.8, 228.8, 233.7, 238.6, 250.9, 255.9]
+      },
+      {
+       "text": "It's a monotonic stack.",
+       "c": 119,
+       "from": 279,
+       "durationInFrames": 49,
+       "w": [279.3, 287.0, 292.1, 317.7]
+      }
+     ],
+     "key": {
+      "text": "a monotonic stack",
+      "at": 287
+     }
+    },
+    {
+     "id": "d",
+     "from": 1068,
+     "durationInFrames": 273,
+     "audio": "audio/ep08/reduce-d.wav",
+     "text": "Run it on all eight days. Eight pushes, six pops, and the answers come out: one, one, four, two, one, one, zero, zero.",
+     "segments": [
+      {
+       "text": "Run it on all eight days.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 49,
+       "w": [0.6, 9.2, 15.0, 20.7, 29.4, 38.0]
+      },
+      {
+       "text": "Eight pushes, six pops, and the answers come out: one, one, four, two, one, one, zero, zero.",
+       "c": 26,
+       "from": 61,
+       "durationInFrames": 211,
+       "w": [61.2, 69.8, 84.2, 95.7, 110.0, 118.7, 124.4, 138.8, 147.4, 173.1, 182.7, 192.2, 204.9, 214.5, 224.0, 233.6, 252.7]
+      }
+     ],
+     "key": {
+      "text": "Eight pushes, six pops",
+      "at": 61
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "prove",
+   "label": "Prove It",
+   "index": 3,
+   "from": 6073,
+   "durationInFrames": 1498,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 297,
+     "audio": "audio/ep08/prove-a.wav",
+     "text": "Step five: prove it. One day can pop several others. There's a while loop inside the for loop. So why is the whole pass still O(n)?",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "One day can pop several others.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 67,
+       "w": [62.6, 71.3, 80.1, 88.8, 100.5, 118.1]
+      },
+      {
+       "text": "There's a while loop inside the for loop.",
+       "c": 53,
+       "from": 141,
+       "durationInFrames": 69,
+       "w": [140.9, 150.0, 154.6, 163.8, 172.9, 186.7, 191.2, 200.4]
+      },
+      {
+       "text": "So why is the whole pass still O(n)?",
+       "c": 95,
+       "from": 221,
+       "durationInFrames": 74,
+       "w": [221.1, 229.3, 237.6, 243.0, 248.5, 259.5, 267.7, 278.7]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 561,
+     "durationInFrames": 462,
+     "audio": "audio/ep08/prove-b.wav",
+     "text": "Count stack operations, not loops. Each day is pushed once, and popped at most once. That's at most two n operations in total. Here, eight pushes and six pops make fourteen, and two n is sixteen.",
+     "segments": [
+      {
+       "text": "Count stack operations, not loops.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 81,
+       "w": [0.6, 12.0, 21.2, 55.4, 66.9]
+      },
+      {
+       "text": "Each day is pushed once, and popped at most once.",
+       "c": 35,
+       "from": 93,
+       "durationInFrames": 106,
+       "w": [92.8, 104.8, 113.7, 119.7, 131.6, 154.5, 161.4, 173.0, 177.6, 189.2]
+      },
+      {
+       "text": "That's at most two n operations in total.",
+       "c": 85,
+       "from": 210,
+       "durationInFrames": 85,
+       "w": [210.1, 219.8, 224.6, 236.7, 244.0, 248.8, 275.5, 280.3]
+      },
+      {
+       "text": "Here, eight pushes and six pops make fourteen, and two n is sixteen.",
+       "c": 127,
+       "from": 307,
+       "durationInFrames": 154,
+       "w": [306.5, 324.5, 331.6, 343.5, 350.6, 360.1, 371.9, 381.4, 412.1, 420.2, 428.2, 433.5, 438.9]
+      }
+     ],
+     "key": {
+      "text": "popped at most once",
+      "at": 161
+     }
+    },
+    {
+     "id": "c",
+     "from": 1041,
+     "durationInFrames": 418,
+     "audio": "audio/ep08/prove-c.wav",
+     "text": "And why does the stack never get warmer? Picture a colder day under a warmer one. But when the warmer day arrived, it popped every colder day. So that colder day was already answered, and gone.",
+     "segments": [
+      {
+       "text": "And why does the stack never get warmer?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 74,
+       "w": [0.6, 8.6, 16.5, 24.5, 29.8, 40.5, 51.1, 59.1]
+      },
+      {
+       "text": "Picture a colder day under a warmer one.",
+       "c": 41,
+       "from": 90,
+       "durationInFrames": 77,
+       "w": [90.3, 104.8, 109.6, 124.2, 131.4, 141.1, 145.9, 160.4]
+      },
+      {
+       "text": "But when the warmer day arrived, it popped every colder day.",
+       "c": 82,
+       "from": 179,
+       "durationInFrames": 123,
+       "w": [179.4, 186.2, 193.1, 197.6, 211.3, 218.1, 244.9, 250.7, 265.0, 276.5, 293.7]
+      },
+      {
+       "text": "So that colder day was already answered, and gone.",
+       "c": 143,
+       "from": 314,
+       "durationInFrames": 102,
+       "w": [314.0, 320.7, 327.5, 341.1, 347.9, 354.6, 370.5, 394.2, 405.1]
+      }
+     ],
+     "key": {
+      "text": "already answered, and gone",
+      "at": 355
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 336,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "label": "Same Stack, New Question",
+   "index": 4,
+   "from": 7571,
+   "durationInFrames": 2303,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 186,
+     "audio": "audio/ep08/variants-a.wav",
+     "text": "Step four, again: reduce. The same stack solves a whole family of problems.",
+     "segments": [
+      {
+       "text": "Step four, again: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 12.3, 24.0, 44.0]
+      },
+      {
+       "text": "The same stack solves a whole family of problems.",
+       "c": 26,
+       "from": 78,
+       "durationInFrames": 106,
+       "w": [77.5, 83.0, 93.9, 104.8, 121.2, 126.6, 137.5, 153.9, 159.4]
+      }
+     ],
+     "key": {
+      "text": "a whole family of problems",
+      "at": 121
+     }
+    },
+    {
+     "id": "b",
+     "from": 225,
+     "durationInFrames": 507,
+     "audio": "audio/ep08/variants-b.wav",
+     "text": "Next greater element: the same pass, plus a map from each number to its answer. Largest rectangle in a histogram: keep the bars increasing. A popped bar stretches between its new neighbours. Here, five times two: ten.",
+     "segments": [
+      {
+       "text": "Next greater element: the same pass, plus a map from each number to its answer.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 174,
+       "w": [0.6, 13.5, 29.0, 60.8, 67.8, 82.0, 101.4, 110.5, 115.1, 121.9, 131.0, 140.1, 151.5, 158.4, 165.2]
+      },
+      {
+       "text": "Largest rectangle in a histogram: keep the bars increasing.",
+       "c": 80,
+       "from": 186,
+       "durationInFrames": 139,
+       "w": [186.0, 207.6, 229.3, 234.1, 238.9, 273.0, 283.4, 288.5, 301.5]
+      },
+      {
+       "text": "A popped bar stretches between its new neighbours.",
+       "c": 140,
+       "from": 336,
+       "durationInFrames": 90,
+       "w": [336.5, 341.2, 352.9, 362.4, 381.2, 397.7, 404.8, 411.9]
+      },
+      {
+       "text": "Here, five times two: ten.",
+       "c": 191,
+       "from": 438,
+       "durationInFrames": 68,
+       "w": [437.7, 446.7, 458.7, 473.7, 490.4]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 750,
+     "durationInFrames": 344,
+     "audio": "audio/ep08/variants-c.wav",
+     "text": "Sliding window maximum: the biggest number in every window of k. It uses a deque: a stack you can also pop from the front. What does the deque hold?",
+     "segments": [
+      {
+       "text": "Sliding window maximum: the biggest number in every window of k.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 155,
+       "w": [0.6, 20.1, 36.8, 74.4, 79.8, 96.0, 109.5, 114.9, 125.7, 141.9, 147.3]
+      },
+      {
+       "text": "It uses a deque: a stack you can also pop from the front.",
+       "c": 65,
+       "from": 167,
+       "durationInFrames": 121,
+       "w": [167.0, 172.9, 190.5, 196.4, 216.8, 221.1, 229.7, 236.2, 242.7, 255.6, 264.2, 272.8, 277.1]
+      },
+      {
+       "text": "What does the deque hold?",
+       "c": 123,
+       "from": 300,
+       "durationInFrames": 42,
+       "w": [299.6, 307.6, 315.5, 320.8, 328.8]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1337,
+     "durationInFrames": 353,
+     "audio": "audio/ep08/variants-d.wav",
+     "text": "Indices, with values going down. When the front leaves the window, it's dropped. A new number pops smaller ones off the back. So the front is always the maximum.",
+     "segments": [
+      {
+       "text": "Indices, with values going down.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 79,
+       "w": [0.6, 32.4, 39.8, 57.1, 69.5]
+      },
+      {
+       "text": "When the front leaves the window, it's dropped.",
+       "c": 33,
+       "from": 91,
+       "durationInFrames": 82,
+       "w": [91.0, 96.8, 100.6, 110.1, 119.6, 123.4, 145.2, 154.3]
+      },
+      {
+       "text": "A new number pops smaller ones off the back.",
+       "c": 81,
+       "from": 184,
+       "durationInFrames": 82,
+       "w": [184.3, 189.5, 197.2, 210.0, 222.8, 238.2, 248.5, 253.6, 258.7]
+      },
+      {
+       "text": "So the front is always the maximum.",
+       "c": 126,
+       "from": 278,
+       "durationInFrames": 74,
+       "w": [277.8, 285.5, 290.5, 303.2, 308.3, 326.1, 331.2]
+      }
+     ],
+     "key": {
+      "text": "the front is always the maximum",
+      "at": 286
+     }
+    },
+    {
+     "id": "e",
+     "from": 1708,
+     "durationInFrames": 556,
+     "audio": "audio/ep08/variants-e.wav",
+     "text": "Car fleet: take the cars from the front, and stack their arrival times. A car that would catch the one ahead joins its fleet. Min stack: push each value with the minimum so far. And reverse Polish notation: pop two numbers, push the result.",
+     "segments": [
+      {
+       "text": "Car fleet: take the cars from the front, and stack their arrival times.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 160,
+       "w": [0.6, 13.1, 40.2, 49.3, 53.9, 65.3, 74.5, 79.0, 99.9, 108.2, 119.3, 127.6, 147.0]
+      },
+      {
+       "text": "A car that would catch the one ahead joins its fleet.",
+       "c": 72,
+       "from": 172,
+       "durationInFrames": 101,
+       "w": [172.3, 177.4, 187.7, 195.5, 203.2, 213.6, 218.7, 226.5, 236.8, 252.3, 260.0]
+      },
+      {
+       "text": "Min stack: push each value with the minimum so far.",
+       "c": 126,
+       "from": 285,
+       "durationInFrames": 113,
+       "w": [284.6, 296.1, 322.7, 329.7, 339.1, 353.1, 360.1, 364.7, 381.1, 388.1]
+      },
+      {
+       "text": "And reverse Polish notation: pop two numbers, push the result.",
+       "c": 178,
+       "from": 409,
+       "durationInFrames": 145,
+       "w": [409.1, 416.8, 432.2, 447.6, 485.0, 496.5, 505.2, 522.5, 531.1, 536.9]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1112,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "template",
+   "label": "The Template",
+   "index": 5,
+   "from": 9874,
+   "durationInFrames": 852,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 163,
+     "audio": "audio/ep08/template-a.wav",
+     "text": "Step six: the template. Start with all zeros, and an empty stack.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Start with all zeros, and an empty stack.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 94,
+       "w": [66.5, 81.1, 88.4, 95.7, 123.3, 131.3, 136.6, 149.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 202,
+     "durationInFrames": 337,
+     "audio": "audio/ep08/template-b.wav",
+     "text": "For each day: while the top is colder, pop that day and answer it, today minus that day. Then push today. Days left on the stack keep their zero.",
+     "segments": [
+      {
+       "text": "For each day: while the top is colder, pop that day and answer it, today minus that day.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 193,
+       "w": [0.6, 9.6, 18.6, 38.5, 48.0, 52.8, 62.3, 67.0, 93.5, 104.1, 112.1, 120.1, 128.0, 138.7, 151.3, 163.8, 178.8, 186.3]
+      },
+      {
+       "text": "Then push today.",
+       "c": 89,
+       "from": 206,
+       "durationInFrames": 39,
+       "w": [205.5, 216.3, 227.0]
+      },
+      {
+       "text": "Days left on the stack keep their zero.",
+       "c": 106,
+       "from": 257,
+       "durationInFrames": 79,
+       "w": [256.7, 267.5, 278.3, 283.8, 289.2, 300.0, 310.9, 319.0]
+      }
+     ],
+     "key": {
+      "text": "keep their zero",
+      "at": 300
+     }
+    },
+    {
+     "id": "c",
+     "from": 557,
+     "durationInFrames": 256,
+     "audio": "audio/ep08/template-c.wav",
+     "text": "The invariant: the stack holds exactly the days still waiting, and from bottom to top, they never get warmer.",
+     "segments": [
+      {
+       "text": "The invariant: the stack holds exactly the days still waiting, and from bottom to top, they never get warmer.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 253,
+       "w": [0.6, 6.4, 50.4, 56.1, 67.5, 84.5, 107.3, 113.0, 124.4, 135.8, 161.4, 168.1, 177.2, 190.6, 197.4, 215.4, 222.7, 232.3, 239.6]
+      }
+     ],
+     "key": {
+      "text": "they never get warmer",
+      "at": 215
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 6,
+   "from": 10726,
+   "durationInFrames": 2245,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 222,
+     "audio": "audio/ep08/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft. One word is different: if, instead of while.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 46,
+       "w": [71.7, 83.1, 88.9, 103.2]
+      },
+      {
+       "text": "One word is different: if, instead of while.",
+       "c": 47,
+       "from": 129,
+       "durationInFrames": 90,
+       "w": [129.2, 136.8, 147.0, 152.1, 180.0, 185.7, 202.6, 208.3]
+      }
+     ],
+     "key": {
+      "text": "if, instead of while",
+      "at": 180
+     }
+    },
+    {
+     "id": "b",
+     "from": 261,
+     "durationInFrames": 344,
+     "audio": "audio/ep08/stress-b.wav",
+     "text": "Test it against the brute force, on tiny random cases. One to eight days, temperatures from one to four. A hundred tests per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against the brute force, on tiny random cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 125,
+       "w": [0.6, 10.2, 15.0, 29.3, 34.1, 46.1, 68.6, 74.6, 89.7, 107.8]
+      },
+      {
+       "text": "One to eight days, temperatures from one to four.",
+       "c": 55,
+       "from": 137,
+       "durationInFrames": 99,
+       "w": [137.3, 145.8, 154.2, 162.6, 185.8, 206.9, 215.4, 221.7, 228.0]
+      },
+      {
+       "text": "A hundred tests per size, smallest first.",
+       "c": 105,
+       "from": 248,
+       "durationInFrames": 93,
+       "w": [248.2, 252.8, 269.1, 280.8, 287.8, 306.1, 328.0]
+      }
+     ],
+     "key": {
+      "text": "tiny random cases",
+      "at": 75
+     }
+    },
+    {
+     "id": "c",
+     "from": 623,
+     "durationInFrames": 333,
+     "audio": "audio/ep08/stress-c.wav",
+     "text": "The first mismatch is test two hundred nine: one, one, three. The draft says day zero waits zero days. The brute force says two. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test two hundred nine: one, one, three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 135,
+       "w": [0.6, 5.4, 17.3, 34.0, 38.7, 48.2, 55.4, 72.1, 95.7, 107.5, 119.4]
+      },
+      {
+       "text": "The draft says day zero waits zero days.",
+       "c": 62,
+       "from": 147,
+       "durationInFrames": 82,
+       "w": [146.9, 151.7, 163.8, 171.1, 178.3, 192.9, 205.0, 219.5]
+      },
+      {
+       "text": "The brute force says two.",
+       "c": 103,
+       "from": 240,
+       "durationInFrames": 48,
+       "w": [240.4, 245.8, 259.2, 272.6, 280.7]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 129,
+       "from": 300,
+       "durationInFrames": 31,
+       "w": [300.4, 309.7, 322.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1199,
+     "durationInFrames": 405,
+     "audio": "audio/ep08/stress-d.wav",
+     "text": "Trace it. One degree isn't warmer than one degree, so days zero and one both wait. Day two pops day one. But an if pops only once, so day zero never gets its answer.",
+     "segments": [
+      {
+       "text": "Trace it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 19.7]
+      },
+      {
+       "text": "One degree isn't warmer than one degree, so days zero and one both wait.",
+       "c": 10,
+       "from": 39,
+       "durationInFrames": 155,
+       "w": [39.0, 45.2, 57.6, 67.9, 80.3, 86.5, 92.7, 118.1, 126.5, 137.8, 154.7, 163.1, 171.6, 182.8]
+      },
+      {
+       "text": "Day two pops day one.",
+       "c": 83,
+       "from": 206,
+       "durationInFrames": 53,
+       "w": [205.8, 215.2, 224.6, 240.4, 249.8]
+      },
+      {
+       "text": "But an if pops only once, so day zero never gets its answer.",
+       "c": 105,
+       "from": 271,
+       "durationInFrames": 132,
+       "w": [270.9, 278.4, 283.5, 288.5, 301.1, 313.6, 334.1, 341.7, 349.4, 364.7, 374.9, 385.2, 392.8]
+      }
+     ],
+     "key": {
+      "text": "day zero never gets its answer",
+      "at": 342
+     }
+    },
+    {
+     "id": "e",
+     "from": 1622,
+     "durationInFrames": 345,
+     "audio": "audio/ep08/stress-e.wav",
+     "text": "The fix: while. Keep popping while the top is colder. Now day two answers both: one day, and two. Run it again: all eight hundred tests pass.",
+     "segments": [
+      {
+       "text": "The fix: while.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 41,
+       "w": [0.6, 8.9, 25.4]
+      },
+      {
+       "text": "Keep popping while the top is colder.",
+       "c": 16,
+       "from": 54,
+       "durationInFrames": 71,
+       "w": [53.7, 63.9, 79.1, 89.2, 94.3, 104.5, 109.6]
+      },
+      {
+       "text": "Now day two answers both: one day, and two.",
+       "c": 54,
+       "from": 136,
+       "durationInFrames": 104,
+       "w": [136.5, 146.0, 155.5, 165.0, 180.8, 206.4, 215.0, 223.7, 232.3]
+      },
+      {
+       "text": "Run it again: all eight hundred tests pass.",
+       "c": 98,
+       "from": 253,
+       "durationInFrames": 91,
+       "w": [252.6, 261.8, 267.9, 293.0, 300.2, 307.5, 324.5, 336.7]
+      }
+     ],
+     "key": {
+      "text": "all eight hundred tests pass",
+      "at": 293
+     }
+    },
+    {
+     "id": "f",
+     "from": 1985,
+     "durationInFrames": 221,
+     "audio": "audio/ep08/stress-f.wav",
+     "text": "The monotonic stack is in the Drills, under Template Sprint. Type it from memory, until it sticks.",
+     "segments": [
+      {
+       "text": "The monotonic stack is in the Drills, under Template Sprint.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 127,
+       "w": [0.6, 5.9, 32.2, 42.7, 48.0, 53.3, 58.5, 83.6, 93.9, 112.0]
+      },
+      {
+       "text": "Type it from memory, until it sticks.",
+       "c": 61,
+       "from": 139,
+       "durationInFrames": 80,
+       "w": [138.7, 147.5, 151.9, 160.7, 184.1, 198.6, 204.3]
+      }
+     ],
+     "key": {
+      "text": "Type it from memory",
+      "at": 139
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 974,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 7,
+   "from": 12971,
+   "durationInFrames": 1137,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep08/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 481,
+     "audio": "audio/ep08/outro-b.wav",
+     "text": "Constraints first. Keep only what's still waiting, on a stack. Pop while the top is beaten: answer it, then push. Each item is pushed once, and popped at most once. And stress test, smallest inputs first.",
+     "segments": [
+      {
+       "text": "Constraints first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 29.3]
+      },
+      {
+       "text": "Keep only what's still waiting, on a stack.",
+       "c": 19,
+       "from": 54,
+       "durationInFrames": 77,
+       "w": [54.0, 63.9, 76.3, 86.1, 96.0, 110.9, 115.8, 120.8]
+      },
+      {
+       "text": "Pop while the top is beaten: answer it, then push.",
+       "c": 63,
+       "from": 142,
+       "durationInFrames": 109,
+       "w": [142.3, 152.3, 162.2, 167.1, 177.1, 182.0, 206.9, 221.6, 229.0, 240.0]
+      },
+      {
+       "text": "Each item is pushed once, and popped at most once.",
+       "c": 114,
+       "from": 263,
+       "durationInFrames": 110,
+       "w": [262.8, 274.3, 288.7, 294.5, 306.0, 328.5, 335.6, 347.3, 352.0, 363.8]
+      },
+      {
+       "text": "And stress test, smallest inputs first.",
+       "c": 165,
+       "from": 385,
+       "durationInFrames": 94,
+       "w": [384.7, 393.4, 407.7, 428.2, 449.6, 465.6]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 590,
+     "durationInFrames": 329,
+     "audio": "audio/ep08/outro-c.wav",
+     "text": "Eight matches are queued, from Valid Parentheses at about twelve hundred, up to Largest Rectangle in Histogram at about nineteen fifty.",
+     "segments": [
+      {
+       "text": "Eight matches are queued, from Valid Parentheses at about twelve hundred, up to Largest Rectangle in Histogram at about nineteen fifty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 326,
+       "w": [0.6, 10.2, 29.3, 38.9, 66.4, 76.3, 88.7, 115.8, 120.8, 133.1, 145.5, 178.7, 184.1, 192.4, 217.1, 241.8, 247.3, 272.1, 277.5, 291.3, 313.3]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 937,
+     "durationInFrames": 101,
+     "audio": "audio/ep08/outro-d.wav",
+     "text": "Next episode: trees think recursively.",
+     "segments": [
+      {
+       "text": "Next episode: trees think recursively.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 98,
+       "w": [0.6, 14.7, 46.8, 60.5, 71.4]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 3602
+  },
+  {
+   "id": "cp2",
+   "sceneId": "prove",
+   "frame": 6409
+  },
+  {
+   "id": "cp3",
+   "sceneId": "variants",
+   "frame": 8683
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 11700
+  }
+ ]
+}

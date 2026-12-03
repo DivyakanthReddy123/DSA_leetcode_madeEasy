@@ -43,6 +43,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="ep05" component={Episode} durationInFrames={300} fps={OUT_FPS} width={1920} height={1080} defaultProps={{ ep: "ep05" }} calculateMetadata={calculateMetadata} />
         <Composition id="ep06" component={Episode} durationInFrames={300} fps={OUT_FPS} width={1920} height={1080} defaultProps={{ ep: "ep06" }} calculateMetadata={calculateMetadata} />
         <Composition id="ep07" component={Episode} durationInFrames={300} fps={OUT_FPS} width={1920} height={1080} defaultProps={{ ep: "ep07" }} calculateMetadata={calculateMetadata} />
+        <Composition id="ep08" component={Episode} durationInFrames={300} fps={OUT_FPS} width={1920} height={1080} defaultProps={{ ep: "ep08" }} calculateMetadata={calculateMetadata} />
       </Folder>
       <Folder name="Raids">
         <Composition id="raid01" component={Episode} durationInFrames={300} fps={OUT_FPS} width={1920} height={1080} defaultProps={{ ep: "raid01" }} calculateMetadata={calculateMetadata} />
@@ -57,6 +58,7 @@ export const RemotionRoot: React.FC = () => {
         <Still id="poster-ep05" component={Poster} width={1920} height={1080} defaultProps={{ ep: "ep05" }} />
         <Still id="poster-ep06" component={Poster} width={1920} height={1080} defaultProps={{ ep: "ep06" }} />
         <Still id="poster-ep07" component={Poster} width={1920} height={1080} defaultProps={{ ep: "ep07" }} />
+        <Still id="poster-ep08" component={Poster} width={1920} height={1080} defaultProps={{ ep: "ep08" }} />
         <Still id="poster-raid01" component={Poster} width={1920} height={1080} defaultProps={{ ep: "raid01" }} />
         <Still id="poster-raid02" component={Poster} width={1920} height={1080} defaultProps={{ ep: "raid02" }} />
         <Still id="poster-raid03" component={Poster} width={1920} height={1080} defaultProps={{ ep: "raid03" }} />

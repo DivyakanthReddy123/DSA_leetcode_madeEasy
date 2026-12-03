@@ -1,0 +1,992 @@
+{
+ "open": {
+  "brackets": "([]{})",
+  "bracketEvents": [
+   {
+    "k": 0,
+    "ch": "(",
+    "op": "push",
+    "stack": [
+     "("
+    ]
+   },
+   {
+    "k": 1,
+    "ch": "[",
+    "op": "push",
+    "stack": [
+     "(",
+     "["
+    ]
+   },
+   {
+    "k": 2,
+    "ch": "]",
+    "op": "pop",
+    "match": 1,
+    "stack": [
+     "("
+    ]
+   },
+   {
+    "k": 3,
+    "ch": "{",
+    "op": "push",
+    "stack": [
+     "(",
+     "{"
+    ]
+   },
+   {
+    "k": 4,
+    "ch": "}",
+    "op": "pop",
+    "match": 3,
+    "stack": [
+     "("
+    ]
+   },
+   {
+    "k": 5,
+    "ch": ")",
+    "op": "pop",
+    "match": 0,
+    "stack": []
+   }
+  ],
+  "T": [
+   73,
+   74,
+   75,
+   71,
+   69,
+   72,
+   76,
+   73
+  ],
+  "answer": [
+   1,
+   1,
+   4,
+   2,
+   1,
+   1,
+   0,
+   0
+  ],
+  "nMax": 100000,
+  "tMin": 30,
+  "tMax": 100,
+  "worst": 4999950000,
+  "rate": 10000000,
+  "seconds": 500,
+  "ops": 200000,
+  "opsMs": 20,
+  "passMs": 10,
+  "tri": 12,
+  "triScans": 66,
+  "bruteCode": "def brute(a):              # two loops\n    answer = [0] * len(a)\n    for i in range(len(a)):\n        for j in range(i + 1, len(a)):\n            if a[j] > a[i]:    # first warmer day\n                answer[i] = j - i\n                break\n    return answer",
+  "scans": [
+   {
+    "i": 0,
+    "js": [
+     1
+    ],
+    "hit": 1
+   },
+   {
+    "i": 1,
+    "js": [
+     2
+    ],
+    "hit": 2
+   },
+   {
+    "i": 2,
+    "js": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "hit": 6
+   },
+   {
+    "i": 3,
+    "js": [
+     4,
+     5
+    ],
+    "hit": 5
+   },
+   {
+    "i": 4,
+    "js": [
+     5
+    ],
+    "hit": 5
+   },
+   {
+    "i": 5,
+    "js": [
+     6
+    ],
+    "hit": 6
+   },
+   {
+    "i": 6,
+    "js": [
+     7
+    ],
+    "hit": null
+   },
+   {
+    "i": 7,
+    "js": [],
+    "hit": null
+   }
+  ],
+  "compares": 11
+ },
+ "small": {
+  "rows": [
+   {
+    "i": 0,
+    "x": 73,
+    "pops": [],
+    "stack": [
+     0
+    ]
+   },
+   {
+    "i": 1,
+    "x": 74,
+    "pops": [
+     {
+      "j": 0,
+      "d": 1
+     }
+    ],
+    "stack": [
+     1
+    ]
+   },
+   {
+    "i": 2,
+    "x": 75,
+    "pops": [
+     {
+      "j": 1,
+      "d": 1
+     }
+    ],
+    "stack": [
+     2
+    ]
+   },
+   {
+    "i": 3,
+    "x": 71,
+    "pops": [],
+    "stack": [
+     2,
+     3
+    ]
+   },
+   {
+    "i": 4,
+    "x": 69,
+    "pops": [],
+    "stack": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "i": 5,
+    "x": 72,
+    "pops": [
+     {
+      "j": 4,
+      "d": 1
+     },
+     {
+      "j": 3,
+      "d": 2
+     }
+    ],
+    "stack": [
+     2,
+     5
+    ]
+   },
+   {
+    "i": 6,
+    "x": 76,
+    "pops": [
+     {
+      "j": 5,
+      "d": 1
+     },
+     {
+      "j": 2,
+      "d": 4
+     }
+    ],
+    "stack": [
+     6
+    ]
+   },
+   {
+    "i": 7,
+    "x": 73,
+    "pops": [],
+    "stack": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ "reduce": {
+  "pushes": 8,
+  "pops": 6,
+  "perDay": [
+   0,
+   1,
+   1,
+   0,
+   0,
+   2,
+   2,
+   0
+  ],
+  "stacks": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    6
+   ],
+   [
+    6,
+    7
+   ]
+  ]
+ },
+ "prove": {
+  "poppedBy": {
+   "0": 1,
+   "1": 2,
+   "4": 5,
+   "3": 5,
+   "5": 6,
+   "2": 6
+  },
+  "never": [
+   6,
+   7
+  ],
+  "total": 14,
+  "bound": 16,
+  "bigOps": 200000,
+  "bigBrute": 4999950000
+ },
+ "variants": {
+  "n1": [
+   4,
+   1,
+   2
+  ],
+  "n2": [
+   1,
+   3,
+   4,
+   2
+  ],
+  "nge": [
+   {
+    "x": 1,
+    "popped": [],
+    "stack": [
+     1
+    ]
+   },
+   {
+    "x": 3,
+    "popped": [
+     1
+    ],
+    "stack": [
+     3
+    ]
+   },
+   {
+    "x": 4,
+    "popped": [
+     3
+    ],
+    "stack": [
+     4
+    ]
+   },
+   {
+    "x": 2,
+    "popped": [],
+    "stack": [
+     4,
+     2
+    ]
+   }
+  ],
+  "ngeMap": {
+   "1": 3,
+   "3": 4
+  },
+  "ngeAns": [
+   -1,
+   3,
+   -1
+  ],
+  "h84": [
+   2,
+   1,
+   5,
+   6,
+   2,
+   3
+  ],
+  "ev84": [
+   {
+    "i": 1,
+    "j": 0,
+    "h": 2,
+    "left": -1,
+    "w": 1,
+    "area": 2
+   },
+   {
+    "i": 4,
+    "j": 3,
+    "h": 6,
+    "left": 2,
+    "w": 1,
+    "area": 6
+   },
+   {
+    "i": 4,
+    "j": 2,
+    "h": 5,
+    "left": 1,
+    "w": 2,
+    "area": 10
+   },
+   {
+    "i": 6,
+    "j": 5,
+    "h": 3,
+    "left": 4,
+    "w": 1,
+    "area": 3
+   },
+   {
+    "i": 6,
+    "j": 4,
+    "h": 2,
+    "left": 1,
+    "w": 4,
+    "area": 8
+   },
+   {
+    "i": 6,
+    "j": 1,
+    "h": 1,
+    "left": -1,
+    "w": 6,
+    "area": 6
+   }
+  ],
+  "best84": 10,
+  "w239": [
+   1,
+   3,
+   -1,
+   -3,
+   5,
+   3,
+   6,
+   7
+  ],
+  "k239": 3,
+  "ev239": [
+   {
+    "i": 0,
+    "back": [],
+    "front": [],
+    "dq": [
+     0
+    ],
+    "max": null
+   },
+   {
+    "i": 1,
+    "back": [
+     0
+    ],
+    "front": [],
+    "dq": [
+     1
+    ],
+    "max": null
+   },
+   {
+    "i": 2,
+    "back": [],
+    "front": [],
+    "dq": [
+     1,
+     2
+    ],
+    "max": 3
+   },
+   {
+    "i": 3,
+    "back": [],
+    "front": [],
+    "dq": [
+     1,
+     2,
+     3
+    ],
+    "max": 3
+   },
+   {
+    "i": 4,
+    "back": [
+     3,
+     2
+    ],
+    "front": [
+     1
+    ],
+    "dq": [
+     4
+    ],
+    "max": 5
+   },
+   {
+    "i": 5,
+    "back": [],
+    "front": [],
+    "dq": [
+     4,
+     5
+    ],
+    "max": 5
+   },
+   {
+    "i": 6,
+    "back": [
+     5,
+     4
+    ],
+    "front": [],
+    "dq": [
+     6
+    ],
+    "max": 6
+   },
+   {
+    "i": 7,
+    "back": [
+     6
+    ],
+    "front": [],
+    "dq": [
+     7
+    ],
+    "max": 7
+   }
+  ],
+  "wins239": [
+   {
+    "l": 0,
+    "r": 2,
+    "dq": [
+     1,
+     2
+    ],
+    "vals": [
+     3,
+     -1
+    ],
+    "max": 3
+   },
+   {
+    "l": 1,
+    "r": 3,
+    "dq": [
+     1,
+     2,
+     3
+    ],
+    "vals": [
+     3,
+     -1,
+     -3
+    ],
+    "max": 3
+   },
+   {
+    "l": 2,
+    "r": 4,
+    "dq": [
+     4
+    ],
+    "vals": [
+     5
+    ],
+    "max": 5
+   },
+   {
+    "l": 3,
+    "r": 5,
+    "dq": [
+     4,
+     5
+    ],
+    "vals": [
+     5,
+     3
+    ],
+    "max": 5
+   },
+   {
+    "l": 4,
+    "r": 6,
+    "dq": [
+     6
+    ],
+    "vals": [
+     6
+    ],
+    "max": 6
+   },
+   {
+    "l": 5,
+    "r": 7,
+    "dq": [
+     7
+    ],
+    "vals": [
+     7
+    ],
+    "max": 7
+   }
+  ],
+  "max239": [
+   3,
+   3,
+   5,
+   5,
+   6,
+   7
+  ],
+  "target853": 12,
+  "pos853": [
+   10,
+   8,
+   0,
+   5,
+   3
+  ],
+  "spd853": [
+   2,
+   4,
+   1,
+   1,
+   3
+  ],
+  "ev853": [
+   {
+    "p": 10,
+    "s": 2,
+    "t": 1.0,
+    "joined": false,
+    "stack": [
+     1.0
+    ]
+   },
+   {
+    "p": 8,
+    "s": 4,
+    "t": 1.0,
+    "joined": true,
+    "stack": [
+     1.0
+    ]
+   },
+   {
+    "p": 5,
+    "s": 1,
+    "t": 7.0,
+    "joined": false,
+    "stack": [
+     1.0,
+     7.0
+    ]
+   },
+   {
+    "p": 3,
+    "s": 3,
+    "t": 3.0,
+    "joined": true,
+    "stack": [
+     1.0,
+     7.0
+    ]
+   },
+   {
+    "p": 0,
+    "s": 1,
+    "t": 12.0,
+    "joined": false,
+    "stack": [
+     1.0,
+     7.0,
+     12.0
+    ]
+   }
+  ],
+  "fleets853": 3,
+  "ops155": [
+   [
+    "push",
+    -2
+   ],
+   [
+    "push",
+    0
+   ],
+   [
+    "push",
+    -3
+   ],
+   [
+    "getMin"
+   ],
+   [
+    "pop"
+   ],
+   [
+    "top"
+   ],
+   [
+    "getMin"
+   ]
+  ],
+  "out155": [
+   null,
+   null,
+   null,
+   -3,
+   null,
+   0,
+   -2
+  ],
+  "states155": [
+   [
+    [
+     -2,
+     -2
+    ]
+   ],
+   [
+    [
+     -2,
+     -2
+    ],
+    [
+     0,
+     -2
+    ]
+   ],
+   [
+    [
+     -2,
+     -2
+    ],
+    [
+     0,
+     -2
+    ],
+    [
+     -3,
+     -3
+    ]
+   ],
+   [
+    [
+     -2,
+     -2
+    ],
+    [
+     0,
+     -2
+    ],
+    [
+     -3,
+     -3
+    ]
+   ],
+   [
+    [
+     -2,
+     -2
+    ],
+    [
+     0,
+     -2
+    ]
+   ],
+   [
+    [
+     -2,
+     -2
+    ],
+    [
+     0,
+     -2
+    ]
+   ],
+   [
+    [
+     -2,
+     -2
+    ],
+    [
+     0,
+     -2
+    ]
+   ]
+  ],
+  "tokens150": [
+   "2",
+   "1",
+   "+",
+   "3",
+   "*"
+  ],
+  "states150": [
+   [
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    9
+   ]
+  ],
+  "ans150": 9
+ },
+ "template": {
+  "code": "def daily_temperatures(a):\n    answer = [0] * len(a)    # 0: none comes\n    stack = []               # days still waiting\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] < x:\n            j = stack.pop()  # day i answers j\n            answer[j] = i - j\n        stack.append(i)\n    return answer",
+  "lines": {
+   "init": [
+    2,
+    3
+   ],
+   "for": [
+    4
+   ],
+   "while": [
+    5
+   ],
+   "pop": [
+    6,
+    7
+   ],
+   "push": [
+    8
+   ],
+   "ret": [
+    9
+   ]
+  }
+ },
+ "stress": {
+  "draft": "def draft(a):\n    answer = [0] * len(a)    # 0: none comes\n    stack = []               # days still waiting\n    for i, x in enumerate(a):\n        if stack and a[stack[-1]] < x:\n            j = stack.pop()  # day i answers j\n            answer[j] = i - j\n        stack.append(i)\n    return answer",
+  "fixLine": "        while stack and a[stack[-1]] < x:",
+  "ifLine": "        if stack and a[stack[-1]] < x:",
+  "fixLineNo": 5,
+  "harness": "import random\ndef stress(fast):\n    rng, test = random.Random(1), 0\n    for n in range(1, 9):    # small first\n        for _ in range(100):\n            test += 1\n            a = [rng.randint(1, 4)\n                 for _ in range(n)]\n            if fast(a) != brute(a):\n                return test, a\n    return f'all {test} tests pass'",
+  "perSize": [
+   {
+    "n": 1,
+    "pass": 100
+   },
+   {
+    "n": 2,
+    "pass": 100
+   },
+   {
+    "n": 3,
+    "pass": 79
+   },
+   {
+    "n": 4,
+    "pass": 72
+   },
+   {
+    "n": 5,
+    "pass": 51
+   },
+   {
+    "n": 6,
+    "pass": 31
+   },
+   {
+    "n": 7,
+    "pass": 31
+   },
+   {
+    "n": 8,
+    "pass": 21
+   }
+  ],
+  "first": {
+   "test": 209,
+   "n": 3,
+   "a": [
+    1,
+    1,
+    3
+   ],
+   "draft": [
+    0,
+    1,
+    0
+   ],
+   "brute": [
+    2,
+    1,
+    0
+   ]
+  },
+  "total": 800,
+  "TA": [
+   1,
+   1,
+   3
+  ],
+  "draftTrace": [
+   {
+    "i": 0,
+    "pops": [],
+    "stack": [
+     0
+    ]
+   },
+   {
+    "i": 1,
+    "pops": [],
+    "stack": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 2,
+    "pops": [
+     {
+      "j": 1,
+      "d": 1
+     }
+    ],
+    "stack": [
+     0,
+     2
+    ]
+   }
+  ],
+  "draftAnswer": [
+   0,
+   1,
+   0
+  ],
+  "fixedTrace": [
+   {
+    "i": 0,
+    "x": 1,
+    "pops": [],
+    "stack": [
+     0
+    ]
+   },
+   {
+    "i": 1,
+    "x": 1,
+    "pops": [],
+    "stack": [
+     0,
+     1
+    ]
+   },
+   {
+    "i": 2,
+    "x": 3,
+    "pops": [
+     {
+      "j": 1,
+      "d": 1
+     },
+     {
+      "j": 0,
+      "d": 2
+     }
+    ],
+    "stack": [
+     2
+    ]
+   }
+  ],
+  "fixedAnswer": [
+   2,
+   1,
+   0
+  ],
+  "sprint": "Monotonic stack · next greater"
+ },
+ "outro": {
+  "tWordPhrases": 134
+ }
+}

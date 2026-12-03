@@ -1,0 +1,386 @@
+{
+  "id": "ep08",
+  "series": "season02",
+  "code": "S02 · E08",
+  "title": "Stacks & Monotonic Stacks",
+  "tagline": "Keep only what's still waiting: every item is pushed once and popped at most once.",
+  "topic": "foundations",
+  "level": 8,
+  "ratingBand": [
+    1300,
+    1900
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 10⁵ days, so scanning ahead from every day (≈ 5·10⁹ steps, about 500 s) is out; the budget is O(n)",
+    "Keep only what's still waiting, on a stack: while the top is colder, pop it and answer it (i − j), then push today (Daily Temperatures)",
+    "Prove it: each day is pushed once and popped at most once (at most 2n operations), and the stack never gets warmer from bottom to top",
+    "Reuse it (next greater element, largest rectangle, a monotonic deque for the window maximum, car fleet, min stack, RPN) and stress test a draft that writes if instead of while"
+  ],
+  "matches": [
+    20,
+    496,
+    155,
+    150,
+    739,
+    853,
+    239,
+    84
+  ],
+  "patternCard": {
+    "name": "STACKS & MONOTONIC STACKS",
+    "rules": [
+      "CONSTRAINTS FIRST — 10⁵ days: budget O(n)",
+      "WAITING — keep only the unanswered, on a stack",
+      "POP WHILE BEATEN — pop, answer, then push",
+      "ONCE EACH — pushed once, popped at most once",
+      "STRESS TEST — tiny inputs first: while, not if"
+    ],
+    "template": "def next_warmer(a):            # LC 739\n    answer = [0] * len(a)      # 0: none comes\n    stack = []                 # days still waiting\n    for i, x in enumerate(a):\n        while stack and a[stack[-1]] < x:\n            j = stack.pop()    # x answers day j\n            answer[j] = i - j\n        stack.append(i)\n    return answer\n# next smaller: flip < to >\n# window maximum: a deque, drop the old front"
+  },
+  "flashcards": [
+    {
+      "q": "Daily Temperatures (LC 739): up to 10⁵ days. Why not scan ahead from every day, and what is the budget?",
+      "a": "If no warmer day comes, every scan runs to the end: n(n − 1)/2 ≈ 5·10⁹ steps, about 500 s at ≈ 10⁷ simple steps a second. Budget O(n): one pass with a stack does at most 2n = 2·10⁵ stack operations."
+    },
+    {
+      "q": "When is a stack the right tool?",
+      "a": "When only the most recent unfinished item matters. Brackets: a closer must match the latest opener that's still open. Daily Temperatures: a new day only checks the latest day still waiting. Push when an item starts waiting, pop when it's resolved."
+    },
+    {
+      "q": "Write the monotonic-stack loop for 'how many days until a warmer day'.",
+      "a": "answer = [0] * len(a); stack = []; for i, x in enumerate(a): while stack and a[stack[-1]] < x: j = stack.pop(); answer[j] = i - j; then stack.append(i). Days left on the stack keep 0. [73, 74, 75, 71, 69, 72, 76, 73] → [1, 1, 4, 2, 1, 1, 0, 0]."
+    },
+    {
+      "q": "Why is the monotonic stack O(n) even with a while loop inside the for loop?",
+      "a": "Each day is pushed once and popped at most once, so all the while loops together pop at most n times: at most 2n stack operations. On the 8-day example: 8 pushes + 6 pops = 14 ≤ 16. And the stack never gets warmer from bottom to top: a colder day under a warmer one would already have been popped."
+    },
+    {
+      "q": "Which stack solves each: next greater element (LC 496), largest rectangle in a histogram (LC 84), sliding window maximum (LC 239)?",
+      "a": "496: the same decreasing stack plus a map number → next greater ([4, 1, 2] in [1, 3, 4, 2] → [−1, 3, −1]). 84: an increasing stack; a popped bar's rectangle spans between its new neighbours ([2, 1, 5, 6, 2, 3] → 5 × 2 = 10). 239: a deque of indices with decreasing values; drop the front when it leaves the window."
+    },
+    {
+      "q": "A draft writes if instead of while. What does a stress test find?",
+      "a": "Test 209, size 3: [1, 1, 3]. The draft says [0, 1, 0], brute force [2, 1, 0]: 3° pops day 1 and stops, so day 0 is never answered. With if, a day only ever pops the day before it. Fix: while — keep popping while the top is colder; then all 800 tests pass. (Equal days both wait: a tie isn't warmer.)"
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Day 5 is 72°. The days still waiting are 75°, 71° and 69°. Which of them does day 5 answer?",
+      "options": [
+        "Only 69°",
+        "69° and 71°",
+        "All three",
+        "None — it only compares with the day before"
+      ],
+      "answer": 1,
+      "explain": "69° and 71°. Both are colder than 72°, so day 5 is the first warmer day for each: day 4 (69°) waits 1 day, day 3 (71°) waits 2. 75° is warmer than 72°, so day 2 keeps waiting until day 6 (76°): 4 days."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · COUNT THE WORK",
+      "prompt": "Why is the whole pass O(n), even with a while loop inside the for loop?",
+      "options": [
+        "The while loop runs at most once per day",
+        "Temperatures are bounded, so the stack stays short",
+        "The stack never holds more than 2 days",
+        "Each day is pushed once and popped at most once: at most 2n operations"
+      ],
+      "answer": 3,
+      "explain": "Each day is pushed once and popped at most once, so all the while loops together pop at most n times: at most 2n stack operations (here 8 pushes + 6 pops = 14 ≤ 16). One day can pop several (days 5 and 6 pop two each), and the stack can hold every day: 10⁵ days at the same temperature all wait."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · THE DEQUE",
+      "prompt": "LC 239 Sliding Window Maximum: what does the deque hold?",
+      "options": [
+        "Indices with decreasing values; drop the front when it leaves the window",
+        "The k values, sorted",
+        "Only the current maximum",
+        "Indices with increasing values"
+      ],
+      "answer": 0,
+      "explain": "Indices whose values go down from front to back. A new number pops smaller values off the back (they can never be a maximum again), and the front is dropped once it leaves the window, so the front is always the maximum. [1, 3, −1, −3, 5, 3, 6, 7], k = 3 → [3, 3, 5, 5, 6, 7]. Increasing values would give the minimum."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "For [1, 1, 3] the draft says day 0 waits 0 days; the brute force says 2. What went wrong?",
+      "code": "for i, x in enumerate(a):\n    if stack and a[stack[-1]] < x:\n        j = stack.pop()\n        answer[j] = i - j\n    stack.append(i)",
+      "options": [
+        "The stack should keep increasing temperatures",
+        "It answers with the wrong distance",
+        "if pops only one waiting day per new day: 3° must answer both 1° days",
+        "Equal temperatures should be popped too"
+      ],
+      "answer": 2,
+      "explain": "if pops at most one day per new day. 1° isn't warmer than 1°, so days 0 and 1 both wait. Day 2 (3°) pops day 1 (answer 1) and stops: day 0 is never answered and keeps 0. Fix: while — day 2 answers both (1 and 2); then all 800 tests pass. Popping equal days would be a new bug: a tie isn't warmer."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode eight. Stacks, and monotonic stacks.",
+          "v": "Title slam S02 · E08 // STACKS & MONOTONIC STACKS"
+        },
+        {
+          "id": "b",
+          "say": "A warm-up first: brackets. Each closer must match the most recent opener that's still open. Push the openers. Each closer pops the top. When only the latest open item matters, use a stack.",
+          "key": "only the latest open item matters",
+          "v": "Brackets ( [ ] { } ) as tiles; a stack on the right: push (, push [, ] pops [ ✓, push {, } pops { ✓, ) pops ( ✓; arcs join each pair; EMPTY · VALID ✓; LC 20 card"
+        },
+        {
+          "id": "c",
+          "say": "Now the problem. You get a temperature for each day. For each day: how many days until a warmer one? If none comes, the answer is zero. It's LeetCode seven thirty-nine, daily temperatures.",
+          "key": "days until a warmer one",
+          "v": "Eight bars 73 74 75 71 69 72 76 73 with day labels; arc day 2 → day 6: 4 DAYS; day 6: NONE COMES → 0; card LC 739 · DAILY TEMPERATURES"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop again. Seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to a hundred thousand days. If no warmer day comes, each day scans to the end: n squared over two, five billion steps. At ten million steps a second, that's about five hundred seconds. The budget is O(n): one pass.",
+          "key": "The budget is O(n)",
+          "v": "Loop 1 lit; constraints panel; scan triangle (no warmer day: every scan runs to the end); n²/2 = 5·10⁹ STEPS ≈ 500 s ✗; BUDGET O(n) ✓"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. From each day, scan ahead to the first warmer day. Two loops: slow, but obviously right. Keep it as your oracle.",
+          "key": "Keep it as your oracle",
+          "v": "Loop 2 lit; brute.py; the scan pointer walks ahead from each day, answers fill 1 1 4 2 1 1 0 0; ORACLE tag"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Same eight days. Walk forward, and keep a list of the days still waiting for a warmer day.",
+          "key": "still waiting for a warmer day",
+          "v": "Loop 3 lit; bars; answer row ? × 8; TODAY panel; empty WAITING list"
+        },
+        {
+          "id": "b",
+          "say": "Day zero waits. Day one is warmer, so it answers day zero: one day. Day two answers day one the same way.",
+          "v": "Day 0 joins WAITING; day 1: arc → day 0 (1), answer 1; day 2: arc → day 1 (1)"
+        },
+        {
+          "id": "c",
+          "say": "Day three is colder: seventy-one. It waits. Day four is colder still: sixty-nine. It waits too. The list reads seventy-five, seventy-one, sixty-nine. It only goes down.",
+          "key": "It only goes down",
+          "v": "Days 3, 4 join WAITING [75, 71, 69]; staircase glow"
+        },
+        {
+          "id": "d",
+          "say": "Day five is seventy-two degrees. Which of the waiting days does it answer?",
+          "checkpoint": "cp1",
+          "v": "Day 5 bar rises with ?; waiting 75 71 69 pulse amber"
+        },
+        {
+          "id": "e",
+          "say": "Sixty-nine and seventy-one. Both are colder, so day five answers both: one day, and two days. Seventy-five is warmer, so it keeps waiting. Then day five joins the list.",
+          "key": "day five answers both",
+          "v": "Arcs 5 → 4 (1) and 5 → 3 (2); answers fill; 75 KEEPS WAITING; WAITING [75, 72]"
+        },
+        {
+          "id": "f",
+          "say": "Day six, seventy-six, answers day five and day two: one day, and four. Days six and seven never see a warmer day, so they keep zero. Every answer matches the brute force.",
+          "key": "Every answer matches the brute force",
+          "v": "Arcs 6 → 5 (1) and 6 → 2 (4); day 7 waits; zeros; answer row mint = BRUTE FORCE ✓"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "label": "The Monotonic Stack",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. You've seen this shape before: the brackets. A new day only ever looks at the most recent waiting day: the top of a stack.",
+          "key": "the top of a stack",
+          "v": "Loop 4 lit; the waiting list as a stack (day 4 state 75 71 69), TOP on 69; bracket stack ( [ beside it, TOP on ["
+        },
+        {
+          "id": "b",
+          "say": "While the top is colder than today, pop it, and answer it: today minus that day. Stop at a warmer top, or an empty stack. Then push today.",
+          "key": "pop it, and answer it",
+          "v": "Rule card lines light; day 5 (72) vs top: 69 pop → 1, 71 pop → 2, 75 STOP; push 72"
+        },
+        {
+          "id": "c",
+          "say": "Why stop at a warmer top? From bottom to top, the stack never gets warmer, so everything under it is at least as warm. It's a monotonic stack.",
+          "key": "a monotonic stack",
+          "v": "Staircase brace ≥ under the top; MONOTONIC STACK · NEVER WARMER, BOTTOM → TOP"
+        },
+        {
+          "id": "d",
+          "say": "Run it on all eight days. Eight pushes, six pops, and the answers come out: one, one, four, two, one, one, zero, zero.",
+          "key": "Eight pushes, six pops",
+          "v": "Filmstrip: the stack after each day (8 mini stacks); PUSHES 8 · POPS 6; answers 1 1 4 2 1 1 0 0"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. One day can pop several others. There's a while loop inside the for loop. So why is the whole pass still O(n)?",
+          "checkpoint": "cp2",
+          "v": "Loop 5 lit; for / while code; NESTED LOOPS → n²?; pops per day 0 1 1 0 0 2 2 0"
+        },
+        {
+          "id": "b",
+          "say": "Count stack operations, not loops. Each day is pushed once, and popped at most once. That's at most two n operations in total. Here, eight pushes and six pops make fourteen, and two n is sixteen.",
+          "key": "popped at most once",
+          "v": "Per-day PUSH / POP ticks: 8 pushes, 6 pops (days 6, 7 never); 14 ≤ 2n = 16; n = 10⁵: ≤ 2·10⁵ vs 5·10⁹"
+        },
+        {
+          "id": "c",
+          "say": "And why does the stack never get warmer? Picture a colder day under a warmer one. But when the warmer day arrived, it popped every colder day. So that colder day was already answered, and gone.",
+          "key": "already answered, and gone",
+          "v": "Impossible stack 75 under 76 ✗; replay day 6: pops 72, pops 75 (4 days) → [76] ✓"
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "label": "Same Stack, New Question",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four, again: reduce. The same stack solves a whole family of problems.",
+          "key": "a whole family of problems",
+          "v": "Loop 4 lit; six problem cards in a column; a stage on the right"
+        },
+        {
+          "id": "b",
+          "say": "Next greater element: the same pass, plus a map from each number to its answer. Largest rectangle in a histogram: keep the bars increasing. A popped bar stretches between its new neighbours. Here, five times two: ten.",
+          "v": "#496: [1, 3, 4, 2] pass → map {1: 3, 3: 4}; [4, 1, 2] → [-1, 3, -1]. #84: bars 2 1 5 6 2 3, increasing stack; 2 pops 6, then 5: width 2 → 10"
+        },
+        {
+          "id": "c",
+          "say": "Sliding window maximum: the biggest number in every window of k. It uses a deque: a stack you can also pop from the front. What does the deque hold?",
+          "checkpoint": "cp3",
+          "v": "#239: [1, 3, -1, -3, 5, 3, 6, 7], k = 3; the window slides; max ?; DEQUE ?"
+        },
+        {
+          "id": "d",
+          "say": "Indices, with values going down. When the front leaves the window, it's dropped. A new number pops smaller ones off the back. So the front is always the maximum.",
+          "key": "the front is always the maximum",
+          "v": "Deque at window [3, -1, -3] (values go down); i = 4: the 3 leaves the window, dropped from the front; 5 pops -3 and -1 off the back; then i = 5..7; maxima 3 3 5 5 6 7"
+        },
+        {
+          "id": "e",
+          "say": "Car fleet: take the cars from the front, and stack their arrival times. A car that would catch the one ahead joins its fleet. Min stack: push each value with the minimum so far. And reverse Polish notation: pop two numbers, push the result.",
+          "v": "#853: times 1 1 7 3 12 → stack [1, 7, 12] = 3 fleets. #155: pairs (-2, -2) (0, -2) (-3, -3) → min -3. #150: 2 1 + 3 * → 9"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "The Template",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Start with all zeros, and an empty stack.",
+          "v": "Loop 6 lit; template code; answer row of zeros; empty stack"
+        },
+        {
+          "id": "b",
+          "say": "For each day: while the top is colder, pop that day and answer it, today minus that day. Then push today. Days left on the stack keep their zero.",
+          "key": "keep their zero",
+          "v": "Lines light with the narration; the 8 days run on the right; days 6, 7 stay: 0"
+        },
+        {
+          "id": "c",
+          "say": "The invariant: the stack holds exactly the days still waiting, and from bottom to top, they never get warmer.",
+          "key": "they never get warmer",
+          "v": "INVARIANT chip; stack staircase"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft. One word is different: if, instead of while.",
+          "key": "if, instead of while",
+          "v": "Loop 7 lit; draft code; the if line glows amber"
+        },
+        {
+          "id": "b",
+          "say": "Test it against the brute force, on tiny random cases. One to eight days, temperatures from one to four. A hundred tests per size, smallest first.",
+          "key": "tiny random cases",
+          "v": "stress.py harness; terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test two hundred nine: one, one, three. The draft says day zero waits zero days. The brute force says two. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "Terminal: test 209 · size 3 · [1, 1, 3] · draft [0, 1, 0] ≠ brute [2, 1, 0] ✗"
+        },
+        {
+          "id": "d",
+          "say": "Trace it. One degree isn't warmer than one degree, so days zero and one both wait. Day two pops day one. But an if pops only once, so day zero never gets its answer.",
+          "key": "day zero never gets its answer",
+          "v": "Bars 1 1 3; stack [0, 1]; day 2 pops day 1 → 1; if stops; day 0 stays 0 ✗"
+        },
+        {
+          "id": "e",
+          "say": "The fix: while. Keep popping while the top is colder. Now day two answers both: one day, and two. Run it again: all eight hundred tests pass.",
+          "key": "all eight hundred tests pass",
+          "v": "Line edited to while; replay: pops day 1 (1), pops day 0 (2) → [2, 1, 0] ✓; rerun 800 / 800 ✓"
+        },
+        {
+          "id": "f",
+          "say": "The monotonic stack is in the Drills, under Template Sprint. Type it from memory, until it sticks.",
+          "key": "Type it from memory",
+          "v": "Card DRILLS → TEMPLATE SPRINT: Monotonic stack · next greater"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card STACKS & MONOTONIC STACKS"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first. Keep only what's still waiting, on a stack. Pop while the top is beaten: answer it, then push. Each item is pushed once, and popped at most once. And stress test, smallest inputs first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Eight matches are queued, from Valid Parentheses at about twelve hundred, up to Largest Rectangle in Histogram at about nineteen fifty.",
+          "v": "Eight match cards in two rows"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: trees think recursively.",
+          "v": "Teaser NEXT · S02 · E09 // TREES THINK RECURSIVELY"
+        }
+      ]
+    }
+  ]
+}

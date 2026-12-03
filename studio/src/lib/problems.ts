@@ -46,6 +46,15 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   875: { id: 875, title: "Koko Eating Bananas", difficulty: "Medium", rating: 1750 },
   1011: { id: 1011, title: "Capacity To Ship Packages Within D Days", difficulty: "Medium", rating: 1750 },
   410: { id: 410, title: "Split Array Largest Sum", difficulty: "Hard", rating: 1950 },
+  // S02 · E08 Stacks & Monotonic Stacks
+  20: { id: 20, title: "Valid Parentheses", difficulty: "Easy", rating: 1200 },
+  496: { id: 496, title: "Next Greater Element I", difficulty: "Easy", rating: 1250 },
+  155: { id: 155, title: "Min Stack", difficulty: "Medium", rating: 1350 },
+  150: { id: 150, title: "Evaluate Reverse Polish Notation", difficulty: "Medium", rating: 1350 },
+  739: { id: 739, title: "Daily Temperatures", difficulty: "Medium", rating: 1600 },
+  853: { id: 853, title: "Car Fleet", difficulty: "Medium", rating: 1700 },
+  239: { id: 239, title: "Sliding Window Maximum", difficulty: "Hard", rating: 1850 },
+  84: { id: 84, title: "Largest Rectangle in Histogram", difficulty: "Hard", rating: 1950 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */
