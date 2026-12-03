@@ -1,0 +1,16 @@
+# Store text with LF in the repository; check out with the OS default.
+* text=auto
+
+# Binary assets: never touch line endings, never diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.webm binary
+*.onnx binary
+*.bin binary
+*.woff binary
+*.woff2 binary
