@@ -295,3 +295,19 @@ real-device phone testing.
   3, 11, 15, 121 tagged to the episode: 76 problems, all rated under Foundations (ratings, calibration and the
   hexagon unchanged). CURRICULUM.md: Season 02 reordered to research C(b) (linear patterns → trees → graphs).
   Not done: nobody has listened to the narration; motion audit still lists 4 weak pops and 3 low-motion stretches.
+
+## 2026-12-02 — gems, git, hidden labels, E07
+- 22:10 — **Gem icons** (owner's request, from a screenshot of an Apple-style health app's glossy status buttons):
+  `site/css/gems.css` + `OPT.ui.gem()`: coloured aura, body gradient, glow rising from the bottom edge, top sheen,
+  rims, embossed white glyph — reshaped to our soft cut at the owner's OK. On the lobby game modes (now 6 tiles, 2 × 3),
+  the drill modes and the phone MORE sheet. Sample: `docs/samples/gems.html`.
+- 22:20 — **Git**: the project is a repository now (`main` = the import, `dev` = ongoing work), pushed to
+  github.com/DivyakanthReddy123/DSA_leetcode_madeEasy after the owner's one-time sign-in. Conventional Commits from here
+  on. Big media, narration, the voice model and `save/` stay out (README "What isn't in git").
+- 22:30 — **Research Phase 2 #7 — hidden labels + "name the pattern"** (B §2.3.3, C F2): 14 pattern families
+  (`OPT_DATA.patternFamilies`, `tools/check_patterns.js`); the first 3 problems after a briefing stay labelled, then the
+  match hides topic / briefing / pattern and asks you to name the family before hint 1; graded on the result screen;
+  interleaving (no 3 in a row from one family, ×1.5 for look-alikes); Career → PATTERN CALLS.
+- 22:00 → — **S02 · E07 "Binary Search the Answer"**: examples checked in Python (Koko [3, 6, 7, 11], h 8 → 4; the
+  30-speed halving in 4 checks; the `hi = mid - 1` draft caught at test 8 on piles [7], h 4), 6 new ranked problems
+  (74, 153, 981, 875, 1011, 410; hints checked against brute force), video being built by a background agent.

@@ -171,6 +171,15 @@ check on port 8797), then re-checked here on the QA server (port 8799, scratch s
 | Console | 0 messages across every page above | ✅ |
 | Not covered | nobody has listened to the narration (TTS pronunciation); only the spoken-text rewrites were checked (e.g. "ways[s]" is read "ways of s"). No real-device test. | — |
 
+**Second re-check by the main session (2026-11-18 01:45), using different methods again:** `verify_media.py raid02` OK
+(0 ms over 53 beats; ffprobe h264 1920×1080 60/1, 477.0 s, AAC). A third implementation (brute force, a right-to-left
+*suffix* digit DP, and cyclic polynomial powers (1+x+…+x⁹)¹⁰⁰⁰⁰ mod (x⁷−1) for the exact 10,000-dial count) checks every
+value in `numbers.json`: **49/49**, including the K = 254 trace step by step, the seed-1 stress rows, the on-screen boss code
+against brute force (K < 400, D ≤ 30), against the suffix DP (300 random K up to 41 digits), the 16 final tests and the
+3 AtCoder examples; worst case 0.44 s. 12 frames reviewed: no layout faults (the near-empty moment at 1:52 is the
+3-second lead-in before the tally table fades in). QA server (port 8799, scratch save): Briefings chip "≈1800 EST.",
+poster 1920×1080, raid page → `#/briefings?ep=raid02`, video plays (readyState 4, 1920×1080, 477.013 s), 0 console errors.
+
 ## S02 · E06 "Squeeze & Slide" + Season 02 on the site — 2026-11-22, 15:50 → 17:20
 
 Video built by a background agent from my brief (its checks: `compute_numbers.py` ALL NUMBERS CHECKED with ~80 assertions,
@@ -193,11 +202,23 @@ mine, on the QA server (port 8799, scratch save dir, no `--lan`).
 | Console | one `ERR_CONNECTION_REFUSED` from the minutes my previous test server was stopped while the tab stayed open (a background sync GET); after reloading, no failed requests and no new messages | ✅ |
 | Not covered | nobody has listened to the narration (the agent checked the letter names with Kokoro's phonemizer); no real-device test; a learner's own Stress Test Lab run uses a random seed, so it won't necessarily hit test 314 | — |
 
-**Second re-check by the main session (2026-11-18 01:45), using different methods again:** `verify_media.py raid02` OK
-(0 ms over 53 beats; ffprobe h264 1920×1080 60/1, 477.0 s, AAC). A third implementation (brute force, a right-to-left
-*suffix* digit DP, and cyclic polynomial powers (1+x+…+x⁹)¹⁰⁰⁰⁰ mod (x⁷−1) for the exact 10,000-dial count) checks every
-value in `numbers.json`: **49/49**, including the K = 254 trace step by step, the seed-1 stress rows, the on-screen boss code
-against brute force (K < 400, D ≤ 30), against the suffix DP (300 random K up to 41 digits), the 16 final tests and the
-3 AtCoder examples; worst case 0.44 s. 12 frames reviewed: no layout faults (the near-empty moment at 1:52 is the
-3-second lead-in before the tally table fades in). QA server (port 8799, scratch save): Briefings chip "≈1800 EST.",
-poster 1920×1080, raid page → `#/briefings?ep=raid02`, video plays (readyState 4, 1920×1080, 477.013 s), 0 console errors.
+## Gem icons, git, hidden pattern labels — 2026-12-02, 21:50 → 22:40
+
+QA server (port 8799, scratch save dir, no `--lan`). The repository is now git (`main` + `dev` on
+github.com/DivyakanthReddy123/DSA_leetcode_madeEasy); every item below is its own commit on `dev`.
+
+| Area | Test | Result |
+|---|---|---|
+| Gem material | sample page (`docs/samples/gems.html`) next to the reference layout: aura, body gradient, bottom glow, top sheen, rims, embossed white glyph; then reshaped to our soft cut (`corner-shape: superellipse(0.45)`, glow follows the cut) | ✅ |
+| Gem bug found | a page style (`.tile span { color }`) turned the glyphs grey → the gem now forces its own white glyph colour | ✅ fixed |
+| Lobby | 6 game-mode tiles (BRIEFINGS added → a 2 × 3 grid), each with a gem; stale tags fixed (4 LABS, 6 GAMES); the RANKED chip read "O(N³)" (chips uppercase) → "O(n³) · III" | ✅ fixed |
+| Drills / MORE sheet | 6 drill tiles + the drill briefing use gems tinted by each mode's colour; the phone MORE sheet's 5 rows get small gems (iOS-settings style); sheet descriptions updated (Stress Test, all 6 drills) | ✅ |
+| Regression | 14 routes at 1280 px, no overflow, 0 errors; lobby + MORE sheet at 375 px (tiles 343 px, scrollWidth 375) | ✅ |
+| Git hygiene | `.gitignore` keeps out `save/` (your progress), `.venv`, `node_modules`, render outputs, the 9 videos (one is over GitHub's 100 MB limit), narration audio and the voice model — README says how to re-create each; `studio/.git` (Remotion's one-commit scaffold) moved to `../_backup/`; secret scan clean; largest tracked file < 1 MB | ✅ |
+| E07 problems | hint-3 solutions of 74, 153, 981, 875, 1011, 410 vs brute force (1,500–3,000 random cases each) + LeetCode examples (875 → 4 / 30 / 23, 1011 → 15 / 6 / 3, 410 → 18 / 9); bank 82 problems, no duplicates, all fields | ✅ |
+| Pattern families | `node tools/check_patterns.js`: 82 problems → 14 families, each exactly one; confusables exist; 8 distinct choices that always include the answer and its look-alikes; the answer lands in all 8 positions across seeds | ✅ |
+| Hidden labels | #1 Two Sum (no briefing) → found card "PATTERN HIDDEN · NAME IT IN THE MATCH"; match: hint button "FIRST: NAME THE PATTERN (CARD 2)" disabled until a pick; pick Hash map → "PICKED · CHANGE IT UNTIL HINT 1", hint button back; clean win → "✓ YOU NAMED IT Hash map", record `fam`/`pick` saved | ✅ |
+| Hidden labels | #704 picked Two pointers, forfeit → "✗ PATTERN CALL You said Two pointers — it's Binary search" + the signal; #125 (E06 watched, < 3 of its problems played) → LEARN MODE · LABELLED chips, the card shows the family + signal, no gate | ✅ |
+| Career | PATTERN CALLS card: 50 %, "1 of 2 called right", most common confusion, per-family bars | ✅ |
+| Phone 375 px | the MATCH card: 343 px, 2 columns, choices 55 px tall, no overflow | ✅ |
+| Console | the only errors are `ERR_CONNECTION_REFUSED` "from an earlier page load" (the tab stayed open while the test server was stopped); none from the current pages | ✅ |
