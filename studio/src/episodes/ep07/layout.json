@@ -1,0 +1,1534 @@
+{
+ "id": "ep07",
+ "fps": 30,
+ "durationInFrames": 14747,
+ "seconds": 491.567,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2270,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 139,
+     "audio": "audio/ep07/open-a.wav",
+     "text": "Season two, episode seven. Binary search the answer.",
+     "segments": [
+      {
+       "text": "Season two, episode seven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 20.6, 39.6, 59.3]
+      },
+      {
+       "text": "Binary search the answer.",
+       "c": 27,
+       "from": 85,
+       "durationInFrames": 52,
+       "w": [85.0, 105.3, 119.9, 125.7]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 178,
+     "durationInFrames": 496,
+     "audio": "audio/ep07/open-b.wav",
+     "text": "Here's the problem. Koko has piles of bananas, and h hours. Each hour, she picks one pile, and eats up to k bananas from it. Find the smallest k that finishes in time. It's LeetCode eight seventy-five.",
+     "segments": [
+      {
+       "text": "Here's the problem.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 12.5, 18.4]
+      },
+      {
+       "text": "Koko has piles of bananas, and h hours.",
+       "c": 20,
+       "from": 54,
+       "durationInFrames": 105,
+       "w": [53.9, 69.9, 77.9, 91.3, 96.6, 126.0, 135.0, 147.1]
+      },
+      {
+       "text": "Each hour, she picks one pile, and eats up to k bananas from it.",
+       "c": 60,
+       "from": 170,
+       "durationInFrames": 140,
+       "w": [170.1, 182.5, 191.8, 201.1, 213.4, 222.7, 247.1, 253.8, 262.9, 267.4, 274.1, 280.9, 296.7, 305.7]
+      },
+      {
+       "text": "Find the smallest k that finishes in time.",
+       "c": 125,
+       "from": 322,
+       "durationInFrames": 91,
+       "w": [321.9, 335.3, 340.7, 362.1, 370.1, 378.2, 396.9, 402.3]
+      },
+      {
+       "text": "It's LeetCode eight seventy-five.",
+       "c": 168,
+       "from": 425,
+       "durationInFrames": 69,
+       "w": [424.5, 432.8, 454.9, 463.2]
+      }
+     ],
+     "key": {
+      "text": "the smallest k",
+      "at": 335
+     }
+    },
+    {
+     "id": "c",
+     "from": 692,
+     "durationInFrames": 172,
+     "audio": "audio/ep07/open-c.wav",
+     "text": "We'll run the solver's loop again. Seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop again.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 10.5, 18.0, 22.9, 40.3, 50.2]
+      },
+      {
+       "text": "Seven steps, from constraints to stress test.",
+       "c": 35,
+       "from": 72,
+       "durationInFrames": 98,
+       "w": [71.9, 87.6, 111.0, 119.7, 143.7, 150.2, 161.1]
+      }
+     ],
+     "key": {
+      "text": "from constraints to stress test",
+      "at": 111
+     }
+    },
+    {
+     "id": "d",
+     "from": 882,
+     "durationInFrames": 831,
+     "audio": "audio/ep07/open-d.wav",
+     "text": "Step one: constraints. Up to ten thousand piles, each up to a billion bananas. Trying every speed can mean a billion speeds, times ten thousand piles. That's ten to the thirteenth steps: about twelve days, at ten million a second. Halving takes about thirty checks, so three hundred thousand steps. The budget is n log M, where M is the biggest pile.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to ten thousand piles, each up to a billion bananas.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 126,
+       "w": [62.6, 68.0, 76.1, 84.2, 103.1, 127.0, 137.3, 142.4, 150.1, 155.2, 170.6]
+      },
+      {
+       "text": "Trying every speed can mean a billion speeds, times ten thousand piles.",
+       "c": 79,
+       "from": 200,
+       "durationInFrames": 158,
+       "w": [200.0, 214.5, 224.2, 236.3, 243.6, 253.3, 258.2, 272.7, 299.1, 313.9, 322.7, 343.3]
+      },
+      {
+       "text": "That's ten to the thirteenth steps: about twelve days, at ten million a second.",
+       "c": 151,
+       "from": 370,
+       "durationInFrames": 170,
+       "w": [369.7, 379.6, 387.1, 394.6, 399.6, 419.6, 447.1, 460.3, 473.5, 492.4, 497.3, 504.8, 519.7, 524.7]
+      },
+      {
+       "text": "Halving takes about thirty checks, so three hundred thousand steps.",
+       "c": 231,
+       "from": 551,
+       "durationInFrames": 144,
+       "w": [551.3, 564.5, 577.6, 590.8, 604.0, 630.2, 637.7, 647.7, 665.3, 682.8]
+      },
+      {
+       "text": "The budget is n log M, where M is the biggest pile.",
+       "c": 299,
+       "from": 707,
+       "durationInFrames": 122,
+       "w": [707.0, 713.2, 732.1, 738.4, 744.7, 754.1, 771.8, 780.8, 786.8, 792.9, 798.9, 817.0]
+      }
+     ],
+     "key": {
+      "text": "The budget is n log M",
+      "at": 707
+     }
+    },
+    {
+     "id": "e",
+     "from": 1731,
+     "durationInFrames": 500,
+     "audio": "audio/ep07/open-e.wav",
+     "text": "Step two: brute force, anyway. Try speed one, then two, then three, until one finishes in time. It's slow, but it's obviously right. On these five piles, it takes thirty tries. Keep it as your oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "Try speed one, then two, then three, until one finishes in time.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 147,
+       "w": [85.8, 96.9, 110.8, 126.9, 135.9, 144.9, 153.9, 178.2, 191.3, 199.1, 217.4, 222.6]
+      },
+      {
+       "text": "It's slow, but it's obviously right.",
+       "c": 96,
+       "from": 244,
+       "durationInFrames": 76,
+       "w": [244.4, 254.6, 276.3, 283.3, 290.3, 311.4]
+      },
+      {
+       "text": "On these five piles, it takes thirty tries.",
+       "c": 133,
+       "from": 332,
+       "durationInFrames": 102,
+       "w": [332.4, 338.3, 350.0, 361.8, 387.2, 392.7, 406.5, 420.3]
+      },
+      {
+       "text": "Keep it as your oracle.",
+       "c": 177,
+       "from": 445,
+       "durationInFrames": 53,
+       "w": [445.0, 456.8, 462.8, 468.7, 477.6]
+      }
+     ],
+     "key": {
+      "text": "Keep it as your oracle",
+      "at": 445
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2270,
+   "durationInFrames": 1906,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 217,
+     "audio": "audio/ep07/small-a.wav",
+     "text": "Step three: small cases. Four piles: three, six, seven, and eleven. Eight hours.",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Four piles: three, six, seven, and eleven.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 101,
+       "w": [72.5, 85.6, 113.0, 123.9, 134.8, 148.5, 156.7]
+      },
+      {
+       "text": "Eight hours.",
+       "c": 68,
+       "from": 185,
+       "durationInFrames": 30,
+       "w": [184.8, 197.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 256,
+     "durationInFrames": 211,
+     "audio": "audio/ep07/small-b.wav",
+     "text": "At speed one, each banana takes an hour. That's twenty-seven hours. Way too slow.",
+     "segments": [
+      {
+       "text": "At speed one, each banana takes an hour.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 94,
+       "w": [0.6, 6.7, 22.1, 42.9, 53.2, 68.6, 81.4, 86.5]
+      },
+      {
+       "text": "That's twenty-seven hours.",
+       "c": 41,
+       "from": 106,
+       "durationInFrames": 55,
+       "w": [105.9, 117.5, 149.5]
+      },
+      {
+       "text": "Way too slow.",
+       "c": 68,
+       "from": 173,
+       "durationInFrames": 36,
+       "w": [172.8, 183.6, 194.5]
+      }
+     ],
+     "key": {
+      "text": "each banana takes an hour",
+      "at": 43
+     }
+    },
+    {
+     "id": "c",
+     "from": 485,
+     "durationInFrames": 422,
+     "audio": "audio/ep07/small-c.wav",
+     "text": "Now try speed six. Three takes one hour. Six takes one. Seven takes two, and eleven takes two. Six hours: it fits. What does that tell you about seven, eight, nine?",
+     "segments": [
+      {
+       "text": "Now try speed six.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 46,
+       "w": [0.6, 9.3, 20.8, 35.2]
+      },
+      {
+       "text": "Three takes one hour.",
+       "c": 19,
+       "from": 59,
+       "durationInFrames": 45,
+       "w": [58.5, 70.5, 85.6, 94.6]
+      },
+      {
+       "text": "Six takes one.",
+       "c": 41,
+       "from": 115,
+       "durationInFrames": 38,
+       "w": [115.4, 128.1, 144.0]
+      },
+      {
+       "text": "Seven takes two, and eleven takes two.",
+       "c": 56,
+       "from": 165,
+       "durationInFrames": 90,
+       "w": [165.3, 180.1, 194.8, 213.6, 220.9, 235.4, 247.6]
+      },
+      {
+       "text": "Six hours: it fits.",
+       "c": 95,
+       "from": 267,
+       "durationInFrames": 53,
+       "w": [266.6, 281.6, 296.6, 304.2]
+      },
+      {
+       "text": "What does that tell you about seven, eight, nine?",
+       "c": 115,
+       "from": 331,
+       "durationInFrames": 90,
+       "w": [330.9, 337.3, 343.7, 350.1, 356.5, 362.9, 373.6, 394.8, 405.8]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1150,
+     "durationInFrames": 222,
+     "audio": "audio/ep07/small-d.wav",
+     "text": "They all work too. Eat faster, and no pile takes longer. So every speed above six fits.",
+     "segments": [
+      {
+       "text": "They all work too.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 9.9, 19.2, 31.5]
+      },
+      {
+       "text": "Eat faster, and no pile takes longer.",
+       "c": 19,
+       "from": 52,
+       "durationInFrames": 92,
+       "w": [52.5, 63.5, 92.4, 100.2, 108.0, 118.4, 131.3]
+      },
+      {
+       "text": "So every speed above six fits.",
+       "c": 57,
+       "from": 156,
+       "durationInFrames": 64,
+       "w": [156.0, 164.0, 174.7, 188.0, 198.7, 209.4]
+      }
+     ],
+     "key": {
+      "text": "no pile takes longer",
+      "at": 100
+     }
+    },
+    {
+     "id": "e",
+     "from": 1390,
+     "durationInFrames": 357,
+     "audio": "audio/ep07/small-e.wav",
+     "text": "Now fill in every speed, and ask one yes or no question. Done in eight hours? No, no, no. Then yes, from four on. And it never flips back.",
+     "segments": [
+      {
+       "text": "Now fill in every speed, and ask one yes or no question.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 129,
+       "w": [0.6, 9.8, 19.0, 25.1, 37.3, 63.6, 71.2, 78.7, 86.3, 93.9, 101.4, 109.0]
+      },
+      {
+       "text": "Done in eight hours?",
+       "c": 57,
+       "from": 141,
+       "durationInFrames": 40,
+       "w": [140.9, 150.9, 157.6, 167.7]
+      },
+      {
+       "text": "No, no, no.",
+       "c": 78,
+       "from": 196,
+       "durationInFrames": 35,
+       "w": [196.4, 208.2, 220.0]
+      },
+      {
+       "text": "Then yes, from four on.",
+       "c": 90,
+       "from": 243,
+       "durationInFrames": 51,
+       "w": [243.5, 253.1, 262.7, 275.5, 288.3]
+      },
+      {
+       "text": "And it never flips back.",
+       "c": 114,
+       "from": 306,
+       "durationInFrames": 49,
+       "w": [306.5, 315.1, 320.8, 332.3, 346.7]
+      }
+     ],
+     "key": {
+      "text": "it never flips back",
+      "at": 315
+     }
+    },
+    {
+     "id": "f",
+     "from": 1765,
+     "durationInFrames": 102,
+     "audio": "audio/ep07/small-f.wav",
+     "text": "The answer is the first yes: speed four.",
+     "segments": [
+      {
+       "text": "The answer is the first yes: speed four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 99,
+       "w": [0.6, 7.0, 19.7, 26.0, 32.4, 48.2, 69.9, 86.4]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 925,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "label": "Halve It",
+   "index": 2,
+   "from": 4176,
+   "durationInFrames": 1831,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 432,
+     "audio": "audio/ep07/reduce-a.wav",
+     "text": "Step four: reduce. You never need the whole table. The speeds from one to the biggest pile form a sorted line: every no comes before every yes. So the job is to find the first yes.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "You never need the whole table.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 57,
+       "w": [60.6, 68.0, 77.9, 87.7, 92.6, 102.5]
+      },
+      {
+       "text": "The speeds from one to the biggest pile form a sorted line: every no comes before every yes.",
+       "c": 51,
+       "from": 129,
+       "durationInFrames": 212,
+       "w": [129.0, 134.1, 149.6, 159.9, 167.6, 175.3, 180.4, 195.9, 206.2, 219.0, 224.2, 242.2, 269.7, 281.5, 290.4, 302.2, 320.0, 331.8]
+      },
+      {
+       "text": "So the job is to find the first yes.",
+       "c": 144,
+       "from": 352,
+       "durationInFrames": 78,
+       "w": [351.8, 359.6, 364.8, 377.9, 383.1, 390.9, 404.0, 409.2, 422.2]
+      }
+     ],
+     "key": {
+      "text": "find the first yes",
+      "at": 391
+     }
+    },
+    {
+     "id": "b",
+     "from": 471,
+     "durationInFrames": 243,
+     "audio": "audio/ep07/reduce-b.wav",
+     "text": "Take the brute force's five piles again, with five hours. The biggest pile is thirty, so that's thirty speeds.",
+     "segments": [
+      {
+       "text": "Take the brute force's five piles again, with five hours.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 125,
+       "w": [0.6, 10.3, 15.2, 27.3, 44.3, 54.0, 66.2, 87.6, 98.0, 111.9]
+      },
+      {
+       "text": "The biggest pile is thirty, so that's thirty speeds.",
+       "c": 58,
+       "from": 137,
+       "durationInFrames": 104,
+       "w": [137.3, 142.4, 157.8, 168.1, 173.2, 196.5, 204.0, 213.9, 226.3]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 732,
+     "durationInFrames": 337,
+     "audio": "audio/ep07/reduce-c.wav",
+     "text": "Check the middle: fifteen. Eight hours. Too slow. And if fifteen fails, every slower speed fails too. So the whole left half goes.",
+     "segments": [
+      {
+       "text": "Check the middle: fifteen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 61,
+       "w": [0.6, 10.0, 14.8, 35.6]
+      },
+      {
+       "text": "Eight hours.",
+       "c": 27,
+       "from": 73,
+       "durationInFrames": 30,
+       "w": [73.2, 86.2]
+      },
+      {
+       "text": "Too slow.",
+       "c": 40,
+       "from": 112,
+       "durationInFrames": 28,
+       "w": [112.4, 124.4]
+      },
+      {
+       "text": "And if fifteen fails, every slower speed fails too.",
+       "c": 50,
+       "from": 152,
+       "durationInFrames": 118,
+       "w": [152.1, 159.5, 164.5, 181.7, 207.2, 218.6, 232.9, 247.2, 261.6]
+      },
+      {
+       "text": "So the whole left half goes.",
+       "c": 102,
+       "from": 282,
+       "durationInFrames": 53,
+       "w": [281.8, 289.8, 295.2, 305.8, 316.5, 324.4]
+      }
+     ],
+     "key": {
+      "text": "the whole left half goes",
+      "at": 290
+     }
+    },
+    {
+     "id": "d",
+     "from": 1087,
+     "durationInFrames": 286,
+     "audio": "audio/ep07/reduce-d.wav",
+     "text": "Twenty-three: six hours, too slow. Twenty-seven: six. Twenty-nine: six. Each check throws away the left part.",
+     "segments": [
+      {
+       "text": "Twenty-three: six hours, too slow.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 83,
+       "w": [0.6, 35.0, 48.0, 61.1, 70.9]
+      },
+      {
+       "text": "Twenty-seven: six.",
+       "c": 35,
+       "from": 96,
+       "durationInFrames": 49,
+       "w": [95.7, 131.7]
+      },
+      {
+       "text": "Twenty-nine: six.",
+       "c": 54,
+       "from": 153,
+       "durationInFrames": 47,
+       "w": [153.5, 187.1]
+      },
+      {
+       "text": "Each check throws away the left part.",
+       "c": 72,
+       "from": 212,
+       "durationInFrames": 71,
+       "w": [212.3, 222.5, 232.7, 245.4, 255.6, 260.7, 270.9]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 1391,
+     "durationInFrames": 401,
+     "audio": "audio/ep07/reduce-e.wav",
+     "text": "Low and high meet at thirty. That's the answer: four checks, instead of thirty. And thirty itself needs no check. At that speed, every pile takes one hour, and that always fits.",
+     "segments": [
+      {
+       "text": "Low and high meet at thirty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 53,
+       "w": [0.6, 8.6, 16.6, 24.6, 35.2, 40.5]
+      },
+      {
+       "text": "That's the answer: four checks, instead of thirty.",
+       "c": 29,
+       "from": 66,
+       "durationInFrames": 103,
+       "w": [65.5, 79.0, 85.7, 110.9, 121.3, 134.3, 149.9, 155.1]
+      },
+      {
+       "text": "And thirty itself needs no check.",
+       "c": 80,
+       "from": 180,
+       "durationInFrames": 68,
+       "w": [179.8, 187.6, 200.6, 216.2, 229.2, 237.0]
+      },
+      {
+       "text": "At that speed, every pile takes one hour, and that always fits.",
+       "c": 114,
+       "from": 259,
+       "durationInFrames": 140,
+       "w": [259.1, 264.7, 273.2, 295.7, 306.4, 317.1, 330.5, 338.6, 359.7, 366.7, 373.6, 389.9]
+      }
+     ],
+     "key": {
+      "text": "four checks, instead of thirty",
+      "at": 111
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "prove",
+   "label": "Prove It · Break It",
+   "index": 3,
+   "from": 6007,
+   "durationInFrames": 2229,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 145,
+     "audio": "audio/ep07/prove-a.wav",
+     "text": "Step five: prove it. Why can one check throw away half the line?",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "Why can one check throw away half the line?",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 81,
+       "w": [62.6, 70.6, 78.7, 86.8, 97.5, 108.3, 119.0, 127.1, 132.5]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 184,
+     "durationInFrames": 492,
+     "audio": "audio/ep07/prove-b.wav",
+     "text": "Each pile takes p over k hours, rounded up. Raise k, and that never grows. So the total never grows either. Once a speed works, every faster speed works. The line flips once: from no, to yes.",
+     "segments": [
+      {
+       "text": "Each pile takes p over k hours, rounded up.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 110,
+       "w": [0.6, 12.0, 23.4, 37.6, 46.1, 57.5, 66.0, 87.3, 105.4]
+      },
+      {
+       "text": "Raise k, and that never grows.",
+       "c": 44,
+       "from": 122,
+       "durationInFrames": 74,
+       "w": [121.6, 137.4, 158.2, 165.6, 173.0, 182.9]
+      },
+      {
+       "text": "So the total never grows either.",
+       "c": 75,
+       "from": 207,
+       "durationInFrames": 62,
+       "w": [206.8, 214.6, 219.8, 235.3, 245.7, 258.7]
+      },
+      {
+       "text": "Once a speed works, every faster speed works.",
+       "c": 108,
+       "from": 281,
+       "durationInFrames": 105,
+       "w": [280.7, 290.7, 295.7, 308.2, 332.6, 343.8, 357.7, 371.6]
+      },
+      {
+       "text": "The line flips once: from no, to yes.",
+       "c": 154,
+       "from": 397,
+       "durationInFrames": 93,
+       "w": [397.1, 402.7, 413.9, 427.9, 451.1, 463.2, 472.3, 481.3]
+      }
+     ],
+     "key": {
+      "text": "every faster speed works",
+      "at": 333
+     }
+    },
+    {
+     "id": "c",
+     "from": 694,
+     "durationInFrames": 416,
+     "audio": "audio/ep07/prove-c.wav",
+     "text": "Now break it. Here's a line that flips back: no, yes, no, no, yes, yes. Binary search checks three, then five, then four. It returns five. But the first yes is two.",
+     "segments": [
+      {
+       "text": "Now break it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 10.5, 27.0]
+      },
+      {
+       "text": "Here's a line that flips back: no, yes, no, no, yes, yes.",
+       "c": 14,
+       "from": 45,
+       "durationInFrames": 127,
+       "w": [45.3, 55.0, 59.8, 69.5, 76.8, 88.9, 109.1, 119.5, 130.0, 140.5, 151.0, 161.4]
+      },
+      {
+       "text": "Binary search checks three, then five, then four.",
+       "c": 72,
+       "from": 183,
+       "durationInFrames": 112,
+       "w": [183.4, 200.9, 213.4, 225.9, 248.8, 258.9, 272.3, 282.4]
+      },
+      {
+       "text": "It returns five.",
+       "c": 122,
+       "from": 308,
+       "durationInFrames": 41,
+       "w": [307.6, 313.9, 335.9]
+      },
+      {
+       "text": "But the first yes is two.",
+       "c": 139,
+       "from": 360,
+       "durationInFrames": 54,
+       "w": [360.2, 369.2, 375.2, 390.1, 399.0, 405.0]
+      }
+     ],
+     "key": {
+      "text": "the first yes is two",
+      "at": 369
+     }
+    },
+    {
+     "id": "d",
+     "from": 1128,
+     "durationInFrames": 104,
+     "audio": "audio/ep07/prove-d.wav",
+     "text": "No monotone question, no binary search.",
+     "segments": [
+      {
+       "text": "No monotone question, no binary search.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 102,
+       "w": [0.6, 8.1, 30.6, 61.7, 69.8, 88.7]
+      }
+     ],
+     "key": {
+      "text": "No monotone question, no binary search",
+      "at": 1
+     }
+    },
+    {
+     "id": "e",
+     "from": 1250,
+     "durationInFrames": 412,
+     "audio": "audio/ep07/prove-e.wav",
+     "text": "New problem: LeetCode ten eleven. Ship packages in order, within D days. Find the smallest ship capacity, c. Which yes or no question can you binary search on c?",
+     "segments": [
+      {
+       "text": "New problem: LeetCode ten eleven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 87,
+       "w": [0.6, 8.5, 41.9, 63.6, 71.7]
+      },
+      {
+       "text": "Ship packages in order, within D days.",
+       "c": 34,
+       "from": 100,
+       "durationInFrames": 91,
+       "w": [99.7, 108.0, 130.0, 135.5, 158.6, 171.9, 179.8]
+      },
+      {
+       "text": "Find the smallest ship capacity, c.",
+       "c": 73,
+       "from": 202,
+       "durationInFrames": 81,
+       "w": [202.2, 213.2, 217.6, 235.2, 241.8, 267.5]
+      },
+      {
+       "text": "Which yes or no question can you binary search on c?",
+       "c": 109,
+       "from": 295,
+       "durationInFrames": 116,
+       "w": [294.9, 305.4, 313.3, 321.2, 329.1, 350.1, 358.0, 365.9, 384.3, 397.4, 402.7]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 1905,
+     "durationInFrames": 285,
+     "audio": "audio/ep07/prove-f.wav",
+     "text": "The first one. A bigger ship never needs more days, so that line flips once. Prime, even, and square jump back and forth.",
+     "segments": [
+      {
+       "text": "The first one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 32,
+       "w": [0.6, 7.1, 23.2]
+      },
+      {
+       "text": "A bigger ship never needs more days, so that line flips once.",
+       "c": 15,
+       "from": 45,
+       "durationInFrames": 131,
+       "w": [44.6, 49.6, 59.7, 67.2, 77.3, 89.9, 100.0, 122.9, 131.2, 139.5, 150.6, 164.4]
+      },
+      {
+       "text": "Prime, even, and square jump back and forth.",
+       "c": 77,
+       "from": 187,
+       "durationInFrames": 97,
+       "w": [186.6, 202.8, 230.0, 236.6, 247.7, 258.8, 265.5, 272.1]
+      }
+     ],
+     "key": {
+      "text": "never needs more days",
+      "at": 67
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1680,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "label": "Same Search, New Question",
+   "index": 4,
+   "from": 8236,
+   "durationInFrames": 998,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 200,
+     "audio": "audio/ep07/variants-a.wav",
+     "text": "Step four, again: reduce. Many problems are this same search, with a different question.",
+     "segments": [
+      {
+       "text": "Step four, again: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 12.3, 24.0, 44.0]
+      },
+      {
+       "text": "Many problems are this same search, with a different question.",
+       "c": 26,
+       "from": 78,
+       "durationInFrames": 121,
+       "w": [77.5, 87.8, 110.9, 118.6, 126.3, 136.6, 160.1, 165.8, 169.6, 183.0]
+      }
+     ],
+     "key": {
+      "text": "a different question",
+      "at": 166
+     }
+    },
+    {
+     "id": "b",
+     "from": 239,
+     "durationInFrames": 720,
+     "audio": "audio/ep07/variants-b.wav",
+     "text": "Shipping: is capacity c enough for D days? Split array largest sum: can every part stay at most X? A rotated sorted array: is this number at most the last one? That flips once, right at the minimum. A sorted matrix is one long sorted list. And a time-based key-value store searches its timestamps.",
+     "segments": [
+      {
+       "text": "Shipping: is capacity c enough for D days?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 92,
+       "w": [0.6, 27.8, 32.4, 51.1, 58.0, 67.4, 76.7, 83.7]
+      },
+      {
+       "text": "Split array largest sum: can every part stay at most X?",
+       "c": 43,
+       "from": 108,
+       "durationInFrames": 132,
+       "w": [108.3, 120.8, 130.9, 153.4, 175.5, 183.0, 192.9, 205.3, 215.3, 220.3, 232.7]
+      },
+      {
+       "text": "A rotated sorted array: is this number at most the last one?",
+       "c": 99,
+       "from": 255,
+       "durationInFrames": 131,
+       "w": [255.5, 260.5, 283.0, 300.5, 324.5, 329.2, 336.4, 348.3, 353.1, 365.1, 369.8, 379.4]
+      },
+      {
+       "text": "That flips once, right at the minimum.",
+       "c": 160,
+       "from": 402,
+       "durationInFrames": 79,
+       "w": [401.9, 410.7, 425.6, 446.9, 455.9, 460.4, 464.9]
+      },
+      {
+       "text": "A sorted matrix is one long sorted list.",
+       "c": 199,
+       "from": 492,
+       "durationInFrames": 98,
+       "w": [492.3, 497.8, 516.8, 538.6, 544.1, 552.3, 560.4, 579.5]
+      },
+      {
+       "text": "And a time-based key-value store searches its timestamps.",
+       "c": 240,
+       "from": 602,
+       "durationInFrames": 116,
+       "w": [602.1, 609.4, 614.2, 636.0, 657.7, 669.8, 686.8, 694.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "template",
+   "label": "The Template",
+   "index": 5,
+   "from": 9234,
+   "durationInFrames": 1951,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 114,
+     "audio": "audio/ep07/template-a.wav",
+     "text": "Step six: the template. It starts with the bounds.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "It starts with the bounds.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 46,
+       "w": [66.5, 71.0, 87.0, 93.9, 98.5]
+      }
+     ],
+     "key": {
+      "text": "It starts with the bounds",
+      "at": 66
+     }
+    },
+    {
+     "id": "b",
+     "from": 153,
+     "durationInFrames": 333,
+     "audio": "audio/ep07/template-b.wav",
+     "text": "Back to shipping. Weights one to ten, and five days. Before you search: what's the smallest capacity that could work, and the largest you'd ever need?",
+     "segments": [
+      {
+       "text": "Back to shipping.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 35,
+       "w": [0.6, 10.1, 19.6]
+      },
+      {
+       "text": "Weights one to ten, and five days.",
+       "c": 18,
+       "from": 47,
+       "durationInFrames": 76,
+       "w": [47.1, 59.8, 67.4, 75.0, 90.8, 99.7, 111.6]
+      },
+      {
+       "text": "Before you search: what's the smallest capacity that could work, and the largest you'd ever need?",
+       "c": 53,
+       "from": 135,
+       "durationInFrames": 196,
+       "w": [134.8, 150.5, 158.3, 186.8, 197.2, 202.5, 223.3, 244.2, 252.0, 259.8, 277.6, 284.0, 288.3, 307.6, 316.2, 322.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 729,
+     "durationInFrames": 274,
+     "audio": "audio/ep07/template-c.wav",
+     "text": "Ten to fifty-five. The ship has to carry the heaviest package, so at least ten. And fifty-five carries everything in one day.",
+     "segments": [
+      {
+       "text": "Ten to fifty-five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 9.3, 18.1]
+      },
+      {
+       "text": "The ship has to carry the heaviest package, so at least ten.",
+       "c": 19,
+       "from": 56,
+       "durationInFrames": 118,
+       "w": [56.0, 61.1, 68.8, 76.5, 84.2, 94.4, 99.6, 117.5, 144.8, 151.5, 156.0, 167.2]
+      },
+      {
+       "text": "And fifty-five carries everything in one day.",
+       "c": 80,
+       "from": 186,
+       "durationInFrames": 87,
+       "w": [185.7, 193.8, 218.2, 231.8, 250.7, 256.1, 264.3]
+      }
+     ],
+     "key": {
+      "text": "everything in one day",
+      "at": 232
+     }
+    },
+    {
+     "id": "d",
+     "from": 1021,
+     "durationInFrames": 525,
+     "audio": "audio/ep07/template-d.wav",
+     "text": "Low and high start at the smallest and largest possible answers. While low is below high, check the middle. If mid works, high becomes mid: it might be the answer, so keep it. If not, low becomes mid plus one. Then return low.",
+     "segments": [
+      {
+       "text": "Low and high start at the smallest and largest possible answers.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 135,
+       "w": [0.6, 8.4, 16.2, 24.0, 39.5, 44.7, 49.9, 70.7, 78.5, 101.8, 122.6]
+      },
+      {
+       "text": "While low is below high, check the middle.",
+       "c": 65,
+       "from": 147,
+       "durationInFrames": 79,
+       "w": [146.8, 157.6, 165.8, 171.2, 184.8, 202.0, 210.5, 214.8]
+      },
+      {
+       "text": "If mid works, high becomes mid: it might be the answer, so keep it.",
+       "c": 108,
+       "from": 237,
+       "durationInFrames": 143,
+       "w": [237.2, 243.2, 252.2, 267.1, 276.1, 294.1, 318.2, 323.3, 333.6, 341.3, 346.5, 356.7, 364.4, 374.7]
+      },
+      {
+       "text": "If not, low becomes mid plus one.",
+       "c": 176,
+       "from": 392,
+       "durationInFrames": 81,
+       "w": [391.5, 397.9, 417.8, 426.4, 443.6, 452.2, 463.7]
+      },
+      {
+       "text": "Then return low.",
+       "c": 210,
+       "from": 484,
+       "durationInFrames": 39,
+       "w": [483.9, 493.8, 513.4]
+      }
+     ],
+     "key": {
+      "text": "so keep it",
+      "at": 357
+     }
+    },
+    {
+     "id": "e",
+     "from": 1564,
+     "durationInFrames": 348,
+     "audio": "audio/ep07/template-e.wav",
+     "text": "The invariant: the answer always stays between low and high. Every step shrinks the range, so the loop ends. On the shipping problem, it lands on fifteen.",
+     "segments": [
+      {
+       "text": "The invariant: the answer always stays between low and high.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 127,
+       "w": [0.6, 6.0, 41.9, 46.9, 57.0, 74.8, 87.4, 105.2, 112.8, 120.4]
+      },
+      {
+       "text": "Every step shrinks the range, so the loop ends.",
+       "c": 61,
+       "from": 139,
+       "durationInFrames": 101,
+       "w": [139.2, 149.5, 159.7, 175.1, 180.2, 206.3, 214.1, 219.4, 229.8]
+      },
+      {
+       "text": "On the shipping problem, it lands on fifteen.",
+       "c": 109,
+       "from": 252,
+       "durationInFrames": 94,
+       "w": [252.0, 256.8, 261.7, 273.7, 304.5, 309.8, 322.8, 328.1]
+      }
+     ],
+     "key": {
+      "text": "always stays between low and high",
+      "at": 57
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 504,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 6,
+   "from": 11185,
+   "durationInFrames": 2497,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 248,
+     "audio": "audio/ep07/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft. One line is different: high becomes mid minus one.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 46,
+       "w": [71.7, 83.1, 88.9, 103.2]
+      },
+      {
+       "text": "One line is different: high becomes mid minus one.",
+       "c": 47,
+       "from": 129,
+       "durationInFrames": 117,
+       "w": [129.1, 137.8, 149.2, 155.0, 185.4, 194.1, 211.4, 220.0, 237.3]
+      }
+     ],
+     "key": {
+      "text": "One line is different",
+      "at": 129
+     }
+    },
+    {
+     "id": "b",
+     "from": 287,
+     "durationInFrames": 352,
+     "audio": "audio/ep07/stress-b.wav",
+     "text": "Test it against the brute force, on tiny random cases. One to six piles, with one to nine bananas each. A hundred tests per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against the brute force, on tiny random cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 125,
+       "w": [0.6, 10.2, 15.0, 29.3, 34.1, 46.1, 68.6, 74.6, 89.7, 107.8]
+      },
+      {
+       "text": "One to six piles, with one to nine bananas each.",
+       "c": 55,
+       "from": 137,
+       "durationInFrames": 108,
+       "w": [137.3, 145.9, 154.5, 165.9, 191.6, 198.4, 205.1, 211.8, 220.7, 236.4]
+      },
+      {
+       "text": "A hundred tests per size, smallest first.",
+       "c": 104,
+       "from": 256,
+       "durationInFrames": 93,
+       "w": [256.4, 261.1, 277.4, 289.0, 296.0, 314.3, 336.2]
+      }
+     ],
+     "key": {
+      "text": "tiny random cases",
+      "at": 75
+     }
+    },
+    {
+     "id": "c",
+     "from": 657,
+     "durationInFrames": 310,
+     "audio": "audio/ep07/stress-c.wav",
+     "text": "The first mismatch is test eight: one pile of seven, and four hours. The draft says one. The brute force says two. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test eight: one pile of seven, and four hours.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 154,
+       "w": [0.6, 5.9, 19.2, 37.8, 43.1, 53.7, 76.1, 85.5, 98.1, 104.3, 120.1, 129.5, 142.1]
+      },
+      {
+       "text": "The draft says one.",
+       "c": 69,
+       "from": 166,
+       "durationInFrames": 39,
+       "w": [165.9, 172.0, 187.1, 196.1]
+      },
+      {
+       "text": "The brute force says two.",
+       "c": 89,
+       "from": 217,
+       "durationInFrames": 48,
+       "w": [216.9, 222.3, 235.7, 249.1, 257.2]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 115,
+       "from": 277,
+       "durationInFrames": 31,
+       "w": [276.9, 286.2, 298.6]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1210,
+     "durationInFrames": 454,
+     "audio": "audio/ep07/stress-d.wav",
+     "text": "Trace it. Mid four works, so high drops to three. Mid two works, so high drops to one. But two was the answer, and the draft threw it away. It returns one, which doesn't even work: seven hours.",
+     "segments": [
+      {
+       "text": "Trace it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 27,
+       "w": [0.6, 19.7]
+      },
+      {
+       "text": "Mid four works, so high drops to three.",
+       "c": 10,
+       "from": 39,
+       "durationInFrames": 83,
+       "w": [39.0, 46.7, 56.9, 73.7, 81.2, 88.8, 104.0, 111.5]
+      },
+      {
+       "text": "Mid two works, so high drops to one.",
+       "c": 50,
+       "from": 133,
+       "durationInFrames": 81,
+       "w": [133.3, 141.2, 149.2, 169.9, 177.3, 184.7, 199.5, 206.9]
+      },
+      {
+       "text": "But two was the answer, and the draft threw it away.",
+       "c": 87,
+       "from": 226,
+       "durationInFrames": 102,
+       "w": [226.0, 234.7, 243.5, 252.3, 258.1, 282.4, 289.2, 293.7, 305.0, 314.1, 318.6]
+      },
+      {
+       "text": "It returns one, which doesn't even work: seven hours.",
+       "c": 140,
+       "from": 339,
+       "durationInFrames": 112,
+       "w": [339.4, 343.7, 358.8, 365.3, 373.9, 386.8, 397.6, 417.8, 436.6]
+      }
+     ],
+     "key": {
+      "text": "the draft threw it away",
+      "at": 289
+     }
+    },
+    {
+     "id": "e",
+     "from": 1682,
+     "durationInFrames": 247,
+     "audio": "audio/ep07/stress-e.wav",
+     "text": "The fix: high becomes mid. Keep mid, it might be the answer. Run it again: all six hundred tests pass.",
+     "segments": [
+      {
+       "text": "The fix: high becomes mid.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 61,
+       "w": [0.6, 7.4, 20.9, 31.1, 51.5]
+      },
+      {
+       "text": "Keep mid, it might be the answer.",
+       "c": 27,
+       "from": 73,
+       "durationInFrames": 62,
+       "w": [73.3, 84.9, 97.3, 102.5, 112.7, 120.4, 125.5]
+      },
+      {
+       "text": "Run it again: all six hundred tests pass.",
+       "c": 61,
+       "from": 147,
+       "durationInFrames": 98,
+       "w": [147.4, 157.1, 163.5, 189.1, 196.8, 206.9, 224.7, 237.3]
+      }
+     ],
+     "key": {
+      "text": "all six hundred tests pass",
+      "at": 189
+     }
+    },
+    {
+     "id": "f",
+     "from": 1947,
+     "durationInFrames": 279,
+     "audio": "audio/ep07/stress-f.wav",
+     "text": "Careful: mid minus one belongs to the other template, the one that loops while low is at most high. Never mix the two.",
+     "segments": [
+      {
+       "text": "Careful: mid minus one belongs to the other template, the one that loops while low is at most high.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 222,
+       "w": [0.6, 30.5, 38.2, 53.8, 61.6, 77.2, 85.0, 90.1, 97.9, 131.4, 137.1, 145.7, 154.3, 168.6, 180.1, 188.7, 194.4, 200.1, 214.5]
+      },
+      {
+       "text": "Never mix the two.",
+       "c": 100,
+       "from": 234,
+       "durationInFrames": 43,
+       "w": [234.2, 247.3, 260.5, 267.1]
+      }
+     ],
+     "key": {
+      "text": "Never mix the two",
+      "at": 234
+     }
+    },
+    {
+     "id": "g",
+     "from": 2244,
+     "durationInFrames": 214,
+     "audio": "audio/ep07/stress-g.wav",
+     "text": "Both templates are in the Drills, under Template Sprint. Type them from memory, until they stick.",
+     "segments": [
+      {
+       "text": "Both templates are in the Drills, under Template Sprint.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 117,
+       "w": [0.6, 10.8, 31.1, 38.8, 43.8, 48.9, 73.4, 83.7, 101.8]
+      },
+      {
+       "text": "Type them from memory, until they stick.",
+       "c": 57,
+       "from": 129,
+       "durationInFrames": 83,
+       "w": [128.7, 137.7, 144.4, 153.4, 178.1, 192.1, 200.5]
+      }
+     ],
+     "key": {
+      "text": "Type them from memory",
+      "at": 129
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 985,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 7,
+   "from": 13682,
+   "durationInFrames": 1065,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep07/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 442,
+     "audio": "audio/ep07/outro-b.wav",
+     "text": "Constraints first. Find a yes or no question that flips once. Bound it by the smallest and largest possible answers. If mid works, keep it. And stress test, smallest inputs first.",
+     "segments": [
+      {
+       "text": "Constraints first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 29.3]
+      },
+      {
+       "text": "Find a yes or no question that flips once.",
+       "c": 19,
+       "from": 54,
+       "durationInFrames": 92,
+       "w": [54.0, 66.7, 71.8, 79.4, 87.0, 94.7, 115.0, 122.6, 135.3]
+      },
+      {
+       "text": "Bound it by the smallest and largest possible answers.",
+       "c": 62,
+       "from": 157,
+       "durationInFrames": 118,
+       "w": [157.2, 170.3, 175.6, 183.4, 188.7, 209.7, 217.5, 241.1, 262.1]
+      },
+      {
+       "text": "If mid works, keep it.",
+       "c": 117,
+       "from": 286,
+       "durationInFrames": 48,
+       "w": [286.5, 292.5, 301.4, 316.4, 328.3]
+      },
+      {
+       "text": "And stress test, smallest inputs first.",
+       "c": 140,
+       "from": 346,
+       "durationInFrames": 94,
+       "w": [346.0, 354.7, 369.0, 389.5, 410.9, 426.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 551,
+     "durationInFrames": 285,
+     "audio": "audio/ep07/outro-c.wav",
+     "text": "Eight matches are queued, from Binary Search at about eleven fifty, up to Split Array Largest Sum at about nineteen fifty.",
+     "segments": [
+      {
+       "text": "Eight matches are queued, from Binary Search at about eleven fifty, up to Split Array Largest Sum at about nineteen fifty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 283,
+       "w": [0.6, 8.8, 25.3, 33.5, 58.2, 68.1, 85.3, 97.7, 102.6, 114.9, 129.7, 157.8, 163.3, 171.5, 185.1, 196.1, 220.6, 228.8, 234.3, 248.0, 269.8]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 854,
+     "durationInFrames": 112,
+     "audio": "audio/ep07/outro-d.wav",
+     "text": "Next episode: stacks, and monotonic stacks.",
+     "segments": [
+      {
+       "text": "Next episode: stacks, and monotonic stacks.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 109,
+       "w": [0.6, 14.5, 46.4, 60.1, 68.4, 95.9]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 3195
+  },
+  {
+   "id": "cp2",
+   "sceneId": "prove",
+   "frame": 7687
+  },
+  {
+   "id": "cp3",
+   "sceneId": "template",
+   "frame": 9738
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 12170
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+  "id": "ep07",
+  "series": "season02",
+  "code": "S02 · E07",
+  "title": "Binary Search the Answer",
+  "tagline": "If a yes/no question flips once, you can halve your way to the answer.",
+  "topic": "foundations",
+  "level": 7,
+  "ratingBand": [
+    1400,
+    1900
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 10⁹ speeds × 10⁴ piles (≈ 10¹³ steps) rules out trying every speed; about 30 halving checks fit, so the budget is O(n log M)",
+    "Turn 'the smallest k that works' into a sorted yes/no line and find its first True (Koko Eating Bananas, Ship Packages Within D Days)",
+    "Prove the line flips once, and watch binary search fail on a line that flips back",
+    "Write the template with the right bounds and its invariant, then stress test it and fix a draft that throws mid away"
+  ],
+  "matches": [
+    704,
+    74,
+    153,
+    981,
+    33,
+    875,
+    1011,
+    410
+  ],
+  "patternCard": {
+    "name": "BINARY SEARCH THE ANSWER",
+    "rules": [
+      "CONSTRAINTS FIRST — 10⁹ candidates: halve, don't scan",
+      "MONOTONE — a yes/no question that flips once",
+      "BOUNDS — the smallest and largest possible answer",
+      "KEEP MID — works: hi = mid, else lo = mid + 1",
+      "STRESS TEST — tiny inputs first, vs brute force"
+    ],
+    "template": "def first_true(lo, hi, ok):   # ok: F..F, then T..T\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid          # works: keep mid\n        else:\n            lo = mid + 1      # fails: drop mid\n    return lo\n# LC 875: lo, hi = smallest, largest possible speed\ndef ok(k):                    # done within h hours?\n    return sum((p + k - 1) // k for p in piles) <= h\nspeed = first_true(1, max(piles), ok)"
+  },
+  "flashcards": [
+    {
+      "q": "Koko Eating Bananas (LC 875): up to 10⁴ piles of up to 10⁹ bananas. Why not try every speed, and what is the budget?",
+      "a": "Up to 10⁹ speeds × 10⁴ piles = 10¹³ steps: about 12 days at ≈ 10⁷ simple steps a second. Halving needs about 30 checks × 10⁴ piles = 3·10⁵ steps. Budget O(n log M), M = the biggest pile."
+    },
+    {
+      "q": "When can you binary search the answer instead of an array?",
+      "a": "When a yes/no question ok(x) flips once as x grows: False…False, then True…True. The answer is the first True, and each check rules out half of what's left. The line never has to exist: compute ok(mid) only where you look."
+    },
+    {
+      "q": "Why is Koko's question 'done within h hours?' monotone in the speed k?",
+      "a": "A pile of p takes ceil(p / k) hours, which never grows when k grows, so the total never grows either. Once a speed works, every faster speed works. Piles [3, 6, 7, 11], h = 8: hours 27 15 10 8 8 6 5 5 5 5 4 → F F F T T T T T T T T, first True 4."
+    },
+    {
+      "q": "Write the first-True template and its invariant.",
+      "a": "lo, hi = smallest possible, largest possible; while lo < hi: mid = (lo + hi) // 2; if ok(mid): hi = mid, else: lo = mid + 1; return lo. Invariant: the answer always stays in [lo, hi], and the range shrinks every step, so it ends."
+    },
+    {
+      "q": "Ship Packages Within D Days (LC 1011): where do lo and hi start?",
+      "a": "lo = max(weights): the ship must carry the heaviest package. hi = sum(weights): one day carries everything. Weights 1…10, D = 5: search 10…55, answer 15."
+    },
+    {
+      "q": "A draft writes hi = mid - 1 when ok(mid). What does a stress test find?",
+      "a": "Test 8, piles [7], h = 4: the draft says 1, brute force says 2. mid 4 works → hi 3; mid 2 works → hi 1: it threw away 2, the answer, and returns 1 (7 hours). Fix: hi = mid; then all 600 tests pass. hi = mid - 1 belongs to the other template, while lo <= hi: never mix the two."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Piles [3, 6, 7, 11], 8 hours. Speed 6 finishes in 6 hours. What does that tell you about speeds 7, 8, 9…?",
+      "options": [
+        "Nothing: each speed must be checked",
+        "Only speed 6 works",
+        "They all work too",
+        "Every slower speed works too"
+      ],
+      "answer": 2,
+      "explain": "They all work too. Eating faster never makes a pile take longer: ceil(p / k) can only shrink as k grows. Speeds 7, 8, 9, 10, 11 take 5, 5, 5, 5, 4 hours, all within 8. Slower speeds are not guaranteed: speed 1 takes 27 hours."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHICH QUESTION?",
+      "prompt": "LC 1011: ship packages in order within D days; find the smallest capacity c. Which yes/no question can you binary-search on c?",
+      "options": [
+        "All packages ship within D days at capacity c",
+        "c is a prime number",
+        "The day count at capacity c is even",
+        "c is a perfect square"
+      ],
+      "answer": 0,
+      "explain": "A bigger ship never needs more days, so 'ships within D days' is False…False, then True…True: it flips once, and its first True is the answer. Prime, an even day count and perfect square flip back and forth, so halving them would throw answers away."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · SET THE BOUNDS",
+      "prompt": "Weights [1, 2, …, 10], D = 5 days. Before you search: what's the smallest capacity that could work, and the largest you'd ever need?",
+      "options": [
+        "1 to 55",
+        "10 to 10",
+        "1 to 10",
+        "10 to 55"
+      ],
+      "answer": 3,
+      "explain": "10 to 55. The ship must carry the heaviest package, so nothing below 10 can work; 55 carries all of it in one day, so you never need more. The search over 10…55 lands on 15."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "The draft says 1 for piles [7], h = 4 (lo = 1, hi = 7). The brute force says 2. What went wrong?",
+      "code": "while lo < hi:\n    mid = (lo + hi) // 2\n    if ok(mid): hi = mid - 1\n    else: lo = mid + 1\nreturn lo",
+      "options": [
+        "lo = mid + 1 jumped past the answer",
+        "hi = mid - 1 threw away mid, the answer",
+        "The brute force starts at the wrong speed",
+        "mid should round up"
+      ],
+      "answer": 1,
+      "explain": "mid 4 works, so hi = 3; mid 2 works, so hi = 1. But 2 was the answer, and it's gone: the loop ends at lo = hi = 1, a speed that needs 7 hours. lo never moved. Fix: hi = mid (keep mid); then all 600 tests pass. (while lo <= hi with hi = mid - 1 is the other correct template; mixing the two is the bug.)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode seven. Binary search the answer.",
+          "v": "Title slam S02 · E07 // BINARY SEARCH THE ANSWER"
+        },
+        {
+          "id": "b",
+          "say": "Here's the problem. Koko has piles of bananas, and h hours. Each hour, she picks one pile, and eats up to k bananas from it. Find the smallest k that finishes in time. It's LeetCode eight seventy-five.",
+          "key": "the smallest k",
+          "v": "Four banana piles 3 6 7 11; h = 8 HOURS chip; a bracket UP TO k on one pile; k = ? ; card LC 875 · KOKO EATING BANANAS"
+        },
+        {
+          "id": "c",
+          "say": "We'll run the solver's loop again. Seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "d",
+          "say": "Step one: constraints. Up to ten thousand piles, each up to a billion bananas. Trying every speed can mean a billion speeds, times ten thousand piles. That's ten to the thirteenth steps: about twelve days, at ten million a second. Halving takes about thirty checks, so three hundred thousand steps. The budget is n log M, where M is the biggest pile.",
+          "key": "The budget is n log M",
+          "v": "Loop 1 lit; constraints panel; 10⁹ × 10⁴ = 10¹³ STEPS ≈ 12 DAYS ✗; ≈ 30 × 10⁴ = 3·10⁵ STEPS ✓; BUDGET O(n log M)"
+        },
+        {
+          "id": "e",
+          "say": "Step two: brute force, anyway. Try speed one, then two, then three, until one finishes in time. It's slow, but it's obviously right. On these five piles, it takes thirty tries. Keep it as your oracle.",
+          "key": "Keep it as your oracle",
+          "v": "Loop 2 lit; brute.py (hours + brute); brute([30, 11, 23, 4, 20], 5): k counts 1 → 30 with hours; → 30, 30 TRIES; ORACLE tag"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Four piles: three, six, seven, and eleven. Eight hours.",
+          "v": "Loop 3 lit; piles 3 6 7 11 rise one by one; 8-hour track"
+        },
+        {
+          "id": "b",
+          "say": "At speed one, each banana takes an hour. That's twenty-seven hours. Way too slow.",
+          "key": "each banana takes an hour",
+          "v": "k = 1: every banana its own hour; hour track overflows to 27 / 8 ✗; speed tile 1 → 27 ✗"
+        },
+        {
+          "id": "c",
+          "say": "Now try speed six. Three takes one hour. Six takes one. Seven takes two, and eleven takes two. Six hours: it fits. What does that tell you about seven, eight, nine?",
+          "checkpoint": "cp1",
+          "v": "k = 6: piles regroup into bites of 6 (1, 1, 2, 2 hours); 6 / 8 ✓; tile 6 → 6 ✓; tiles 7 8 9 show ?"
+        },
+        {
+          "id": "d",
+          "say": "They all work too. Eat faster, and no pile takes longer. So every speed above six fits.",
+          "key": "no pile takes longer",
+          "v": "Tiles 7..11 fill 5 5 5 5 4, all ✓"
+        },
+        {
+          "id": "e",
+          "say": "Now fill in every speed, and ask one yes or no question. Done in eight hours? No, no, no. Then yes, from four on. And it never flips back.",
+          "key": "it never flips back",
+          "v": "Tiles 2..5 fill 15 10 8 8; YES/NO strip: NO NO NO YES YES …"
+        },
+        {
+          "id": "f",
+          "say": "The answer is the first yes: speed four.",
+          "v": "Tile 4 lit mint, FIRST YES; piles regroup at k = 4 (1 2 2 3 = 8 hours)"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "label": "Halve It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. You never need the whole table. The speeds from one to the biggest pile form a sorted line: every no comes before every yes. So the job is to find the first yes.",
+          "key": "find the first yes",
+          "v": "Loop 4 lit; the yes/no strip becomes an abstract sorted line 1 … max(piles); FIND THE FIRST YES"
+        },
+        {
+          "id": "b",
+          "say": "Take the brute force's five piles again, with five hours. The biggest pile is thirty, so that's thirty speeds.",
+          "v": "Piles chip [30, 11, 23, 4, 20] · h = 5; 30 speed tiles; lo under 1, hi under 30"
+        },
+        {
+          "id": "c",
+          "say": "Check the middle: fifteen. Eight hours. Too slow. And if fifteen fails, every slower speed fails too. So the whole left half goes.",
+          "key": "the whole left half goes",
+          "v": "mid → 15: 8 h ✗; 1..15 dim red; lo glides to 16"
+        },
+        {
+          "id": "d",
+          "say": "Twenty-three: six hours, too slow. Twenty-seven: six. Twenty-nine: six. Each check throws away the left part.",
+          "v": "mid 23 → 6 ✗ (lo 24); mid 27 → 6 ✗ (lo 28); mid 29 → 6 ✗ (lo 30); check log"
+        },
+        {
+          "id": "e",
+          "say": "Low and high meet at thirty. That's the answer: four checks, instead of thirty. And thirty itself needs no check. At that speed, every pile takes one hour, and that always fits.",
+          "key": "four checks, instead of thirty",
+          "v": "lo = hi = 30 mint; 4 CHECKS vs BRUTE 30; 30: 1 h per pile = 5 ≤ h"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It · Break It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. Why can one check throw away half the line?",
+          "v": "Loop 5 lit; hours bars for k = 1..11 (piles 3 6 7 11)"
+        },
+        {
+          "id": "b",
+          "say": "Each pile takes p over k hours, rounded up. Raise k, and that never grows. So the total never grows either. Once a speed works, every faster speed works. The line flips once: from no, to yes.",
+          "key": "every faster speed works",
+          "v": "⌈p / k⌉ staircase for one pile; totals 27 … 4 never go up; h = 8 line: crossed once; F F F T T …"
+        },
+        {
+          "id": "c",
+          "say": "Now break it. Here's a line that flips back: no, yes, no, no, yes, yes. Binary search checks three, then five, then four. It returns five. But the first yes is two.",
+          "key": "the first yes is two",
+          "v": "Tiles F T F F T T (1..6); lo/hi/mid trace 3 ✗, 5 ✓, 4 ✗ → 5; tile 2 MISSED"
+        },
+        {
+          "id": "d",
+          "say": "No monotone question, no binary search.",
+          "key": "No monotone question, no binary search",
+          "v": "Stamp FLIPS ONCE · OR NOTHING"
+        },
+        {
+          "id": "e",
+          "say": "New problem: LeetCode ten eleven. Ship packages in order, within D days. Find the smallest ship capacity, c. Which yes or no question can you binary search on c?",
+          "checkpoint": "cp2",
+          "v": "LC 1011 card; packages 1..10 as boxes; D = 5 DAYS; c = ?"
+        },
+        {
+          "id": "f",
+          "say": "The first one. A bigger ship never needs more days, so that line flips once. Prime, even, and square jump back and forth.",
+          "key": "never needs more days",
+          "v": "Four strips over c = 10..20: SHIPS IN 5 DAYS flips once ✓; PRIME, EVEN DAY COUNT, SQUARE flip back ✗"
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "label": "Same Search, New Question",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four, again: reduce. Many problems are this same search, with a different question.",
+          "key": "a different question",
+          "v": "Loop 4 lit; five variant cards rise"
+        },
+        {
+          "id": "b",
+          "say": "Shipping: is capacity c enough for D days? Split array largest sum: can every part stay at most X? A rotated sorted array: is this number at most the last one? That flips once, right at the minimum. A sorted matrix is one long sorted list. And a time-based key-value store searches its timestamps.",
+          "v": "Cards #1011 · #410 · #153/#33 · #74 · #981 light one by one, each with its yes/no question and a mini F…F T…T strip"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "The Template",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. It starts with the bounds.",
+          "key": "It starts with the bounds",
+          "v": "Loop 6 lit; LC 1011 packages 1..10, D = 5"
+        },
+        {
+          "id": "b",
+          "say": "Back to shipping. Weights one to ten, and five days. Before you search: what's the smallest capacity that could work, and the largest you'd ever need?",
+          "checkpoint": "cp3",
+          "v": "Capacity number line 1 … 55 with lo = ? and hi = ?"
+        },
+        {
+          "id": "c",
+          "say": "Ten to fifty-five. The ship has to carry the heaviest package, so at least ten. And fifty-five carries everything in one day.",
+          "key": "everything in one day",
+          "v": "1..9 struck (CAN'T CARRY THE 10); [10, 55] lit; 55 = 1 DAY"
+        },
+        {
+          "id": "d",
+          "say": "Low and high start at the smallest and largest possible answers. While low is below high, check the middle. If mid works, high becomes mid: it might be the answer, so keep it. If not, low becomes mid plus one. Then return low.",
+          "key": "so keep it",
+          "v": "min_speed template code; lines light with the narration; KEEP MID / DROP MID tags"
+        },
+        {
+          "id": "e",
+          "say": "The invariant: the answer always stays between low and high. Every step shrinks the range, so the loop ends. On the shipping problem, it lands on fifteen.",
+          "key": "always stays between low and high",
+          "v": "Invariant chip; LC 1011 run: [10, 55] → [10, 32] → [10, 21] → [10, 15] → [13, 15] → [15, 15] = 15"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft. One line is different: high becomes mid minus one.",
+          "key": "One line is different",
+          "v": "Loop 7 lit; draft code; the hi line glows amber"
+        },
+        {
+          "id": "b",
+          "say": "Test it against the brute force, on tiny random cases. One to six piles, with one to nine bananas each. A hundred tests per size, smallest first.",
+          "key": "tiny random cases",
+          "v": "stress.py harness; terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test eight: one pile of seven, and four hours. The draft says one. The brute force says two. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "Terminal: size 1 · test 8 · [7], h = 4 · draft 1 ≠ brute 2 ✗"
+        },
+        {
+          "id": "d",
+          "say": "Trace it. Mid four works, so high drops to three. Mid two works, so high drops to one. But two was the answer, and the draft threw it away. It returns one, which doesn't even work: seven hours.",
+          "key": "the draft threw it away",
+          "v": "Speeds 1..7 for piles [7], h = 4 (7 4 3 2 2 2 1); lo/hi/mid trace; tile 2 cut off red; returns 1: 7 h ✗"
+        },
+        {
+          "id": "e",
+          "say": "The fix: high becomes mid. Keep mid, it might be the answer. Run it again: all six hundred tests pass.",
+          "key": "all six hundred tests pass",
+          "v": "Line edited to hi = mid; trace replays: hi 4, hi 2, lo 2 → 2 ✓; rerun 600 / 600 ✓"
+        },
+        {
+          "id": "f",
+          "say": "Careful: mid minus one belongs to the other template, the one that loops while low is at most high. Never mix the two.",
+          "key": "Never mix the two",
+          "v": "Two template cards: lo < hi · hi = mid  |  lo <= hi · hi = mid - 1; DON'T MIX"
+        },
+        {
+          "id": "g",
+          "say": "Both templates are in the Drills, under Template Sprint. Type them from memory, until they stick.",
+          "key": "Type them from memory",
+          "v": "Card DRILLS → TEMPLATE SPRINT: bs-answer · bs-first-true"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card BINARY SEARCH THE ANSWER"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first. Find a yes or no question that flips once. Bound it by the smallest and largest possible answers. If mid works, keep it. And stress test, smallest inputs first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Eight matches are queued, from Binary Search at about eleven fifty, up to Split Array Largest Sum at about nineteen fifty.",
+          "v": "Eight match cards in two rows"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: stacks, and monotonic stacks.",
+          "v": "Teaser NEXT · S02 · E08 // STACKS & MONOTONIC STACKS"
+        }
+      ]
+    }
+  ]
+}

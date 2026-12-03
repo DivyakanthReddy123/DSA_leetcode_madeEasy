@@ -37,6 +37,15 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   424: { id: 424, title: "Longest Repeating Character Replacement", difficulty: "Medium", rating: 1650 },
   42: { id: 42, title: "Trapping Rain Water", difficulty: "Hard", rating: 1800 },
   76: { id: 76, title: "Minimum Window Substring", difficulty: "Hard", rating: 1900 },
+  // S02 · E07 Binary Search the Answer
+  704: { id: 704, title: "Binary Search", difficulty: "Easy", rating: 1150 },
+  74: { id: 74, title: "Search a 2D Matrix", difficulty: "Medium", rating: 1400 },
+  153: { id: 153, title: "Find Minimum in Rotated Sorted Array", difficulty: "Medium", rating: 1500 },
+  981: { id: 981, title: "Time Based Key-Value Store", difficulty: "Medium", rating: 1600 },
+  33: { id: 33, title: "Search in Rotated Sorted Array", difficulty: "Medium", rating: 1650 },
+  875: { id: 875, title: "Koko Eating Bananas", difficulty: "Medium", rating: 1750 },
+  1011: { id: 1011, title: "Capacity To Ship Packages Within D Days", difficulty: "Medium", rating: 1750 },
+  410: { id: 410, title: "Split Array Largest Sum", difficulty: "Hard", rating: 1950 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */
