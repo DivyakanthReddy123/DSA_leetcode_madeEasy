@@ -2,7 +2,9 @@
    OPTIMAL// · THE RANGE — hands-on labs
    01 RECURSION X-RAY   run Python (Pyodide, lazy-loaded) or the built-in
                         JS simulator; watch the call tree; predict returns
-   02 DP LAB            fill DP tables by hand, recipe first
+   02 DP LAB            state first → build the recurrence, judged by a
+                        brute force → fill the table by hand; plus
+                        misconception probes (research A §F6)
    03 BREAK THE GREEDY  craft inputs that make greedy strategies fail
    Classic script. Pyodide loads only inside the X-Ray lab and only over
    http(s); from file:// the presets run on the JS simulator.
@@ -168,7 +170,8 @@
       // X-Ray v2: unfold panel, output-order questions, misconception tally (research A §F4/F5), base-case drill
       unfold: true, orderOk: 0, orderTotal: 0, models: { loop: 0, active: 0, retval: 0, order: 0, base: 0 }, recent: [], drill: { runs: 0, best: 0, clears: 0 },
     },
-    dp: { tables: 0, cells: 0, probs: {} },
+    // DP Lab v2: misconception tally (research A §F6), recipe tests, probes
+    dp: { tables: 0, cells: 0, probs: {}, mis: { state: 0, cases: 0, base: 0, order: 0, greedy: 0, alldp: 0, minmax: 0, shape: 0 }, recent: [], tests: 0, probe: { runs: 0, best: 0, clears: 0 } },
     greedy: { ch: {}, attempts: 0, ebAttempts: 0, ebSeen: [], unbreakable: false },
   };
   function RS(key) {
@@ -209,9 +212,9 @@
       num: "02",
       tab: "DP LAB",
       name: "DP LAB",
-      kicker: "THE FIVE-STEP RECIPE",
+      kicker: "STATE · RECURRENCE · TABLE",
       eps: ["E4"],
-      pitch: "State, transition, base, order, answer. Fill the table yourself, one cell at a time. A miss shows you which cells to read.",
+      pitch: "State first: say what one cell means, build the recurrence and let a brute force judge it on every small input, then fill the table by hand. Plus probes for the classic DP mix-ups.",
     },
     {
       id: "greedy",
@@ -4668,6 +4671,773 @@ def _opt_run(src, entry, cfg_json):
     return NaN;
   }
 
+  /* ================================================================== *
+   * 02 · DP LAB v2 (research A §F6) — STATE FIRST · the recurrence      *
+   * checked against a brute force · misconception probes                *
+   * Everything below is checked by tools/check_dp_lab.py, which runs   *
+   * the same recipe pieces (their `py` text) and brute forces in        *
+   * CPython. Never edit an answer without re-running it.                *
+   * ================================================================== */
+  /* The misconceptions a wrong DP pick can point to (think-aloud studies + the 2025 DP concept inventory, research A §F6).
+     `say` is the plain sentence shown once one repeats. */
+  const DPMIS = {
+    state: {
+      name: "STATE GAP",
+      short: "STATE GAP",
+      what: "The state leaves out something the next step needs (a second index, where a run ends, a parameter in the memo key), or it measures something other than what the question asks.",
+      say: "Your states keep missing something — one cell has to hold everything the next step needs.",
+      fix: "Say what ONE cell means, in words. Then check: can the question's answer be read from it, and can two different pasts that give the same cell ever need different futures? If they can, the state needs another index.",
+    },
+    cases: {
+      name: "MISSED LAST MOVE",
+      short: "LAST MOVE",
+      what: "The transition doesn't try every possible last move exactly once: it forgets a case (skipping the house, the 2-step, dropping a letter from either string), counts one twice, or leaves out what the move itself adds (the +1 coin).",
+      say: "Your transitions keep missing a case — list every possible LAST move before you write the formula.",
+      fix: "Ask what the last decision was and list every option: a 1-step or a 2-step, rob house i or skip it, which coin, from above or from the left. Each option is one term — none missing, none twice, each with its own cost.",
+    },
+    base: {
+      name: "OFF-BY-ONE BASE",
+      short: "OFF BY ONE",
+      what: "A base case with the wrong value or at the wrong index (dp[0] = 0 in a counting problem, 1 where 0 belongs), a base that doesn't fit the smallest input, or an answer read one cell off.",
+      say: "Check the edges — what does the smallest cell MEAN, and which cell holds the answer?",
+      fix: "Read the state at the smallest index out loud: 'ways to stand on step 0' is 1, 'coins to make amount 0' is 0, 'LCS with an empty prefix' is 0. Then check the base fits the smallest legal input, and that the answer cell is the one the question names.",
+    },
+    order: {
+      name: "WRONG FILL ORDER",
+      short: "FILL ORDER",
+      what: "Fills in a habitual order (left → right, top-left first, the loops nested one way) instead of the order the transition needs, so a cell reads one that isn't filled yet, or an item gets reused.",
+      say: "Your fill order is on autopilot — every cell goes after the cells it reads.",
+      fix: "Look at which cells the transition reads, then fill so they're always done first. Reading dp[i+1] means right → left; one copy per item in a 1-D knapsack means w goes DOWN; coins in the outer loop counts combinations, not orderings.",
+    },
+    greedy: {
+      name: "GREEDY TRAP",
+      short: "GREEDY",
+      what: "Trusts the locally best move (the biggest coin, the richer house, a fixed every-other pattern) as if it were the optimum.",
+      say: "You're trusting the locally best move — test it against a brute force on tiny inputs first.",
+      fix: "A greedy rule needs a proof (an exchange argument), or at least a brute-force test on tiny inputs. When a counterexample exists, the right choice depends on what comes later — and trying every choice is what DP does.",
+    },
+    alldp: {
+      name: "DP EVERYWHERE",
+      short: "DP EVERYWHERE",
+      what: "Assumes every min/max problem has an efficient DP, or needs one: misses a proven greedy that needs no table, or a state space far too large to fill.",
+      say: "Not every best-value problem is a DP — count the states, and look for a proven greedy first.",
+      fix: "Count the states before you build: (set of visited cities, current city) is 2ⁿ · n cells, hopeless at n = 40. And when an exchange argument proves a greedy rule (earliest end first), no table is needed at all.",
+    },
+    minmax: {
+      name: "ONLY MIN/MAX",
+      short: "ONLY MIN/MAX",
+      what: "Thinks DP only finds a best value, so a 'how many ways' question gets a min, a max or a yes/no.",
+      say: "This one counts — DP adds up the ways instead of taking the best one.",
+      fix: "Counting DP is the same machine: each cell is a number of ways, the transition ADDS the counts of every possible last move, and the empty way counts as 1.",
+    },
+    shape: {
+      name: "DP BY LOOKS",
+      short: "DP BY LOOKS",
+      what: "Recognises DP by its looks (a 2-D grid, nested loops, a table) instead of by what makes it DP: subproblems that repeat, each solved once and reused.",
+      say: "You're judging DP by its looks — a 1-D row, two variables or a cached recursion can all be DP.",
+      fix: "DP = overlapping subproblems + a recurrence, each state solved once. A 1-D row, two variables, a top-down @cache or a 2-D grid are just storage. And recursion whose calls never repeat (merge sort) gains nothing from a cache.",
+    },
+  };
+  const DPMIS_IDS = Object.keys(DPMIS);
+
+  /** A recipe piece's verified Python text, made readable (the checker runs the `py` text itself). */
+  function dpPretty(py) {
+    return py
+      .replace(/MIN\(/g, "min(")
+      .replace(/INF/g, "∞")
+      .replace(/<=/g, "≤")
+      .replace(/>=/g, "≥")
+      .replace(/!=/g, "≠")
+      .replace(/==/g, "=")
+      .replace(/ \* /g, " · ")
+      .replace(/-/g, "−")
+      .replace(/; /g, " · ");
+  }
+  const iota = (a, b) => Array.from({ length: Math.max(0, b - a) }, (_, k) => a + k);
+  /** every tuple of `len` values from `vals`, last position fastest (= itertools.product) */
+  function tuples(len, vals) {
+    let out = [[]];
+    for (let k = 0; k < len; k++) {
+      const nx = [];
+      out.forEach((t) => vals.forEach((v) => nx.push(t.concat([v]))));
+      out = nx;
+    }
+    return out;
+  }
+  /** k-subsets of arr in itertools.combinations order */
+  function combosOf(arr, k) {
+    const out = [];
+    const go = (start, cur) => {
+      if (cur.length === k) return void out.push(cur.slice());
+      for (let i = start; i < arr.length; i++) {
+        cur.push(arr[i]);
+        go(i + 1, cur);
+        cur.pop();
+      }
+    };
+    go(0, []);
+    return out;
+  }
+  const isSubseq = (s, t) => {
+    let k = 0;
+    for (const ch of t) if (k < s.length && s[k] === ch) k++;
+    return k === s.length;
+  };
+  /* The ORACLES: obviously-correct brute forces that try every possibility (the same algorithms as each problem's
+     `bruteCode`, which the checker runs in CPython). */
+  const DPB = {
+    climb(n) {
+      const go = (pos) => (pos === n ? 1 : pos > n ? 0 : go(pos + 1) + go(pos + 2));
+      return go(0);
+    },
+    rob(nums) {
+      let best = 0;
+      for (let mask = 0; mask < 1 << nums.length; mask++) {
+        if (mask & (mask >> 1)) continue;
+        let cash = 0;
+        nums.forEach((x, i) => {
+          if ((mask >> i) & 1) cash += x;
+        });
+        best = Math.max(best, cash);
+      }
+      return best;
+    },
+    coin(coins, amount) {
+      let best = Infinity;
+      const go = (i, left, used) => {
+        if (left === 0) best = Math.min(best, used);
+        else if (i < coins.length) for (let k = 0; k <= Math.floor(left / coins[i]); k++) go(i + 1, left - k * coins[i], used + k);
+      };
+      go(0, amount, 0);
+      return best;
+    },
+    paths(m, n) {
+      let count = 0;
+      const L = m + n - 2;
+      for (let mask = 0; mask < 1 << L; mask++) {
+        let r = 0;
+        let c = 0;
+        for (let k = 0; k < L; k++) {
+          if ((mask >> k) & 1) c++;
+          else r++;
+        }
+        if (r === m - 1 && c === n - 1) count++;
+      }
+      return count;
+    },
+    lcs(a, b) {
+      for (let k = a.length; k >= 0; k--) {
+        for (const idx of combosOf(iota(0, a.length), k)) if (isSubseq(idx.map((i) => a[i]).join(""), b)) return k;
+      }
+      return 0;
+    },
+  };
+  /** 2-D fill orders: rows or columns outside, either direction */
+  function gridOrder(R, C, colsOut, rDown, cDown) {
+    const rs = rDown ? iota(0, R).reverse() : iota(0, R);
+    const cs = cDown ? iota(0, C).reverse() : iota(0, C);
+    const out = [];
+    if (colsOut) cs.forEach((c) => rs.forEach((r) => out.push([r, c])));
+    else rs.forEach((r) => cs.forEach((c) => out.push([r, c])));
+    return out;
+  }
+  const ORDER_1D = (ix) => [
+    { id: "up", py: "range(lo, L)", t: `${ix} goes UP · small to big`, ok: true, js: ({ lo, L }) => iota(lo, L), why: `Each cell reads cells with a SMALLER ${ix}, so those are filled first.` },
+    { id: "down", py: "range(L - 1, lo - 1, -1)", t: `${ix} goes DOWN · big to small`, m: "order", js: ({ lo, L }) => iota(lo, L).reverse(), why: `The transition looks at smaller ${ix}, which a big-to-small fill hasn't reached yet.` },
+  ];
+  const ORDER_2D = (cell) => [
+    { id: "rows", py: "[(r, c) for r in range(R) for c in range(C)]", t: "row by row, left → right", ok: true, js: ({ R, C }) => gridOrder(R, C, false, false, false), why: "The cell above and the cell to the left are always done first." },
+    { id: "cols", py: "[(r, c) for c in range(C) for r in range(R)]", t: "column by column, top → bottom", ok: true, js: ({ R, C }) => gridOrder(R, C, true, false, false), why: "Also fine: any order works as long as the cells a transition reads come first." },
+    { id: "rtl", py: "[(r, c) for r in range(R) for c in reversed(range(C))]", t: "row by row, right → left", m: "order", js: ({ R, C }) => gridOrder(R, C, false, false, true), why: `${cell} reads its LEFT neighbour, which a right-to-left fill hasn't reached yet.` },
+    { id: "rev", py: "[(r, c) for r in reversed(range(R)) for c in reversed(range(C))]", t: "from the bottom-right corner back to the start", m: "order", js: ({ R, C }) => gridOrder(R, C, false, true, true), why: `${cell} reads the row above, which a bottom-up fill reaches last.` },
+  ];
+
+  /* Per problem: the state options (one right; each wrong one tagged, with a tiny verified counterexample), the recipe
+     pieces (TRANSITION · BASE · ORDER · ANSWER: `py` is what the checker runs, `js` what the browser runs), the oracle,
+     the cell-by-cell truth (what each cell MEANS, by brute force) and the test inputs, smallest first. */
+  const DP2 = {
+    climb: {
+      one: true,
+      idx: ["i"],
+      lhs: "dp[i] =",
+      dims: (I) => [1, I.n + 1],
+      env: (I) => ({ n: I.n }),
+      inputs: () => iota(1, 13).map((n) => ({ n })),
+      show: (I) => `n = ${I.n}`,
+      domain: "every staircase from n = 1 to n = 12",
+      unit: (v) => `${v} way${v === 1 ? "" : "s"}`,
+      brute: (I) => DPB.climb(I.n),
+      truth: (I) => [iota(0, I.n + 1).map((i) => DPB.climb(i))],
+      bruteCode: ["def brute(n):", "    # try every sequence of 1- and 2-steps", "    def go(pos):", "        if pos == n:", "            return 1", "        if pos > n:", "            return 0", "        return go(pos + 1) + go(pos + 2)", "    return go(0)"].join("\n"),
+      states: [
+        { id: "ways", t: "dp[i] = the number of different ways to reach step i", ok: true, why: "Each cell answers the same question for a shorter staircase, and dp[n] is the question itself. Smaller staircases combine into bigger ones." },
+        { id: "fewest", t: "dp[i] = the fewest moves that reach step i", m: "minmax", why: "That's a MINIMUM. The question asks HOW MANY ways there are.", ce: { I: { n: 2 }, says: 1, truth: 2, saysTxt: "dp[2] = 1 (a single 2-step)", truthTxt: "2 ways: 1 + 1, and 2" } },
+        { id: "moves", t: "dp[i] = the number of ways to make i moves", m: "state", why: "It forgets WHERE you are, so it counts move sequences that overshoot the top.", ce: { I: { n: 1 }, says: 2, truth: 1, saysTxt: "dp[1] = 2 (a 1-step, or a 2-step)", truthTxt: "1 way: a 2-step overshoots step 1" } },
+      ],
+      slots: {
+        trans: [
+          { id: "sum", py: "dp[i-1] + dp[i-2]", ok: true, js: (dp, { i }) => dp(i - 1) + dp(i - 2), why: "The last move was a 1-step (from step i−1) or a 2-step (from step i−2). Every way ends in exactly one of them, so the counts add." },
+          { id: "one", py: "dp[i-1]", m: "cases", js: (dp, { i }) => dp(i - 1), why: "Only the 1-step: the ways that end with a 2-step are never counted." },
+          { id: "min1", py: "min(dp[i-1], dp[i-2]) + 1", m: "minmax", js: (dp, { i }) => Math.min(dp(i - 1), dp(i - 2)) + 1, why: "min(…) + 1 is the shape of a FEWEST-moves DP. This question counts ways, so the two cases add up." },
+          { id: "dbl", py: "2 * dp[i-1]", m: "cases", js: (dp, { i }) => 2 * dp(i - 1), why: "Counts the 1-step case twice and the 2-step case never." },
+        ],
+        base: [
+          { id: "b11", py: "dp[0] = 1; dp[1] = 1", ok: true, js: (put) => (put(0, 1), put(1, 1)), why: "One way to stand on step 0 (make no move), and one way to reach step 1 (a single 1-step)." },
+          { id: "b01", py: "dp[0] = 0; dp[1] = 1", m: "base", js: (put) => (put(0, 0), put(1, 1)), why: "dp[0] counts the ways to stand on step 0, and doing nothing is ONE way. With 0, dp[2] loses the single 2-step." },
+          { id: "b12", py: "dp[1] = 1; dp[2] = 2", m: "base", js: (put) => (put(1, 1), put(2, 2)), why: "The values are right, but for n = 1 the table is only dp[0..1]: writing dp[2] crashes. A base has to fit the smallest input." },
+        ],
+        order: ORDER_1D("i"),
+        answer: [
+          { id: "n", py: "dp[n]", ok: true, js: (dp, { n }) => dp(n), why: "The question is about step n, and dp[n] means exactly that." },
+          { id: "n1", py: "dp[n-1]", m: "base", js: (dp, { n }) => dp(n - 1), why: "One cell short: dp[n−1] counts the ways to reach step n−1." },
+          { id: "sum", py: "sum(dp[k] for k in range(n + 1))", t: "dp[0] + dp[1] + … + dp[n]", m: "state", js: (dp, { n }) => iota(0, n + 1).reduce((s, k) => s + dp(k), 0), why: "That adds up the ways to reach EVERY step. The question asks about step n only." },
+        ],
+      },
+    },
+    robber: {
+      one: true,
+      idx: ["i"],
+      lhs: "dp[i] =",
+      dims: (I) => [1, I.nums.length],
+      env: (I) => ({ nums: I.nums, n: I.nums.length }),
+      inputs: () => iota(2, 7).reduce((acc, n) => acc.concat(tuples(n, [1, 2, 3]).map((t) => ({ nums: t }))), []),
+      show: (I) => `nums = [${I.nums.join(", ")}]`,
+      domain: "every street of 2–6 houses holding $1–$3 each",
+      unit: (v) => `$${v}`,
+      brute: (I) => DPB.rob(I.nums),
+      truth: (I) => [I.nums.map((_, i) => DPB.rob(I.nums.slice(0, i + 1)))],
+      bruteCode: [
+        "def brute(nums):",
+        "    # every set of houses with no two neighbours",
+        "    best = 0",
+        "    for mask in range(1 << len(nums)):",
+        "        if mask & (mask >> 1):",
+        "            continue",
+        "        cash = sum(x for i, x in enumerate(nums) if mask >> i & 1)",
+        "        best = max(best, cash)",
+        "    return best",
+      ].join("\n"),
+      states: [
+        { id: "best", t: "dp[i] = the most cash you can take from houses 0..i", ok: true, why: "House i may be robbed or not; the cell keeps the better of the two, and dp[n−1] covers the whole street." },
+        { id: "chain", t: "dp[i] = the cash from robbing houses i, i − 2, i − 4, … back to the start", m: "greedy", why: "A fixed every-other pattern. The best plan may skip TWO houses in a row.", ce: { I: { nums: [2, 1, 1, 2] }, says: 3, truth: 4, saysTxt: "at most $3 (every other house: 2 + 1)", truthTxt: "$4: houses 0 and 3" } },
+        { id: "count", t: "dp[i] = the most houses you can rob among houses 0..i", m: "state", why: "That counts houses. The question asks for cash.", ce: { I: { nums: [1, 3, 1] }, says: 2, truth: 3, saysTxt: "2 houses (0 and 2, worth $2)", truthTxt: "$3: house 1 alone" } },
+      ],
+      slots: {
+        trans: [
+          { id: "ok", py: "max(dp[i-1], nums[i] + dp[i-2])", ok: true, js: (dp, { i, nums }) => Math.max(dp(i - 1), nums[i] + dp(i - 2)), why: "Skip house i (the best of 0..i−1 stands) or rob it (its cash plus the best of 0..i−2, which can't include house i−1). Take the better." },
+          { id: "take", py: "nums[i] + dp[i-2]", m: "cases", js: (dp, { i, nums }) => nums[i] + dp(i - 2), why: "Always robs house i: the plan that skips it never gets a look." },
+          { id: "alone", py: "max(dp[i-1], nums[i])", m: "cases", js: (dp, { i, nums }) => Math.max(dp(i - 1), nums[i]), why: "Robbing house i throws away every earlier house. The rob case has to add dp[i−2]." },
+          { id: "greedy", py: "dp[i-1] + nums[i] if nums[i] > nums[i-1] else dp[i-1]", m: "greedy", js: (dp, { i, nums }) => (nums[i] > nums[i - 1] ? dp(i - 1) + nums[i] : dp(i - 1)), why: "A local rule — 'rob it if it's richer than its neighbour'. It can rob two neighbours, and it skips houses it should rob." },
+        ],
+        base: [
+          { id: "ok", py: "dp[0] = nums[0]; dp[1] = max(nums[0], nums[1])", ok: true, js: (put, { nums }) => (put(0, nums[0]), put(1, Math.max(nums[0], nums[1]))), why: "dp[0]: one house, so rob it. dp[1]: two neighbours, so only one of them — the richer." },
+          { id: "b1", py: "dp[0] = nums[0]; dp[1] = nums[1]", m: "base", js: (put, { nums }) => (put(0, nums[0]), put(1, nums[1])), why: "dp[1] means the best of houses 0..1, which may be house 0 alone." },
+          { id: "shift", py: "dp[0] = 0; dp[1] = nums[0]", m: "base", js: (put, { nums }) => (put(0, 0), put(1, nums[0])), why: "That's the base of a SHIFTED table ('the first i houses'). In this state dp[0] is house 0 itself, worth nums[0]." },
+        ],
+        order: ORDER_1D("i"),
+        answer: [
+          { id: "n1", py: "dp[n-1]", ok: true, js: (dp, { n }) => dp(n - 1), why: "dp[n−1] covers houses 0..n−1: the whole street." },
+          { id: "n2", py: "dp[n-2]", m: "base", js: (dp, { n }) => dp(n - 2), why: "One house short: the last house never counts." },
+        ],
+      },
+    },
+    coin: {
+      one: true,
+      idx: ["a"],
+      lhs: "dp[a] =",
+      dims: (I) => [1, I.amount + 1],
+      env: (I) => ({ coins: I.coins, amount: I.amount }),
+      inputs: () => {
+        const out = [];
+        for (let amount = 1; amount <= 10; amount++) for (let k = 1; k <= 3; k++) combosOf([1, 2, 3, 4, 5], k).forEach((coins) => out.push({ coins, amount }));
+        return out;
+      },
+      show: (I) => `coins [${I.coins.join(", ")}] · amount ${I.amount}`,
+      domain: "every amount from 1 to 10, with 1–3 coin values between 1 and 5",
+      unit: (v) => (v === Infinity ? "∞ (impossible)" : `${v} coin${v === 1 ? "" : "s"}`),
+      brute: (I) => DPB.coin(I.coins, I.amount),
+      truth: (I) => [iota(0, I.amount + 1).map((a) => DPB.coin(I.coins, a))],
+      bruteCode: [
+        "def brute(coins, amount):",
+        "    # every count of every coin",
+        '    best = float("inf")',
+        "    def go(i, left, used):",
+        "        nonlocal best",
+        "        if left == 0:",
+        "            best = min(best, used)",
+        "        elif i < len(coins):",
+        "            for k in range(left // coins[i] + 1):",
+        "                go(i + 1, left - k * coins[i], used + k)",
+        "    go(0, amount, 0)",
+        "    return best",
+      ].join("\n"),
+      states: [
+        { id: "fewest", t: "dp[a] = the fewest coins that add up to exactly a (∞ if a can't be made)", ok: true, why: "Each cell is the same question for a smaller amount, and dp[amount] is the question itself." },
+        { id: "greedy", t: "dp[a] = how many coins you use when you always take the biggest coin that fits", m: "greedy", why: "That's a greedy rule written as a state. The biggest coin first isn't always the fewest.", ce: { I: { coins: [1, 3, 4], amount: 6 }, says: 3, truth: 2, saysTxt: "3 coins (4 + 1 + 1)", truthTxt: "2 coins (3 + 3)" } },
+        { id: "ways", t: "dp[a] = the number of ways to make amount a", m: "state", why: "That counts ways. The question asks for the fewest coins.", ce: { I: { coins: [1, 2], amount: 2 }, says: 2, truth: 1, saysTxt: "2 ways (1 + 1, or 2)", truthTxt: "1 coin (a single 2)" } },
+        { id: "can", t: "dp[a] = 1 if amount a can be made, else 0", m: "state", why: "A yes/no can't say HOW FEW coins it takes.", ce: { I: { coins: [1, 2], amount: 3 }, says: 1, truth: 2, saysTxt: "1 (yes, 3 can be made)", truthTxt: "2 coins (1 + 2)" } },
+      ],
+      slots: {
+        trans: [
+          { id: "ok", py: "1 + MIN(dp[a-c] for c in coins if c <= a)", ok: true, js: (dp, { a, coins }) => 1 + Math.min(...coins.filter((c) => c <= a).map((c) => dp(a - c))), why: "The last coin was some c ≤ a: one coin plus the fewest for the rest, a − c. Try every coin that fits (none fits: ∞)." },
+          { id: "greedy", py: "1 + dp[a - max(c for c in coins if c <= a)] if any(c <= a for c in coins) else INF", t: "1 + dp[a − (the biggest coin ≤ a)]", m: "greedy", js: (dp, { a, coins }) => (coins.some((c) => c <= a) ? 1 + dp(a - Math.max(...coins.filter((c) => c <= a))) : Infinity), why: "Only ever tries the biggest coin that fits. A smaller coin can leave a remainder that's cheaper to make — or possible at all." },
+          { id: "noplus", py: "MIN(dp[a-c] for c in coins if c <= a)", m: "cases", js: (dp, { a, coins }) => Math.min(...coins.filter((c) => c <= a).map((c) => dp(a - c))), why: "Forgets to count the coin it just used: the + 1." },
+          { id: "noguard", py: "1 + MIN(dp[a-c] for c in coins)", m: "base", js: (dp, { a, coins }) => 1 + Math.min(...coins.map((c) => dp(a - c))), why: "No c ≤ a check, so a coin bigger than a reads an amount below 0. (In Python, dp[-1] silently reads the END of the list.)" },
+        ],
+        base: [
+          { id: "ok", py: "dp[0] = 0", ok: true, js: (put) => put(0, 0), why: "Amount 0 takes no coins." },
+          { id: "one", py: "dp[0] = 1", m: "base", js: (put) => put(0, 1), why: "1 is the base of the COUNTING version (one way to make 0). Here it adds a phantom coin to every answer." },
+          { id: "inf", py: "dp[0] = INF", m: "base", js: (put) => put(0, Infinity), why: "If amount 0 is impossible, everything built on it is too: the whole table stays ∞." },
+        ],
+        order: ORDER_1D("a"),
+        answer: [
+          { id: "amt", py: "dp[amount]", ok: true, js: (dp, { amount }) => dp(amount), why: "The question asks about the full amount (report ∞ as −1)." },
+          { id: "amt1", py: "dp[amount-1]", m: "base", js: (dp, { amount }) => dp(amount - 1), why: "One cell short: that's amount − 1." },
+        ],
+      },
+    },
+    paths: {
+      one: false,
+      idx: ["r", "c"],
+      lhs: "dp[r][c] =",
+      dims: (I) => [I.m, I.n],
+      env: (I) => ({ m: I.m, n: I.n }),
+      inputs: () => {
+        const out = [];
+        for (let s = 2; s <= 12; s++) for (let m = 1; m <= 6; m++) if (s - m >= 1 && s - m <= 6) out.push({ m, n: s - m });
+        return out;
+      },
+      show: (I) => `${I.m} × ${I.n} grid`,
+      domain: "every grid from 1 × 1 up to 6 × 6",
+      unit: (v) => `${v} path${v === 1 ? "" : "s"}`,
+      brute: (I) => DPB.paths(I.m, I.n),
+      truth: (I) => iota(0, I.m).map((r) => iota(0, I.n).map((c) => DPB.paths(r + 1, c + 1))),
+      bruteCode: [
+        "from itertools import product",
+        "",
+        "def brute(m, n):",
+        "    # walk every string of right/down moves",
+        "    count = 0",
+        '    for moves in product("RD", repeat=m + n - 2):',
+        '        if moves.count("R") == n - 1:   # ends in the corner',
+        "            count += 1",
+        "    return count",
+      ].join("\n"),
+      states: [
+        { id: "paths", t: "dp[r][c] = the number of paths from the top-left corner to cell (r, c)", ok: true, why: "Each cell is the same question for a smaller grid, and the bottom-right cell is the question itself." },
+        { id: "fewest", t: "dp[r][c] = the fewest moves from the top-left corner to (r, c)", m: "minmax", why: "That's a MINIMUM (every path to a cell has the same length anyway). The question counts paths.", ce: { I: { m: 3, n: 3 }, says: 4, truth: 6, saysTxt: "dp[2][2] = 4 moves", truthTxt: "6 different paths" } },
+        { id: "walks", t: "dp[k] = the number of ways to make k moves, each one right or down", m: "state", why: "It forgets WHERE you are, so it counts walks that leave the grid.", ce: { I: { m: 2, n: 2 }, says: 4, truth: 2, saysTxt: "dp[2] = 4 (RR, RD, DR, DD)", truthTxt: "2 paths: RD and DR (RR and DD walk off the grid)" } },
+        { id: "reach", t: "dp[r][c] = 1 if cell (r, c) can be reached, else 0", m: "minmax", why: "A yes/no. The question asks how many paths.", ce: { I: { m: 2, n: 2 }, says: 1, truth: 2, saysTxt: "dp[1][1] = 1 (yes, it can be reached)", truthTxt: "2 paths: right-down, down-right" } },
+      ],
+      slots: {
+        trans: [
+          { id: "ok", py: "dp[r-1][c] + dp[r][c-1]", ok: true, js: (dp, { r, c }) => dp(r - 1, c) + dp(r, c - 1), why: "The last move came from above or from the left. Every path takes exactly one of them, so the counts add." },
+          { id: "max", py: "max(dp[r-1][c], dp[r][c-1])", m: "minmax", js: (dp, { r, c }) => Math.max(dp(r - 1, c), dp(r, c - 1)), why: "max picks the better neighbour: the shape of a best-path DP. Counting needs both, added." },
+          { id: "mul", py: "dp[r-1][c] * dp[r][c-1]", m: "cases", js: (dp, { r, c }) => dp(r - 1, c) * dp(r, c - 1), why: "From above OR from the left are two separate cases, so their counts add. Multiplying is for choices made one after the other." },
+        ],
+        base: [
+          { id: "ok", py: "for c in range(n): dp[0][c] = 1\nfor r in range(m): dp[r][0] = 1", t: "row 0 and column 0 are all 1", ok: true, js: (put, { m, n }) => (iota(0, n).forEach((c) => put(0, c, 1)), iota(0, m).forEach((r) => put(r, 0, 1))), why: "Along the top row or the left column there's exactly one path: straight." },
+          { id: "zero", py: "for c in range(n): dp[0][c] = 0\nfor r in range(m): dp[r][0] = 0", t: "row 0 and column 0 are all 0", m: "base", js: (put, { m, n }) => (iota(0, n).forEach((c) => put(0, c, 0)), iota(0, m).forEach((r) => put(r, 0, 0))), why: "Each edge cell has one path (straight), not none. With 0s every count comes out 0." },
+          { id: "steps", py: "for c in range(n): dp[0][c] = c\nfor r in range(m): dp[r][0] = r", t: "edge cells count their steps: dp[0][c] = c, dp[r][0] = r", m: "base", js: (put, { m, n }) => (iota(0, n).forEach((c) => put(0, c, c)), iota(0, m).forEach((r) => put(r, 0, r))), why: "An edge cell is reached by ONE straight path however far away it is, and dp[0][0] = 0 says even the start can't be reached." },
+        ],
+        order: ORDER_2D("dp[r][c]"),
+        answer: [
+          { id: "ok", py: "dp[m-1][n-1]", ok: true, js: (dp, { m, n }) => dp(m - 1, n - 1), why: "Rows and columns count from 0, so the bottom-right corner is dp[m−1][n−1]." },
+          { id: "mn", py: "dp[m][n]", m: "base", js: (dp, { m, n }) => dp(m, n), why: "Rows and columns count from 0: the bottom-right cell is dp[m−1][n−1]. dp[m][n] is off the table." },
+          { id: "row", py: "sum(dp[m-1][c] for c in range(n))", t: "the sum of the bottom row", m: "state", js: (dp, { m, n }) => iota(0, n).reduce((s, c) => s + dp(m - 1, c), 0), why: "That counts the paths to EVERY bottom cell. The question asks about one cell: the corner." },
+        ],
+      },
+    },
+    lcs: {
+      one: false,
+      idx: ["i", "j"],
+      lhs: "dp[i][j] =",
+      dims: (I) => [I.A.length + 1, I.B.length + 1],
+      env: (I) => ({ A: I.A, B: I.B, m: I.A.length, n: I.B.length }),
+      inputs: () => {
+        const ws = [];
+        for (let L = 1; L <= 3; L++) tuples(L, ["A", "B"]).forEach((t) => ws.push(t.join("")));
+        const out = [];
+        for (let tot = 2; tot <= 6; tot++) ws.forEach((A) => ws.forEach((B) => A.length + B.length === tot && out.push({ A, B })));
+        return out;
+      },
+      show: (I) => `A = "${I.A}" · B = "${I.B}"`,
+      domain: "every pair of A/B strings with 1–3 letters each",
+      unit: (v) => `length ${v}`,
+      brute: (I) => DPB.lcs(I.A, I.B),
+      truth: (I) => iota(0, I.A.length + 1).map((i) => iota(0, I.B.length + 1).map((j) => DPB.lcs(I.A.slice(0, i), I.B.slice(0, j)))),
+      bruteCode: [
+        "from itertools import combinations",
+        "",
+        "def brute(a, b):",
+        "    # every subsequence of a, longest first: is it in b too?",
+        "    for k in range(len(a), -1, -1):",
+        "        for idx in combinations(range(len(a)), k):",
+        '            s = "".join(a[i] for i in idx)',
+        "            it = iter(b)",
+        "            if all(ch in it for ch in s):",
+        "                return k",
+      ].join("\n"),
+      states: [
+        { id: "prefix", t: "dp[i][j] = the LCS length of A[:i] and B[:j] (the first i letters of A, the first j of B)", ok: true, why: "Two indexes, because BOTH strings get used up. dp[m][n] is the whole question." },
+        { id: "one", t: "dp[i] = the LCS length of A[:i] and ALL of B", m: "state", why: "One index can't remember how much of B is already used up.", ce: { kind: "pair", B: "ABA", A1: "BB", A2: "AB", v1: [0, 1, 1], v2: [0, 1, 2] } },
+        { id: "match", t: "dp[i][j] = 1 if A[i−1] = B[j−1], else 0", m: "state", why: "That only compares two letters. The LCS is built from every earlier match too.", ce: { I: { A: "AB", B: "AB" }, says: 1, truth: 2, saysTxt: "dp[2][2] = 1 (B = B)", truthTxt: "length 2: AB" } },
+        { id: "substr", t: "dp[i][j] = the longest run of matching letters ending at A[i−1] and B[j−1] (no gaps)", m: "state", why: "A run can't skip letters: that's a common SUBSTRING. A subsequence may skip.", ce: { I: { A: "ABA", B: "AA" }, says: 1, truth: 2, saysTxt: "1 (no run of 2 matching letters)", truthTxt: "length 2: AA, skipping the B" } },
+      ],
+      slots: {
+        trans: [
+          { id: "ok", py: "dp[i-1][j-1] + 1 if A[i-1] == B[j-1] else max(dp[i-1][j], dp[i][j-1])", ok: true, js: (dp, { i, j, A, B }) => (A[i - 1] === B[j - 1] ? dp(i - 1, j - 1) + 1 : Math.max(dp(i - 1, j), dp(i, j - 1))), why: "Equal last letters: match them and extend the diagonal. Different: one of them isn't in the LCS, so drop a letter of A (up) or of B (left) — whichever keeps more." },
+          { id: "diag", py: "dp[i-1][j-1] + 1 if A[i-1] == B[j-1] else dp[i-1][j-1]", m: "cases", js: (dp, { i, j, A, B }) => (A[i - 1] === B[j - 1] ? dp(i - 1, j - 1) + 1 : dp(i - 1, j - 1)), why: "On a mismatch it drops a letter from BOTH strings. Only one has to go: try up AND left." },
+          { id: "twice", py: "max(dp[i-1][j], dp[i][j-1]) + 1 if A[i-1] == B[j-1] else max(dp[i-1][j], dp[i][j-1])", m: "cases", js: (dp, { i, j, A, B }) => (A[i - 1] === B[j - 1] ? Math.max(dp(i - 1, j), dp(i, j - 1)) + 1 : Math.max(dp(i - 1, j), dp(i, j - 1))), why: "On a match it extends up or left, which may already use that same letter: one letter gets matched twice. A match extends the DIAGONAL." },
+          { id: "reset", py: "dp[i-1][j-1] + 1 if A[i-1] == B[j-1] else 0", m: "state", js: (dp, { i, j, A, B }) => (A[i - 1] === B[j - 1] ? dp(i - 1, j - 1) + 1 : 0), why: "Resetting to 0 on a mismatch measures a common SUBSTRING (no gaps). A subsequence may skip letters." },
+        ],
+        base: [
+          { id: "ok", py: "for j in range(n + 1): dp[0][j] = 0\nfor i in range(m + 1): dp[i][0] = 0", t: "row 0 and column 0 are all 0", ok: true, js: (put, { m, n }) => (iota(0, n + 1).forEach((j) => put(0, j, 0)), iota(0, m + 1).forEach((i) => put(i, 0, 0))), why: "Row 0 and column 0 pair a string with an EMPTY prefix: nothing in common." },
+          { id: "one", py: "for j in range(n + 1): dp[0][j] = 1\nfor i in range(m + 1): dp[i][0] = 1", t: "row 0 and column 0 are all 1", m: "base", js: (put, { m, n }) => (iota(0, n + 1).forEach((j) => put(0, j, 1)), iota(0, m + 1).forEach((i) => put(i, 0, 1))), why: "An empty prefix shares no letters with anything: 0, not 1." },
+          { id: "len", py: "for j in range(n + 1): dp[0][j] = j\nfor i in range(m + 1): dp[i][0] = i", t: "edge cells count their letters: dp[0][j] = j, dp[i][0] = i", m: "base", js: (put, { m, n }) => (iota(0, n + 1).forEach((j) => put(0, j, j)), iota(0, m + 1).forEach((i) => put(i, 0, i))), why: "That's the EDIT-DISTANCE base (delete i letters). For LCS an empty prefix gives 0." },
+        ],
+        order: ORDER_2D("dp[i][j]"),
+        answer: [
+          { id: "ok", py: "dp[m][n]", ok: true, js: (dp, { m, n }) => dp(m, n), why: "Row m, column n: all of A and all of B." },
+          { id: "m1", py: "dp[m-1][n-1]", m: "base", js: (dp, { m, n }) => dp(m - 1, n - 1), why: "The table has an extra row and column for the empty prefix, so the full strings live at dp[m][n]." },
+        ],
+      },
+    },
+  };
+  const DP_SLOTS = [
+    { id: "trans", label: "TRANSITION", sub: "every possible last move" },
+    { id: "base", label: "BASE", sub: "the smallest cells" },
+    { id: "order", label: "ORDER", sub: "which cell first" },
+    { id: "answer", label: "ANSWER", sub: "the cell the question asks for" },
+  ];
+  const DP2_CACHE = {};
+  /** the test inputs (smallest first) and the oracle's answers, built once per problem */
+  function dpSuite(pid) {
+    if (!DP2_CACHE[pid]) {
+      const V = DP2[pid];
+      const ins = V.inputs();
+      DP2_CACHE[pid] = { ins, want: ins.map((I) => V.brute(I)) };
+    }
+    return DP2_CACHE[pid];
+  }
+  /** Run a recipe {trans, base, order, answer} (option objects) on one input, the way the table would be filled.
+     Reading a cell outside the table, or one that's still empty, stops the run with a reason. */
+  function dpRun(V, I, pick) {
+    const [R, C] = V.dims(I);
+    const grid = iota(0, R).map(() => new Array(C).fill(undefined));
+    const base = [];
+    const seq = [];
+    const inside = (r, c) => r >= 0 && r < R && c >= 0 && c < C;
+    const put = (r, c, v) => {
+      if (!inside(r, c)) throw { dpErr: "outside", cell: [r, c] };
+      if (grid[r][c] === undefined) base.push([r, c]);
+      grid[r][c] = v;
+    };
+    const get = (r, c) => {
+      if (!inside(r, c)) throw { dpErr: "outside", cell: [r, c] };
+      if (grid[r][c] === undefined) throw { dpErr: "empty", cell: [r, c] };
+      return grid[r][c];
+    };
+    const dp = V.one ? (i) => get(0, i) : get;
+    const E = Object.assign({}, V.env(I));
+    const done = (o) => Object.assign(o, { grid, base, seq, R, C });
+    try {
+      pick.base.js(V.one ? (i, v) => put(0, i, v) : put, E);
+    } catch (e) {
+      if (e && e.dpErr) return done({ err: { slot: "base", kind: "outside", cell: null, read: e.cell } });
+      throw e;
+    }
+    const isBase = (r, c) => base.some((b) => b[0] === r && b[1] === c);
+    E.R = R;
+    E.C = C;
+    if (V.one) {
+      E.lo = Math.max(...base.map((b) => b[1])) + 1;
+      E.L = C;
+    }
+    const cells = pick.order.js(E).map((x) => (V.one ? [0, x] : x)).filter(([r, c]) => !isBase(r, c));
+    for (let k = 0; k < cells.length; k++) {
+      const [r, c] = cells[k];
+      if (V.one) E[V.idx[0]] = c;
+      else {
+        E[V.idx[0]] = r;
+        E[V.idx[1]] = c;
+      }
+      let v;
+      try {
+        v = pick.trans.js(dp, E);
+      } catch (e) {
+        if (!e || !e.dpErr) throw e;
+        if (e.dpErr === "outside") return done({ err: { slot: "trans", kind: "outside", cell: [r, c], read: e.cell } });
+        const later = cells.slice(k + 1).some((x) => x[0] === e.cell[0] && x[1] === e.cell[1]);
+        return done({ err: later ? { slot: "order", kind: "early", cell: [r, c], read: e.cell } : { slot: "base", kind: "nobase", cell: [r, c], read: e.cell } });
+      }
+      grid[r][c] = v;
+      seq.push([r, c]);
+    }
+    const ans = []; // the cells the ANSWER reads (shown when every cell is right but the answer isn't)
+    const dpA = V.one ? (i) => (ans.push([0, i]), get(0, i)) : (r, c) => (ans.push([r, c]), get(r, c));
+    try {
+      return done({ v: pick.answer.js(dpA, E), ans });
+    } catch (e) {
+      if (e && e.dpErr) return done({ err: { slot: "answer", kind: e.dpErr, cell: null, read: e.cell }, ans });
+      throw e;
+    }
+  }
+  /** the first filled cell (bases first, then fill order) whose value isn't what the state means */
+  function dpFirstWrong(V, I, out) {
+    const T = V.truth(I);
+    for (const [r, c] of out.base.concat(out.seq)) {
+      if (out.grid[r][c] !== T[r][c]) return { cell: [r, c], base: out.base.some((b) => b[0] === r && b[1] === c), yours: out.grid[r][c], truth: T[r][c] };
+    }
+    return null;
+  }
+  /** Stress-test a recipe against the oracle on every input, smallest first. */
+  function dpTest(pid, pick) {
+    const V = DP2[pid];
+    const { ins, want } = dpSuite(pid);
+    for (let k = 0; k < ins.length; k++) {
+      const out = dpRun(V, ins[k], pick);
+      if (out.err || out.v !== want[k]) {
+        const diag = dpFirstWrong(V, ins[k], out);
+        const blame = out.err ? out.err.slot : diag ? (diag.base ? "base" : "trans") : "answer";
+        return { ok: false, k, total: ins.length, I: ins[k], out, want: want[k], diag, blame };
+      }
+    }
+    return { ok: true, total: ins.length };
+  }
+  const dpCellName = (V, cell) => (V.one ? `dp[${cell[1]}]` : `dp[${cell[0]}][${cell[1]}]`).replace(/-/g, "−");
+
+  /* MISCONCEPTION PROBES (research A §F6's list: 1-D DP, counting DP, other fill orders, top-down memo as real DP,
+     a min/max problem where greedy suffices, a state too large for DP — plus greedy-looks-like-DP, overlapping vs
+     smaller subproblems, loop order, off-by-one bases, a memo key missing a parameter). Every number in a probe comes
+     from running its code; check_dp_lab.py re-runs each one. */
+  const DPPROBES = [
+    {
+      id: "count",
+      topic: "COUNTING IS DP TOO",
+      q: "You climb 1 or 2 steps at a time. How many different ways reach step 5?",
+      answer: "8",
+      options: [
+        { v: "8" },
+        { v: "3", m: "minmax", note: "3 is the FEWEST moves (2 + 2 + 1): a minimum, not a count." },
+        { v: "5", m: "base", note: "5 is dp[4], the ways to reach step 4: one cell short." },
+        { v: "13", m: "base", note: "13 is dp[6]: one cell too far." },
+      ],
+      why: "dp[i] = dp[i−1] + dp[i−2] counts them: 1, 1, 2, 3, 5, 8. DP answers 'how many' as well as 'how few' — the transition adds the counts instead of taking a min.",
+    },
+    {
+      id: "greedy",
+      topic: "GREEDY LOOKS LIKE DP",
+      q: "Coins 1, 3 and 4; amount 6. Taking the biggest coin that fits gives 4 + 1 + 1 = 3 coins. What's the real minimum?",
+      answer: "2",
+      options: [
+        { v: "2" },
+        { v: "3", m: "greedy", note: "3 is the greedy answer. Biggest-first isn't always fewest." },
+        { v: "1", note: "No single coin is worth 6." },
+        { v: "4", note: "4 is worse than greedy's 3." },
+      ],
+      why: "3 + 3 = 6 is 2 coins. The DP tries every last coin instead of only the biggest: dp[6] = 1 + min(dp[5], dp[3], dp[2]) = 1 + min(2, 1, 2) = 2.",
+    },
+    {
+      id: "row",
+      topic: "DP ISN'T ALWAYS 2-D",
+      q: "Unique Paths is a grid problem, yet this solution keeps ONE row of numbers. Does it give the right count for every grid?",
+      code: [
+        "def paths(m, n):",
+        "    row = [1] * n                  # the top row",
+        "    for _ in range(1, m):          # each next row, in place",
+        "        for c in range(1, n):",
+        "            row[c] += row[c - 1]   # above (old row[c]) + left",
+        "    return row[-1]",
+      ].join("\n"),
+      answer: "Yes — row[c] still holds the cell above when it's read",
+      options: [
+        { v: "Yes — row[c] still holds the cell above when it's read" },
+        { v: "No — a grid problem needs a 2-D table", m: "shape", note: "Storage is a choice. Each cell only reads the row above and its left neighbour, so one row is enough." },
+        { v: "No — overwriting row[c] loses the cell above", m: "shape", note: "row[c] is overwritten only AFTER it's read: old row[c] (above) + new row[c − 1] (left)." },
+        { v: "Only for square grids", m: "shape", note: "The shape of the grid never matters: it's right for every m and n." },
+      ],
+      long: true,
+      why: "It matches the brute force on every grid up to 7 × 7 — paths(3, 7) = 28, the same as the full table. DP is the recurrence, not the 2-D array.",
+    },
+    {
+      id: "base0",
+      topic: "THE BASE CASE",
+      q: "Coin change, fewest coins: dp[a] = 1 + min(dp[a − c]) over the coins c ≤ a. What must dp[0] be?",
+      answer: "0",
+      options: [
+        { v: "0" },
+        { v: "1", m: "base", note: "1 is the COUNTING base. Here it adds a phantom coin: with coins 1 and 3, dp[3] comes out 2 instead of 1." },
+        { v: "∞", m: "base", note: "Then nothing can be built from it: every cell stays ∞." },
+        { v: "It doesn't need one", m: "base", note: "dp[c] reads dp[0] for every coin c, so dp[0] has to be set." },
+      ],
+      why: "Amount 0 takes no coins. Then dp[c] = 1 for every coin c, and everything else builds from there.",
+    },
+    {
+      id: "suffix",
+      topic: "NOT ALWAYS TOP-LEFT FIRST",
+      q: "This LCS works on SUFFIXES. Row m and column n are 0 (an empty suffix). In which order can you fill the rest?",
+      code: [
+        "# dp[i][j] = LCS of the suffixes a[i:] and b[j:]",
+        "if a[i] == b[j]:",
+        "    dp[i][j] = 1 + dp[i + 1][j + 1]",
+        "else:",
+        "    dp[i][j] = max(dp[i + 1][j], dp[i][j + 1])",
+      ].join("\n"),
+      answer: "Rows from the bottom up, each right → left",
+      options: [
+        { v: "Rows from the bottom up, each right → left" },
+        { v: "Rows from the top down, each left → right — the usual", m: "order", note: "dp[0][0] would read dp[1][1] before it exists. This transition looks DOWN and RIGHT." },
+        { v: "Any order — every cell gets filled eventually", m: "order", note: "A cell can only be computed after every cell it reads." },
+        { v: "Column by column, from the left", m: "order", note: "Column 0 reads column 1, which isn't filled yet." },
+      ],
+      long: true,
+      why: "Each cell reads the cell below, the cell to the right and the one diagonally below-right, so those go first: start at the bottom-right corner. 2-D tables don't have to fill top-left to bottom-right.",
+    },
+    {
+      id: "meet",
+      topic: "SOMETIMES GREEDY IS ENOUGH",
+      q: "Attend as many meetings as possible, none overlapping. Rule: sort by END time; take each meeting that starts once the last one you took has ended. Is that always optimal?",
+      answer: "Yes — an exchange argument proves it, so no DP is needed",
+      options: [
+        { v: "Yes — an exchange argument proves it, so no DP is needed" },
+        { v: "No — only a DP over the meetings can guarantee the maximum", m: "alldp", note: "A proven greedy is just as exact as a DP, and it needs no table." },
+        { v: "No — sort by START time instead", m: "greedy", note: "A long early meeting blocks short ones: (0, 10), (1, 2), (3, 4) gives 1 meeting instead of 2." },
+        { v: "No — take the SHORTEST meetings first", m: "greedy", note: "(0, 5), (4, 7), (6, 11): the short middle one blocks both others — 1 meeting instead of 2." },
+      ],
+      long: true,
+      why: "The meeting that ends first leaves the most room; swap it into any best plan and the plan stays best (the exchange argument). The brute force agrees on every set of up to 5 meetings with times 0–6.",
+    },
+    {
+      id: "cache",
+      topic: "TOP-DOWN IS REAL DP",
+      q: "No table and no loop. Is this dynamic programming?",
+      code: ["from functools import cache", "", "@cache", "def ways(i):              # stairs: 1 or 2 steps", "    if i <= 1:", "        return 1", "    return ways(i - 1) + ways(i - 2)"].join("\n"),
+      answer: "Yes — top-down DP: each state ways(i) is solved once, then reused",
+      options: [
+        { v: "Yes — top-down DP: each state ways(i) is solved once, then reused" },
+        { v: "No — DP means filling a table with loops", m: "shape", note: "Bottom-up loops are one way to run a DP; @cache runs the same recurrence top-down." },
+        { v: "No — recursion and DP are opposites", m: "shape", note: "Many DPs start life as a recursion. The cache is what turns it into DP." },
+        { v: "Only if the cache is a 2-D table", m: "shape", note: "The cache is a dictionary keyed by the state, i. Its shape doesn't matter." },
+      ],
+      long: true,
+      why: "ways(30) runs its body 31 times — once per state 0..30 — and returns 1,346,269, the same as the bottom-up table. Without @cache it would make 2,692,537 calls.",
+    },
+    {
+      id: "combos",
+      topic: "LOOP ORDER CHANGES WHAT'S COUNTED",
+      q: "Both start from dp = [1, 0, 0, …] (one way to make 0). Coins [1, 2], amount 4. Which one counts COMBINATIONS — where 1 + 1 + 2 and 2 + 1 + 1 are the same way?",
+      code: [
+        "# A: coins in the OUTER loop",
+        "for c in coins:",
+        "    for a in range(c, amount + 1):",
+        "        dp[a] += dp[a - c]",
+        "",
+        "# B: amounts in the OUTER loop",
+        "for a in range(1, amount + 1):",
+        "    for c in coins:",
+        "        if c <= a:",
+        "            dp[a] += dp[a - c]",
+      ].join("\n"),
+      answer: "A",
+      options: [
+        { v: "A" },
+        { v: "B", m: "order", note: "B counts ORDERINGS: it returns 5 (1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2)." },
+        { v: "Both — the loops just swap", m: "order", note: "A returns 3 and B returns 5: the nesting decides what gets counted." },
+        { v: "Neither", note: "A is right: 3 combinations." },
+      ],
+      why: "With coins outside, every 1 is placed before any 2 joins, so each combination is built in one fixed order: 3 ways ({1,1,1,1}, {1,1,2}, {2,2}). With amounts outside, any coin can come last at every step, so orderings count separately: 5.",
+    },
+    {
+      id: "key",
+      topic: "THE MEMO KEY",
+      q: "A 0/1 knapsack with a memo. What does best(0, 1) return? (Capacity 1, so only one item fits.)",
+      code: [
+        "items = [(1, 1), (1, 2)]    # (weight, value)",
+        "memo = {}",
+        "",
+        "def best(i, cap):           # best value from items i.. within cap",
+        "    if i == len(items):",
+        "        return 0",
+        "    if i in memo:           # the key is i alone",
+        "        return memo[i]",
+        "    w, v = items[i]",
+        "    skip = best(i + 1, cap)",
+        "    take = v + best(i + 1, cap - w) if w <= cap else 0",
+        "    memo[i] = max(skip, take)",
+        "    return memo[i]",
+      ].join("\n"),
+      answer: "3",
+      options: [
+        { v: "3" },
+        { v: "2", m: "state", note: "2 is the RIGHT answer — but the memo hands best(1, 0) the value stored by best(1, 1)." },
+        { v: "1", note: "best(0, 1) can at least take the value-2 item." },
+        { v: "KeyError", note: "memo[i] is only read after `i in memo` is True." },
+      ],
+      why: "best(1, 1) runs first and stores memo[1] = 2. Then best(1, 0), with no room left, finds memo[1] and also returns 2 — so best(0, 1) = 1 + 2 = 3: both items in a bag that holds one. The key must include every parameter that changes the answer: (i, cap).",
+    },
+    {
+      id: "merge",
+      topic: "OVERLAP, NOT JUST SMALLER",
+      q: "nums holds 8 numbers. sort(0, 8) makes 15 calls in all. How many of them does @cache answer from memory?",
+      code: [
+        "from functools import cache",
+        "",
+        "@cache",
+        "def sort(lo, hi):             # a sorted copy of nums[lo:hi]",
+        "    if hi - lo <= 1:",
+        "        return nums[lo:hi]",
+        "    mid = (lo + hi) // 2",
+        "    return merge(sort(lo, mid), sort(mid, hi))",
+      ].join("\n"),
+      answer: "0 — no (lo, hi) pair ever comes up twice",
+      options: [
+        { v: "0 — no (lo, hi) pair ever comes up twice" },
+        { v: "About half — it's recursion on smaller pieces", m: "shape", note: "A cache only pays when the SAME call repeats. Merge sort's halves never overlap." },
+        { v: "14 — every call after the first", m: "shape", note: "All 15 calls are different ranges, so there's nothing to reuse." },
+        { v: "It depends on the numbers", note: "The calls depend only on lo and hi, never on the values." },
+      ],
+      long: true,
+      why: "The 15 calls are 15 different ranges. DP needs OVERLAPPING subproblems — naive fib(5) asks for fib(3) twice — not just smaller ones. Merge sort is divide and conquer: no repeats, so a cache saves nothing.",
+    },
+    {
+      id: "knap",
+      topic: "ONE COPY OR MANY",
+      q: "One item: weight 2, value 3. Capacity W = 4. What does dp[4] end up as?",
+      code: [
+        "W = 4",
+        "items = [(2, 3)]                 # (weight, value)",
+        "dp = [0] * (W + 1)               # dp[w] = best value within w",
+        "for wt, val in items:",
+        "    for w in range(wt, W + 1):   # w goes UP",
+        "        dp[w] = max(dp[w], val + dp[w - wt])",
+      ].join("\n"),
+      answer: "6",
+      options: [
+        { v: "6" },
+        { v: "3", m: "order", note: "3 is what a one-copy (0/1) knapsack should give. This loop gives 6." },
+        { v: "0", note: "The item fits, so dp[4] is at least 3." },
+        { v: "9", note: "Only two copies of weight 2 fit in 4." },
+      ],
+      why: "w goes UP, so dp[4] reads dp[2] after this same item already set it to 3: the item is packed twice (3 + 3 = 6). Run w DOWN, from W to wt, and each item is used at most once.",
+    },
+    {
+      id: "tsp",
+      topic: "A STATE TOO BIG",
+      q: "The shortest round trip through 40 cities, each visited once. A DP state must remember (which cities are visited, the current city). How many states is that?",
+      answer: "About 4.4 × 10¹³ (2⁴⁰ × 40) — far too many to fill",
+      options: [
+        { v: "About 4.4 × 10¹³ (2⁴⁰ × 40) — far too many to fill" },
+        { v: "1,600 (40 × 40) — a 2-D table, quick to fill", m: "alldp", note: "(city, city) forgets WHICH cities are done — and the rest of the route depends on exactly that." },
+        { v: "40 — one per city", m: "state", note: "The current city alone can't tell which cities are left." },
+        { v: "None needed — nearest city first is optimal", m: "greedy", note: "Cities at −2, 0, 1 and 5 on one road, starting at 0: nearest-first drives 0 → 1 → −2 → 5 → 0 = 16, but 0 → 1 → 5 → −2 → 0 is 14." },
+      ],
+      long: true,
+      why: "2⁴⁰ sets × 40 cities = 43,980,465,111,040 states. The DP is correct, but no efficient algorithm is known: not every min/max problem has a DP that fits.",
+    },
+  ];
+  const DPP_N = DPPROBES.length;
+
   function renderDP(root, ctx, params) {
     RS("dp");
     const first = DP.find((p) => p.id === params.p) || DP.find((p) => p.id === SESSION.dp.pid) || DP[0];
@@ -4725,23 +5495,41 @@ def _opt_run(src, entry, cfg_json):
       "RANDOMISE",
     );
 
+    /* v2: BUILD (state → recurrence → table) or MISCONCEPTION PROBES; the misconception tally sits beside the tabs */
+    SESSION.dp.v2 = SESSION.dp.v2 || {};
+    SESSION.dp.mode = params.mode === "probes" ? "probes" : SESSION.dp.mode || "build";
+    const modeBtn = (id, label, title) => h("button", { class: SESSION.dp.mode === id ? "on" : "", role: "tab", "aria-selected": SESSION.dp.mode === id ? "true" : "false", title, "data-mode": id, onclick: () => setMode(id, true) }, label);
+    const modeSeg = h("div", { class: "seg xr-modeseg", role: "tablist", "aria-label": "DP Lab mode" }, modeBtn("build", "BUILD A RECIPE", "State → recurrence → table (B)"), modeBtn("probes", "MISCONCEPTION PROBES", `${DPP_N} quick questions on the classic DP mix-ups (P)`));
+    const misBox = h("div", { class: "xr-misreads dp2-mis" });
+    const probeBox = h("div", { class: "xr-drill dp2-probes hidden" });
+    const stepper = h("div", { class: "dp2-steps", role: "tablist", "aria-label": "Recipe steps" });
+    const statePanel = h("div", { class: "card card--flat dp2-panel dp2-panel--state hidden" });
+    const recPanel = h("div", { class: "card card--flat dp2-panel dp2-panel--rec hidden" });
+    const tablePanel = h("div", { class: "dp2-tablestep hidden" }, hud, board, h("div", { class: "dp-entry" }, target, input, enterBtn, infBtn, h("span", { class: "rg-grow" }), revealBtn, autoBtn), fb, doneBox);
+    const inputCard = h("div", { class: "card card--flat hidden" }, h("div", { class: "label label--red" }, "INPUT"), fieldsBox, fieldErr, h("div", { class: "row dp-inbtns" }, randBtn, loadBtn));
+    const recipeLbl = h("div", { class: "label label--amber" }, "YOUR RECIPE");
+    const judgeCard = h("div", { class: "card card--flat dp2-judge hidden" });
+    codeBox.classList.add("hidden");
+
     root.appendChild(labHeader("dp"));
-    root.appendChild(h("p", { class: "lead rg-lead" }, isCoarse() ? "Fill the table by hand. Tap any cell whose inputs are already filled, type your prediction and tap ENTER. REVEAL only unlocks after a guess. A wrong value lights up the cells its transition reads; once the table is full, tap any cell to see where its value came from." : "Fill the table by hand. Pick any cell whose inputs are already filled, type your prediction and press Enter. REVEAL only unlocks after a guess. A wrong value lights up the cells its transition reads; hover any filled cell to see where its value came from."));
-    root.appendChild(picker);
     root.appendChild(
       h(
-        "div",
-        { class: "dp-grid" },
-        h(
-          "div",
-          { class: "dp-side" },
-          h("div", { class: "card card--flat" }, h("div", { class: "label label--red" }, "INPUT"), fieldsBox, fieldErr, h("div", { class: "row dp-inbtns" }, randBtn, loadBtn)),
-          h("div", { class: "card card--flat dp-recipecard" }, h("div", { class: "label label--amber" }, "THE RECIPE"), recipeBox),
-          codeBox,
-        ),
-        h("div", { class: "dp-main" }, titleBox, hud, board, h("div", { class: "dp-entry" }, target, input, enterBtn, infBtn, h("span", { class: "rg-grow" }), revealBtn, autoBtn), fb, doneBox),
+        "p",
+        { class: "lead rg-lead" },
+        isCoarse()
+          ? "State first. Say what one cell means, build the recurrence from its pieces and let a brute force judge it on every small input, smallest first. Then fill the table by hand: tap a cell whose inputs are filled, type your prediction, tap ENTER."
+          : "State first. Say what one cell means, build the recurrence from its pieces and let a brute force judge it on every small input, smallest first. Then fill the table by hand: pick a cell whose inputs are filled, type your prediction, press Enter.",
       ),
     );
+    root.appendChild(h("div", { class: "xr-modebar" }, modeSeg, misBox));
+    root.appendChild(probeBox);
+    const dpGrid = h(
+      "div",
+      { class: "dp-grid" },
+      h("div", { class: "dp-side" }, inputCard, h("div", { class: "card card--flat dp-recipecard" }, recipeLbl, recipeBox), judgeCard, codeBox),
+      h("div", { class: "dp-main" }, titleBox, statePanel, recPanel, tablePanel),
+    );
+    const buildBox = root.appendChild(h("div", { class: "dp2-build" }, picker, stepper, dpGrid));
 
     const key = (c) => c.r + ":" + c.c;
     const cellAt = (r, c) => (S.M.grid[r] ? S.M.grid[r][c] : null);
@@ -4770,9 +5558,10 @@ def _opt_run(src, entry, cfg_json):
       buildTable();
       doneBox.classList.add("hidden");
       doneBox.replaceChildren();
-      fbMsg("info", "STEP 1 · STATE", "Read the STATE line, then start with the BASE cells. " + (M.kind === "2d" ? "Here the base row and column are pre-filled for you." : "They need no other cells."));
+      fbMsg("info", "STEP 3 · TABLE", "Your recipe is proven; now run it by hand. Start with the BASE cells — " + (M.kind === "2d" ? "here the base row and column are pre-filled for you." : "they need no other cells."));
       select(firstReady(), true);
       renderHud();
+      renderSteps();
     }
 
     function renderPicker() {
@@ -4787,13 +5576,13 @@ def _opt_run(src, entry, cfg_json):
               onclick: () => {
                 if (S && S.P === P) return;
                 sfx("select");
-                load(P, SESSION.dp.inputs[P.id] || clone(P.def));
+                openProblem(P);
               },
               onmouseenter: () => sfx("hover"),
             },
             h("span", { class: "dp-pick-dim" }, P.dim),
             h("span", { class: "dp-pick-name" }, P.title),
-            h("span", { class: "dp-pick-best" + (r && r.clears ? " mint" : "") }, r && r.clears ? `✓ ×${r.clears} · BEST ${Math.round((r.bestAcc || 0) * 100)}%` + (r.bestTime != null ? " · " + U.fmtClock(r.bestTime) : "") : "NOT CLEARED"),
+            h("span", { class: "dp-pick-best" + (r && r.proven ? " mint" : "") }, (r && r.proven ? "✓ PROVEN" : "NOT PROVEN") + (r && r.clears ? ` · TABLE ×${r.clears}` : "")),
           );
         }),
       );
@@ -4838,6 +5627,7 @@ def _opt_run(src, entry, cfg_json):
     }
     function renderRecipe(hot) {
       if (hot !== undefined) S.hot = hot;
+      if (curStep() !== "table") return; // steps 1–2 show YOUR recipe instead (renderMyRecipe)
       const R = S.P.recipe(S.I);
       const rows = [
         ["state", "STATE", R.state],
@@ -5259,7 +6049,7 @@ def _opt_run(src, entry, cfg_json):
           class: "btn btn--dark btn--sm",
           onclick: () => {
             sfx("select");
-            load(nextP, SESSION.dp.inputs[nextP.id] || clone(nextP.def));
+            openProblem(nextP);
           },
         },
         "NEXT: " + nextP.title + " →",
@@ -5273,7 +6063,7 @@ def _opt_run(src, entry, cfg_json):
         return;
       }
       const gain = 20 + Math.round(20 * acc);
-      const prev = RS("dp").probs[S.P.id] || {};
+      const prev = Object.assign({}, RS("dp").probs[S.P.id]); // a snapshot: RSet below updates the live object (v2 creates it before the first clear)
       const pbAcc = prev.bestAcc == null || acc > prev.bestAcc;
       const pbTime = S.reveals === 0 && secs > 0 && (prev.bestTime == null || secs < prev.bestTime);
       const pid = S.P.id;
@@ -5306,6 +6096,7 @@ def _opt_run(src, entry, cfg_json):
       fbMsg("good", "ANSWER", S.M.answerText);
       renderPicker();
       renderHud();
+      renderSteps();
     }
     function renderHud() {
       const total = S.M.order.length;
@@ -5321,6 +6112,849 @@ def _opt_run(src, entry, cfg_json):
         st(best && best.bestTime != null ? U.fmtClock(best.bestTime) : "—", "BEST TIME"),
         h("div", { class: "dp-hbar" }, bar(total ? done / total : 0, "var(--mint)", "bar--thin")),
       );
+    }
+
+    /* ================================================================ *
+     * v2 · 01 STATE → 02 RECURRENCE (judged by a brute force) → 03 TABLE
+     * ================================================================ */
+    const V2 = () => DP2[S.P.id];
+    const isProven = (pid) => !!(RS("dp").probs[pid] || {}).proven;
+    const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const slotOpt = (V, slot, id) => V.slots[slot].find((o) => o.id === id);
+    const optText = (o) => o.t || dpPretty(o.py);
+    const recipeLine = (V, slot, o) => (slot === "trans" ? V.lhs + " " : slot === "answer" ? "answer = " : "") + optText(o);
+    const pickKey = (st) => DP_SLOTS.map((sl) => st.pick[sl.id] || "").join("|");
+    const recResult = h("div", { class: "dp2-res hidden", "aria-live": "polite" });
+    /** this visit's progress on the current problem (kept in SESSION, so switching problems or labs keeps it) */
+    function v2() {
+      const pid = S.P.id;
+      let st = SESSION.dp.v2[pid];
+      if (!st) {
+        const V = DP2[pid];
+        st = SESSION.dp.v2[pid] = { step: null, shown: false, wrote: "", tried: [], stateDone: false, statePattern: false, stateOrder: U.shuffle(V.states.map((_, j) => j)), slotOrder: {}, pick: {}, active: "trans", tests: 0, passed: false, counted: {}, fails: {}, last: null, lastKey: "", lastPattern: false, lastXP: 0 };
+        DP_SLOTS.forEach((sl) => (st.slotOrder[sl.id] = U.shuffle(V.slots[sl.id].map((_, j) => j))));
+      }
+      return st;
+    }
+    const curStep = () => (S ? v2().step || "state" : "state");
+    function openProblem(P) {
+      load(P, SESSION.dp.inputs[P.id] || clone(P.def));
+      setStep(v2().step || "state");
+    }
+    function setStep(step, user) {
+      const st = v2();
+      const proven = isProven(S.P.id);
+      if (step === "rec" && !st.stateDone && !proven) step = "state";
+      if (step === "table" && !st.passed && !proven) step = st.stateDone ? "rec" : "state";
+      st.step = step;
+      if (step !== "table") stopAuto();
+      statePanel.classList.toggle("hidden", step !== "state");
+      recPanel.classList.toggle("hidden", step !== "rec");
+      tablePanel.classList.toggle("hidden", step !== "table");
+      inputCard.classList.toggle("hidden", step !== "table");
+      codeBox.classList.toggle("hidden", step !== "table");
+      judgeCard.classList.toggle("hidden", step !== "rec");
+      dpGrid.classList.toggle("dp2-mainfirst", step !== "table"); // phones: the question before the side cards
+      if (step === "table") {
+        recipeLbl.textContent = "THE RECIPE";
+        renderRecipe(S.hot || "state");
+      } else renderMyRecipe();
+      if (step === "state") renderState();
+      else if (step === "rec") {
+        renderRec();
+        renderJudge();
+      } else if (S.phase === "fill") select(S.sel || firstReady(), !user);
+      renderSteps();
+      if (user) sfx("select");
+    }
+    function renderSteps() {
+      const st = v2();
+      const proven = isProven(S.P.id);
+      const cur = st.step || "state";
+      const steps = [
+        ["state", "01", "STATE", st.stateDone, true],
+        ["rec", "02", "RECURRENCE", st.passed || proven, st.stateDone || proven],
+        ["table", "03", "TABLE", S.phase === "done" && !S.autoUsed, st.passed || proven],
+      ];
+      stepper.replaceChildren(
+        ...steps.map(([id, num, lbl, done, open]) =>
+          h(
+            "button",
+            {
+              class: "dp2-step" + (id === cur ? " on" : "") + (done ? " is-done" : "") + (open ? "" : " is-locked"),
+              role: "tab",
+              "aria-selected": id === cur ? "true" : "false",
+              disabled: !open,
+              title: open ? "" : id === "rec" ? "Lock in the state first" : "Prove the recurrence first",
+              onclick: () => id !== cur && setStep(id, true),
+            },
+            h("span", { class: "dp2-stepn" }, done ? "✓" : num),
+            h("span", { class: "dp2-stepl" }, lbl),
+            open ? null : h("span", { class: "dp2-steplock" }, "LOCKED"),
+          ),
+        ),
+      );
+    }
+    /** the side card in steps 1–2: the recipe as YOU have built it so far */
+    function renderMyRecipe() {
+      const V = V2();
+      const st = v2();
+      recipeLbl.textContent = st.passed || isProven(S.P.id) ? "YOUR RECIPE · PROVEN" : "YOUR RECIPE";
+      const okState = V.states.find((x) => x.ok);
+      const rows = [["state", "STATE", st.stateDone ? okState.t : null]].concat(DP_SLOTS.map((sl) => [sl.id, sl.label, st.pick[sl.id] ? recipeLine(V, sl.id, slotOpt(V, sl.id, st.pick[sl.id])) : null]));
+      const hot = (st.step || "state") === "state" ? "state" : st.active;
+      recipeBox.replaceChildren(
+        ...rows.map(([id, lbl, txt], i) =>
+          h(
+            "div",
+            { class: "dp-rstep" + (id === hot ? " is-hot" : "") + (txt ? "" : " is-empty"), "data-step": id },
+            h("span", { class: "dp-rnum" }, String(i + 1)),
+            h("div", null, h("div", { class: "dp-rlbl" }, lbl), h("div", { class: "dp-rtxt" + (id !== "state" && txt ? " dp2-mono" : "") }, txt || (id === "state" ? "? — step 1" : "? — step 2"))),
+          ),
+        ),
+      );
+    }
+
+    /* ---------- 01 · STATE: say what one cell means; a wrong pick gets a tiny counterexample ---------- */
+    function renderState() {
+      const V = V2();
+      const st = v2();
+      const kids = [
+        h("div", { class: "dp2-phead" }, h("span", { class: "label label--amber" }, "STEP 1 OF 3 · STATE"), isProven(S.P.id) && !st.stateDone ? h("button", { class: "rg-link dp2-skip", onclick: () => setStep("table", true) }, "PROVEN BEFORE · SKIP TO THE TABLE ›") : null),
+        h("div", { class: "h3 dp2-ptitle" }, "WHAT DOES ONE CELL MEAN?"),
+        h("p", { class: "dp2-plead" }, "Before any table, say in words what one cell holds. The transition, the base cases and the answer all follow from that one sentence."),
+      ];
+      if (!st.shown && !st.stateDone) {
+        const inp = h("input", { class: "input dp2-write", placeholder: "in your own words…", autocomplete: "off", spellcheck: "false", "aria-label": "Your state, in your own words", value: st.wrote || "" });
+        const go = () => {
+          st.wrote = inp.value.trim();
+          st.shown = true;
+          sfx(st.wrote ? "lock" : "click");
+          renderState();
+          const b = statePanel.querySelector(".dp2-sopt");
+          if (b && !isCoarse()) b.focus({ preventScroll: true });
+        };
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            go();
+          }
+        });
+        kids.push(
+          h(
+            "div",
+            { class: "dp2-writebox" },
+            h("div", { class: "label" }, "FIRST, IN YOUR OWN WORDS · OPTIONAL"),
+            h("div", { class: "dp2-writerow" }, h("code", { class: "dp2-lhs" }, V.lhs), inp),
+            h(
+              "div",
+              { class: "row dp2-writebtns" },
+              h("button", { class: "btn btn--sm", onclick: go }, "COMPARE ↵"),
+              h(
+                "button",
+                {
+                  class: "btn btn--ghost btn--sm",
+                  onclick: () => {
+                    inp.value = "";
+                    go();
+                  },
+                },
+                "SKIP · SHOW THE OPTIONS",
+              ),
+            ),
+          ),
+        );
+        statePanel.replaceChildren(...kids.filter(Boolean));
+        if (!isCoarse()) setTimeout(() => !ctx.dead && inp.isConnected && inp.focus({ preventScroll: true }), 30);
+        return;
+      }
+      const lastId = st.tried[st.tried.length - 1];
+      kids.push(
+        h("div", { class: "label dp2-soptlbl" }, st.stateDone ? "THE STATE" : "WHICH STATE WORKS? · 1–" + V.states.length),
+        h(
+          "div",
+          { class: "dp2-sopts" },
+          st.stateOrder.map((j, pos) => {
+            const o = V.states[j];
+            const was = st.tried.includes(o.id);
+            const cls = "xr-dopt dp2-sopt" + (st.stateDone ? (o.ok ? " is-ok" : was ? " is-bad" : " is-off") : was ? " is-bad" : "");
+            return h("button", { class: cls, disabled: st.stateDone || was, onclick: () => pickState(o.id) }, h("span", { class: "key" }, String(pos + 1)), h("span", { class: "xr-dov" }, o.t), was && !o.ok && o.m ? h("span", { class: "xr-otag" }, DPMIS[o.m].short) : null);
+          }),
+        ),
+      );
+      if (lastId) {
+        const o = V.states.find((x) => x.id === lastId);
+        kids.push(o.ok ? stateGood(o, st) : stateBad(V, o, st));
+      }
+      if (st.stateDone) kids.push(h("div", { class: "row dp2-next" }, h("button", { class: "btn", onclick: () => setStep("rec", true) }, "NEXT · BUILD THE RECURRENCE ↵")));
+      statePanel.replaceChildren(...kids.filter(Boolean));
+    }
+    function stateGood(o, st) {
+      const first = st.tried.length === 1;
+      return h(
+        "div",
+        { class: "dp2-fb dp2-fb--good" },
+        h("div", { class: "label label--mint" }, first ? "STATE LOCKED · FIRST TRY · +4 XP" : "STATE LOCKED"),
+        h("div", { class: "dp2-why" }, o.why),
+        st.wrote ? h("div", { class: "dp2-yours" }, h("span", { class: "label" }, "YOU WROTE"), h("q", null, st.wrote), h("span", { class: "muted" }, "Same meaning? Check what your words make the smallest cell, and where they put the answer.")) : null,
+      );
+    }
+    function stateBad(V, o, st) {
+      return h("div", { class: "dp2-fb dp2-fb--bad" }, h("div", { class: "label label--red" }, "NOT THAT ONE · TRY ANOTHER"), h("div", { class: "dp2-why" }, o.why), o.ce ? ceBox(V, o.ce) : null, dpMisNote(o.m, st.statePattern));
+    }
+    function ceBox(V, ce) {
+      if (ce.kind === "pair") {
+        const row = (a, vals) => h("div", { class: "dp2-cerow" }, h("code", { class: "dp2-cein" }, `A = "${a}"`), h("code", null, vals.map((v, i) => `dp[${i}] = ${v}`).join("  ·  ")));
+        return h(
+          "div",
+          { class: "dp2-ce" },
+          h("div", { class: "dp2-cehead" }, h("span", { class: "label label--amber" }, "COUNTEREXAMPLE"), h("code", null, `B = "${ce.B}"`)),
+          row(ce.A1, ce.v1),
+          row(ce.A2, ce.v2),
+          h("div", { class: "dp2-cenote" }, `Same dp[1], same next letter (${ce.A1[1]}) — yet dp[2] is ${ce.v1[2]} for "${ce.A1}" and ${ce.v2[2]} for "${ce.A2}". No rule can fill the next cell from what one index remembers.`),
+        );
+      }
+      return h(
+        "div",
+        { class: "dp2-ce" },
+        h("div", { class: "dp2-cehead" }, h("span", { class: "label label--amber" }, "COUNTEREXAMPLE"), h("code", null, V.show(ce.I))),
+        h("div", { class: "dp2-cerow is-bad" }, h("span", { class: "label label--red" }, "THIS STATE"), h("code", null, ce.saysTxt)),
+        h("div", { class: "dp2-cerow is-ok" }, h("span", { class: "label label--mint" }, "THE QUESTION"), h("code", null, ce.truthTxt)),
+      );
+    }
+    function pickState(id) {
+      const V = V2();
+      const st = v2();
+      if (st.stateDone || st.tried.includes(id)) return;
+      const o = V.states.find((x) => x.id === id);
+      if (!o) return;
+      st.shown = true;
+      st.tried.push(id);
+      const first = st.tried.length === 1;
+      if (first)
+        RSet("dp", (d) => {
+          d.stateTotal = (d.stateTotal || 0) + 1;
+          if (o.ok) d.stateOk = (d.stateOk || 0) + 1;
+        });
+      if (o.ok) {
+        st.stateDone = true;
+        noteDpMis(null, true);
+        sfx("correct");
+      } else {
+        st.statePattern = noteDpMis(o.m || null, false).pattern;
+        sfx("wrong");
+      }
+      renderState();
+      renderMyRecipe();
+      renderSteps();
+      const fbEl = statePanel.querySelector(".dp2-fb");
+      if (fbEl) {
+        restartAnim(fbEl, o.ok ? "is-good" : "is-shake");
+        if (o.ok && first) gainXP(4, "range: dp state", fbEl);
+        setTimeout(() => !ctx.dead && fbEl.isConnected && fbEl.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+      }
+      const nx = statePanel.querySelector(".dp2-next .btn");
+      if (nx && !isCoarse()) setTimeout(() => !ctx.dead && nx.isConnected && nx.focus({ preventScroll: true }), 40);
+    }
+
+    /* ---------- 02 · RECURRENCE: one piece per row, then the brute force judges it on every small input ---------- */
+    function renderRec() {
+      const V = V2();
+      const st = v2();
+      const okState = V.states.find((x) => x.ok);
+      const all = DP_SLOTS.every((sl) => st.pick[sl.id]);
+      const rows = DP_SLOTS.map((sl) => {
+        const active = st.active === sl.id;
+        return h(
+          "div",
+          { class: "dp2-slot" + (active ? " is-active" : "") + (st.pick[sl.id] ? " is-set" : ""), "data-slot": sl.id },
+          h("button", { class: "dp2-slothead", onclick: () => setActive(sl.id), title: "Keys 1–4 pick in this row" }, h("span", { class: "dp2-slotl" }, sl.label), h("span", { class: "dp2-slots" }, sl.sub)),
+          h(
+            "div",
+            { class: "dp2-chips" },
+            sl.id === "trans" ? h("code", { class: "dp2-lhs" }, V.lhs) : null,
+            st.slotOrder[sl.id].map((j, pos) => {
+              const o = V.slots[sl.id][j];
+              const on = st.pick[sl.id] === o.id;
+              return h(
+                "button",
+                { class: "dp2-chip" + (on ? " on" : "") + (sl.id === "order" || (o.t && sl.id !== "trans") ? " is-prose" : ""), "aria-pressed": on ? "true" : "false", onclick: () => pickSlot(sl.id, o.id) },
+                active ? h("span", { class: "key" }, String(pos + 1)) : null,
+                h("span", { class: "dp2-chipt" }, optText(o)),
+              );
+            }),
+          ),
+        );
+      });
+      const suite = dpSuite(S.P.id);
+      recPanel.replaceChildren(
+        h("div", { class: "dp2-phead" }, h("span", { class: "label label--amber" }, "STEP 2 OF 3 · RECURRENCE")),
+        h("div", { class: "h3 dp2-ptitle" }, "BUILD IT — THEN LET A BRUTE FORCE JUDGE IT"),
+        h("p", { class: "dp2-plead" }, "Pick one piece per row (keys 1–4 pick in the highlighted row). TEST runs your recipe on every small input, smallest first, and compares its answer with a brute force that tries every possibility."),
+        h("div", { class: "dp2-stateline" }, h("span", { class: "label label--mint" }, "STATE ✓"), h("span", null, okState.t)),
+        h("div", { class: "dp2-slotsbox" }, rows),
+        h("div", { class: "dp2-run" }, h("button", { class: "btn dp2-test", disabled: !all, onclick: () => runTest(), title: "Test against the brute force (Enter)" }, "TEST AGAINST THE BRUTE FORCE ▶"), h("span", { class: "dp2-runnote" }, all ? `${fmt(suite.ins.length)} inputs · ${V.domain}` : "pick one piece in every row first")),
+        recResult,
+      );
+      showResult(false);
+    }
+    function renderJudge() {
+      const V = V2();
+      const suite = dpSuite(S.P.id);
+      judgeCard.replaceChildren(
+        h("div", { class: "label label--cyan" }, "THE JUDGE · A BRUTE FORCE"),
+        h("p", { class: "dp2-judgep" }, `It tries every possibility, so it's slow but obviously right. TEST runs your recipe on all ${fmt(suite.ins.length)} inputs (${V.domain}) and stops at the first one where the answers differ — the smallest.`),
+        h("details", { class: "dp2-judgecode" }, h("summary", null, h("span", { class: "label" }, "THE BRUTE FORCE · PYTHON")), OPT.ui.code(V.bruteCode)),
+      );
+    }
+    function pickSlot(slot, id) {
+      const st = v2();
+      if (S.testing) return;
+      st.pick[slot] = id;
+      const nx = DP_SLOTS.find((sl) => !st.pick[sl.id]);
+      st.active = nx ? nx.id : slot;
+      sfx("select");
+      renderRec();
+      renderMyRecipe();
+    }
+    function setActive(slot) {
+      const st = v2();
+      if (st.active === slot) return;
+      st.active = slot;
+      sfx("tick");
+      renderRec();
+      renderMyRecipe();
+    }
+    function runTest() {
+      const V = V2();
+      const st = v2();
+      if (S.testing || !DP_SLOTS.every((sl) => st.pick[sl.id])) return;
+      const pick = {};
+      DP_SLOTS.forEach((sl) => (pick[sl.id] = slotOpt(V, sl.id, st.pick[sl.id])));
+      const res = dpTest(S.P.id, pick);
+      const pid = S.P.id;
+      st.tests++;
+      st.last = res;
+      st.lastKey = pickKey(st);
+      st.lastXP = 0;
+      st.lastPattern = false;
+      RSet("dp", (d) => {
+        d.tests = (d.tests || 0) + 1;
+        const r = (d.probs[pid] = d.probs[pid] || { clears: 0 });
+        r.tests = (r.tests || 0) + 1;
+      });
+      if (res.ok) {
+        const firstProof = !isProven(pid);
+        const firstPass = !st.passed;
+        st.passed = true;
+        if (firstProof) {
+          RSet("dp", (d) => (d.probs[pid].proven = Date.now()));
+          st.lastXP = 15;
+        }
+        noteDpMis(null, true);
+        if (firstPass) OPT.player.log("range");
+      } else {
+        const o = pick[res.blame];
+        const k = res.blame + ":" + o.id;
+        st.fails[k] = (st.fails[k] || 0) + 1;
+        if (o.m && !st.counted[k]) {
+          st.counted[k] = true; // each wrong piece counts once per visit, not once per re-test
+          st.lastPattern = noteDpMis(o.m, false).pattern;
+        }
+        st.active = res.blame;
+      }
+      // a short count-up: the judge working through the inputs, smallest first
+      const S0 = S;
+      S.testing = true;
+      const upto = res.ok ? res.total : res.k + 1;
+      const frames = 7;
+      let f = 0;
+      sfx("lock");
+      Array.from(recPanel.querySelectorAll(".dp2-chip, .dp2-test")).forEach((b) => (b.disabled = true));
+      const tick = () => {
+        if (S !== S0) return;
+        f++;
+        const n = Math.max(1, Math.round((upto * f) / frames));
+        recResult.className = "dp2-res is-running";
+        recResult.replaceChildren(h("div", { class: "dp2-verdict" }, `JUDGING · INPUT ${fmt(n)} OF ${fmt(res.total)}`), bar(n / res.total, "var(--cyan)", "bar--thin"));
+        if (f < frames) ctx.timeout(tick, 55);
+        else {
+          S.testing = false;
+          renderRec();
+          renderMyRecipe();
+          renderSteps();
+          renderPicker();
+          showResult(true);
+        }
+      };
+      tick();
+    }
+    /** paint the last test result (fresh = it just finished: sound, motion, XP) */
+    function showResult(fresh) {
+      const V = V2();
+      const st = v2();
+      const res = st.last;
+      if (!res) {
+        recResult.className = "dp2-res hidden";
+        recResult.replaceChildren();
+        return;
+      }
+      const stale = st.lastKey !== pickKey(st);
+      recResult.className = "dp2-res " + (res.ok ? "is-good" : "is-bad") + (stale ? " is-stale" : "");
+      // replaceChildren would print a null as the text "null" (h() skips them): filter first
+      recResult.replaceChildren(...(res.ok ? passView(V, res, st) : failView(V, res, st)).concat([stale ? h("div", { class: "dp2-stale" }, "You've changed the recipe since this test — TEST it again.") : null]).filter(Boolean));
+      if (!fresh) return;
+      restartAnim(recResult, "is-in");
+      if (res.ok) {
+        sfx("match");
+        if (st.lastXP) {
+          gainXP(st.lastXP, "range: dp recurrence proven", recResult.querySelector(".dp2-verdict") || recResult);
+          award("range_dp_recipe", "PROVEN", "Built a DP recurrence that matched a brute force on every small input.");
+          if (DP.every((p) => isProven(p.id))) award("range_dp_recipes", "RECIPE BOOK", "Proved all five DP recurrences against a brute force.");
+        }
+        burstAt(recResult, ["#3ef0b8", "#4fd1ff"]);
+      } else sfx("wrong");
+      setTimeout(() => !ctx.dead && recResult.isConnected && recResult.scrollIntoView({ block: "nearest", behavior: "smooth" }), 40);
+      const nx = recResult.querySelector(".dp2-next .btn");
+      if (nx && !isCoarse()) setTimeout(() => !ctx.dead && nx.isConnected && nx.focus({ preventScroll: true }), 60);
+    }
+    function passView(V, res, st) {
+      return [
+        h("div", { class: "dp2-verdict dp2-verdict--good" }, `✓ MATCHES THE BRUTE FORCE ON ALL ${fmt(res.total)} INPUTS`),
+        h("p", { class: "dp2-resp" }, `${cap1(V.domain)} — every one, smallest first. A recipe that survives every small case is one you can trust: you know what a cell means, how it's built, where it starts and where the answer is.`),
+        h("div", { class: "row dp2-next" }, h("button", { class: "btn btn--mint", onclick: () => setStep("table", true) }, "FILL THE TABLE ↵"), st.lastXP ? h("span", { class: "chip chip--mint" }, `PROVEN · +${st.lastXP} XP`) : null),
+      ];
+    }
+    function failView(V, res, st) {
+      const nm = (cell) => dpCellName(V, cell);
+      const out = res.out;
+      const e = out.err;
+      const span = V.one ? `dp[0..${out.C - 1}]` : `${out.R} × ${out.C}, dp[0..${out.R - 1}][0..${out.C - 1}]`;
+      let head;
+      let detail;
+      if (e && e.slot === "base" && e.kind === "outside") {
+        head = `CRASH · THE BASE WRITES ${nm(e.read)}`;
+        detail = `For ${V.show(res.I)} the table is only ${span}. A base case has to fit the smallest input.`;
+      } else if (e && e.slot === "base") {
+        head = `${nm(e.cell)} READS ${nm(e.read)}, WHICH NOTHING FILLS`;
+        detail = "No base case sets that cell, and the fill never reaches it.";
+      } else if (e && e.slot === "order") {
+        head = `${nm(e.cell)} READS ${nm(e.read)} BEFORE IT'S FILLED`;
+        detail = "With this ORDER, the cell it needs comes later. Every cell has to come after the cells it reads.";
+      } else if (e && e.slot === "trans") {
+        head = `CRASH · ${nm(e.cell)} READS ${nm(e.read)}`;
+        detail = `That cell is outside the table (${span}).` + (V.one && e.read[1] < 0 ? " In Python a negative index silently reads from the END of the list, so this bug would give a wrong answer instead of a crash." : "");
+      } else if (e) {
+        head = e.kind === "outside" ? `CRASH · THE ANSWER READS ${nm(e.read)}` : `THE ANSWER READS ${nm(e.read)}, WHICH IS STILL EMPTY`;
+        detail = e.kind === "outside" ? `That cell is outside the table (${span}).` : "Nothing ever fills that cell.";
+      } else {
+        head = `BRUTE FORCE: ${V.unit(res.want)} · YOUR RECIPE: ${V.unit(out.v)}`;
+        const d = res.diag;
+        const reads = out.ans || [];
+        detail = d
+          ? d.base
+            ? `The first wrong cell is ${nm(d.cell)}, a BASE cell: by your state it should be ${fmtV(d.truth)}, not ${fmtV(d.yours)}.`
+            : `The first wrong cell is ${nm(d.cell)}. Every cell it reads is right, yet the TRANSITION makes it ${fmtV(d.yours)} instead of ${fmtV(d.truth)}.`
+          : `Every cell matches what your state means — the ANSWER reads ${reads.length > 3 ? reads.slice(0, 2).map(nm).join(" + ") + " + …" : reads.map(nm).join(" + ")}.`;
+      }
+      const blameTxt = { base: "THE BASE", trans: "THE TRANSITION", order: "THE ORDER", answer: "THE ANSWER" }[res.blame];
+      const o = slotOpt(V, res.blame, st.lastKey.split("|")[DP_SLOTS.findIndex((sl) => sl.id === res.blame)]);
+      const k = res.blame + ":" + (o ? o.id : "");
+      return [
+        h("div", { class: "dp2-verdict dp2-verdict--bad" }, `✗ FIRST MISMATCH · INPUT ${fmt(res.k + 1)} OF ${fmt(res.total)}`),
+        h("div", { class: "dp2-input" }, h("span", { class: "label" }, "SMALLEST FAILING INPUT"), h("code", null, V.show(res.I))),
+        h("div", { class: "dp2-head" }, head),
+        miniTables(V, res),
+        h("div", { class: "dp2-blame" }, h("span", { class: "label label--amber" }, "LOOK AT · " + blameTxt), h("span", null, detail)),
+        o && (st.fails[k] || 0) >= 2 ? h("div", { class: "dp2-hint" }, h("span", { class: "label label--cyan" }, "HINT · 2ND MISS ON THIS PIECE"), h("span", null, o.why)) : null,
+        o && o.m ? dpMisNote(o.m, st.lastPattern) : null,
+      ];
+    }
+    /** your cells next to what each cell MEANS (brute force, cell by cell), on the failing input */
+    function miniTables(V, res) {
+      const out = res.out;
+      const T = V.truth(res.I);
+      const kk = (cell) => (cell ? cell[0] + ":" + cell[1] : "");
+      const bad = res.diag ? kk(res.diag.cell) : "";
+      const hot = out.err && out.err.cell ? kk(out.err.cell) : "";
+      const read = out.err && out.err.read ? kk(out.err.read) : "";
+      const ans = !out.err && !res.diag && out.ans ? new Set(out.ans.map(kk)) : new Set();
+      const td = (r, c, val, mine) => {
+        const k = r + ":" + c;
+        let cls = "";
+        if (k === bad) cls = mine ? " is-bad" : " is-want";
+        else if (mine && k === hot) cls = " is-hot";
+        else if (mine && k === read) cls = " is-read";
+        else if (mine && ans.has(k)) cls = " is-read";
+        if (mine && val === undefined) cls += " is-empty";
+        return h("td", { class: cls.trim() || null }, val === undefined ? "·" : fmtV(val));
+      };
+      if (V.one) {
+        const C = out.C;
+        return h(
+          "div",
+          { class: "dp2-minis" },
+          h(
+            "div",
+            { class: "dp2-miniscroll" },
+            h(
+              "table",
+              { class: "dp2-mini" },
+              h("tr", null, h("th", { class: "dp2-mrow" }, V.idx[0]), iota(0, C).map((i) => h("th", null, String(i)))),
+              h("tr", null, h("th", { class: "dp2-mrow" }, "YOURS"), iota(0, C).map((i) => td(0, i, out.grid[0][i], true))),
+              h("tr", null, h("th", { class: "dp2-mrow" }, "MEANS"), iota(0, C).map((i) => td(0, i, T[0][i], false))),
+            ),
+          ),
+        );
+      }
+      const lcs = S.P.id === "lcs";
+      const rh = (r) => (lcs ? (r === 0 ? "∅" : res.I.A[r - 1]) : String(r));
+      const ch = (c) => (lcs ? (c === 0 ? "∅" : res.I.B[c - 1]) : String(c));
+      const grid = (lbl, vals, mine) =>
+        h(
+          "div",
+          { class: "dp2-mgrid" },
+          h("div", { class: "label" + (mine ? "" : " label--mint") }, lbl),
+          h(
+            "div",
+            { class: "dp2-miniscroll" },
+            h(
+              "table",
+              { class: "dp2-mini dp2-mini--2d" },
+              h("tr", null, h("th", { class: "dp2-mrow" }, lcs ? "A\\B" : "r\\c"), iota(0, out.C).map((c) => h("th", null, ch(c)))),
+              iota(0, out.R).map((r) => h("tr", null, h("th", { class: "dp2-mrow" }, rh(r)), iota(0, out.C).map((c) => td(r, c, vals[r][c], mine)))),
+            ),
+          ),
+        );
+      return h("div", { class: "dp2-minis dp2-minis--2d" }, grid("YOUR CELLS", out.grid, true), grid("WHAT EACH CELL MEANS", T, false));
+    }
+
+    /* ---------- misconceptions: the tally (state.range.dp.mis + recent), the note, the modals ---------- */
+    function noteDpMis(m, ok) {
+      RSet("dp", (d) => {
+        d.recent = (Array.isArray(d.recent) ? d.recent : []).concat([ok ? "ok" : m || "x"]).slice(-8);
+        d.mis = d.mis || {};
+        if (!ok && m) d.mis[m] = (d.mis[m] || 0) + 1;
+      });
+      // a pattern = the same misconception behind 2 of your last 5 answers
+      const pattern = !ok && !!m && RS("dp").recent.slice(-5).filter((v) => v === m).length >= 2;
+      renderDpMis(!ok && m ? m : null);
+      return { pattern };
+    }
+    function dpMisNote(m, pattern) {
+      const M = m && DPMIS[m];
+      if (!M) return null;
+      return h(
+        "div",
+        { class: "xr-mnote" + (pattern ? " is-pattern" : "") },
+        h("div", { class: "label " + (pattern ? "label--amber" : "label--cyan") }, (pattern ? "PATTERN · " : "THAT PICK · ") + M.name),
+        h("div", { class: "xr-msay" }, pattern ? M.say : M.what),
+        pattern ? h("div", { class: "xr-mfix" }, M.fix) : null,
+      );
+    }
+    function renderDpMis(flash) {
+      const ms = RS("dp").mis || {};
+      const ids = DPMIS_IDS.filter((id) => ms[id] > 0).sort((a, b) => ms[b] - ms[a]);
+      const kids = [h("span", { class: "label xr-mrlbl" }, "MISCONCEPTIONS")];
+      if (!ids.length) kids.push(h("span", { class: "xr-mrnone" }, "NONE YET · each wrong pick is matched to a known DP misconception"));
+      ids.forEach((id, i) => {
+        const b = h("button", { class: "xr-mr has" + (i === 0 && ms[id] >= 2 ? " is-top" : ""), title: DPMIS[id].name + ": what it is, and the fix", onclick: () => showDpMis(id) }, h("span", null, DPMIS[id].short), h("b", null, String(ms[id])));
+        if (id === flash) restartAnim(b, "is-flash");
+        kids.push(b);
+      });
+      kids.push(h("button", { class: "xr-mr dp2-misall", title: "What each misconception is", onclick: () => showDpMisAll() }, h("span", null, `ALL ${DPMIS_IDS.length}`), h("b", null, "?")));
+      misBox.replaceChildren(...kids);
+    }
+    function showDpMis(id) {
+      const M = DPMIS[id];
+      const c = (RS("dp").mis || {})[id] || 0;
+      sfx("click");
+      OPT.ui.modal({
+        kicker: `DP MISCONCEPTION · ${c} PICK${c === 1 ? "" : "S"} SO FAR`,
+        title: M.name,
+        body: h("div", { class: "stack xr-mmodal" }, h("p", { class: "muted", style: { margin: 0 } }, M.what), h("div", { class: "feedback feedback--info" }, M.say), h("p", { style: { margin: 0 } }, h("b", null, "THE FIX · "), M.fix)),
+        actions: [{ label: "GOT IT" }],
+      });
+    }
+    function showDpMisAll() {
+      const ms = RS("dp").mis || {};
+      sfx("click");
+      let list = null; // closed before a detail opens, so modals never stack
+      list = OPT.ui.modal({
+        kicker: "DP LAB · RESEARCH A §F6",
+        title: "THE DP MISCONCEPTIONS",
+        wide: true,
+        body: h(
+          "div",
+          { class: "stack dp2-misall-list" },
+          h("p", { class: "muted", style: { margin: 0 } }, "Every wrong state, recipe piece and probe option in this lab is matched to one of these — the mix-ups that think-aloud studies and a 2025 DP concept inventory found again and again."),
+          DPMIS_IDS.map((id) =>
+            h(
+              "button",
+              {
+                class: "dp2-misrow",
+                onclick: () => {
+                  if (list) list.close();
+                  showDpMis(id);
+                },
+              },
+              h("span", { class: "dp2-misname" }, h("b", null, DPMIS[id].name), h("span", { class: "chip" + (ms[id] ? " chip--amber" : "") }, `×${ms[id] || 0}`)),
+              h("span", { class: "dp2-miswhat" }, DPMIS[id].what),
+            ),
+          ),
+        ),
+        actions: [{ label: "GOT IT" }],
+      });
+    }
+
+    /* ---------- sub-modes: BUILD · MISCONCEPTION PROBES ---------- */
+    function setMode(id, user) {
+      if (user && SESSION.dp.mode === id) return;
+      SESSION.dp.mode = id;
+      if (user) sfx("select");
+      Array.from(modeSeg.children).forEach((b) => {
+        const on = b.getAttribute("data-mode") === id;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      buildBox.classList.toggle("hidden", id !== "build");
+      probeBox.classList.toggle("hidden", id !== "probes");
+      if (id === "probes") {
+        stopAuto();
+        renderProbes();
+      }
+    }
+
+    /* ---------- MISCONCEPTION PROBES: one question at a time; wrong options carry a misconception tag ---------- */
+    function probeStart() {
+      const order = DPPROBES.map((p) => U.shuffle(p.options.map((_, j) => j)));
+      SESSION.dp.probeRun = { k: 0, picks: [], order, score: 0, xp: 0, done: false, pattern: false };
+      sfx("select");
+      renderProbes();
+      probeBox.scrollIntoView({ block: "nearest" });
+    }
+    function renderProbes() {
+      const R = SESSION.dp.probeRun;
+      if (!R) probeIntro();
+      else if (R.done) probeResults();
+      else probeView();
+    }
+    function probeIntro() {
+      const best = (RS("dp").probe || {}).best || 0;
+      probeBox.replaceChildren(
+        h(
+          "div",
+          { class: "card card--flat xr-dhero" },
+          h("div", { class: "label label--amber" }, `MICRO-EXERCISE · ${DPP_N} PROBES · ABOUT 4 MIN`),
+          h("div", { class: "h2" }, "MISCONCEPTION PROBES"),
+          h("p", { class: "xr-dlead" }, "Twelve quick questions, each aimed at a DP mix-up that a 2025 concept inventory found in many students: DP only for min/max, always 2-D, always filled top-left first, greedy that looks like DP, a memo key missing a parameter, a state too big to fill. Every answer here came from running the code."),
+          h("div", { class: "dp2-ptopics" }, DPPROBES.map((p, i) => h("div", { class: "xr-dround" }, h("span", { class: "xr-dnum" }, String(i + 1).padStart(2, "0")), h("div", { class: "xr-dround-t" }, h("b", null, p.topic))))),
+          h("div", { class: "row xr-dcta" }, h("button", { class: "btn btn--amber", onclick: () => probeStart() }, "START PROBES ↵"), best ? h("span", { class: "chip chip--cyan" }, `BEST ${best}/${DPP_N}`) : null),
+        ),
+      );
+    }
+    function probePips() {
+      const R = SESSION.dp.probeRun;
+      return h(
+        "div",
+        { class: "xr-dpips", "aria-hidden": "true" },
+        DPPROBES.map((p, k) => {
+          const j = R.picks[k];
+          return h("i", { class: "xr-dpip" + (j === undefined ? (k === R.k ? " is-cur" : "") : p.options[j].v === p.answer ? " is-ok" : " is-bad") });
+        }),
+      );
+    }
+    function probeView() {
+      const R = SESSION.dp.probeRun;
+      const p = DPPROBES[R.k];
+      const pick = R.picks[R.k];
+      const answered = pick !== undefined;
+      const ok = answered && p.options[pick].v === p.answer;
+      const last = R.k + 1 === DPP_N;
+      const opts = h(
+        "div",
+        { class: "xr-dopts dp2-popts" + (p.long ? " xr-dopts--long" : "") },
+        R.order[R.k].map((j, pos) => {
+          const o = p.options[j];
+          const isAns = o.v === p.answer;
+          const cls = !answered ? "" : isAns ? " is-ok" : j === pick ? " is-bad" : " is-off";
+          return h("button", { class: "xr-dopt" + cls, disabled: answered, onclick: () => probePick(j) }, h("span", { class: "key" }, String(pos + 1)), h("span", { class: "xr-dov", html: OPT.ui.inlineCode(o.v) }), answered && j === pick && !isAns && o.m ? h("span", { class: "xr-otag" }, DPMIS[o.m].short) : null);
+        }),
+      );
+      let fbEl = null;
+      if (answered) {
+        const o = p.options[pick];
+        fbEl = h(
+          "div",
+          { class: "xr-dfb" },
+          h("div", { class: "label " + (ok ? "label--mint" : "label--red") }, ok ? "CORRECT · +3 XP" : "NOT QUITE · the mint option is right"),
+          !ok && o.note ? h("div", { class: "dp2-pnote", html: OPT.ui.inlineCode(o.note) }) : null,
+          h("div", { class: "xr-dwhy", html: OPT.ui.inlineCode(p.why) }),
+          !ok && o.m ? dpMisNote(o.m, R.pattern) : null,
+          h("div", { class: "row xr-dnext" }, h("button", { class: "btn", onclick: () => probeNext() }, last ? "SEE RESULTS ↵" : "NEXT PROBE ↵")),
+        );
+      }
+      probeBox.replaceChildren(
+        h(
+          "div",
+          { class: "xr-dbar" },
+          h("span", { class: "label label--amber" }, `MISCONCEPTION PROBES · ${R.k + 1}/${DPP_N}`),
+          probePips(),
+          h("span", { class: "xr-dscore" }, h("b", null, String(R.score)), `/${DPP_N}`),
+          h("button", { class: "btn btn--ghost btn--sm", onclick: () => setMode("build", true), title: "Back to the recipe builder (B)" }, "← BUILD"),
+        ),
+        h(
+          "div",
+          { class: "card card--flat dp2-pcard" + (p.code ? " has-code" : "") },
+          p.code ? h("div", { class: "dp2-pcode" }, OPT.ui.code(p.code)) : null,
+          h("div", { class: "dp2-pq" }, h("div", { class: "label label--amber" }, `PROBE ${R.k + 1} · ${p.topic}`), h("div", { class: "dp2-pqt", html: OPT.ui.inlineCode(p.q) }), opts, fbEl),
+        ),
+      );
+    }
+    function probePick(j) {
+      const R = SESSION.dp.probeRun;
+      if (!R || R.done || R.picks[R.k] !== undefined) return;
+      const p = DPPROBES[R.k];
+      const o = p.options[j];
+      if (!o) return;
+      R.picks[R.k] = j;
+      const ok = o.v === p.answer;
+      R.pattern = noteDpMis(ok ? null : o.m || null, ok).pattern;
+      if (ok) {
+        R.score++;
+        R.xp += 3;
+        sfx("correct");
+      } else sfx("wrong");
+      renderProbes();
+      const card = probeBox.querySelector(".dp2-pcard");
+      if (card) {
+        restartAnim(card, ok ? "is-good" : "is-shake");
+        if (ok) gainXP(3, "range: dp probe", card.querySelector(".xr-dfb") || card);
+      }
+      const nx = probeBox.querySelector(".xr-dnext .btn");
+      if (nx) {
+        setTimeout(() => !ctx.dead && nx.isConnected && nx.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+        if (!isCoarse()) setTimeout(() => !ctx.dead && nx.isConnected && nx.focus({ preventScroll: true }), 40);
+      }
+    }
+    function probeNext() {
+      const R = SESSION.dp.probeRun;
+      if (!R || R.done || R.picks[R.k] === undefined) return;
+      sfx("whoosh");
+      if (R.k + 1 < DPP_N) {
+        R.k++;
+        renderProbes();
+        probeBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      R.done = true;
+      const perfect = R.score === DPP_N;
+      RSet("dp", (d) => {
+        d.probe = d.probe || { runs: 0, best: 0, clears: 0 };
+        d.probe.runs++;
+        if (R.score > d.probe.best) d.probe.best = R.score;
+        if (perfect) d.probe.clears++;
+      });
+      gainXP(15, "range: dp probes");
+      R.xp += 15;
+      OPT.player.log("range");
+      award("range_dp_probes", "MYTH BUSTER", "Finished the DP misconception probes.");
+      sfx(perfect ? "rankup" : "lock");
+      renderProbes();
+      probeBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      const big = probeBox.querySelector(".xr-dbig");
+      if (big && perfect) burstAt(big, ["#3ef0b8", "#ffc24b", "#4fd1ff"]);
+    }
+    function probeResults() {
+      const R = SESSION.dp.probeRun;
+      const best = (RS("dp").probe || {}).best || R.score;
+      const misses = DPPROBES.map((p, k) => ({ p, o: p.options[R.picks[k]] })).filter((x) => x.o && x.o.v !== x.p.answer);
+      const perfect = R.score === DPP_N;
+      const stat = (v, l) => h("div", { class: "stat" }, h("div", { class: "stat-v" }, v), h("div", { class: "stat-l" }, l));
+      probeBox.replaceChildren(
+        h(
+          "div",
+          { class: "card card--flat xr-dres" + (perfect ? " is-perfect" : "") },
+          h("div", { class: "label " + (perfect ? "label--mint" : "label--amber") }, perfect ? "MISCONCEPTION PROBES · NOT ONE TRAP SPRUNG" : "MISCONCEPTION PROBES · DONE"),
+          h("div", { class: "xr-dresrow" }, h("div", { class: "xr-dbig" }, h("b", null, String(R.score)), h("span", null, "/" + DPP_N)), h("div", { class: "xr-dstats" }, stat("+" + R.xp, "XP"), stat(`${best}/${DPP_N}`, "BEST"))),
+          h(
+            "div",
+            { class: "xr-drule" },
+            h("b", null, "THE RULES · "),
+            "DP is overlapping subproblems plus a recurrence, whatever it looks like (one row, two variables, @cache). It counts as happily as it minimises. Fill each cell after the cells it reads. Test a greedy rule against a brute force before you trust it — and count the states before you build a table.",
+          ),
+          misses.length
+            ? h(
+                "div",
+                { class: "xr-dmiss" },
+                h("div", { class: "label" }, "REVIEW · " + misses.length + " MISSED"),
+                misses.map((x) =>
+                  h(
+                    "div",
+                    { class: "xr-dmissrow dp2-missrow" },
+                    h("span", { class: "xr-dmissf" }, x.p.topic),
+                    h("span", { class: "xr-dmissa" }, h("span", { class: "label label--mint" }, "RIGHT"), h("span", { html: OPT.ui.inlineCode(x.p.answer) })),
+                    h("span", { class: "xr-dmissa" }, h("span", { class: "label label--red" }, "YOU" + (x.o.m ? " · " + DPMIS[x.o.m].short : "")), h("span", { html: OPT.ui.inlineCode(x.o.v) })),
+                  ),
+                ),
+              )
+            : null,
+          h("div", { class: "row xr-dcta" }, h("button", { class: "btn btn--amber", onclick: () => probeStart() }, "RUN IT AGAIN ↵"), h("button", { class: "btn btn--ghost", onclick: () => setMode("build", true) }, "BACK TO BUILD")),
+        ),
+      );
+    }
+
+    /* ---------- keys per step (the TABLE keeps its own, below) ---------- */
+    function stateKey(e, onBtn) {
+      const st = v2();
+      if (/^[1-4]$/.test(e.key)) {
+        const j = st.stateOrder[+e.key - 1];
+        if (!st.shown || st.stateDone || j === undefined) return;
+        e.preventDefault();
+        pickState(V2().states[j].id);
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && !onBtn) {
+        e.preventDefault();
+        if (st.stateDone) setStep("rec", true);
+        else if (!st.shown) {
+          st.shown = true;
+          renderState();
+        }
+      }
+    }
+    function recKey(e, onBtn) {
+      const st = v2();
+      if (/^[1-4]$/.test(e.key)) {
+        const j = st.slotOrder[st.active][+e.key - 1];
+        if (j === undefined || S.testing) return;
+        e.preventDefault();
+        pickSlot(st.active, V2().slots[st.active][j].id);
+        return;
+      }
+      if (e.key === "Enter" && !onBtn) {
+        e.preventDefault();
+        if (st.last && st.last.ok && st.lastKey === pickKey(st)) setStep("table", true);
+        else runTest();
+      }
+    }
+    function probeKey(e, onBtn) {
+      const R = SESSION.dp.probeRun;
+      if (/^[1-4]$/.test(e.key)) {
+        if (R && !R.done && R.picks[R.k] === undefined) {
+          const j = R.order[R.k][+e.key - 1];
+          if (j !== undefined) {
+            e.preventDefault();
+            probePick(j);
+          }
+        }
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && !onBtn) {
+        e.preventDefault();
+        if (!R || R.done) probeStart();
+        else if (R.picks[R.k] !== undefined) probeNext();
+      }
     }
 
     /* ---------- keyboard ---------- */
@@ -5351,6 +6985,15 @@ def _opt_run(src, entry, cfg_json):
     });
     ctx.on(document, "keydown", (e) => {
       if (!S || isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey || document.querySelector(".modal-wrap")) return;
+      const onBtn = !!e.target && e.target.tagName === "BUTTON";
+      if (e.key === "b" || e.key === "B" || e.key === "p" || e.key === "P") {
+        setMode(e.key === "p" || e.key === "P" ? "probes" : "build", true);
+        return;
+      }
+      if (SESSION.dp.mode === "probes") return probeKey(e, onBtn);
+      const step = curStep();
+      if (step === "state") return stateKey(e, onBtn);
+      if (step === "rec") return recKey(e, onBtn);
       if (S.phase === "fill" && /^[0-9]$/.test(e.key) && S.sel) {
         input.focus({ preventScroll: true });
       }
@@ -5362,7 +7005,10 @@ def _opt_run(src, entry, cfg_json):
       ro.observe(scroller);
       ctx.add(() => ro.disconnect());
     }
-    load(first, SESSION.dp.inputs[first.id] || clone(first.def));
+    /* ---------- boot ---------- */
+    renderDpMis(null);
+    openProblem(first);
+    setMode(SESSION.dp.mode, false);
   }
 
   /* ================================================================== *
@@ -6764,6 +8410,7 @@ def _opt_run(src, entry, cfg_json):
     const ds = RS("dp");
     const gs = RS("greedy");
     const dpCleared = DP.filter((p) => (ds.probs[p.id] || {}).clears).length;
+    const dpProven = DP.filter((p) => (ds.probs[p.id] || {}).proven).length;
     const broken = BREAKABLE.filter((id) => (gs.ch[id] || {}).broken).length;
     const STATS = {
       xray: {
@@ -6787,12 +8434,21 @@ def _opt_run(src, entry, cfg_json):
       },
       dp: {
         rows: [
+          [`${dpProven}/5`, "RECIPES PROVEN"],
           [`${dpCleared}/5`, "TABLES CLEARED"],
-          [fmt(ds.tables), "RUNS"],
-          [fmt(ds.cells), "CELLS FILLED"],
+          [ds.probe && ds.probe.runs ? `${ds.probe.best}/${DPP_N}` : "—", "PROBES BEST"],
         ],
-        prog: dpCleared / 5,
-        progTxt: `${dpCleared}/5 PROBLEMS`,
+        prog: (dpProven + dpCleared) / 10,
+        progTxt: `${dpProven}/5 PROVEN · ${dpCleared}/5 CLEARED`,
+        // the DP misconceptions behind wrong picks (research A §F6), most frequent first
+        note: (() => {
+          const ms = ds.mis || {};
+          const top = DPMIS_IDS.filter((id) => ms[id] > 0).sort((a, b) => ms[b] - ms[a]);
+          const kids = [h("span", { class: "label" }, "MISCONCEPTIONS")];
+          if (!top.length) kids.push(h("span", { class: "rg-mrnone" }, "none yet"));
+          top.slice(0, 3).forEach((id, i) => kids.push(h("span", { class: "rg-mr" + (i === 0 && ms[id] >= 2 ? " is-top" : "") }, `${DPMIS[id].short} ×${ms[id]}`)));
+          return kids;
+        })(),
       },
       greedy: {
         rows: [
@@ -6915,6 +8571,8 @@ def _opt_run(src, entry, cfg_json):
       pyR, pyRR, TRACER_PY, PRESETS, CUSTOM, parseEntry, runSim, buildTrace, layoutTrace, fibCalls, sameValue, predictChoices, DP, GR, STRATS, CHALLENGES, parseField, parseCellVal, PYO_BASE, PY,
       // X-Ray v2 (checked by tools/check_xray.py)
       RETURN_PRESETS, MODELS, popModels, popChoices, popModelOf, orderOptions, printLines, loopLines, activeLines, fifoLines, ssNoUndo, ssOuterFirst, combineText, unfoldTrace, baseValue, pyPrint, DRILL, DRILL_TOTAL,
+      // DP Lab v2 (checked by tools/check_dp_lab.py)
+      DP2, DPB, DPMIS, DP_SLOTS, DPPROBES, dpPretty, dpRun, dpTest, dpSuite, dpFirstWrong,
     },
   });
 })();

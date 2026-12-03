@@ -60,7 +60,8 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
   overruns `ms` kills the worker (the next run starts a fresh one). Needs http(s) (PLAY.bat), not `file://`.
 - Users: Range lab 04 **Stress Test Lab** (`js/views/stress.js`, content + driver in `data/stress.js`, checked by
   `tools/check_stress.py`) and Drills' **Template Sprint** (`data/templates.js`, idioms card `data/idioms.js`, both checked by
-  `tools/check_templates.py`). Trace Shot's trace tables come from `tools/trace_tables.py --write`. Re-run the checkers after
+  `tools/check_templates.py`). Trace Shot's trace tables come from `tools/trace_tables.py --write`. The Range labs have their own checkers too:
+  `tools/check_xray.py` (Recursion X-Ray v2) and `tools/check_dp_lab.py` (DP Lab v2). Re-run the checkers after
   editing any of that content.
 
 ## XP conventions
