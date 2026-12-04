@@ -13,6 +13,7 @@ import s6 from "../episodes/ep06/script.json";
 import s7 from "../episodes/ep07/script.json";
 import s8 from "../episodes/ep08/script.json";
 import s9 from "../episodes/ep09/script.json";
+import s10 from "../episodes/ep10/script.json";
 import sr1 from "../episodes/raid01/script.json";
 import { RaidPoster } from "../episodes/raid01/poster";
 import sr2 from "../episodes/raid02/script.json";
@@ -31,6 +32,7 @@ const SCRIPTS: Record<string, EpisodeScript> = {
   ep07: s7 as unknown as EpisodeScript,
   ep08: s8 as unknown as EpisodeScript,
   ep09: s9 as unknown as EpisodeScript,
+  ep10: s10 as unknown as EpisodeScript,
   raid01: sr1 as unknown as EpisodeScript,
   raid02: sr2 as unknown as EpisodeScript,
   raid03: sr3 as unknown as EpisodeScript,

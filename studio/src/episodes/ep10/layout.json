@@ -1,0 +1,932 @@
+{
+ "id": "ep10",
+ "fps": 30,
+ "durationInFrames": 10237,
+ "seconds": 341.233,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2118,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 106,
+     "audio": "audio/ep10/open-a.wav",
+     "text": "Season two, episode ten. Tries.",
+     "segments": [
+      {
+       "text": "Season two, episode ten.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 68,
+       "w": [0.6, 19.7, 37.4, 59.2]
+      },
+      {
+       "text": "Tries.",
+       "c": 25,
+       "from": 80,
+       "durationInFrames": 24,
+       "w": [80.3]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 145,
+     "durationInFrames": 285,
+     "audio": "audio/ep10/open-b.wav",
+     "text": "Type C, then A, into a search box, and it offers cat, car, and card. How does it find them, without reading the whole dictionary?",
+     "segments": [
+      {
+       "text": "Type C, then A, into a search box, and it offers cat, car, and card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 159,
+       "w": [0.6, 11.6, 19.8, 28.0, 33.5, 44.5, 50.0, 63.7, 90.3, 99.0, 104.8, 116.3, 125.0, 136.6, 145.3]
+      },
+      {
+       "text": "How does it find them, without reading the whole dictionary?",
+       "c": 69,
+       "from": 171,
+       "durationInFrames": 111,
+       "w": [171.4, 178.4, 185.4, 190.1, 201.8, 221.8, 235.3, 248.9, 253.4, 262.4]
+      }
+     ],
+     "key": {
+      "text": "without reading the whole dictionary",
+      "at": 222
+     }
+    },
+    {
+     "id": "c",
+     "from": 448,
+     "durationInFrames": 425,
+     "audio": "audio/ep10/open-c.wav",
+     "text": "LeetCode two oh eight asks you to build the structure behind it: a trie, or prefix tree. Insert a word. Search for a whole word. And starts with: does any word begin with this prefix?",
+     "segments": [
+      {
+       "text": "LeetCode two oh eight asks you to build the structure behind it: a trie, or prefix tree.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 195,
+       "w": [0.6, 19.6, 26.7, 31.5, 38.6, 48.1, 55.2, 62.4, 71.9, 76.6, 95.6, 112.2, 134.1, 139.9, 151.5, 160.3, 183.5]
+      },
+      {
+       "text": "Insert a word.",
+       "c": 89,
+       "from": 207,
+       "durationInFrames": 34,
+       "w": [206.8, 223.8, 229.4]
+      },
+      {
+       "text": "Search for a whole word.",
+       "c": 104,
+       "from": 252,
+       "durationInFrames": 47,
+       "w": [252.4, 264.8, 274.6, 279.5, 289.4]
+      },
+      {
+       "text": "And starts with: does any word begin with this prefix?",
+       "c": 129,
+       "from": 311,
+       "durationInFrames": 112,
+       "w": [310.9, 318.0, 334.6, 354.8, 361.8, 368.8, 378.2, 390.0, 397.0, 404.1]
+      }
+     ],
+     "key": {
+      "text": "a trie, or prefix tree",
+      "at": 134
+     }
+    },
+    {
+     "id": "d",
+     "from": 891,
+     "durationInFrames": 155,
+     "audio": "audio/ep10/open-d.wav",
+     "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 152,
+       "w": [0.6, 9.8, 16.7, 21.3, 37.3, 58.5, 71.3, 84.0, 94.3, 122.4, 130.0, 142.8]
+      }
+     ],
+     "key": {
+      "text": "from constraints to stress test",
+      "at": 84
+     }
+    },
+    {
+     "id": "e",
+     "from": 1064,
+     "durationInFrames": 463,
+     "audio": "audio/ep10/open-e.wav",
+     "text": "Step one: constraints. Up to thirty thousand calls, on words up to two thousand letters. Each call reads its word anyway, so the budget is O(m), the word's length, however many words are stored.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to thirty thousand calls, on words up to two thousand letters.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 142,
+       "w": [62.5, 68.2, 76.7, 90.8, 110.7, 136.6, 141.7, 154.4, 159.4, 167.1, 174.6, 192.4]
+      },
+      {
+       "text": "Each call reads its word anyway, so the budget is O(m), the word's length, however many words are stored.",
+       "c": 89,
+       "from": 217,
+       "durationInFrames": 244,
+       "w": [216.6, 226.7, 236.9, 249.6, 257.2, 267.3, 294.4, 303.4, 309.5, 327.5, 333.5, 365.1, 370.8, 385.1, 406.2, 419.9, 429.0, 440.4, 447.2]
+      }
+     ],
+     "key": {
+      "text": "however many words are stored",
+      "at": 406
+     }
+    },
+    {
+     "id": "f",
+     "from": 1545,
+     "durationInFrames": 534,
+     "audio": "audio/ep10/open-f.wav",
+     "text": "Step two: brute force, anyway. Keep a plain list, and check every word. Fifteen thousand words, times fifteen thousand queries: over two hundred million checks. Too slow, but obviously right. Keep it as your oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "Keep a plain list, and check every word.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 86,
+       "w": [85.8, 94.9, 99.4, 110.8, 129.6, 137.9, 149.1, 160.2]
+      },
+      {
+       "text": "Fifteen thousand words, times fifteen thousand queries: over two hundred million checks.",
+       "c": 72,
+       "from": 183,
+       "durationInFrames": 202,
+       "w": [183.0, 201.5, 219.9, 244.9, 258.0, 276.3, 294.6, 326.4, 335.8, 342.9, 359.4, 373.6]
+      },
+      {
+       "text": "Too slow, but obviously right.",
+       "c": 161,
+       "from": 396,
+       "durationInFrames": 71,
+       "w": [396.4, 406.7, 427.5, 435.0, 457.4]
+      },
+      {
+       "text": "Keep it as your oracle.",
+       "c": 192,
+       "from": 479,
+       "durationInFrames": 53,
+       "w": [479.1, 491.0, 496.9, 502.8, 511.7]
+      }
+     ],
+     "key": {
+      "text": "Keep it as your oracle",
+      "at": 479
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2118,
+   "durationInFrames": 1394,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 507,
+     "audio": "audio/ep10/small-a.wav",
+     "text": "Step three: small cases. Insert four words: cat, car, card, and dog. Each word is a path from the root, one letter per node, and words that begin alike share the start of their path. How many nodes go below the root?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Insert four words: cat, car, card, and dog.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 115,
+       "w": [72.5, 88.3, 98.8, 125.1, 135.0, 148.2, 164.7, 174.6]
+      },
+      {
+       "text": "Each word is a path from the root, one letter per node, and words that begin alike share the start of their path.",
+       "c": 69,
+       "from": 199,
+       "durationInFrames": 234,
+       "w": [199.0, 209.5, 220.0, 225.2, 230.5, 238.3, 248.8, 254.1, 276.1, 284.8, 296.4, 305.1, 331.8, 339.3, 351.9, 359.5, 372.1, 384.7, 392.2, 397.3, 412.4, 417.4, 425.0]
+      },
+      {
+       "text": "How many nodes go below the root?",
+       "c": 183,
+       "from": 444,
+       "durationInFrames": 61,
+       "w": [444.1, 451.1, 460.5, 472.3, 479.4, 491.1, 495.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 771,
+     "durationInFrames": 323,
+     "audio": "audio/ep10/small-b.wav",
+     "text": "Eight, not thirteen. Cat, car, and card share C and A, and card adds just one letter to car. Thirteen letters, stored in eight nodes.",
+     "segments": [
+      {
+       "text": "Eight, not thirteen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 47,
+       "w": [0.6, 10.8, 24.3]
+      },
+      {
+       "text": "Cat, car, and card share C and A, and card adds just one letter to car.",
+       "c": 21,
+       "from": 60,
+       "durationInFrames": 166,
+       "w": [59.7, 69.0, 81.3, 90.6, 106.0, 115.3, 124.5, 133.8, 153.6, 160.9, 173.0, 180.2, 192.3, 199.6, 209.3, 216.5]
+      },
+      {
+       "text": "Thirteen letters, stored in eight nodes.",
+       "c": 93,
+       "from": 238,
+       "durationInFrames": 83,
+       "w": [237.9, 257.4, 280.4, 295.6, 300.7, 308.3]
+      }
+     ],
+     "key": {
+      "text": "Thirteen letters, stored in eight nodes",
+      "at": 238
+     }
+    },
+    {
+     "id": "c",
+     "from": 1112,
+     "durationInFrames": 243,
+     "audio": "audio/ep10/small-c.wav",
+     "text": "But car is the start of card, so a path alone can't say which words went in. Mark each node where a word ends.",
+     "segments": [
+      {
+       "text": "But car is the start of card, so a path alone can't say which words went in.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 162,
+       "w": [0.6, 7.8, 17.4, 22.2, 27.0, 41.4, 46.2, 70.5, 78.4, 83.6, 91.5, 104.6, 115.1, 123.0, 133.4, 146.6, 157.1]
+      },
+      {
+       "text": "Mark each node where a word ends.",
+       "c": 77,
+       "from": 174,
+       "durationInFrames": 68,
+       "w": [173.6, 186.7, 197.1, 207.5, 215.4, 220.6, 231.0]
+      }
+     ],
+     "key": {
+      "text": "where a word ends",
+      "at": 208
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 546,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "label": "Build It",
+   "index": 2,
+   "from": 3512,
+   "durationInFrames": 1617,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 360,
+     "audio": "audio/ep10/reduce-a.wav",
+     "text": "Step four: reduce. A node holds two things: a dictionary from each letter to its child, and an end flag. Each node is the root of a smaller trie.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "A node holds two things: a dictionary from each letter to its child, and an end flag.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 199,
+       "w": [60.6, 66.6, 78.5, 96.3, 105.2, 132.8, 137.3, 157.6, 166.6, 175.7, 184.7, 191.5, 198.2, 223.3, 232.3, 238.3, 247.3]
+      },
+      {
+       "text": "Each node is the root of a smaller trie.",
+       "c": 105,
+       "from": 271,
+       "durationInFrames": 87,
+       "w": [271.1, 282.6, 294.2, 300.0, 305.8, 317.4, 323.2, 329.0, 346.3]
+      }
+     ],
+     "key": {
+      "text": "the root of a smaller trie",
+      "at": 300
+     }
+    },
+    {
+     "id": "b",
+     "from": 399,
+     "durationInFrames": 184,
+     "audio": "audio/ep10/reduce-b.wav",
+     "text": "To insert, walk down the word, add any child that's missing, and mark the last node.",
+     "segments": [
+      {
+       "text": "To insert, walk down the word, add any child that's missing, and mark the last node.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 182,
+       "w": [0.6, 8.7, 25.0, 35.8, 46.6, 52.0, 76.5, 81.7, 89.5, 105.1, 115.5, 138.6, 145.9, 158.1, 162.9, 172.7]
+      }
+     ],
+     "key": {
+      "text": "add any child that's missing",
+      "at": 76
+     }
+    },
+    {
+     "id": "c",
+     "from": 601,
+     "durationInFrames": 436,
+     "audio": "audio/ep10/reduce-c.wav",
+     "text": "Search and starts with walk the same path, and a missing letter means no. At the end, starts with says yes, and search returns the flag. So if only card had been inserted, what would they say about car?",
+     "segments": [
+      {
+       "text": "Search and starts with walk the same path, and a missing letter means no.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 147,
+       "w": [0.6, 13.5, 21.3, 39.4, 47.2, 57.6, 62.7, 73.1, 94.1, 101.3, 106.1, 118.2, 127.8, 139.9]
+      },
+      {
+       "text": "At the end, starts with says yes, and search returns the flag.",
+       "c": 74,
+       "from": 159,
+       "durationInFrames": 131,
+       "w": [158.9, 164.6, 170.4, 179.0, 199.2, 207.9, 216.5, 236.1, 243.7, 256.4, 274.2, 279.3]
+      },
+      {
+       "text": "So if only card had been inserted, what would they say about car?",
+       "c": 137,
+       "from": 301,
+       "durationInFrames": 133,
+       "w": [301.2, 308.4, 313.2, 325.3, 337.3, 344.5, 351.7, 382.5, 389.9, 397.2, 404.6, 412.0, 424.3]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1280,
+     "durationInFrames": 298,
+     "audio": "audio/ep10/reduce-d.wav",
+     "text": "Starts with says true: the path C, A, R is there. Search says false: no word ends at R. That flag is the whole difference.",
+     "segments": [
+      {
+       "text": "Starts with says true: the path C, A, R is there.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 113,
+       "w": [0.6, 17.2, 24.3, 31.5, 52.7, 59.4, 69.5, 79.6, 86.3, 96.4, 103.2]
+      },
+      {
+       "text": "Search says false: no word ends at R.",
+       "c": 50,
+       "from": 125,
+       "durationInFrames": 95,
+       "w": [125.0, 140.8, 150.3, 175.7, 184.0, 195.1, 206.2, 211.7]
+      },
+      {
+       "text": "That flag is the whole difference.",
+       "c": 88,
+       "from": 232,
+       "durationInFrames": 65,
+       "w": [231.8, 240.6, 252.4, 258.3, 264.2, 275.9]
+      }
+     ],
+     "key": {
+      "text": "That flag is the whole difference",
+      "at": 232
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1055,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "label": "Prove It",
+   "index": 3,
+   "from": 5129,
+   "durationInFrames": 525,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 465,
+     "audio": "audio/ep10/prove-a.wav",
+     "text": "Step five: prove it. Each letter is one step down, so a call touches at most m nodes. It never visits the other branches, so the number of words stored doesn't matter. O(m) per call: on budget.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "Each letter is one step down, so a call touches at most m nodes.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 143,
+       "w": [62.6, 73.6, 84.6, 90.1, 98.4, 109.4, 132.5, 140.1, 145.1, 155.3, 170.5, 175.5, 188.2, 193.3]
+      },
+      {
+       "text": "It never visits the other branches, so the number of words stored doesn't matter.",
+       "c": 86,
+       "from": 217,
+       "durationInFrames": 154,
+       "w": [217.3, 222.7, 233.7, 250.2, 255.7, 264.0, 298.3, 304.9, 309.3, 320.4, 324.9, 336.0, 349.3, 362.6]
+      },
+      {
+       "text": "O(m) per call: on budget.",
+       "c": 168,
+       "from": 383,
+       "durationInFrames": 79,
+       "w": [383.2, 402.1, 411.6, 435.5, 442.3]
+      }
+     ],
+     "key": {
+      "text": "It never visits the other branches",
+      "at": 217
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "template",
+   "label": "Same Walk, Three Ways",
+   "index": 4,
+   "from": 5654,
+   "durationInFrames": 1456,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 431,
+     "audio": "audio/ep10/template-a.wav",
+     "text": "Step six: the template. Every trie problem is the same walk: from the root, one letter at a time. For starts with c, a, that's two steps, and everything below is a match: cat, car, card.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Every trie problem is the same walk: from the root, one letter at a time.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 162,
+       "w": [66.5, 77.5, 88.5, 110.5, 116.0, 121.5, 132.5, 157.7, 167.4, 172.2, 186.2, 194.6, 205.9, 211.5, 217.2]
+      },
+      {
+       "text": "For starts with c, a, that's two steps, and everything below is a match: cat, car, card.",
+       "c": 98,
+       "from": 240,
+       "durationInFrames": 189,
+       "w": [240.0, 249.2, 265.2, 272.1, 287.9, 292.4, 301.3, 308.1, 319.3, 326.0, 341.8, 353.0, 357.5, 362.0, 386.0, 396.7, 411.0]
+      }
+     ],
+     "key": {
+      "text": "the same walk",
+      "at": 116
+     }
+    },
+    {
+     "id": "b",
+     "from": 470,
+     "durationInFrames": 448,
+     "audio": "audio/ep10/template-b.wav",
+     "text": "LeetCode two eleven adds a wildcard: a dot matches any letter. At a dot, try every child, and ask each smaller trie about the rest of the word. Here, c fails, and d finds dog.",
+     "segments": [
+      {
+       "text": "LeetCode two eleven adds a wildcard: a dot matches any letter.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 156,
+       "w": [0.6, 23.1, 31.6, 48.5, 56.9, 62.6, 107.0, 112.2, 122.7, 138.4, 146.3]
+      },
+      {
+       "text": "At a dot, try every child, and ask each smaller trie about the rest of the word.",
+       "c": 63,
+       "from": 168,
+       "durationInFrames": 177,
+       "w": [168.5, 174.4, 180.4, 200.3, 211.5, 222.8, 252.5, 259.6, 266.7, 276.2, 290.5, 300.0, 311.9, 316.6, 326.1, 330.9, 335.6]
+      },
+      {
+       "text": "Here, c fails, and d finds dog.",
+       "c": 144,
+       "from": 357,
+       "durationInFrames": 89,
+       "w": [356.6, 366.9, 377.1, 404.2, 412.0, 419.7, 435.2]
+      }
+     ],
+     "key": {
+      "text": "try every child",
+      "at": 200
+     }
+    },
+    {
+     "id": "c",
+     "from": 936,
+     "durationInFrames": 481,
+     "audio": "audio/ep10/template-c.wav",
+     "text": "And the stretch, Word Search Two: up to thirty thousand words, on a board up to twelve by twelve. Don't search once per word. Walk the board once, following the trie, and drop a path as soon as no word continues.",
+     "segments": [
+      {
+       "text": "And the stretch, Word Search Two: up to thirty thousand words, on a board up to twelve by twelve.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 210,
+       "w": [0.6, 8.8, 14.2, 30.5, 41.4, 55.0, 79.5, 84.7, 92.6, 105.8, 124.1, 144.8, 149.6, 154.4, 166.6, 171.4, 178.7, 190.8, 198.0]
+      },
+      {
+       "text": "Don't search once per word.",
+       "c": 98,
+       "from": 221,
+       "durationInFrames": 53,
+       "w": [221.4, 234.1, 246.9, 257.0, 264.7]
+      },
+      {
+       "text": "Walk the board once, following the trie, and drop a path as soon as no word continues.",
+       "c": 126,
+       "from": 287,
+       "durationInFrames": 193,
+       "w": [286.5, 297.2, 302.5, 315.8, 335.4, 356.9, 362.3, 387.3, 394.6, 406.7, 411.5, 418.8, 423.6, 433.3, 438.1, 445.4, 455.1]
+      }
+     ],
+     "key": {
+      "text": "following the trie",
+      "at": 335
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 5,
+   "from": 7110,
+   "durationInFrames": 2145,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 315,
+     "audio": "audio/ep10/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft of that wildcard search. At a dot, it loops over the children, and returns what the child says.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft of that wildcard search.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 85,
+       "w": [71.7, 81.2, 85.9, 97.8, 109.6, 114.4, 121.5, 145.2]
+      },
+      {
+       "text": "At a dot, it loops over the children, and returns what the child says.",
+       "c": 71,
+       "from": 169,
+       "durationInFrames": 145,
+       "w": [168.5, 174.6, 180.8, 197.0, 201.1, 211.4, 219.7, 223.8, 251.8, 259.5, 277.7, 285.4, 290.6, 306.1]
+      }
+     ],
+     "key": {
+      "text": "returns what the child says",
+      "at": 260
+     }
+    },
+    {
+     "id": "b",
+     "from": 354,
+     "durationInFrames": 431,
+     "audio": "audio/ep10/stress-b.wav",
+     "text": "Test it against the brute force, the plain list. Tiny random words, one or two letters, made of a's and b's: one operation per test, then two, then three, a hundred tests per size.",
+     "segments": [
+      {
+       "text": "Test it against the brute force, the plain list.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 95,
+       "w": [0.6, 10.3, 15.2, 29.8, 34.6, 46.8, 68.4, 73.4, 85.8]
+      },
+      {
+       "text": "Tiny random words, one or two letters, made of a's and b's: one operation per test, then two, then three, a hundred tests per size.",
+       "c": 49,
+       "from": 107,
+       "durationInFrames": 321,
+       "w": [107.4, 120.7, 136.6, 149.8, 157.8, 165.7, 173.7, 186.9, 197.5, 202.8, 210.8, 218.7, 247.4, 255.6, 283.1, 291.4, 312.9, 324.2, 335.5, 346.9, 373.5, 378.8, 397.2, 410.4, 418.3]
+      }
+     ],
+     "key": {
+      "text": "Tiny random words",
+      "at": 107
+     }
+    },
+    {
+     "id": "c",
+     "from": 803,
+     "durationInFrames": 349,
+     "audio": "audio/ep10/stress-c.wav",
+     "text": "The first mismatch is test two hundred twenty-three. Add a-a, then b, then search dot. The draft says false. The brute force says true. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test two hundred twenty-three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 98,
+       "w": [0.6, 5.5, 17.7, 34.7, 39.6, 49.4, 56.7, 73.7]
+      },
+      {
+       "text": "Add a-a, then b, then search dot.",
+       "c": 53,
+       "from": 110,
+       "durationInFrames": 78,
+       "w": [109.8, 116.3, 129.2, 139.0, 148.7, 158.4, 174.7]
+      },
+      {
+       "text": "The draft says false.",
+       "c": 87,
+       "from": 199,
+       "durationInFrames": 43,
+       "w": [199.3, 205.5, 220.9, 230.2]
+      },
+      {
+       "text": "The brute force says true.",
+       "c": 109,
+       "from": 254,
+       "durationInFrames": 50,
+       "w": [254.2, 259.5, 272.5, 285.6, 293.4]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 136,
+       "from": 316,
+       "durationInFrames": 31,
+       "w": [315.6, 324.9, 337.3]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1395,
+     "durationInFrames": 555,
+     "audio": "audio/ep10/stress-d.wav",
+     "text": "The draft returns its first child's answer: a, where no one-letter word ends. It never tries b. The fix: return true as soon as a child matches, and false only after they all fail. Run it again: all six hundred tests pass.",
+     "segments": [
+      {
+       "text": "The draft returns its first child's answer: a, where no one-letter word ends.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 178,
+       "w": [0.6, 5.4, 17.3, 34.1, 41.2, 53.2, 69.9, 96.2, 118.5, 127.1, 135.8, 155.9, 167.4]
+      },
+      {
+       "text": "It never tries b.",
+       "c": 78,
+       "from": 191,
+       "durationInFrames": 46,
+       "w": [190.6, 197.2, 210.4, 226.9]
+      },
+      {
+       "text": "The fix: return true as soon as a child matches, and false only after they all fail.",
+       "c": 96,
+       "from": 248,
+       "durationInFrames": 196,
+       "w": [248.5, 255.9, 283.0, 297.5, 307.2, 312.1, 321.8, 326.7, 331.5, 346.1, 373.0, 381.2, 392.1, 405.8, 416.8, 425.0, 433.3]
+      },
+      {
+       "text": "Run it again: all six hundred tests pass.",
+       "c": 181,
+       "from": 456,
+       "durationInFrames": 98,
+       "w": [455.9, 465.6, 472.0, 497.6, 505.2, 515.4, 533.1, 545.8]
+      }
+     ],
+     "key": {
+      "text": "all six hundred tests pass",
+      "at": 498
+     }
+    },
+    {
+     "id": "e",
+     "from": 1968,
+     "durationInFrames": 138,
+     "audio": "audio/ep10/stress-e.wav",
+     "text": "Three operations were enough. Test the smallest cases first.",
+     "segments": [
+      {
+       "text": "Three operations were enough.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 11.3, 40.6, 48.6]
+      },
+      {
+       "text": "Test the smallest cases first.",
+       "c": 30,
+       "from": 71,
+       "durationInFrames": 65,
+       "w": [70.9, 81.3, 86.5, 107.3, 122.9]
+      }
+     ],
+     "key": {
+      "text": "Test the smallest cases first",
+      "at": 71
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1170,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 6,
+   "from": 9255,
+   "durationInFrames": 982,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep10/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 403,
+     "audio": "audio/ep10/outro-b.wav",
+     "text": "Constraints first: a call costs its word's length. One letter per node. Mark where each word ends. At a wildcard, try every child. And stress test, smallest first.",
+     "segments": [
+      {
+       "text": "Constraints first: a call costs its word's length.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 107,
+       "w": [0.6, 26.0, 48.1, 53.3, 63.7, 76.7, 84.5, 97.5]
+      },
+      {
+       "text": "One letter per node.",
+       "c": 51,
+       "from": 119,
+       "durationInFrames": 42,
+       "w": [119.3, 128.3, 140.3, 149.3]
+      },
+      {
+       "text": "Mark where each word ends.",
+       "c": 72,
+       "from": 173,
+       "durationInFrames": 50,
+       "w": [173.0, 185.6, 193.2, 203.3, 213.4]
+      },
+      {
+       "text": "At a wildcard, try every child.",
+       "c": 99,
+       "from": 235,
+       "durationInFrames": 80,
+       "w": [235.1, 239.8, 244.5, 276.5, 287.7, 298.8]
+      },
+      {
+       "text": "And stress test, smallest first.",
+       "c": 131,
+       "from": 327,
+       "durationInFrames": 73,
+       "w": [327.2, 335.9, 350.2, 365.3, 387.0]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 512,
+     "durationInFrames": 264,
+     "audio": "audio/ep10/outro-c.wav",
+     "text": "Four matches are queued, from Implement Trie at about fourteen fifty, up to Word Search Two at about two thousand.",
+     "segments": [
+      {
+       "text": "Four matches are queued, from Implement Trie at about fourteen fifty, up to Word Search Two at about two thousand.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 261,
+       "w": [0.6, 11.7, 28.3, 36.7, 62.5, 71.9, 92.8, 102.1, 106.8, 118.4, 137.0, 164.8, 170.6, 179.1, 190.6, 204.9, 213.5, 219.2, 233.5, 242.0]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 794,
+     "durationInFrames": 89,
+     "audio": "audio/ep10/outro-d.wav",
+     "text": "Next episode: heaps and top K.",
+     "segments": [
+      {
+       "text": "Next episode: heaps and top K.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 86,
+       "w": [0.6, 14.5, 44.2, 58.4, 66.8, 78.1]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 2664
+  },
+  {
+   "id": "cp2",
+   "sceneId": "reduce",
+   "frame": 4567
+  },
+  {
+   "id": "cp3",
+   "sceneId": "stress",
+   "frame": 8280
+  }
+ ]
+}

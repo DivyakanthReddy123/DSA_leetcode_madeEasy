@@ -66,6 +66,10 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   98: { id: 98, title: "Validate Binary Search Tree", difficulty: "Medium", rating: 1550 },
   105: { id: 105, title: "Construct Binary Tree from Preorder and Inorder Traversal", difficulty: "Medium", rating: 1750 },
   297: { id: 297, title: "Serialize and Deserialize Binary Tree", difficulty: "Hard", rating: 1850 },
+  // S02 · E10 Tries
+  208: { id: 208, title: "Implement Trie (Prefix Tree)", difficulty: "Medium", rating: 1450 },
+  211: { id: 211, title: "Design Add and Search Words Data Structure", difficulty: "Medium", rating: 1650 },
+  212: { id: 212, title: "Word Search II", difficulty: "Hard", rating: 2000 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

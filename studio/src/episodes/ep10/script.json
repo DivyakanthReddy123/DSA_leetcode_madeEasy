@@ -1,0 +1,301 @@
+{
+  "id": "ep10",
+  "series": "season02",
+  "code": "S02 · E10",
+  "title": "Tries",
+  "tagline": "One letter per node: words that start alike share a path.",
+  "topic": "trees",
+  "level": 10,
+  "ratingBand": [
+    1450,
+    2000
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 3·10⁴ calls on words up to 2000 letters, so the budget is O(m) per call for a word of length m; a plain list checks every stored word (15,000 × 15,000 ≈ 2.25·10⁸ checks)",
+    "Build a trie: one letter per node, shared beginnings stored once (cat, car, card, dog: 13 letters, 8 nodes), and an end flag on every node where a word ends",
+    "Write insert, search and startsWith as one walk down the letters (LC 208), and prove each call touches at most m nodes, however many words are stored",
+    "Handle LC 211's '.' wildcard by trying every child, stress test a draft that returns after the first child, and see how LC 212 walks the board once, following the trie"
+  ],
+  "matches": [
+    208,
+    211,
+    79,
+    212
+  ],
+  "patternCard": {
+    "name": "TRIES · SHARE THE PREFIX",
+    "rules": [
+      "CONSTRAINTS FIRST — a call costs O(m)",
+      "ONE LETTER PER NODE — shared prefixes, once",
+      "MARK THE END — a path isn't a word",
+      "WILDCARD — at a dot, try every child",
+      "STRESS TEST — tiny words, smallest first"
+    ],
+    "template": "class Trie:                      # LC 208\n    def __init__(self):\n        self.children = {}       # letter -> Trie\n        self.end = False         # a word ends here\n\n    def insert(self, word):\n        node = self\n        for ch in word:          # one node per letter\n            if ch not in node.children:\n                node.children[ch] = Trie()\n            node = node.children[ch]\n        node.end = True"
+  },
+  "flashcards": [
+    {
+      "q": "Implement Trie (LC 208): up to 3·10⁴ calls, words up to 2000 letters. What's the budget, and why does a plain list miss it?",
+      "a": "O(m) per call, for a word of length m: a call has to read its word anyway, however many words are stored. A list checks every stored word on every query: 15,000 words × 15,000 queries ≈ 2.25·10⁸ checks."
+    },
+    {
+      "q": "What does one trie node hold, and what do shared prefixes buy you?",
+      "a": "A dictionary from each letter to its child, and an end flag (does a word end here?). Each path down from the root spells a prefix, and words that start alike share it: cat, car, card and dog are 13 letters but only 8 nodes below the root."
+    },
+    {
+      "q": "Only 'card' has been inserted. What do search('car') and startsWith('car') return, and why?",
+      "a": "search → False, startsWith → True. Both walk c → a → r and find the path. startsWith only needs the path; search also needs the end flag, and no word ends at r. The flag is the whole difference."
+    },
+    {
+      "q": "Why does each trie call cost O(m), whatever the number of stored words?",
+      "a": "Each letter is one step down: at most m dictionary lookups for a word of length m, and the walk never visits the other branches. Insert adds at most m nodes. Adding 8 more words to the 4-word trie leaves the walk for 'card' at 4 nodes."
+    },
+    {
+      "q": "LC 211: how does search handle '.', and what does a stress test catch in a first draft?",
+      "a": "A dot matches any letter, so try every child and ask each smaller trie about the rest of the word: True as soon as one matches, False only after all fail. A draft that returns the first child's answer fails test 223 of 600 (3 operations): add 'aa', add 'b', search '.' → draft False, brute True. With the fix, all 600 pass."
+    },
+    {
+      "q": "Word Search II (LC 212): up to 3·10⁴ words on a board up to 12 × 12. Why put the words in a trie?",
+      "a": "Searching the board once per word means up to 3·10⁴ board searches. Instead walk the board once, following the trie: words that share a beginning share the walk, and a path is dropped as soon as no word continues (on c a t / d r g, one walk finds cat, car and card, and dog dies after its d)."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Insert cat, car, card and dog, one letter per node, sharing every common beginning. How many nodes go below the root?",
+      "options": [
+        "13: one per letter",
+        "10",
+        "8",
+        "4: one per word"
+      ],
+      "answer": 2,
+      "explain": "8. Cat, car and card share c → a, and card only adds a d below car's r; dog needs its own d → o → g. So 13 letters fit in 8 nodes. 10 would share car with card but not with cat; 13 and 4 count letters and words."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · THE END FLAG",
+      "prompt": "Only 'card' has been inserted. What do search('car') and startsWith('car') return?",
+      "options": [
+        "True, True",
+        "False, False",
+        "True, False",
+        "False, True"
+      ],
+      "answer": 3,
+      "explain": "False, True. Both walk c → a → r, and the path is there, so startsWith says True. But search also needs the end flag, and no word ends at r (only card was inserted), so it says False."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "add('aa'), add('b'), then search('.'): the draft says False, the brute force says True. What went wrong?",
+      "code": "if word[i] == '.':\n    for child in self.children.values():\n        return child.search(word, i + 1)\n    return False",
+      "options": [
+        "add('b') overwrote the branch for 'aa'",
+        "It returns its first child's answer, so it never tries b",
+        "The brute force is wrong: '.' shouldn't match 'b'",
+        "The children must be sorted, so b comes first"
+      ],
+      "answer": 1,
+      "explain": "The loop returns on its first pass: the first child is a, where no one-letter word ends, so the draft says False and never tries b. Return True only when a child matches, and False after the loop; then all 600 tests pass. Both branches are in the trie, '.' matches any one letter (so 'b' counts), and visiting b first only moves the bug: add('bb'), add('a'), search('.') still fails."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode ten. Tries.",
+          "v": "Title slam S02 · E10 // TRIES"
+        },
+        {
+          "id": "b",
+          "say": "Type C, then A, into a search box, and it offers cat, car, and card. How does it find them, without reading the whole dictionary?",
+          "key": "without reading the whole dictionary",
+          "v": "A search box types c, a; a dropdown offers cat, car, card; behind it a long dictionary column scrolls, then dims: ✗ READ EVERY WORD"
+        },
+        {
+          "id": "c",
+          "say": "LeetCode two oh eight asks you to build the structure behind it: a trie, or prefix tree. Insert a word. Search for a whole word. And starts with: does any word begin with this prefix?",
+          "key": "a trie, or prefix tree",
+          "v": "Card LC 208 · IMPLEMENT TRIE (PREFIX TREE); TRIE = PREFIX TREE; three call chips insert(word) · search(word) · startsWith(prefix), each with a tiny example"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to thirty thousand calls, on words up to two thousand letters. Each call reads its word anyway, so the budget is O(m), the word's length, however many words are stored.",
+          "key": "however many words are stored",
+          "v": "Loop 1 lit; constraints panel (≤ 3·10⁴ calls, 1 ≤ length ≤ 2000, lowercase); a word's tiles are read one by one: m steps; BUDGET O(m) PER CALL; the stored-words counter climbs, the budget doesn't move"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. Keep a plain list, and check every word. Fifteen thousand words, times fifteen thousand queries: over two hundred million checks. Too slow, but obviously right. Keep it as your oracle.",
+          "key": "Keep it as your oracle",
+          "v": "Loop 2 lit; brute.py (a list; search = in, startsWith = any(...startswith)); a query scans down the stored words; 15,000 × 15,000 = 2.25·10⁸ checks; ≈ 22 s at 10⁷ a second; ORACLE"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Insert four words: cat, car, card, and dog. Each word is a path from the root, one letter per node, and words that begin alike share the start of their path. How many nodes go below the root?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; four word tiles; cat draws as a path root → c → a → t; car glows along c → a; ? NODES"
+        },
+        {
+          "id": "b",
+          "say": "Eight, not thirteen. Cat, car, and card share C and A, and card adds just one letter to car. Thirteen letters, stored in eight nodes.",
+          "key": "Thirteen letters, stored in eight nodes",
+          "v": "The trie completes word by word (car adds r, card adds d, dog adds d → o → g); counters LETTERS 3 6 10 13 vs NODES 3 4 5 8; shared c, a glow"
+        },
+        {
+          "id": "c",
+          "say": "But car is the start of card, so a path alone can't say which words went in. Mark each node where a word ends.",
+          "key": "where a word ends",
+          "v": "car's path is a prefix of card's: ? ; end rings appear on t, r, d, g (mint): 4 MARKS · 4 WORDS"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "label": "Build It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. A node holds two things: a dictionary from each letter to its child, and an end flag. Each node is the root of a smaller trie.",
+          "key": "the root of a smaller trie",
+          "v": "Loop 4 lit; trie.py: class Trie, __init__ (children {}, end False); node a opens up: children {t, r}, end False; node r: children {d}, end True; a cyan outline: A SMALLER TRIE"
+        },
+        {
+          "id": "b",
+          "say": "To insert, walk down the word, add any child that's missing, and mark the last node.",
+          "key": "add any child that's missing",
+          "v": "insert() lines light; inserting card into the trie of cat, car: c ✓ a ✓ r ✓, d is created, end = True"
+        },
+        {
+          "id": "c",
+          "say": "Search and starts with walk the same path, and a missing letter means no. At the end, starts with says yes, and search returns the flag. So if only card had been inserted, what would they say about car?",
+          "checkpoint": "cp2",
+          "v": "walk(), search(), startsWith() code; the walk for car: c → a → r; then a trie holding only card"
+        },
+        {
+          "id": "d",
+          "say": "Starts with says true: the path C, A, R is there. Search says false: no word ends at R. That flag is the whole difference.",
+          "key": "That flag is the whole difference",
+          "v": "Only-card trie: startsWith('car') → True (path ✓); search('car') → r.end False → False; the flag at d glows"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. Each letter is one step down, so a call touches at most m nodes. It never visits the other branches, so the number of words stored doesn't matter. O(m) per call: on budget.",
+          "key": "It never visits the other branches",
+          "v": "Loop 5 lit; the walk for card: 4 steps, 4 nodes; 8 more words grow around it (12 words, 16 nodes); the walk still touches 4: O(m) ✓ BUDGET"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Same Walk, Three Ways",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Every trie problem is the same walk: from the root, one letter at a time. For starts with c, a, that's two steps, and everything below is a match: cat, car, card.",
+          "key": "the same walk",
+          "v": "Loop 6 lit; the walk c → a; the subtree under a lights: cat, car, card = the search box's suggestions"
+        },
+        {
+          "id": "b",
+          "say": "LeetCode two eleven adds a wildcard: a dot matches any letter. At a dot, try every child, and ask each smaller trie about the rest of the word. Here, c fails, and d finds dog.",
+          "key": "try every child",
+          "v": "LC 211 chip; search('.o.'): at the root's dot both children are tried: c has no o ✗, d → o → g (end) ✓"
+        },
+        {
+          "id": "c",
+          "say": "And the stretch, Word Search Two: up to thirty thousand words, on a board up to twelve by twelve. Don't search once per word. Walk the board once, following the trie, and drop a path as soon as no word continues.",
+          "key": "following the trie",
+          "v": "LC 212 chip; board c a t / d r g; one DFS walk with the trie in sync: cat, car, card found; from d, no o next door: dog dropped"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft of that wildcard search. At a dot, it loops over the children, and returns what the child says.",
+          "key": "returns what the child says",
+          "v": "Loop 7 lit; draft.py (WordDictionary.search); the dot loop glows amber"
+        },
+        {
+          "id": "b",
+          "say": "Test it against the brute force, the plain list. Tiny random words, one or two letters, made of a's and b's: one operation per test, then two, then three, a hundred tests per size.",
+          "key": "Tiny random words",
+          "v": "stress.py harness; random_ops caption; terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test two hundred twenty-three. Add a-a, then b, then search dot. The draft says false. The brute force says true. What went wrong?",
+          "checkpoint": "cp3",
+          "v": "Terminal: test 223 · add('aa') add('b') search('.') · draft False ≠ brute True ✗; the trie of aa, b"
+        },
+        {
+          "id": "d",
+          "say": "The draft returns its first child's answer: a, where no one-letter word ends. It never tries b. The fix: return true as soon as a child matches, and false only after they all fail. Run it again: all six hundred tests pass.",
+          "key": "all six hundred tests pass",
+          "v": "The draft's walk: root → a (end False) → return False; b never visited ✗; code edit: if child.search(...): return True; the fixed walk tries a ✗ then b ✓; rerun 600 / 600 ✓"
+        },
+        {
+          "id": "e",
+          "say": "Three operations were enough. Test the smallest cases first.",
+          "key": "Test the smallest cases first",
+          "v": "Mismatches per 100 tests by size: 0 · 0 · first at 3 operations; SMALLEST CASES FIRST"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card TRIES · SHARE THE PREFIX"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first: a call costs its word's length. One letter per node. Mark where each word ends. At a wildcard, try every child. And stress test, smallest first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Four matches are queued, from Implement Trie at about fourteen fifty, up to Word Search Two at about two thousand.",
+          "v": "Four match cards: 208 (IN THIS VIDEO) · 211 · 79 · 212 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: heaps and top K.",
+          "v": "Teaser NEXT · S02 · E11 // HEAPS & TOP-K"
+        }
+      ]
+    }
+  ]
+}

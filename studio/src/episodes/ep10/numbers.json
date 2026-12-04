@@ -1,0 +1,986 @@
+{
+ "open": {
+  "dict": [
+   "dog",
+   "owl",
+   "car",
+   "fox",
+   "bee",
+   "cat",
+   "eel",
+   "cow",
+   "goat",
+   "card",
+   "hen",
+   "ant",
+   "lion",
+   "deer",
+   "duck",
+   "bird"
+  ],
+  "suggest": [
+   "cat",
+   "car",
+   "card"
+  ],
+  "calls": 30000,
+  "lmax": 2000,
+  "half": 15000,
+  "checks": 225000000,
+  "rate": 10000000,
+  "seconds": 22,
+  "bruteCode": "class Brute:\n    def __init__(self):\n        self.words = []\n\n    def insert(self, word):\n        self.words.append(word)\n\n    def search(self, word):\n        return word in self.words\n\n    def startsWith(self, prefix):\n        return any(w.startswith(prefix)\n                   for w in self.words)",
+  "scan": [
+   "dog",
+   "cow",
+   "owl",
+   "cat",
+   "fox",
+   "car",
+   "bee",
+   "card"
+  ],
+  "scanQ": "ca",
+  "scanHits": [
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  "budgetWord": "card"
+ },
+ "small": {
+  "trie": {
+   "nodes": [
+    {
+     "id": "",
+     "ch": "",
+     "p": null,
+     "d": 0,
+     "end": false,
+     "kids": [
+      "c",
+      "d"
+     ],
+     "slot": 1.25
+    },
+    {
+     "id": "c",
+     "ch": "c",
+     "p": "",
+     "d": 1,
+     "end": false,
+     "kids": [
+      "ca"
+     ],
+     "slot": 0.5
+    },
+    {
+     "id": "ca",
+     "ch": "a",
+     "p": "c",
+     "d": 2,
+     "end": false,
+     "kids": [
+      "cat",
+      "car"
+     ],
+     "slot": 0.5
+    },
+    {
+     "id": "cat",
+     "ch": "t",
+     "p": "ca",
+     "d": 3,
+     "end": true,
+     "kids": [],
+     "slot": 0
+    },
+    {
+     "id": "car",
+     "ch": "r",
+     "p": "ca",
+     "d": 3,
+     "end": true,
+     "kids": [
+      "card"
+     ],
+     "slot": 1.0
+    },
+    {
+     "id": "card",
+     "ch": "d",
+     "p": "car",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 1
+    },
+    {
+     "id": "d",
+     "ch": "d",
+     "p": "",
+     "d": 1,
+     "end": false,
+     "kids": [
+      "do"
+     ],
+     "slot": 2.0
+    },
+    {
+     "id": "do",
+     "ch": "o",
+     "p": "d",
+     "d": 2,
+     "end": false,
+     "kids": [
+      "dog"
+     ],
+     "slot": 2.0
+    },
+    {
+     "id": "dog",
+     "ch": "g",
+     "p": "do",
+     "d": 3,
+     "end": true,
+     "kids": [],
+     "slot": 2
+    }
+   ],
+   "leaves": 3,
+   "pre": [
+    "",
+    "c",
+    "ca",
+    "cat",
+    "car",
+    "card",
+    "d",
+    "do",
+    "dog"
+   ],
+   "words": [
+    "cat",
+    "car",
+    "card",
+    "dog"
+   ],
+   "depth": 4
+  },
+  "letters": 13,
+  "nodes": 8,
+  "newPer": [
+   [
+    "c",
+    "ca",
+    "cat"
+   ],
+   [
+    "car"
+   ],
+   [
+    "card"
+   ],
+   [
+    "d",
+    "do",
+    "dog"
+   ]
+  ],
+  "cumNodes": [
+   3,
+   4,
+   5,
+   8
+  ],
+  "cumLetters": [
+   3,
+   6,
+   10,
+   13
+  ],
+  "ends": [
+   "cat",
+   "car",
+   "card",
+   "dog"
+  ],
+  "cp1": [
+   13,
+   10,
+   8,
+   4
+  ]
+ },
+ "reduce": {
+  "codeA": "class Trie:\n    def __init__(self):\n        self.children = {}    # letter -> child\n        self.end = False      # does a word end here?\n\n    def insert(self, word):\n        node = self\n        for ch in word:\n            if ch not in node.children:\n                node.children[ch] = Trie()\n            node = node.children[ch]\n        node.end = True",
+  "codeB": "    def walk(self, s):        # the node for s, or None\n        node = self\n        for ch in s:\n            if ch not in node.children:\n                return None\n            node = node.children[ch]\n        return node\n\n    def search(self, word):\n        node = self.walk(word)\n        return node is not None and node.end\n\n    def startsWith(self, prefix):\n        return self.walk(prefix) is not None",
+  "lines": {
+   "init": [
+    2,
+    3,
+    4
+   ],
+   "insert": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "missing": [
+    9,
+    10
+   ],
+   "mark": [
+    12
+   ],
+   "walk": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "miss": [
+    4,
+    5
+   ],
+   "search": [
+    9,
+    10,
+    11
+   ],
+   "flag": [
+    11
+   ],
+   "starts": [
+    13,
+    14
+   ]
+  },
+  "insert": [
+   {
+    "id": "c",
+    "made": false
+   },
+   {
+    "id": "ca",
+    "made": false
+   },
+   {
+    "id": "car",
+    "made": false
+   },
+   {
+    "id": "card",
+    "made": true
+   }
+  ],
+  "walkCar": [
+   "c",
+   "ca",
+   "car"
+  ],
+  "only": {
+   "nodes": [
+    {
+     "id": "",
+     "ch": "",
+     "p": null,
+     "d": 0,
+     "end": false,
+     "kids": [
+      "c"
+     ],
+     "slot": 0.0
+    },
+    {
+     "id": "c",
+     "ch": "c",
+     "p": "",
+     "d": 1,
+     "end": false,
+     "kids": [
+      "ca"
+     ],
+     "slot": 0.0
+    },
+    {
+     "id": "ca",
+     "ch": "a",
+     "p": "c",
+     "d": 2,
+     "end": false,
+     "kids": [
+      "car"
+     ],
+     "slot": 0.0
+    },
+    {
+     "id": "car",
+     "ch": "r",
+     "p": "ca",
+     "d": 3,
+     "end": false,
+     "kids": [
+      "card"
+     ],
+     "slot": 0.0
+    },
+    {
+     "id": "card",
+     "ch": "d",
+     "p": "car",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 0
+    }
+   ],
+   "leaves": 1,
+   "pre": [
+    "",
+    "c",
+    "ca",
+    "car",
+    "card"
+   ],
+   "words": [
+    "card"
+   ],
+   "depth": 4
+  },
+  "cp2": [
+   false,
+   true
+  ]
+ },
+ "prove": {
+  "big": {
+   "nodes": [
+    {
+     "id": "",
+     "ch": "",
+     "p": null,
+     "d": 0,
+     "end": false,
+     "kids": [
+      "c",
+      "d"
+     ],
+     "slot": 4.0
+    },
+    {
+     "id": "c",
+     "ch": "c",
+     "p": "",
+     "d": 1,
+     "end": false,
+     "kids": [
+      "ca"
+     ],
+     "slot": 2.0
+    },
+    {
+     "id": "ca",
+     "ch": "a",
+     "p": "c",
+     "d": 2,
+     "end": false,
+     "kids": [
+      "cat",
+      "car",
+      "cab"
+     ],
+     "slot": 2.0
+    },
+    {
+     "id": "cat",
+     "ch": "t",
+     "p": "ca",
+     "d": 3,
+     "end": true,
+     "kids": [
+      "cats"
+     ],
+     "slot": 0.0
+    },
+    {
+     "id": "car",
+     "ch": "r",
+     "p": "ca",
+     "d": 3,
+     "end": true,
+     "kids": [
+      "card",
+      "care",
+      "cart"
+     ],
+     "slot": 2.0
+    },
+    {
+     "id": "card",
+     "ch": "d",
+     "p": "car",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 1
+    },
+    {
+     "id": "d",
+     "ch": "d",
+     "p": "",
+     "d": 1,
+     "end": false,
+     "kids": [
+      "do"
+     ],
+     "slot": 6.0
+    },
+    {
+     "id": "do",
+     "ch": "o",
+     "p": "d",
+     "d": 2,
+     "end": true,
+     "kids": [
+      "dog",
+      "dot",
+      "doo"
+     ],
+     "slot": 6.0
+    },
+    {
+     "id": "dog",
+     "ch": "g",
+     "p": "do",
+     "d": 3,
+     "end": true,
+     "kids": [],
+     "slot": 5
+    },
+    {
+     "id": "cab",
+     "ch": "b",
+     "p": "ca",
+     "d": 3,
+     "end": true,
+     "kids": [],
+     "slot": 4
+    },
+    {
+     "id": "care",
+     "ch": "e",
+     "p": "car",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 2
+    },
+    {
+     "id": "cart",
+     "ch": "t",
+     "p": "car",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 3
+    },
+    {
+     "id": "cats",
+     "ch": "s",
+     "p": "cat",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 0
+    },
+    {
+     "id": "dot",
+     "ch": "t",
+     "p": "do",
+     "d": 3,
+     "end": true,
+     "kids": [
+      "dots"
+     ],
+     "slot": 6.0
+    },
+    {
+     "id": "dots",
+     "ch": "s",
+     "p": "dot",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 6
+    },
+    {
+     "id": "doo",
+     "ch": "o",
+     "p": "do",
+     "d": 3,
+     "end": false,
+     "kids": [
+      "door"
+     ],
+     "slot": 7.0
+    },
+    {
+     "id": "door",
+     "ch": "r",
+     "p": "doo",
+     "d": 4,
+     "end": true,
+     "kids": [],
+     "slot": 7
+    }
+   ],
+   "leaves": 8,
+   "pre": [
+    "",
+    "c",
+    "ca",
+    "cat",
+    "cats",
+    "car",
+    "card",
+    "care",
+    "cart",
+    "cab",
+    "d",
+    "do",
+    "dog",
+    "dot",
+    "dots",
+    "doo",
+    "door"
+   ],
+   "words": [
+    "cat",
+    "car",
+    "card",
+    "dog",
+    "cab",
+    "care",
+    "cart",
+    "cats",
+    "do",
+    "dot",
+    "dots",
+    "door"
+   ],
+   "depth": 4
+  },
+  "words": [
+   "cat",
+   "car",
+   "card",
+   "dog",
+   "cab",
+   "care",
+   "cart",
+   "cats",
+   "do",
+   "dot",
+   "dots",
+   "door"
+  ],
+  "more": [
+   "cab",
+   "care",
+   "cart",
+   "cats",
+   "do",
+   "dot",
+   "dots",
+   "door"
+  ],
+  "touched": 4,
+  "nodes4": 8,
+  "nodes12": 16
+ },
+ "template": {
+  "underCa": [
+   "cat",
+   "car",
+   "card"
+  ],
+  "wildQ": ".o.",
+  "wildOrder": [
+   "",
+   "c",
+   "d",
+   "do",
+   "dog"
+  ],
+  "wildCode": "def search(self, word, i=0):      # '.' = any letter\n    if i == len(word):\n        return self.end\n    if word[i] == '.':\n        return any(child.search(word, i + 1)\n                   for child in self.children.values())\n    child = self.children.get(word[i])\n    return child is not None and child.search(word, i + 1)",
+  "board": [
+   [
+    "c",
+    "a",
+    "t"
+   ],
+   [
+    "d",
+    "r",
+    "g"
+   ]
+  ],
+  "found": [
+   "cat",
+   "car",
+   "card"
+  ],
+  "trace": [
+   [
+    "step",
+    0,
+    0,
+    "c"
+   ],
+   [
+    "step",
+    0,
+    1,
+    "ca"
+   ],
+   [
+    "step",
+    0,
+    2,
+    "cat"
+   ],
+   [
+    "found",
+    0,
+    2,
+    "cat"
+   ],
+   [
+    "drop",
+    1,
+    2,
+    "catg"
+   ],
+   [
+    "back",
+    0,
+    2,
+    "cat"
+   ],
+   [
+    "step",
+    1,
+    1,
+    "car"
+   ],
+   [
+    "found",
+    1,
+    1,
+    "car"
+   ],
+   [
+    "drop",
+    1,
+    2,
+    "carg"
+   ],
+   [
+    "step",
+    1,
+    0,
+    "card"
+   ],
+   [
+    "found",
+    1,
+    0,
+    "card"
+   ],
+   [
+    "back",
+    1,
+    0,
+    "card"
+   ],
+   [
+    "back",
+    1,
+    1,
+    "car"
+   ],
+   [
+    "back",
+    0,
+    1,
+    "ca"
+   ],
+   [
+    "drop",
+    1,
+    0,
+    "cd"
+   ],
+   [
+    "back",
+    0,
+    0,
+    "c"
+   ],
+   [
+    "drop",
+    0,
+    1,
+    "a"
+   ],
+   [
+    "drop",
+    0,
+    2,
+    "t"
+   ],
+   [
+    "step",
+    1,
+    0,
+    "d"
+   ],
+   [
+    "drop",
+    1,
+    1,
+    "dr"
+   ],
+   [
+    "drop",
+    0,
+    0,
+    "dc"
+   ],
+   [
+    "back",
+    1,
+    0,
+    "d"
+   ],
+   [
+    "drop",
+    1,
+    1,
+    "r"
+   ],
+   [
+    "drop",
+    1,
+    2,
+    "g"
+   ]
+  ],
+  "pathCat": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "pathCard": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "steps": 6,
+  "drops": 9,
+  "wsWords": 30000,
+  "wsSide": 12
+ },
+ "stress": {
+  "draft": "def search(self, word, i=0):    # '.' = any letter\n    if i == len(word):\n        return self.end\n    if word[i] == '.':\n        for child in self.children.values():\n            return child.search(word, i + 1)\n        return False\n    child = self.children.get(word[i])\n    if child is None:\n        return False\n    return child.search(word, i + 1)",
+  "fixed": "def search(self, word, i=0):    # '.' = any letter\n    if i == len(word):\n        return self.end\n    if word[i] == '.':\n        for child in self.children.values():\n            if child.search(word, i + 1): return True\n        return False\n    child = self.children.get(word[i])\n    if child is None:\n        return False\n    return child.search(word, i + 1)",
+  "fixLine": "            if child.search(word, i + 1): return True",
+  "harness": "def stress(Fast):\n    rng, test = random.Random(19), 0\n    for n in range(1, 7):    # small first\n        for _ in range(100):\n            test += 1\n            t, ws = Fast(), []\n            for op, w in random_ops(rng, n):\n                if op == 'add':\n                    t.addWord(w); ws.append(w)\n                elif t.search(w) != brute(ws, w):\n                    return test\n    return f'all {test} tests pass'",
+  "gen": "def random_ops(rng, n):      # n operations on 1-2 letter words\n    ops = []\n    for _ in range(n):\n        word = ''.join(rng.choice('ab') for _ in range(rng.randint(1, 2)))\n        if rng.random() < 0.5:\n            ops.append(('add', word))\n        else:                    # a search: each letter may become '.'\n            ops.append(('search', ''.join(rng.choice([c, '.']) for c in word)))\n    return ops",
+  "brute": "def brute(words, pattern):     # the plain list: check every word\n    return any(len(w) == len(pattern) and\n               all(p in ('.', c) for p, c in zip(pattern, w))\n               for w in words)",
+  "seed": 19,
+  "first": {
+   "test": 223,
+   "n": 3,
+   "ops": [
+    [
+     "add",
+     "aa"
+    ],
+    [
+     "add",
+     "b"
+    ],
+    [
+     "search",
+     "."
+    ]
+   ],
+   "query": ".",
+   "draft": false,
+   "brute": true
+  },
+  "perSize": [
+   {
+    "n": 1,
+    "bad": 0
+   },
+   {
+    "n": 2,
+    "bad": 0
+   },
+   {
+    "n": 3,
+    "bad": 1
+   },
+   {
+    "n": 4,
+    "bad": 0
+   },
+   {
+    "n": 5,
+    "bad": 2
+   },
+   {
+    "n": 6,
+    "bad": 9
+   }
+  ],
+  "total": 600,
+  "fail": {
+   "nodes": [
+    {
+     "id": "",
+     "ch": "",
+     "p": null,
+     "d": 0,
+     "end": false,
+     "kids": [
+      "a",
+      "b"
+     ],
+     "slot": 0.5
+    },
+    {
+     "id": "a",
+     "ch": "a",
+     "p": "",
+     "d": 1,
+     "end": false,
+     "kids": [
+      "aa"
+     ],
+     "slot": 0.0
+    },
+    {
+     "id": "aa",
+     "ch": "a",
+     "p": "a",
+     "d": 2,
+     "end": true,
+     "kids": [],
+     "slot": 0
+    },
+    {
+     "id": "b",
+     "ch": "b",
+     "p": "",
+     "d": 1,
+     "end": true,
+     "kids": [],
+     "slot": 1
+    }
+   ],
+   "leaves": 2,
+   "pre": [
+    "",
+    "a",
+    "aa",
+    "b"
+   ],
+   "words": [
+    "aa",
+    "b"
+   ],
+   "depth": 2
+  },
+  "draftVisits": [
+   "",
+   "a"
+  ],
+  "fixedVisits": [
+   "",
+   "a",
+   "b"
+  ],
+  "exhaustive": {
+   "1": 0,
+   "2": 0,
+   "3": 16
+  }
+ },
+ "widths": {
+  "brute": {
+   "fs": 24,
+   "w": 760
+  },
+  "trieA": {
+   "fs": 24,
+   "w": 890
+  },
+  "trieB": {
+   "fs": 24,
+   "w": 920
+  },
+  "draft": {
+   "fs": 22,
+   "w": 820
+  },
+  "fixed": {
+   "fs": 22,
+   "w": 820
+  },
+  "harness": {
+   "fs": 22,
+   "w": 790
+  }
+ },
+ "outro": {
+  "tWordPhrases": 113
+ }
+}
