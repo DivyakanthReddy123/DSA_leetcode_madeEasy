@@ -1043,8 +1043,9 @@ try:
     for pid, (title, diff, rating) in WANT.items():
         p = BANK.get(pid)
         check(bool(p) and (p["title"], p["difficulty"], p["rating"], p["topic"], p.get("episode")) == (title, diff, rating, "trees", "ep09"), f"problems.js #{pid} = {title} / {diff} / {rating} / trees / ep09")
-    trees = sorted(p["id"] for p in BANK.values() if p["topic"] == "trees")
-    check(trees == sorted([104, 226, 100, 112, 110, 543, 98, 236, 124, 102, 199, 572, 235, 230, 105, 1448, 297]) and all(BANK[i].get("episode") == "ep09" for i in trees), f"the bank's 17 tree problems all belong to ep09 ({trees})")
+    # the 17 problems tagged to this episode (later tree-topic episodes, e.g. E10 Tries, add their own)
+    trees = sorted(p["id"] for p in BANK.values() if p.get("episode") == "ep09")
+    check(trees == sorted([104, 226, 100, 112, 110, 543, 98, 236, 124, 102, 199, 572, 235, 230, 105, 1448, 297]) and all(BANK[i]["topic"] == "trees" for i in trees), f"ep09's 17 problems are the bank's tree problems ({trees})")
 except FileNotFoundError:
     check(False, "node is needed to read site/data/problems.js")
 # the narration's spoken numbers come from the computations above
