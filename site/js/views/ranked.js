@@ -4,7 +4,9 @@
    · hint ladder v2: a 5-minute "new idea?" check-in (two "no" in a row → next hint early), a one-line
      self-explanation after each hint before the next unlocks, coach prompts in tutor mode while the match is live
    · editorial mode: staged reveal → blank editor (paste off) → accepted → required "missing insight" note that
-     becomes a flashcard and hint 1 of the rematch */
+     becomes a flashcard and hint 1 of the rematch
+   · rematch ladder (roadmap #8, C F6): 3 clean rematches on different days retire a problem (rules in core.js);
+     a due rematch can be played as a SIBLING (same pattern family, unplayed, ±150) that counts as its review */
 (function () {
   "use strict";
   const { h, fmtClock } = OPT.util;
@@ -78,6 +80,39 @@
     return { made: calls.length, right, pct: calls.length ? Math.round((right / calls.length) * 100) : null, fams, confused };
   };
   R.famName = (id) => (famById[id] ? famById[id].name : id);
+
+  /* ------------------------------------------------------------------ *
+   * Rematch ladder: sibling problems (research C F6, roadmap #8)        *
+   * A due rematch can be played as a SIBLING — an unplayed problem from *
+   * the same pattern family within ±150 rating. It counts as the        *
+   * original's review (its card is scheduled; the sibling just joins    *
+   * the matchmaker's pool as played), tests whether the idea transfers  *
+   * and catches a memorised answer. Only ever offered, never swapped in.*
+   * ------------------------------------------------------------------ */
+  const SIB_RANGE = 150;
+  R.SIB_RANGE = SIB_RANGE;
+  /** p's sibling: unplayed, same family, |Δrating| ≤ 150; the closest rating wins, then the lower rating, then the lower id,
+   *  so the pick only changes when your history does. pool / isPlayed / fam default to the live bank, history and families. */
+  R.pickSibling = function (p, pool, isPlayed, fam) {
+    pool = pool || PROBLEMS;
+    isPlayed = isPlayed || played;
+    fam = fam || famOf;
+    const fid = (q) => (fam(q) || {}).id || null;
+    const f = p ? fid(p) : null;
+    if (!f) return null;
+    const near = (q) => Math.abs(q.rating - p.rating);
+    return pool.filter((q) => q && q.id !== p.id && near(q) <= SIB_RANGE && fid(q) === f && !isPlayed(q.id)).sort((a, b) => near(a) - near(b) || a.rating - b.rating || a.id - b.id)[0] || null;
+  };
+  /** The sibling to offer for problem `pid`'s rematch, or null. Offered once the rematch is due and in rotation, from its
+   *  second rematch on (re-solve the original once first — F6) and not straight after a miss (relearn the original). */
+  R.siblingOffer = function (pid) {
+    const p = byId[pid];
+    const it = OPT.srs.get(`p:${pid}`);
+    if (!p || !it || it.retired || !it.due || it.due > OPT.util.todayKey() || (it.reps || 0) < 2) return null;
+    const last = OPT.srs.lastReview(`p:${pid}`);
+    if (!last || !(last.grade >= 2)) return null;
+    return R.pickSibling(p);
+  };
 
   /* ------------------------------------------------------------------ *
    * Matchmaking                                                         *
@@ -211,7 +246,10 @@
       if (params.pid && !st.activeMatch) {
         const p = byId[Number(params.pid)];
         if (p) {
-          showFound({ p, e: OPT.elo.expected(OPT.player.rating(p.topic), p.rating) }, "direct", !!params.rematch);
+          // the Review page's PLAY A SIBLING INSTEAD (falls back to the rematch itself if the offer has lapsed)
+          const sib = params.rematch && params.sibling ? R.siblingOffer(p.id) : null;
+          if (sib) showFound(entry(sib), "direct", true, p);
+          else showFound(entry(p), "direct", !!params.rematch);
           return cleanup;
         }
       }
@@ -387,12 +425,18 @@
       }
 
       /* ---------------- match found ---------------- */
-      function showFound(c, mode, rematch) {
+      function entry(p) {
+        return { p, e: OPT.elo.expected(OPT.player.rating(p.topic), p.rating) };
+      }
+      /** `of` = the problem whose rematch this sibling stands in for (c.p is then the sibling) */
+      function showFound(c, mode, rematch, of) {
         root.innerHTML = "";
         const p = c.p;
         const r = OPT.player.rating(p.topic);
         const e = OPT.elo.expected(r, p.rating);
         const rated = !rematch && !played(p.id);
+        const ladderOf = rematch ? of || p : null; // whose ladder this rematch climbs
+        const offer = rematch && !of ? R.siblingOffer(p.id) : null;
         const K = OPT.player.kFor(p.topic);
         const winGain = Math.round(K * (1 - e));
         const lossCost = Math.round(K * e);
@@ -409,7 +453,7 @@
           h(
             "div",
             { class: "found fade-up" },
-            h("div", { class: "label label--red" }, rematch ? "REMATCH · UNRATED" : rated ? "MATCH FOUND" : "PRACTICE · UNRATED"),
+            h("div", { class: "label label--red" }, of ? `SIBLING OF #${of.id} · REMATCH · UNRATED` : rematch ? "REMATCH · UNRATED" : rated ? "MATCH FOUND" : "PRACTICE · UNRATED"),
             h(
               "div",
               { class: "found-card card" },
@@ -427,8 +471,10 @@
                   h("div", { class: "stat" }, h("div", { class: "stat-v" }, `${Math.round(e * 100)}%`), h("div", { class: "stat-l" }, "Your win chance")),
                   rated
                     ? h("div", { class: "stat" }, h("div", { class: "stat-v" }, h("span", { class: "mint" }, `+${winGain}`), " / ", h("span", { class: "red" }, `−${lossCost}`)), h("div", { class: "stat-l" }, `Clean win / forfeit · K ${K}`))
-                    : h("div", { class: "stat" }, h("div", { class: "stat-v cyan" }, "UNRATED"), h("div", { class: "stat-l" }, rematch ? "Rematch · tests memory, schedules your next review" : "Played before · only first attempts are rated")),
+                    : h("div", { class: "stat" }, h("div", { class: "stat-v cyan" }, "UNRATED"), h("div", { class: "stat-l" }, of ? `Sibling · counts as #${of.id}'s rematch` : rematch ? "Rematch · tests memory, schedules your next review" : "Played before · only first attempts are rated")),
                 ),
+                of ? h("p", { class: "muted rl-note" }, `Same pattern as #${of.id} ${of.title}, but a problem you haven't seen: it tests whether the idea transfers, not whether you remember one answer. It counts as #${of.id}'s rematch and climbs its ladder.`) : null,
+                ladderOf ? R.ladderPips(`p:${ladderOf.id}`, of ? `#${of.id}'S LADDER` : "LADDER") : null,
                 R.insightText(p.id) ? h("div", { class: "label label--cyan" }, "HINT 1 WILL BE YOUR OWN MISSING-INSIGHT NOTE") : null,
               ),
             ),
@@ -446,7 +492,7 @@
                       OPT.sfx.play("lock");
                       const now = Date.now();
                       OPT.store.update((s) => {
-                        s.activeMatch = { pid: p.id, startedAt: now, hints: 0, mode, expected: e, contract: "", notes: "", protocol: {}, rematch: !!rematch, rated, ownHint: R.insightText(p.id), explain: [], checks: { last: now, no: 0, early: -1, log: [] }, editorial: null, labelled: lab, pick: null, patSeed: ((p.id * 7919) ^ now) >>> 0 };
+                        s.activeMatch = { pid: p.id, startedAt: now, hints: 0, mode, expected: e, contract: "", notes: "", protocol: {}, rematch: !!rematch, rated, ownHint: R.insightText(p.id), explain: [], checks: { last: now, no: 0, early: -1, log: [] }, editorial: null, labelled: lab, pick: null, patSeed: ((p.id * 7919) ^ now) >>> 0, siblingOf: of ? of.id : undefined };
                       });
                       showMatch();
                     },
@@ -454,6 +500,32 @@
                   "ACCEPT",
                 ),
               ),
+              offer
+                ? h(
+                    "button",
+                    {
+                      class: "btn btn--ghost btn--lg",
+                      onclick: () => {
+                        OPT.sfx.play("select");
+                        showFound(entry(offer), mode, true, p);
+                      },
+                    },
+                    "PLAY A SIBLING INSTEAD",
+                  )
+                : null,
+              of
+                ? h(
+                    "button",
+                    {
+                      class: "btn btn--ghost btn--lg",
+                      onclick: () => {
+                        OPT.sfx.play("select");
+                        showFound(entry(of), mode, true);
+                      },
+                    },
+                    `REMATCH #${of.id} INSTEAD`,
+                  )
+                : null,
               rematch ? null : h("button", { class: "btn btn--ghost btn--lg", onclick: () => search(mode === "direct" ? "standard" : mode, null) }, "REROLL"),
               h("button", { class: "btn btn--ghost btn--lg", onclick: () => showQueue() }, "BACK"),
             ),
@@ -957,7 +1029,7 @@
           h(
             "div",
             { class: "match-top" },
-            h("div", null, h("div", { class: "label label--red" }, a0.rematch ? "REMATCH · UNRATED · ON THE CLOCK" : a0.rated ? "RANKED · RATED · ON THE CLOCK" : "PRACTICE · UNRATED · ON THE CLOCK"), h("div", { class: "h2" }, `#${p.id} ${p.title.toUpperCase()}`)),
+            h("div", null, h("div", { class: "label label--red" }, a0.siblingOf ? `SIBLING OF #${a0.siblingOf} · UNRATED · ON THE CLOCK` : a0.rematch ? "REMATCH · UNRATED · ON THE CLOCK" : a0.rated ? "RANKED · RATED · ON THE CLOCK" : "PRACTICE · UNRATED · ON THE CLOCK"), h("div", { class: "h2" }, `#${p.id} ${p.title.toUpperCase()}`)),
             h("div", { style: { textAlign: "right" } }, clock, phase),
           ),
         );
@@ -1020,7 +1092,14 @@
           const res = rated ? OPT.player.rate({ topic: p.topic, difficulty: p.rating, score, source: "match" }) : null;
           const xp = Math.round((rated ? 40 : 20) + (rated ? 60 : 30) * score);
           const grade = OPT.srs.gradeFromScore(score);
-          const srs = OPT.srs.schedule(`p:${p.id}`, grade, { title: p.title });
+          // a sibling counts as the original's review: schedule (and climb) the original's card
+          const of = a.siblingOf && byId[a.siblingOf] ? byId[a.siblingOf] : null;
+          const sid = `p:${(of || p).id}`;
+          const checked0 = OPT.srs.calibration().done;
+          const lad = OPT.srs.ladderPreview(sid, grade, a.hints);
+          const srs = OPT.srs.schedule(sid, grade, { title: (of || p).title }, { hints: a.hints, via: of ? p.id : undefined });
+          const cal = OPT.srs.calibration();
+          const recal = cal.done > checked0 ? cal : null; // this review completed a window of 20
           const edi = a.editorial && a.editorial.stage > 0 ? a.editorial : null;
           const insight = edi && edi.accepted ? cleanInsight(edi.insight) : "";
           OPT.store.update((s) => {
@@ -1048,6 +1127,7 @@
               fam: family ? family.id : undefined,
               pick: a.pick || undefined,
               labelled: a.labelled ? true : undefined,
+              siblingOf: of ? of.id : undefined, // played as this problem's rematch (it joins the pool as played)
             });
             s.activeMatch = null;
           });
@@ -1064,7 +1144,11 @@
             if (last3.length === 3 && last3.every((x) => x.score >= 0.85)) OPT.player.award("hat-trick", "HAT TRICK", "Three wins in a row.");
           }
           if (wins.length >= 10) OPT.player.award("ten-wins", "DOUBLE DIGITS", "Ten ranked wins.");
-          showResult(p, o, score, res, xp, srs, a, seconds, insight);
+          showResult(p, o, score, res, xp, srs, a, seconds, insight, { step: lad.step, of, id: sid });
+          if (recal) {
+            const f = recal.last.factor;
+            OPT.ui.toast(f < 1 ? `REMATCH INTERVALS SHORTENED · ×${recal.mult.toFixed(2)}` : f > 1 ? `REMATCH INTERVALS STRETCHED · ×${recal.mult.toFixed(2)}` : `REMATCH INTERVALS CHECKED · ×${recal.mult.toFixed(2)}`, "cyan", 6500, recal.note);
+          }
         }
       }
 
@@ -1079,12 +1163,73 @@
           h("p", { class: "muted", style: { margin: "8px 0 0", fontSize: "14px" } }, am.rematch ? "Rematches test memory, not skill, so they don't move your rating — they set your next review." : "You've played this one before. Only first attempts are rated."),
         );
       }
-      function showResult(p, o, score, res, xp, srs, am, seconds, insight) {
+      /** what this review did to the ladder, in one line */
+      function stepNote(step, L) {
+        const more = L.of - L.rungs;
+        const toGo = more === 1 ? "One more clean rematch on a later day retires it." : `${more} more clean rematches on later days retire it.`;
+        const notes = {
+          first: `${L.of} clean rematches (no hints), each on its own day, retire it.`,
+          miss: `It comes back soon. ${L.of} clean rematches (no hints), each on its own day, retire it.`,
+          reset: `A miss restarts the ladder: ${L.of} new clean rematches on different days retire it.`,
+          unretire: "A miss on a retired problem puts it back on the ladder.",
+          assisted: `A pass, but not a clean one (a hint, or 3+ wrong submissions), so the ladder holds. ${toGo}`,
+          early: `It wasn't due yet, so FSRS logged it but the ladder didn't move: only spaced rematches climb. ${toGo}`,
+          kept: `Back on the ladder: it stays in the queue until ${L.of} new clean rematches on different days.`,
+        };
+        return notes[step] || toGo;
+      }
+      /** REMATCH SCHEDULED, with the ladder: a rung, a reset — or RETIRED (with KEEP IT IN ROTATION) */
+      function ladderCard(srs, lad) {
+        const box = h("div", { class: "card card--flat rl-res" });
+        const paint = () => {
+          const L = OPT.srs.ladder(lad.id);
+          const card = OPT.srs.get(lad.id) || srs;
+          box.innerHTML = "";
+          box.style.borderTop = `3px solid ${L.retired ? "var(--mint)" : "var(--cyan)"}`;
+          if (lad.of) box.appendChild(h("div", { class: "label label--cyan" }, `SIBLING · COUNTED AS #${lad.of.id}'S REMATCH`));
+          if (L.retired) {
+            box.append(
+              h("div", { class: "label label--mint" }, "RETIRED · OUT OF THE QUEUE"),
+              h("div", { class: "display mint rl-big" }, "RETIRED"),
+              R.ladderPips(lad.id),
+              h("p", { class: "muted rl-note" }, lad.step === "retire" ? "3 clean solves on different days — this one's in long-term memory." : "Still retired: this solve was logged, and it stays out of the queue."),
+              h(
+                "div",
+                { class: "rl-keep" },
+                h(
+                  "button",
+                  {
+                    class: "btn btn--sm btn--ghost",
+                    onclick: () =>
+                      R.confirmUnretire(lad.id, () => {
+                        lad.step = "kept";
+                        paint();
+                      }),
+                  },
+                  "KEEP IT IN ROTATION",
+                ),
+              ),
+            );
+            return;
+          }
+          box.append(
+            h("div", { class: "label" }, "REMATCH SCHEDULED"),
+            h("div", { class: "display cyan rl-big" }, `${card.interval}D`),
+            h("div", { class: "label" }, `ON ${card.due}`),
+            R.ladderPips(lad.id),
+            h("p", { class: "muted rl-note" }, stepNote(lad.step, L)),
+          );
+        };
+        paint();
+        return box;
+      }
+      function showResult(p, o, score, res, xp, srs, am, seconds, insight, lad) {
         root.innerHTML = "";
         const accepted = o.id === "clean" || o.id === "win";
         const word = accepted ? (am.hints ? "ASSISTED WIN" : "VICTORY") : o.id === "solution" ? "STUDIED" : "DEFEAT";
         const wordCls = accepted && !am.hints ? "win" : accepted || o.id === "solution" ? "mid" : "loss";
         if (accepted) setTimeout(() => OPT.ui.burst(innerWidth / 2, 220), 300);
+        if (lad && lad.step === "retire") setTimeout(() => OPT.sfx.play("rankup"), 650);
         // the MATCH-step call, graded now that the labels are back
         const fam = famOf(p);
         const said = am.pick && famById[am.pick];
@@ -1118,7 +1263,7 @@
             { class: "grid grid-3 mt-l" },
             res ? OPT.ui.ratingDelta(res, `${OPT.topic(p.topic).name.toUpperCase()} RATING · FIRST ATTEMPT · K ${res.k}`) : unratedCard(p, am),
             h("div", { class: "card card--flat", style: { borderTop: "3px solid var(--amber)" } }, h("div", { class: "label" }, "EXPERIENCE"), h("div", { class: "display amber", style: { fontSize: "56px" } }, `+${xp}`), h("div", { class: "label" }, `LEVEL ${OPT.player.levelInfo().level}`)),
-            h("div", { class: "card card--flat", style: { borderTop: "3px solid var(--cyan)" } }, h("div", { class: "label" }, "REMATCH SCHEDULED"), h("div", { class: "display cyan", style: { fontSize: "56px" } }, `${srs.interval}D`), h("div", { class: "label" }, `ON ${srs.due}`)),
+            lad ? ladderCard(srs, lad) : h("div", { class: "card card--flat", style: { borderTop: "3px solid var(--cyan)" } }, h("div", { class: "label" }, "REMATCH SCHEDULED"), h("div", { class: "display cyan", style: { fontSize: "56px" } }, `${srs.interval}D`), h("div", { class: "label" }, `ON ${srs.due}`)),
           ),
         );
         // the optional missing-insight line for a hard result that didn't go through editorial mode
@@ -1219,7 +1364,7 @@
                   "tr",
                   null,
                   h("td", { class: "muted" }, OPT.util.timeAgo(m.t)),
-                  h("td", null, `#${m.pid} ${p ? p.title : ""}`, m.rematch ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" } }, "REMATCH") : null),
+                  h("td", null, `#${m.pid} ${p ? p.title : ""}`, m.siblingOf ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" }, title: `Played as #${m.siblingOf}'s rematch` }, `SIBLING · #${m.siblingOf}`) : m.rematch ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" } }, "REMATCH") : null),
                   h("td", null, (OUTCOMES.find((o) => o.id === m.outcome) || {}).label || m.outcome),
                   h("td", null, String(m.hints)),
                   h("td", null, fmtClock(m.seconds)),
@@ -1233,6 +1378,45 @@
       R.historyTable = historyTable;
     },
   });
+  /** ◆◆◇ pips for a problem card's rematch ladder (reuses .calib-pips, which depth.css already lights) */
+  R.ladderPips = function (id, label) {
+    const L = OPT.srs.ladder(id);
+    const n = L.retired ? L.of : L.rungs;
+    const pre = label ? `${label} · ` : "";
+    return h(
+      "div",
+      { class: "rl-pips" },
+      h("span", { class: "calib-pips", role: "img", "aria-label": `${L.retired ? "Retired: " : ""}${n} of ${L.of} clean rematches` }, Array.from({ length: L.of }, (_, i) => h("span", { class: i < n ? "ok" : null }))),
+      h("span", { class: `label${L.retired ? " label--mint" : ""}` }, `${pre}CLEAN ${n}/${L.of}`),
+    );
+  };
+  /** confirm, then put a retired problem back on the ladder; `done` repaints the caller */
+  R.confirmUnretire = function (id, done) {
+    const it = OPT.srs.get(id);
+    if (!it || !it.retired) return;
+    const pid = Number(id.slice(2));
+    const p = byId[pid];
+    const today = OPT.util.todayKey();
+    const when = it.due && it.due > today ? `on ${it.due}` : "today";
+    OPT.ui.modal({
+      kicker: "UN-RETIRE",
+      title: `#${pid} BACK ON THE LADDER?`,
+      body: h("p", { class: "muted", style: { margin: 0 } }, `${p ? p.title : "This problem"} rejoins your rematch queue ${when} (its FSRS date). Retiring it again takes ${OPT.srs.LADDER.RUNGS} new clean rematches on different days.`),
+      actions: [
+        { label: "KEEP RETIRED", kind: "ghost" },
+        {
+          label: "UN-RETIRE",
+          kind: "cyan",
+          onClick: () => {
+            OPT.srs.unretire(id);
+            OPT.sfx.play("select");
+            OPT.ui.toast(`#${pid} IS BACK ON THE LADDER`, "cyan", 3200, `Due ${when}.`);
+            if (done) done();
+          },
+        },
+      ],
+    });
+  };
   /** Δ cell for history tables: "—" for unrated matches. */
   R.deltaCell = (m) =>
     m.rated === false ? h("td", { class: "muted", title: "Unrated (rematch / replay)" }, "—") : h("td", { class: m.delta >= 0 ? "delta-up" : "delta-down", style: { fontSize: "18px" } }, (m.delta >= 0 ? "+" : "") + m.delta);

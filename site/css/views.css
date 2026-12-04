@@ -233,6 +233,31 @@
 .fc-a { font-size: 19px; color: var(--mint); background: var(--bg-deep); padding: 18px 20px; clip-path: var(--cut-s); text-align: left; line-height: 1.5; }
 @media (max-width: 600px) { .flashcard { padding: 24px 20px; } .fc-q { font-size: 21px; } }
 
+/* ---- rematch ladder (review MATCHES tab + ranked found/result). Pips reuse .calib-pips, which depth.css already
+        lights; everything else is plain cards/buttons, so the soft cut and depth finish come for free. ---- */
+.rl-intro { margin: 0 0 16px; font-size: 15px; max-width: 80ch; }
+.rl-note { margin: 0; font-size: 14px; line-height: 1.45; }
+.rl-due { display: flex; flex-direction: column; gap: 10px; }
+.rl-due .h3 { line-height: 1.15; }
+.rl-pips { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 20px; }
+.rl-pips .calib-pips { gap: 8px; flex-wrap: nowrap; padding: 0 3px; } /* rotated squares overhang their box a little */
+.rl-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 4px; }
+.rl-actions .btn, .rl-row .btn, .rl-keep .btn { min-height: 44px; white-space: normal; text-align: center; line-height: 1.15; }
+.rl-big { font-size: 56px; line-height: 0.95; }
+.rl-res { display: flex; flex-direction: column; gap: 6px; }
+.rl-res .rl-pips { margin-top: 6px; }
+.rl-keep { margin-top: 6px; }
+.rl-list { display: flex; flex-direction: column; margin-top: 6px; }
+.rl-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-faint); }
+.rl-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.rl-num { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--mint); }
+.rl-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rl-row .rl-pips .label { display: none; } /* the row already says RETIRED */
+@media (max-width: 600px) {
+  .rl-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .rl-row .btn { grid-column: 1 / -1; }
+}
+
 /* ---------- career ---------- */
 .career-head { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
 .heatmap { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); gap: 4px; }
@@ -300,6 +325,7 @@
   .result-word { font-size: clamp(64px, 22vw, 120px); }
   .flashcard { padding: 22px 16px; min-height: 220px; }
   .flashcard + .row .btn { flex: 1 1 40%; }
+  .rl-intro, .rl-note { font-size: 15px; }
   .heatmap { grid-template-rows: repeat(7, 12px); gap: 3px; }
   .hm { width: 12px; height: 12px; }
   .career-head { gap: 16px; }

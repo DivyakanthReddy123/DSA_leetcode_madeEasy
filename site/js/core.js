@@ -311,6 +311,101 @@
   };
 
   /* ------------------------------------------------------------------ *
+   * Rematch ladder + interval calibration (research C F6, B §2.1.6).    *
+   * Pure helpers (no state, no DOM) so normalize() can migrate older    *
+   * saves and tools/check_rematch.js can test them in Node; OPT.srs     *
+   * applies them to "p:<pid>" cards.                                    *
+   * · Ladder: a RUNG is a clean solve (grade Good/Easy, no hints) of a  *
+   *   rematch that was due, on a day not already on the ladder. 3 rungs *
+   *   RETIRE the problem: it leaves the queue, the card stays. A miss   *
+   *   (Again) restarts the ladder and brings a retired problem back; a  *
+   *   pass that wasn't clean (Hard) neither climbs nor drops. [ours]    *
+   * · Calibration: FSRS's defaults were fitted on flashcards, not       *
+   *   re-solves. Every 20 rematch reviews, compare its mean predicted   *
+   *   recall with the actual pass rate (grade ≥ Hard); more than 0.10   *
+   *   apart → new rematch intervals × 0.8 or × 1.2, kept in [0.5, 2].   *
+   * ------------------------------------------------------------------ */
+  const LADDER = { RUNGS: 3, WINDOW: 20, BAND: 0.1, DOWN: 0.8, UP: 1.2, MIN: 0.5, MAX: 2, KEEP: 24 };
+  const r3 = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
+  /** ranked/rematch score → review grade (0 Again · 1 Hard · 2 Good · 3 Easy); see SRS.gradeFromScore */
+  function gradeOfScore(score) {
+    return score >= 0.95 ? 2 : score >= 0.7 ? 1 : 0;
+  }
+  /** One review's effect on a problem card's ladder.
+   *  card {clean: [days], retired, retiredOn} · r {grade 0–3, hints, day, elapsed: days since the previous review (null for
+   *  the first attempt), due: was it a scheduled rematch?} → {clean, retired, retiredOn, step}
+   *  step: first · miss · reset · unretire · assisted · early · rung · retire · retired */
+  function ladderStep(card, r) {
+    const out = { clean: Array.isArray(card && card.clean) ? card.clean.slice() : [], retired: !!(card && card.retired), retiredOn: (card && card.retiredOn) || null, step: "" };
+    if (!(r.grade >= 1)) {
+      out.step = out.retired ? "unretire" : out.clean.length ? "reset" : "miss";
+      return Object.assign(out, { clean: [], retired: false, retiredOn: null });
+    }
+    if (out.retired) out.step = "retired"; // a replay of a retired problem that passed: logged, still retired
+    else if (r.elapsed == null) out.step = "first"; // the first attempt enrols the problem; only rematches climb
+    else if (r.grade < 2 || r.hints > 0) out.step = "assisted"; // passed, not clean: no rung, no reset
+    else if (!r.due || !(r.elapsed >= 1) || out.clean.includes(r.day)) out.step = "early"; // replayed before it was due
+    else {
+      out.clean.push(r.day);
+      out.step = out.clean.length >= LADDER.RUNGS ? "retire" : "rung";
+      if (out.step === "retire") Object.assign(out, { retired: true, retiredOn: r.day });
+    }
+    return out;
+  }
+  /** write a ladderStep() result onto a card (no `retired` key unless it is retired) */
+  function setLadder(it, l) {
+    it.clean = l.clean.slice(-LADDER.RUNGS);
+    if (l.retired) Object.assign(it, { retired: true, retiredOn: l.retiredOn });
+    else {
+      delete it.retired;
+      delete it.retiredOn;
+    }
+    return it;
+  }
+  /** A card from before the ladder rebuilds it from its match history: the first match enrolled the problem, each later one
+   *  was a review, and only rematches launched from the Review page (it lists due ones) can climb. */
+  function ladderFromHistory(ms) {
+    let card = { clean: [] };
+    let prev = null;
+    ms.filter((m) => m && typeof m.score === "number" && m.t)
+      .sort((a, b) => a.t - b.t)
+      .forEach((m) => {
+        const day = U.todayKey(new Date(m.t));
+        card = ladderStep(card, { grade: gradeOfScore(m.score), hints: m.hints || 0, day, elapsed: prev ? U.daysBetween(prev, day) : null, due: !!m.rematch });
+        prev = day;
+      });
+    return card;
+  }
+  /** a review log row that can calibrate: a rematch, a real grade (migrated rows are 0) and FSRS's predicted recall then */
+  const calRow = (e) => !!e && typeof e.id === "string" && e.id.startsWith("p:") && e.grade >= 1 && typeof e.R === "number";
+  /** a clean calibration record {mult, done: rows already checked, checks: [...]}; `rows` caps `done` */
+  function normCal(c, rows) {
+    c = c && typeof c === "object" ? c : {};
+    const mult = typeof c.mult === "number" && isFinite(c.mult) ? U.clamp(c.mult, LADDER.MIN, LADDER.MAX) : 1;
+    let done = typeof c.done === "number" && isFinite(c.done) && c.done > 0 ? Math.floor(c.done) : 0;
+    if (rows != null) done = Math.min(done, rows);
+    const ok = (x) => !!x && ["predicted", "actual", "factor", "mult", "n"].every((k) => typeof x[k] === "number" && isFinite(x[k]));
+    const checks = Array.isArray(c.checks) ? c.checks.filter(ok).slice(-LADDER.KEEP) : [];
+    return { mult, done, checks };
+  }
+  /** cal + every calibration row so far (oldest first) → a new cal with one check per complete window of 20 */
+  function calibrate(cal, rows, day) {
+    const c = normCal(cal);
+    while (rows.length - c.done >= LADDER.WINDOW) {
+      const win = rows.slice(c.done, c.done + LADDER.WINDOW);
+      const predicted = win.reduce((a, e) => a + e.R, 0) / win.length;
+      const actual = win.filter((e) => e.grade >= 2).length / win.length;
+      const gap = Math.round((actual - predicted) * 1e6) / 1e6; // "more than 0.10", not 0.1000000001 of float noise
+      const factor = gap < -LADDER.BAND ? LADDER.DOWN : gap > LADDER.BAND ? LADDER.UP : 1;
+      c.mult = U.clamp(r3(c.mult * factor), LADDER.MIN, LADDER.MAX);
+      c.done += LADDER.WINDOW;
+      c.checks.push({ day, n: win.length, predicted: r3(predicted), actual: r3(actual), factor, mult: c.mult });
+    }
+    c.checks = c.checks.slice(-LADDER.KEEP);
+    return c;
+  }
+
+  /* ------------------------------------------------------------------ *
    * Persistent store (localStorage, with export/import)                *
    * ------------------------------------------------------------------ */
   const KEY = "optimal.v1";
@@ -329,6 +424,7 @@
     activeMatch: null,
     srs: {},
     revlog: [],
+    srsCal: { mult: 1, done: 0, checks: [] }, // rematch interval calibration (see LADDER above)
     activity: {},
     missions: {},
     drills: {},
@@ -379,6 +475,21 @@
       delete it.ease;
       s.revlog.push({ id, day: last, grade: 0, migrated: true });
     }
+    // rematch ladder: problem cards from before it rebuild their clean days from the match history (a sibling's match
+    // counts for the problem it stood in for)
+    const hist = {};
+    for (const m of Array.isArray(s.matches) ? s.matches : []) {
+      const pid = m && (m.siblingOf != null ? m.siblingOf : m.pid);
+      if (pid != null) (hist[pid] = hist[pid] || []).push(m);
+    }
+    for (const [id, it] of Object.entries(s.srs)) {
+      if (!id.startsWith("p:") || !it || typeof it !== "object") continue;
+      if (!Array.isArray(it.clean)) setLadder(it, ladderFromHistory(hist[id.slice(2)] || []));
+      else if (it.retired && !it.retiredOn) it.retiredOn = it.clean[it.clean.length - 1] || U.todayKey();
+    }
+    // interval calibration: catch up on any complete window of rematch reviews
+    const calRows = s.revlog.filter(calRow);
+    s.srsCal = calibrate(normCal(obj.srsCal, calRows.length), calRows, U.todayKey());
     return s;
   }
   let state;
@@ -819,63 +930,135 @@
    *      "i:<pid>" missing-insight cards · "t:<id>" templates           *
    * card: {S, D, last, due, interval, reps, lapses, meta}; an enrolled  *
    * card nobody has reviewed yet has no S. Every review → state.revlog. *
+   * Problem cards also climb the rematch ladder: {clean: [days],        *
+   * retired: true, retiredOn} (rules next to LADDER, above the store);  *
+   * their intervals × state.srsCal.mult (the calibration multiplier).   *
    * ------------------------------------------------------------------ */
   const SRS = (OPT.srs = {});
   const RETENTION = 0.9; // desired recall (FSRS's suggested start)
   const maxIntervalFor = (id) => (id.startsWith("p:") ? 90 : 365); // problems come back within 90 days while prepping
   const elapsedDays = (it, today) => (it && it.last ? Math.max(0, U.daysBetween(it.last, today)) : 0);
-  /** what grading `id` with `grade` (0 again · 1 hard · 2 good · 3 easy → FSRS 1–4) would do: {S, D, I, R} */
+  const isProblem = (id) => id.startsWith("p:");
+  /** what grading `id` with `grade` (0 again · 1 hard · 2 good · 3 easy → FSRS 1–4) would do: {S, D, I, R}.
+   *  Rematch intervals carry the calibration multiplier (I = S × mult at r = 0.9); S itself stays pure FSRS. */
   function plan(id, it, grade, today) {
     const card = it && it.S ? { S: it.S, D: it.D } : null;
-    return window.FSRS.review(card, U.clamp(grade, 0, 3) + 1, card ? elapsedDays(it, today) : 0, RETENTION, maxIntervalFor(id));
+    const maxI = maxIntervalFor(id);
+    const nx = window.FSRS.review(card, U.clamp(grade, 0, 3) + 1, card ? elapsedDays(it, today) : 0, RETENTION, maxI);
+    const mult = isProblem(id) && state.srsCal ? state.srsCal.mult : 1;
+    if (mult !== 1) nx.I = window.FSRS.interval(nx.S * mult, RETENTION, maxI);
+    return nx;
   }
+  /** the review a ladder step sees for card `it` today */
+  const ladderReview = (it, grade, hints, today) => ({ grade, hints: hints || 0, day: today, elapsed: it && it.S ? elapsedDays(it, today) : null, due: !!(it && it.due && it.due <= today) });
   /** days until the next review if graded `grade` now (the Review buttons show it) */
   SRS.preview = (id, grade) => plan(id, state.srs[id], grade, U.todayKey()).I;
-  /** grade: 0 again · 1 hard · 2 good · 3 easy */
-  SRS.schedule = function (id, grade, meta) {
+  /** grade: 0 again · 1 hard · 2 good · 3 easy. opts (problem cards): {hints, via: the sibling played instead} */
+  SRS.schedule = function (id, grade, meta, opts) {
     const today = U.todayKey();
+    const o = opts || {};
     OPT.store.update((s) => {
       const it = s.srs[id] || { reps: 0, lapses: 0 };
       const before = it.S ? { S: it.S, D: it.D, t: elapsedDays(it, today) } : null;
+      const step = isProblem(id) ? ladderStep(it, ladderReview(it, grade, o.hints, today)) : null; // before `due` moves
       const nx = plan(id, it, grade, today);
       Object.assign(it, { S: nx.S, D: nx.D, interval: nx.I, last: today, due: U.addDays(today, nx.I), reps: (it.reps || 0) + 1 });
       if (grade === 0) it.lapses = (it.lapses || 0) + 1;
       if (meta) it.meta = Object.assign(it.meta || {}, meta);
+      if (step) setLadder(it, step);
       s.srs[id] = it;
       // append-only review log, kept for fitting personal weights later (capped so the save stays small)
-      const r3 = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
       s.revlog = s.revlog || [];
-      s.revlog.push({ id, day: today, grade: grade + 1, elapsed: before ? before.t : null, R: r3(nx.R), S0: before ? r3(before.S) : null, D0: before ? r3(before.D) : null, S1: r3(nx.S), D1: r3(nx.D) });
-      if (s.revlog.length > 4000) s.revlog.splice(0, s.revlog.length - 4000);
+      const row = { id, day: today, grade: grade + 1, elapsed: before ? before.t : null, R: r3(nx.R), S0: before ? r3(before.S) : null, D0: before ? r3(before.D) : null, S1: r3(nx.S), D1: r3(nx.D) };
+      if (o.hints != null) row.hints = o.hints;
+      if (o.via != null) row.via = o.via; // played as a sibling: a different problem stood in for this one
+      s.revlog.push(row);
+      s.srsCal = normCal(s.srsCal);
+      if (s.revlog.length > 4000) {
+        const cut = s.revlog.length - 4000;
+        s.srsCal.done = Math.max(0, s.srsCal.done - s.revlog.slice(0, cut).filter(calRow).length); // keep `done` aligned
+        s.revlog.splice(0, cut);
+      }
+      if (isProblem(id)) s.srsCal = calibrate(s.srsCal, s.revlog.filter(calRow), today);
     });
     return state.srs[id];
   };
   /** today's predicted recall for a card (a never-reviewed card counts as 0, so it comes first) */
   SRS.recall = (it, today) => (it && it.S ? window.FSRS.R(elapsedDays(it, today || U.todayKey()), it.S) : 0);
-  /** mean predicted recall over every card that has been reviewed at least once: {n, mean, atRisk} or null */
+  /** mean predicted recall over every card in rotation that has been reviewed at least once: {n, mean, atRisk, retired} or null */
   SRS.forecast = function () {
     const today = U.todayKey();
-    const rs = Object.values(state.srs)
-      .filter((it) => it && it.S)
-      .map((it) => SRS.recall(it, today));
+    const live = Object.values(state.srs).filter((it) => it && it.S);
+    const rs = live.filter((it) => !it.retired).map((it) => SRS.recall(it, today));
     if (!rs.length) return null;
-    return { n: rs.length, mean: rs.reduce((a, b) => a + b, 0) / rs.length, atRisk: rs.filter((r) => r < RETENTION).length };
+    return { n: rs.length, mean: rs.reduce((a, b) => a + b, 0) / rs.length, atRisk: rs.filter((r) => r < RETENTION).length, retired: live.length - rs.length };
   };
   /* Ranked/rematch result → review grade (0 Again · 1 Hard · 2 Good · 3 Easy).
      Scores: clean 1.0 · win-after-3+-wrong 0.85 · hint caps .75/.55/.35 · read the solution 0.15 · forfeit 0.
      A clean solve is GOOD (not Easy: "Easy" would push it out 5→10+ days before it's been re-solved cold);
      a struggled win or one hint is HARD; 2+ hints, the solution or a forfeit is AGAIN (re-solve tomorrow).
      (Fix from docs/research/B_adaptive_practice.md: the old ≥0.85 → Easy rule rewarded struggled wins.) */
-  SRS.gradeFromScore = (score) => (score >= 0.95 ? 2 : score >= 0.7 ? 1 : 0);
-  /** due items, most at risk first (lowest predicted recall), then the oldest due date */
+  SRS.gradeFromScore = gradeOfScore;
+  /** due items in rotation (retired problems are out), most at risk first (lowest predicted recall), then the oldest due date */
   SRS.due = function (prefix) {
     const today = U.todayKey();
     return Object.entries(state.srs)
-      .filter(([id, it]) => (!prefix || id.startsWith(prefix)) && it.due && it.due <= today)
+      .filter(([id, it]) => (!prefix || id.startsWith(prefix)) && it && !it.retired && it.due && it.due <= today)
       .map(([id, it]) => Object.assign({ id, R: SRS.recall(it, today) }, it))
       .sort((a, b) => a.R - b.R || (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
   };
   SRS.get = (id) => state.srs[id];
+
+  /* ---- the rematch ladder (pure rules above, next to LADDER) ---- */
+  SRS.LADDER = LADDER;
+  SRS.ladderStep = ladderStep;
+  SRS.calibrate = calibrate;
+  /** a problem card's ladder: {rungs, of, clean: [days], retired, retiredOn} */
+  SRS.ladder = function (id) {
+    const it = state.srs[id] || {};
+    const clean = Array.isArray(it.clean) ? it.clean : [];
+    return { rungs: Math.min(clean.length, LADDER.RUNGS), of: LADDER.RUNGS, clean, retired: !!it.retired, retiredOn: it.retiredOn || null };
+  };
+  /** what grading `id` now would do to its ladder (same rule schedule() applies): {clean, retired, retiredOn, step} */
+  SRS.ladderPreview = (id, grade, hints) => ladderStep(state.srs[id], ladderReview(state.srs[id], grade, hints, U.todayKey()));
+  /** retired problem cards, most recently retired first */
+  SRS.retired = function (prefix) {
+    return Object.entries(state.srs)
+      .filter(([id, it]) => (!prefix || id.startsWith(prefix)) && it && it.retired)
+      .map(([id, it]) => Object.assign({ id }, it))
+      .sort((a, b) => (a.retiredOn < b.retiredOn ? 1 : a.retiredOn > b.retiredOn ? -1 : 0));
+  };
+  /** Put a retired problem back on the ladder: it rejoins the queue on its FSRS due date (or now, if that has passed)
+   *  and needs 3 new clean rematches to retire again. */
+  SRS.unretire = function (id) {
+    if (!state.srs[id] || !state.srs[id].retired) return null;
+    OPT.store.update((s) => setLadder(s.srs[id], { clean: [], retired: false }));
+    return state.srs[id];
+  };
+  /** the latest review log row for an item (or null) */
+  SRS.lastReview = function (id) {
+    const log = state.revlog || [];
+    for (let i = log.length - 1; i >= 0; i--) if (log[i] && log[i].id === id) return log[i];
+    return null;
+  };
+  /** interval calibration: {mult, window, done (rematch reviews checked), pending (since the last check), checks, last, note} */
+  SRS.calibration = function () {
+    const c = normCal(state.srsCal);
+    const pending = Math.max(0, (state.revlog || []).filter(calRow).length - c.done);
+    const last = c.checks[c.checks.length - 1] || null;
+    return { mult: c.mult, window: LADDER.WINDOW, done: c.done, pending, checks: c.checks, last, note: calNote(c, last) };
+  };
+  /** the one honest sentence about the multiplier */
+  function calNote(c, last) {
+    const m = `×${c.mult.toFixed(2)}`;
+    if (!last) return `No adjustment yet: FSRS's default weights come from flashcards, not re-solves, so every ${LADDER.WINDOW} rematches we check the recall it predicted against how often you actually passed.`;
+    const P = Math.round(last.predicted * 100);
+    const A = Math.round(last.actual * 100);
+    const edge = c.mult <= LADDER.MIN ? " (the floor)" : c.mult >= LADDER.MAX ? " (the ceiling)" : "";
+    if (last.factor < 1) return `Over your last ${last.n} rematches FSRS predicted ${P}% recall but you passed ${A}%, so rematch intervals were shortened to ${m} of what FSRS alone would set${edge}.`;
+    if (last.factor > 1) return `Over your last ${last.n} rematches you passed ${A}% against a predicted ${P}%, so rematch intervals were stretched to ${m} of what FSRS alone would set${edge}.`;
+    return `Over your last ${last.n} rematches FSRS predicted ${P}% recall and you passed ${A}%, within 10 points, so rematch intervals stay at ${m}${c.mult === 1 ? " (as FSRS sets them)" : ""}.`;
+  }
   /** Enrol an item without grading it (due today, or on `due`); its first review sets S and D. */
   SRS.enrol = function (id, meta, due) {
     if (state.srs[id]) return;

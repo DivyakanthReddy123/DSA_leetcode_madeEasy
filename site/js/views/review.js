@@ -38,7 +38,7 @@
           { class: "stagger" },
           h("div", { class: "label label--red" }, "SPACED REPETITION // RECALL BEATS RE-READING"),
           h("div", { class: "h1" }, "REVIEW"),
-          h("p", { class: "lead" }, "Each item comes back just as you're about to forget it — 1, 3, 7, 16 days and beyond. Recalling it (not re-reading it) is what makes it stick."),
+          h("p", { class: "lead" }, "Each item comes back just as you're about to forget it — the FSRS memory model times it from your own answers: sooner for the hard ones, weeks later for the easy ones. Recalling it (not re-reading it) is what makes it stick."),
         ),
       );
       const tabs = h(
@@ -79,30 +79,76 @@
       }
       return () => onKey && document.removeEventListener("keydown", onKey);
 
+      /* ---- rematches: the ladder (research C F6) — due rematches, retired problems, interval calibration ---- */
       function renderMatches() {
-        if (!dueMatches.length) {
-          stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "NO REMATCHES DUE"), h("p", null, "Every ranked match schedules its own rematch. Keep playing.")));
-          return;
-        }
-        stage.appendChild(
+        const L = OPT.srs.LADDER;
+        stage.appendChild(h("p", { class: "muted rl-intro" }, `The rematch ladder: ${L.RUNGS} clean rematches (no hints), each on a different day, retire a problem. A miss restarts its ladder; a pass that needed help holds it.`));
+        if (!dueMatches.length) stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "NO REMATCHES DUE"), h("p", null, "Every ranked match schedules its own rematch. Keep playing.")));
+        else stage.appendChild(h("div", { class: "grid grid-auto stagger" }, dueMatches.map(dueCard)));
+        stage.appendChild(h("div", { class: "grid grid-2 mt-l rl-panels" }, retiredCard(), calibrationCard()));
+      }
+      function dueCard(it) {
+        const pid = Number(it.id.slice(2));
+        const p = OPT.ranked.problem(pid);
+        if (!p) return null;
+        const last = S().matches.filter((m) => m.pid === pid || m.siblingOf === pid).slice(-1)[0];
+        const sib = OPT.ranked.siblingOffer(pid);
+        const outcome = last ? (OPT.ranked.OUTCOMES.find((o) => o.id === last.outcome) || {}).label || last.outcome : "";
+        return h(
+          "div",
+          { class: "card card--cyan rl-due" },
+          h("div", { class: "row row--between" }, h("span", { class: "display", style: { fontSize: "34px" } }, `#${pid}`), h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty)),
+          h("div", { class: "h3" }, p.title),
+          last ? h("div", { class: "muted", style: { fontSize: "14px" } }, `Last: ${outcome}${last.siblingOf === pid ? ` (as sibling #${last.pid})` : ""} · ${OPT.util.timeAgo(last.t)}`) : null,
+          OPT.ranked.ladderPips(it.id),
           h(
             "div",
-            { class: "grid grid-auto stagger" },
-            dueMatches.map((it) => {
-              const pid = Number(it.id.slice(2));
-              const p = OPT.ranked.problem(pid);
-              if (!p) return null;
-              const last = S().matches.filter((m) => m.pid === pid).slice(-1)[0];
-              return h(
-                "div",
-                { class: "card card--hover card--cyan", onclick: () => OPT.go("ranked", { pid, rematch: 1 }) },
-                h("div", { class: "row row--between" }, h("span", { class: "display", style: { fontSize: "34px" } }, `#${pid}`), h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty)),
-                h("div", { class: "h3 mt-s" }, p.title),
-                h("div", { class: "muted mt-s", style: { fontSize: "14px" } }, last ? `Last: ${(OPT.ranked.OUTCOMES.find((o) => o.id === last.outcome) || {}).label || last.outcome} · ${OPT.util.timeAgo(last.t)}` : ""),
-                h("div", { class: "label label--cyan mt" }, "RE-SOLVE FROM SCRATCH · UNRATED →"),
-              );
-            }),
+            { class: "rl-actions" },
+            h("button", { class: "btn btn--cyan btn--sm btn--block", onclick: () => OPT.go("ranked", { pid, rematch: 1 }) }, "REMATCH · UNRATED"),
+            sib ? h("button", { class: "btn btn--dark btn--sm btn--block", onclick: () => OPT.go("ranked", { pid, rematch: 1, sibling: 1 }) }, "PLAY A SIBLING INSTEAD") : null,
+            sib ? h("div", { class: "muted rl-note" }, "An unseen problem with the same pattern. It counts as this rematch.") : null,
           ),
+        );
+      }
+      function retiredCard() {
+        const rows = OPT.srs
+          .retired("p:")
+          .map((it) => ({ it, p: OPT.ranked.problem(Number(it.id.slice(2))) }))
+          .filter((x) => x.p);
+        const box = h("div", { class: "card card--flat", style: { borderTop: "3px solid var(--mint)" } }, h("div", { class: "row row--between" }, h("div", { class: "label label--mint" }, "RETIRED"), h("span", { class: "label" }, String(rows.length))));
+        if (!rows.length) {
+          box.appendChild(h("p", { class: "muted rl-note" }, `Nothing retired yet. ${OPT.srs.LADDER.RUNGS} clean rematches on different days retire a problem: it leaves the queue, and you can bring it back any time.`));
+          return box;
+        }
+        box.appendChild(
+          h(
+            "div",
+            { class: "rl-list" },
+            rows.map(({ it, p }) =>
+              h(
+                "div",
+                { class: "rl-row" },
+                h("span", { class: "rl-num" }, `#${p.id}`),
+                h("div", { class: "rl-name" }, h("div", { class: "rl-title" }, p.title), h("div", { class: "label" }, `RETIRED ${it.retiredOn || ""}`)),
+                OPT.ranked.ladderPips(it.id),
+                h("button", { class: "btn btn--sm btn--ghost", onclick: () => OPT.ranked.confirmUnretire(it.id, () => OPT.go("review", { tab: "matches" })) }, "UN-RETIRE"),
+              ),
+            ),
+          ),
+        );
+        return box;
+      }
+      function calibrationCard() {
+        const c = OPT.srs.calibration();
+        const tone = c.mult < 1 ? "amber" : c.mult > 1 ? "mint" : "";
+        return h(
+          "div",
+          { class: "card card--flat", style: { borderTop: "3px solid var(--cyan)" } },
+          h("div", { class: "row row--between" }, h("div", { class: "label label--cyan" }, "REMATCH INTERVALS"), h("span", { class: "label" }, c.last ? `LAST CHECK ${c.last.day}` : "NO CHECK YET")),
+          h("div", { class: `display rl-big ${tone}`, title: "Multiplier on every new rematch interval" }, `×${c.mult.toFixed(2)}`),
+          h("p", { class: "muted rl-note" }, c.note),
+          h("div", { class: "row row--between mt-s" }, h("span", { class: "label" }, "NEXT CHECK"), h("span", { class: "label" }, `${c.pending} / ${c.window} REMATCHES`)),
+          h("div", { class: "bar bar--thin mt-s" }, h("i", { style: { width: `${Math.min(100, (c.pending / c.window) * 100)}%`, "--c": "var(--cyan)" } })),
         );
       }
 

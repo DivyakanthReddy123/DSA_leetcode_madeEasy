@@ -37,7 +37,10 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
   Streaks: `streakInfo()` → `{count, best, restToday, risk}` (rest days via `restDays()`, 48-hour repair, `sessions(day)`).
 - `OPT.srs`: `enrol(id, meta, due?)`, `schedule(id, grade 0-3, meta)`, `due(prefix)` (most at risk first), `preview(id, grade)`,
   `recall(item)`, `forecast()` — spaced repetition with **FSRS-6** (`js/fsrs.js`, default weights; `node tools/check_fsrs.js`
-  runs the research's test vectors). Cards keep `{S, D, last, due, interval}`; every review is appended to `state.revlog`.
+  runs the research's test vectors). Cards keep `{S, D, last, due, interval}`; every review is appended to `state.revlog`. `schedule(id, grade, meta, {hints, via})`
+  also drives the **rematch ladder** (3 clean due rematches on different days retire a problem — `retired`, un-retire in
+  Review; a sibling from the same pattern family within ±150 can stand in, `via`) and `state.srsCal` (every 20 rematch
+  reviews, predicted vs actual recall moves a 0.5–2× interval multiplier). `node tools/check_rematch.js` tests both.
   Ids: `p:<pid>` rematches, `f:<ep>:<i>` briefing flashcards, `i:<pid>` missing-insight cards (text in `state.insights`).
 - `OPT.sfx.play(name)`: `click hover select correct wrong lock tick whoosh rankup match defuse boom`.
 - `OPT.ui`: `toast(msg, kind, ms, sub)`, `modal({kicker, title, body, actions, wide})`, `mcq({prompt, code, options, answer, explain, kind, onAnswer})`,
