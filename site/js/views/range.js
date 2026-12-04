@@ -5,7 +5,10 @@
    02 DP LAB            state first → build the recurrence, judged by a
                         brute force → fill the table by hand; plus
                         misconception probes (research A §F6)
-   03 BREAK THE GREEDY  craft inputs that make greedy strategies fail
+   03 BREAK THE GREEDY  v2: a rule tournament judged by a brute force,
+                        exchange-argument proofs as Parsons puzzles, the
+                        misconceptions behind wrong calls (research A §F7);
+                        plus craft inputs that make greedy strategies fail
    Classic script. Pyodide loads only inside the X-Ray lab and only over
    http(s); from file:// the presets run on the JS simulator.
    ===================================================================== */
@@ -172,7 +175,8 @@
     },
     // DP Lab v2: misconception tally (research A §F6), recipe tests, probes
     dp: { tables: 0, cells: 0, probs: {}, mis: { state: 0, cases: 0, base: 0, order: 0, greedy: 0, alldp: 0, minmax: 0, shape: 0 }, recent: [], tests: 0, probe: { runs: 0, best: 0, clears: 0 } },
-    greedy: { ch: {}, attempts: 0, ebAttempts: 0, ebSeen: [], unbreakable: false },
+    // Greedy Lab v2: misconception tally (research A §F7), tournament records per arena, proofs built
+    greedy: { ch: {}, attempts: 0, ebAttempts: 0, ebSeen: [], unbreakable: false, mis: { local: 0, obvious: 0, examples: 0, sibling: 0, never: 0 }, recent: [], tour: {}, proof: {} },
   };
   function RS(key) {
     const st = OPT.store.state;
@@ -221,9 +225,9 @@
       num: "03",
       tab: "GREEDY",
       name: "BREAK THE GREEDY",
-      kicker: "COUNTEREXAMPLES · EXCHANGE ARGUMENTS",
+      kicker: "TOURNAMENT · PROOF · COUNTEREXAMPLES",
       eps: ["E5"],
-      pitch: "Four tempting shortcuts. Build the input that makes each one lose to the optimum. One of them can't be broken.",
+      pitch: "Call which greedy rules survive a brute-force judge, assemble the exchange-argument proof for the ones that are right, and build inputs that break the rest.",
     },
     {
       id: "stress",
@@ -7282,6 +7286,1318 @@ def _opt_run(src, entry, cfg_json):
     },
   ];
 
+  /* ================================================================== *
+   * 03 · GREEDY LAB v2 (research A §F7) — RULE TOURNAMENT · PROVE IT     *
+   * Rules compete against a brute-force judge on seeded random inputs,   *
+   * smallest first: each one either survives or shows its smallest loss *
+   * and its win rate. Survivors are flagged "survived ≠ proven". The     *
+   * correct rules get an exchange-argument proof as a Parsons puzzle.    *
+   * Wrong calls are tagged with the misconception behind them.           *
+   * Everything below is checked by tools/check_greedy_lab.py: it         *
+   * regenerates the inputs, re-runs every rule and judge in CPython and  *
+   * validates the proof orders and claims. Never edit an answer, a       *
+   * number or a proof line without re-running it.                        *
+   * ================================================================== */
+  /* The misconceptions a wrong call can point to (research A §F7: the greedy trap, trusting experiments over proof).
+     `say` is the plain sentence shown once one repeats. */
+  const GRMIS = {
+    local: {
+      name: "LOOKS LOCALLY BEST",
+      short: "LOCALLY BEST",
+      what: "Trusts the move that grabs the most right now (the biggest coin, the farthest jump, the most valuable item, the meeting that clashes least) without asking what it blocks later.",
+      say: "You keep trusting the move that looks best right now — ask what it blocks later, and test it on tiny inputs first.",
+      fix: "Before you trust a 'grab the most now' rule, try to build a tiny input where grabbing the most now blocks two good moves later. If you can't break it, it still needs a proof.",
+    },
+    obvious: {
+      name: "SORT BY THE OBVIOUS KEY",
+      short: "OBVIOUS KEY",
+      what: "Assumes greedy means 'sort by the first key the problem mentions' (start time, weight, the number on the square) instead of the key an exchange argument can defend.",
+      say: "You're sorting by the obvious key — the right key is the one a swap argument can defend.",
+      fix: "List two or three candidate keys and test each one against a brute force on tiny inputs. The key that survives is usually the one that leaves the most room for what comes next: earliest END, best value PER KG, farthest NEXT reach.",
+    },
+    examples: {
+      name: "WORKS ON MY EXAMPLES",
+      short: "MY EXAMPLES",
+      what: "Trusts a rule because it passed the examples tried: the textbook case, a patched counterexample, hundreds of random tests. Passing tests is evidence, not proof.",
+      say: "You're treating tests as proof — surviving them only means no counterexample has turned up yet.",
+      fix: "Tests can only break a rule. When one survives, either prove it (an exchange argument) or hunt for a counterexample the tests couldn't reach: bigger, or built on purpose.",
+    },
+    sibling: {
+      name: "LOOK-ALIKE PROBLEM",
+      short: "LOOK-ALIKE",
+      what: "Carries a rule over to a look-alike problem its proof doesn't cover: best value per kg is optimal when items can be cut, not when they can't; biggest coin first works for 1 · 5 · 10 · 25, not for every coin set.",
+      say: "A proof covers one problem — check it still holds before you reuse the rule on a look-alike.",
+      fix: "Re-run the proof's swap on the new problem. Whole items can't be split, and one new coin changes which swaps are possible: when the swap breaks, the rule can break too.",
+    },
+    never: {
+      name: "GREEDY NEVER WORKS",
+      short: "NEVER WORKS",
+      what: "Over-corrects after being burned: assumes every greedy rule has a counterexample, so reaches for DP even when a simple rule is provably optimal.",
+      say: "Some greedy rules ARE optimal — test first, and when nothing breaks, look for the exchange argument.",
+      fix: "Earliest end first, best value per kg when you can cut, the farthest next reach: each one has a proof. A brute-force test on tiny inputs tells you which rules are worth trying to prove.",
+    },
+  };
+  const GRMIS_IDS = Object.keys(GRMIS);
+
+  /** mulberry32, the same generator as OPT.util.rng (inlined so the checker can load the lab without the core) */
+  function grRng(seed) {
+    let t = seed >>> 0;
+    return function () {
+      t = (t + 0x6d2b79f5) >>> 0;
+      let r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rint = (rnd, k) => Math.floor(rnd() * k);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const cmpArr = (x, y) => {
+    for (let k = 0; k < Math.min(x.length, y.length); k++) if (x[k] !== y[k]) return x[k] - y[k];
+    return x.length - y.length;
+  };
+  /** a money value held as v/L dollars, shown exactly: 20/3 → "$6 2/3" */
+  function fmtMoney(v, L) {
+    const g = gcd(v, L);
+    const n = v / g;
+    const d = L / g;
+    if (d === 1) return "$" + n;
+    const w = Math.floor(n / d);
+    return "$" + (w ? w + " " : "") + (n % d) + "/" + d;
+  }
+  const ivOv = (a, b) => a[0] < b[1] && b[0] < a[1];
+  /** THE JUDGE for meetings: every subset, the biggest with no clashes (the first such subset in bitmask order) */
+  function meetBrute(ivs) {
+    const n = ivs.length;
+    let best = [];
+    for (let mask = 1; mask < 1 << n; mask++) {
+      const pick = [];
+      for (let k = 0; k < n; k++) if ((mask >> k) & 1) pick.push(k);
+      if (pick.length <= best.length) continue;
+      if (pick.every((a, x) => pick.every((b, y) => y <= x || !ivOv(ivs[a], ivs[b])))) best = pick;
+    }
+    return best;
+  }
+  const meetRule = (strat) => (I) => {
+    const pick = GR.ivGreedy(I.ivs.map(([s, e]) => ({ s, e })), strat).map((x) => x.i);
+    return { v: pick.length, pick };
+  };
+  /* knapsack values are exact: v/L dollars, L = the lcm of the item weights (so value per kg × kg is a whole number) */
+  const knapL = (I) => I.items.reduce((a, it) => (a / gcd(a, it[0])) * it[0], 1);
+  /** THE JUDGE for knapsack: every set of whole items that fits; with cut allowed, topped up with a slice of ONE more item */
+  function knapBest(I, cut) {
+    const L = knapL(I);
+    const n = I.items.length;
+    let best = { v: 0, take: [], part: null, L };
+    for (let mask = 0; mask < 1 << n; mask++) {
+      let w = 0;
+      let v = 0;
+      const take = [];
+      for (let k = 0; k < n; k++) {
+        if ((mask >> k) & 1) {
+          w += I.items[k][0];
+          v += I.items[k][1] * L;
+          take.push(k);
+        }
+      }
+      if (w > I.W) continue;
+      if (v > best.v) best = { v, take, part: null, L };
+      if (!cut) continue;
+      const gap = I.W - w;
+      for (let j = 0; j < n; j++) {
+        if ((mask >> j) & 1 || I.items[j][0] <= gap) continue; // a whole item that fits is another subset
+        const vv = v + ((I.items[j][1] * L) / I.items[j][0]) * gap;
+        if (vv > best.v) best = { v: vv, take, part: [j, gap], L };
+      }
+    }
+    return best;
+  }
+  const KNAP_ORDER = {
+    ratio: (it) => (a, b) => it[b][1] * it[a][0] - it[a][1] * it[b][0] || it[b][0] - it[a][0] || a - b, // value per kg ↓, heavier, index
+    value: (it) => (a, b) => it[b][1] - it[a][1] || it[a][0] - it[b][0] || a - b, // value ↓, lighter, index
+    light: (it) => (a, b) => it[a][0] - it[b][0] || it[b][1] - it[a][1] || a - b, // weight ↑, more valuable, index
+  };
+  const knapRule = (key, cut) => (I) => {
+    const L = knapL(I);
+    const order = I.items.map((_, k) => k).sort(KNAP_ORDER[key](I.items));
+    let cap = I.W;
+    let v = 0;
+    const take = [];
+    let part = null;
+    for (const k of order) {
+      const [w, val] = I.items[k];
+      if (w <= cap) {
+        cap -= w;
+        v += val * L;
+        take.push(k);
+      } else if (cut) {
+        if (cap > 0) {
+          v += ((val * L) / w) * cap;
+          part = [k, cap];
+          cap = 0;
+        }
+        break;
+      }
+    }
+    return { v, take, part, L, order };
+  };
+  /** jump rules: jump straight to the end when it's in reach, else land where pick() says; null = stuck */
+  function jumpRun(nums, pick) {
+    const n = nums.length;
+    const path = [0];
+    let i = 0;
+    while (i < n - 1) {
+      if (nums[i] <= 0) return { v: null, path, stuck: i };
+      const reach = Math.min(n - 1, i + nums[i]);
+      const j = reach === n - 1 ? n - 1 : pick(nums, i, reach);
+      if (j === null) return { v: null, path, stuck: i };
+      i = j;
+      path.push(j);
+    }
+    return { v: path.length - 1, path };
+  }
+  const argmaxJ = (nums, i, reach, score) => {
+    let best = i + 1;
+    for (let j = i + 2; j <= reach; j++) if (score(j) >= score(best)) best = j; // ties → the farther square
+    return best;
+  };
+  const JUMP_PICK = {
+    far: (nums, i, reach) => reach,
+    nonzero: (nums, i, reach) => {
+      for (let j = reach; j > i; j--) if (nums[j] > 0) return j;
+      return null;
+    },
+    pad: (nums, i, reach) => argmaxJ(nums, i, reach, (j) => nums[j]),
+    next: (nums, i, reach) => argmaxJ(nums, i, reach, (j) => j + nums[j]),
+  };
+
+  /* THE ARENAS. Each rule: `truth` is what it really is — "broken" (a test input beats it), "hidden" (wrong, but no
+     test input reaches its counterexample: `ce`), "proven" (an exchange-argument proof: `proof`), "true" (correct,
+     proved another way: `note`). `m` = the misconception behind calling a wrong rule a survivor (calling a correct
+     one broken is always "never"). `why` is shown once the truth is out. */
+  const GT = {
+    meet: {
+      id: "meet",
+      tab: "MEETINGS",
+      title: "PICK THE MOST MEETINGS",
+      task: "Keep as many meetings as you can, no two overlapping. Times are whole hours; [1, 4) and [4, 6) don't clash.",
+      judge: "Tries every subset of the meetings and keeps the biggest one with no clashes.",
+      test: "600 random sets of 1–8 meetings, times 0–8, smallest first.",
+      seed: 88,
+      N: 600,
+      goal: "max",
+      gen(rnd) {
+        const n = 1 + rint(rnd, 8);
+        const ivs = [];
+        for (let k = 0; k < n; k++) {
+          const s = rint(rnd, 8);
+          ivs.push([s, s + 1 + rint(rnd, Math.min(4, 8 - s))]);
+        }
+        ivs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        return { ivs };
+      },
+      key: (I) => I.ivs.map((x) => x.join("-")).join(","),
+      size: (I) => [I.ivs.length, Math.max(...I.ivs.map((x) => x[1]))],
+      best: (I) => {
+        const pick = meetBrute(I.ivs);
+        return { v: pick.length, pick };
+      },
+      unit: (v) => `${v} meeting${v === 1 ? "" : "s"}`,
+      rules: [
+        { id: "start", name: "EARLIEST START", rule: "Take the meeting that starts first, then the next one that still fits, and so on.", code: "sorted(meetings, key=lambda m: (m.start, m.end))", run: meetRule("start"), truth: "broken", m: "obvious", why: "Starting first says nothing about how long a meeting runs: an early, long one can crowd out several short ones." },
+        { id: "short", name: "SHORTEST FIRST", rule: "Take the shortest meeting, then the next shortest that still fits, and so on.", code: "sorted(meetings, key=lambda m: (m.end - m.start, m.start))", run: meetRule("short"), truth: "broken", m: "local", why: "Short looks cheap, but a short meeting can sit across the gap between two longer ones and block both." },
+        {
+          id: "conf",
+          name: "FEWEST CONFLICTS",
+          rule: "Take the meeting that clashes with the fewest others still in play, drop everything it clashes with, repeat.",
+          code: "min(alive, key=lambda m: (clashes(m), m.start, m.end))",
+          run: meetRule("conf"),
+          truth: "hidden",
+          m: "local",
+          ce: {
+            ivs: [
+              [0, 2], [1, 4], [1, 4], [1, 4], [3, 5], [4, 7], [6, 8], [7, 10], [7, 10], [7, 10], [9, 11],
+            ],
+          },
+          ceNote: "It loses on these 11 meetings. The tests never use more than 8, so they could never find this input.",
+          why: "Clashing least looks safest, and it beat all 600 tests. But a meeting can clash with few others and still sit across the best plan.",
+        },
+        { id: "end", name: "EARLIEST END", rule: "Take the meeting that ends first, then the next one that still fits, and so on.", code: "sorted(meetings, key=lambda m: (m.end, m.start))", run: meetRule("end"), truth: "proven", proof: "end", why: "The meeting that ends first leaves the most room for everything after it, and an exchange argument proves no schedule beats it." },
+      ],
+    },
+    coins: {
+      id: "coins",
+      tab: "COINS",
+      title: "FEWEST COINS · BIGGEST COIN FIRST",
+      task: "Make an amount with as few coins as you can. Every contender plays the same rule — take the biggest coin that fits, repeat — with a different coin set.",
+      judge: "The coin-change DP from the DP Lab: for every amount it tries every possible last coin, so it always finds the fewest.",
+      test: "Every amount from 1¢ to 99¢, smallest first.",
+      N: 99,
+      goal: "min",
+      inputs: () => iota(1, 100).map((a) => ({ a })),
+      unit: (v) => `${v} coin${v === 1 ? "" : "s"}`,
+      rules: [
+        { id: "us", name: "1 · 5 · 10 · 25", sub: "US COINS", coins: [1, 5, 10, 25], truth: "true", why: "For these coins, biggest-first always finds the fewest coins." },
+        { id: "toy", name: "1 · 3 · 4", sub: "A TOY SET", coins: [1, 3, 4], truth: "broken", m: "local", why: "Grabbing the biggest coin looks best: 6 = 4 + 1 + 1. But 3 + 3 is fewer." },
+        { id: "eu", name: "1 · 2 · 5 · 10 · 20 · 50", sub: "EURO CENTS", coins: [1, 2, 5, 10, 20, 50], truth: "true", why: "For these coins, biggest-first always finds the fewest coins." },
+        { id: "us20", name: "1 · 5 · 10 · 20 · 25", sub: "US COINS + A 20¢", coins: [1, 5, 10, 20, 25], truth: "broken", m: "sibling", why: "It's the US set plus one coin, and that's enough to break it: 40 = 25 + 10 + 5, but 20 + 20 is fewer. A rule proven for one coin set says nothing about a look-alike." },
+      ],
+    },
+    knap: {
+      id: "knap",
+      tab: "KNAPSACK",
+      title: "PACK THE MOST VALUE",
+      task: "Fill a bag up to its capacity with the most value. Two versions: CUT ALLOWED (take part of an item, like scooping spice) and WHOLE ITEMS only.",
+      judge: "WHOLE ITEMS: tries every set of items that fits. CUT ALLOWED: tries every set of whole items, topped up with a slice of one more (a best packing never needs two cut items).",
+      test: "600 random bags: 1–4 items, weights 1–5 kg, values $1–$12, capacity 1–10 kg, smallest first.",
+      seed: 11,
+      N: 600,
+      goal: "max",
+      gen(rnd) {
+        const n = 1 + rint(rnd, 4);
+        const items = [];
+        for (let k = 0; k < n; k++) items.push([1 + rint(rnd, 5), 1 + rint(rnd, 12)]);
+        return { items, W: 1 + rint(rnd, 10) };
+      },
+      key: (I) => I.W + "|" + I.items.map((x) => x.join("-")).sort().join(","),
+      size: (I) => [I.items.length, I.W, I.items.reduce((s, x) => s + x[0], 0)],
+      unit: null,
+      rules: [
+        { id: "rcut", name: "BEST $/KG · CUT ALLOWED", rule: "Take items in order of value per kg, best first; cut the first one that doesn't fit.", code: "sorted(items, key=lambda it: it.value / it.kg, reverse=True)", cut: true, run: knapRule("ratio", true), truth: "proven", proof: "knap", why: "Every kg goes where it's worth the most, and an exchange argument proves no packing beats it." },
+        { id: "rwhole", name: "BEST $/KG · WHOLE ITEMS", rule: "The same order, but whole items only: skip any item that doesn't fit.", code: "sorted(items, key=lambda it: it.value / it.kg, reverse=True)", cut: false, run: knapRule("ratio", false), truth: "broken", m: "sibling", why: "Proven when you can cut. With whole items, the best-ratio item can leave a gap that nothing fills." },
+        { id: "vcut", name: "MOST VALUABLE · CUT ALLOWED", rule: "Take the most valuable item first; cut the first one that doesn't fit.", code: "sorted(items, key=lambda it: it.value, reverse=True)", cut: true, run: knapRule("value", true), truth: "broken", m: "local", why: "The priciest item can be heavy: each kg of it can be worth less than a kg of something cheaper." },
+        { id: "lwhole", name: "LIGHTEST FIRST · WHOLE ITEMS", rule: "Take the lightest items first, skipping any that don't fit.", code: "sorted(items, key=lambda it: it.kg)", cut: false, run: knapRule("light", false), truth: "broken", m: "obvious", why: "Fitting the most items isn't the goal; the value is. Light items can be nearly worthless." },
+      ],
+    },
+    jump: {
+      id: "jump",
+      tab: "JUMPS",
+      title: "JUMP GAME II · FEWEST JUMPS",
+      task: "Start on square 0. From square i you can jump up to nums[i] squares forward. Reach the last square in as few jumps as you can. Every rule jumps straight to the end once it's in reach.",
+      judge: "Breadth-first search: every square 1 jump away, then 2 jumps away, and so on. The first time it reaches the end is the fewest.",
+      test: "600 random arrays of 2–8 squares, values 0–4, each with the end reachable, smallest first.",
+      seed: 163,
+      N: 600,
+      goal: "min",
+      gen(rnd) {
+        const n = 2 + rint(rnd, 7);
+        const nums = [];
+        for (let k = 0; k < n; k++) nums.push(rint(rnd, 5));
+        return { nums };
+      },
+      keep: (I) => GR.jumpBFS(I.nums).ok,
+      key: (I) => I.nums.join(","),
+      size: (I) => [I.nums.length, I.nums.reduce((s, x) => s + x, 0)],
+      best: (I) => {
+        const o = GR.jumpBFS(I.nums);
+        return { v: o.ok ? o.jumps : null, path: o.path };
+      },
+      unit: (v) => `${v} jump${v === 1 ? "" : "s"}`,
+      rules: [
+        { id: "far", name: "FARTHEST JUMP", rule: "Always jump the full nums[i].", code: "i = i + nums[i]", run: (I) => jumpRun(I.nums, JUMP_PICK.far), truth: "broken", m: "local", why: "The longest jump can land on a dud, a 0 or a 1, while a shorter hop lands on a launch pad." },
+        { id: "nonzero", name: "SKIP THE ZEROS", rule: "Jump as far as possible, but never onto a 0.", code: "i = max(j for j in reach if nums[j] > 0)", run: (I) => jumpRun(I.nums, JUMP_PICK.nonzero), truth: "broken", m: "examples", why: "Patched to dodge the 0 that breaks FARTHEST JUMP, and it still lands on duds. Fixing one counterexample doesn't make a rule right." },
+        { id: "pad", name: "BIGGEST PAD", rule: "Land on the square with the biggest number in reach.", code: "i = max(reach, key=lambda j: nums[j])", run: (I) => jumpRun(I.nums, JUMP_PICK.pad), truth: "broken", m: "obvious", why: "A big number close by can reach less far than a smaller number farther along." },
+        { id: "next", name: "FARTHEST NEXT REACH", rule: "Land on the square j in reach where j + nums[j] is biggest.", code: "i = max(reach, key=lambda j: j + nums[j])", run: (I) => jumpRun(I.nums, JUMP_PICK.next), truth: "true", why: "It picks the landing that lets the NEXT jump go farthest." },
+      ],
+    },
+  };
+  const GT_IDS = ["meet", "coins", "knap", "jump"];
+  /* coins: the rule and the judge both depend on the contender's coin set */
+  GT.coins.rules.forEach((R) => {
+    R.run = (I) => {
+      const g = GR.coinGreedy(R.coins, I.a);
+      return { v: g.ok ? g.count : null, used: g.used };
+    };
+    R.best = (I) => {
+      const o = GR.coinOptimal(R.coins, I.a);
+      return { v: o.ok ? o.count : null, used: o.used };
+    };
+    const c = R.coins.slice().sort((a, b) => b - a);
+    if (R.truth === "true") R.note = `A theorem makes this test a proof: if biggest-first ever fails for a coin set, it already fails below its two biggest coins added together (Kozen & Zaks, 1994). Here ${c[0]} + ${c[1]} = ${c[0] + c[1]}, and every amount up to 99 passed.`;
+  });
+  GT.knap.rules.forEach((R) => (R.best = (I) => knapBest(I, R.cut)));
+  GT.jump.rules.find((R) => R.id === "next").note = "The proof has a different shape, 'greedy stays ahead': after every jump, greedy can reach at least as far as any plan with the same number of jumps, so no plan gets to the end sooner.";
+  /** did the greedy lose to the judge on this input? (null = stuck, which loses whenever the judge has an answer) */
+  const gtLost = (A, g, b) => b.v !== null && (g.v === null || (A.goal === "max" ? g.v < b.v : g.v > b.v));
+  const gtCorrect = (R) => R.truth === "proven" || R.truth === "true";
+
+  const GT_CACHE = {};
+  /** the test inputs, smallest first: seeded random draws, de-duplicated, stably sorted by size */
+  function grSuite(aid) {
+    if (GT_CACHE[aid]) return GT_CACHE[aid];
+    const A = GT[aid];
+    let ins;
+    if (A.inputs) ins = A.inputs();
+    else {
+      const rnd = grRng(A.seed);
+      const seen = new Set();
+      ins = [];
+      for (let tries = 0; ins.length < A.N && tries < 100000; tries++) {
+        const I = A.gen(rnd);
+        if (A.keep && !A.keep(I)) continue;
+        const k = A.key(I);
+        if (seen.has(k)) continue;
+        seen.add(k);
+        ins.push(I);
+      }
+      ins = ins.map((I, k) => ({ I, k, s: A.size(I) })).sort((x, y) => cmpArr(x.s, y.s) || x.k - y.k).map((x) => x.I);
+    }
+    return (GT_CACHE[aid] = ins);
+  }
+  const GT_RUNS = {};
+  /** every rule against the judge on every input: wins, the losses (input indexes) and the smallest loss */
+  function grRun(aid) {
+    if (GT_RUNS[aid]) return GT_RUNS[aid];
+    const A = GT[aid];
+    const ins = grSuite(aid);
+    const shared = A.best ? ins.map((I) => A.best(I)) : null;
+    const res = {};
+    A.rules.forEach((R) => {
+      const lossAt = [];
+      let first = null;
+      ins.forEach((I, k) => {
+        const g = R.run(I);
+        const b = R.best ? R.best(I) : shared[k];
+        if (gtLost(A, g, b)) {
+          lossAt.push(k);
+          if (!first) first = { k, I, g, b };
+        }
+      });
+      res[R.id] = { N: ins.length, wins: ins.length - lossAt.length, lossAt, first };
+    });
+    return (GT_RUNS[aid] = { N: ins.length, res });
+  }
+  /** a hidden rule's known counterexample, judged live */
+  function grHidden(aid, R) {
+    const A = GT[aid];
+    const g = R.run(R.ce);
+    const b = R.best ? R.best(R.ce) : A.best(R.ce);
+    return { I: R.ce, g, b, lost: gtLost(A, g, b) };
+  }
+
+  /* PROVE IT: exchange-argument proofs as Parsons puzzles. `needs` = the lines a line relies on; every order that puts
+     each line after its needs is accepted (so the two SET UP lines may come in either order). The checker recomputes
+     the accepted orders and tests each line's claim on every small input. */
+  const GBEATS = [
+    { id: "setup", label: "SET UP" },
+    { id: "diff", label: "FIRST DIFFERENCE" },
+    { id: "swap", label: "SWAP" },
+    { id: "keep", label: "NOT WORSE" },
+    { id: "repeat", label: "REPEAT" },
+  ];
+  const GPROOFS = [
+    {
+      id: "end",
+      arena: "meet",
+      rule: "end",
+      tab: "EARLIEST END",
+      title: "EARLIEST END KEEPS THE MOST MEETINGS",
+      claim: "Taking the meeting that ends first, again and again (dropping whatever clashes with it), keeps as many meetings as possible.",
+      lines: [
+        { id: "g", beat: "setup", needs: [], t: "Let g be the meeting that ends first: greedy's first pick.", why: "Name greedy's move, so the argument can talk about it." },
+        { id: "B", beat: "setup", needs: [], t: "Take any best schedule B, in time order, and call its first meeting b.", why: "We don't know what a best schedule looks like, so take ANY one: whatever we show then holds for all of them." },
+        { id: "diff", beat: "diff", needs: ["g", "B"], t: "If b is g, B already starts the way greedy does. If not, b ends no earlier than g, because g ends first of all.", why: "The first place the two can disagree. 'g ends first of all' is the greedy property doing the work." },
+        { id: "swap", beat: "swap", needs: ["diff"], t: "Swap b out and g in. Call the swapped schedule S.", why: "The exchange: replace the best schedule's first choice with greedy's." },
+        { id: "fits", beat: "keep", needs: ["swap"], t: "Every other meeting in B starts after b ends, so after g ends too: S has no clashes.", why: "Still valid: b came first, so everything after it starts after b ends, and g ends no later than b." },
+        { id: "same", beat: "keep", needs: ["fits"], t: "S has as many meetings as B, so it is a best schedule that starts with g.", why: "Not worse: one out, one in. So some best schedule agrees with greedy's first pick." },
+        { id: "rest", beat: "repeat", needs: ["same"], t: "Without g, S is a best schedule for the meetings that don't clash with g: a bigger one, plus g, would beat B.", why: "What's left is a smaller problem of the same kind, and S solves it as well as anything can." },
+        { id: "ind", beat: "repeat", needs: ["rest"], t: "Greedy makes the same move on exactly those meetings, so by the same argument (induction) its schedule is a best one.", why: "Repeat the argument on what's left: every greedy pick agrees with some best schedule, all the way to the end." },
+      ],
+      decoys: [
+        { id: "tests", m: "examples", t: "Greedy matched the best schedule on all 600 random tests, so it must be optimal.", why: "Tests can only break a rule. FEWEST CONFLICTS also matched the judge on all 600 tests, and it's wrong." },
+        { id: "short", m: "local", t: "g is also the shortest meeting, so it blocks the fewest others.", why: "Ending first doesn't make g short: with [0, 3) and [2, 4), [0, 3) ends first but [2, 4) is shorter. The proof only needs 'ends first'." },
+      ],
+    },
+    {
+      id: "knap",
+      arena: "knap",
+      rule: "rcut",
+      tab: "BEST $/KG",
+      title: "BEST VALUE PER KG PACKS THE MOST (CUT ALLOWED)",
+      claim: "When items can be cut, taking them in order of value per kg (best first) and cutting the first one that doesn't fit packs the most value.",
+      lines: [
+        { id: "G", beat: "setup", needs: [], t: "List the items by value per kg, best first. Greedy G takes them whole in that order and cuts the first one that doesn't fit.", why: "Greedy's rule, stated exactly: the argument leans on the list order." },
+        { id: "B", beat: "setup", needs: [], t: "Take any best packing B: any way to fill the bag that's worth the most.", why: "Any best packing at all, so what we prove holds for every one." },
+        { id: "diff", beat: "diff", needs: ["G", "B"], t: "If B is G, we're done. If not, find the first item i on the list where B and G take different amounts.", why: "Walk down the list until the two disagree: the first difference." },
+        { id: "less", beat: "diff", needs: ["diff"], t: "B takes less of item i than G: they match before i, and G took all of i or all the room that was left.", why: "Greedy takes as much of item i as fits, so the difference can only go one way." },
+        { id: "move", beat: "swap", needs: ["less"], t: "B spends those kg on items further down the list, or leaves them empty. Move them into item i.", why: "The exchange: the missing kg sit in worse items or in empty space, so move them to where greedy put them." },
+        { id: "keep", beat: "keep", needs: ["move"], t: "Items further down are worth no more per kg than item i, so the value can't drop: it's still a best packing.", why: "Each kg moved gains (i's value per kg) − (its old item's value per kg) ≥ 0, and B was already a best packing." },
+        { id: "rep", beat: "repeat", needs: ["keep"], t: "The new best packing matches G further down the list. Repeat until it IS G, so G is a best packing.", why: "Each swap pushes the first difference further down the list; after at most one swap per item, B has become G." },
+      ],
+      decoys: [
+        { id: "whole", m: "sibling", t: "The same swap works with whole items: trade a later item for item i.", why: "With whole items the swap can fail: item i may not fit, or the later item weighs more. That's why the same order breaks for WHOLE ITEMS: a 2 kg bag with 1 kg for $2 and 2 kg for $3 — greedy packs $2, the best is $3." },
+        { id: "value", m: "local", t: "Item i is the most valuable item, so moving weight to it adds the most money.", why: "The list is by value PER KG, not value: 1 kg for $2 comes before 3 kg for $3. MOST VALUABLE first loses there with a 1 kg bag: $1 against $2." },
+      ],
+    },
+  ];
+  /** every order of a proof's lines that puts each line after the lines it needs */
+  function grOrders(P) {
+    const out = [];
+    const used = new Set();
+    const cur = [];
+    const go = () => {
+      if (cur.length === P.lines.length) return void out.push(cur.slice());
+      for (const l of P.lines) {
+        if (used.has(l.id) || !l.needs.every((d) => used.has(d))) continue;
+        used.add(l.id);
+        cur.push(l.id);
+        go();
+        cur.pop();
+        used.delete(l.id);
+      }
+    };
+    go();
+    return out;
+  }
+  /* the honest question, asked once a run leaves survivors */
+  const GHONEST = {
+    options: [
+      { id: "enough", v: "Yes — not one loss in all those inputs is proof enough", m: "examples" },
+      { id: "rivals", v: "Yes — every rival broke, so whatever survived must be right", m: "examples" },
+      { id: "notyet", v: "Not yet — a survivor still needs a proof, or a counterexample bigger than the tests", ok: true },
+    ],
+    why: "Tests can only break a rule. Surviving them means no counterexample turned up among the inputs tested; a proof has to cover every input.",
+  };
+
+  /* ---------- 03 v2 · counterexample views (tournament results and reveals) ---------- */
+  const gtOut = (A, o) => (o.v === null ? "STUCK" : A.id === "knap" ? fmtMoney(o.v, o.L) : A.unit(o.v));
+  const gtVs = (A, g, b) =>
+    h("div", { class: "gt-vs" }, h("span", { class: "gt-vsg" }, h("span", { class: "label" }, "GREEDY"), h("b", null, gtOut(A, g))), h("span", { class: "gt-vsb" }, h("span", { class: "label" }, "BEST"), h("b", null, gtOut(A, b))));
+  function gtMeetView(ivs, gPick, bPick) {
+    const T = Math.max(8, ...ivs.map((x) => x[1]));
+    const gs = new Set(gPick);
+    const bs = new Set(bPick);
+    const rows = h(
+      "div",
+      { class: "gt-tlrows" },
+      ivs.map(([s, e], k) => {
+        const bar = h("span", { class: "gt-tlbar" + (gs.has(k) ? " is-g" : "") + (bs.has(k) ? " is-b" : "") }, `${s}–${e}`);
+        bar.style.left = (s / T) * 100 + "%";
+        bar.style.width = ((e - s) / T) * 100 + "%";
+        return h("div", { class: "gt-tlrow" }, bar);
+      }),
+    );
+    rows.style.setProperty("--T", String(T));
+    const axis = h(
+      "div",
+      { class: "gt-tlaxis" },
+      iota(0, T + 1).map((t) => {
+        const s = h("span", null, String(t));
+        s.style.left = (t / T) * 100 + "%";
+        return s;
+      }),
+    );
+    return h("div", { class: "gt-tl" }, rows, axis, h("div", { class: "gt-legend" }, h("span", { class: "gt-lg gt-lg--g" }, "GREEDY KEEPS"), h("span", { class: "gt-lg gt-lg--b" }, "THE JUDGE'S BEST")));
+  }
+  function gtCoinView(a, g, b) {
+    const coins = (list, cls) => h("span", { class: "gt-coins" }, list.map((c) => h("span", { class: "gt-coin " + cls }, String(c))));
+    return h(
+      "div",
+      { class: "gt-cv" },
+      h("div", { class: "gt-cvamt" }, h("b", null, a + "¢"), h("span", { class: "label" }, "AMOUNT")),
+      h("div", { class: "gt-cvrows" }, h("div", { class: "gt-cvrow" }, h("span", { class: "label label--red" }, "GREEDY"), coins(g.used, "is-g")), h("div", { class: "gt-cvrow" }, h("span", { class: "label label--mint" }, "BEST"), coins(b.used, "is-b"))),
+    );
+  }
+  function gtKnapView(I, g, b, cut) {
+    const LET = "ABCD";
+    const perKg = (w, v) => "$" + (v / w).toFixed(2).replace(/\.00$/, "") + "/kg";
+    const desc = (o) => {
+      const parts = o.take.map((k) => LET[k]);
+      if (o.part) parts.push(`${o.part[1]} kg of ${LET[o.part[0]]}`);
+      return parts.length ? parts.join(" + ") : "nothing";
+    };
+    return h(
+      "div",
+      { class: "gt-kv" },
+      h("span", { class: "label" }, `BAG ${I.W} KG · ${cut ? "CUT ALLOWED" : "WHOLE ITEMS"}`),
+      h("div", { class: "gt-kitems" }, I.items.map(([w, v], k) => h("span", { class: "gt-kitem" }, h("b", null, LET[k]), h("span", null, `${w} kg · $${v}`), h("i", null, perKg(w, v))))),
+      h("div", { class: "gt-cvrow" }, h("span", { class: "label label--red" }, "GREEDY"), h("span", { class: "gt-kpick" }, desc(g))),
+      h("div", { class: "gt-cvrow" }, h("span", { class: "label label--mint" }, "BEST"), h("span", { class: "gt-kpick" }, desc(b))),
+    );
+  }
+  function gtJumpView(nums, g, b) {
+    const gs = new Set(g.path);
+    const bs = new Set(b.path);
+    const tiles = h(
+      "div",
+      { class: "gt-jt" },
+      nums.map((v, i) => h("span", { class: "gt-jtile" + (gs.has(i) ? " is-g" : "") + (bs.has(i) ? " is-b" : "") + (g.stuck === i ? " is-stuck" : "") }, h("b", null, String(v)), h("i", null, i === nums.length - 1 ? "END" : String(i)))),
+    );
+    tiles.style.gridTemplateColumns = `repeat(${nums.length}, minmax(0, 1fr))`;
+    return h(
+      "div",
+      { class: "gt-jv" },
+      tiles,
+      h("div", { class: "gt-legend" }, h("span", { class: "gt-lg gt-lg--j" }, "GREEDY LANDS"), h("span", { class: "gt-lg gt-lg--jb" }, "THE JUDGE'S PATH")),
+      h("div", { class: "gt-cvrow" }, h("span", { class: "label label--red" }, "GREEDY"), h("code", null, g.path.join(" → ") + (g.v === null ? ` ✕ stuck on a ${nums[g.stuck]}` : ""))),
+      h("div", { class: "gt-cvrow" }, h("span", { class: "label label--mint" }, "BEST"), h("code", null, b.path.join(" → "))),
+    );
+  }
+  function gtView(A, R, I, g, b) {
+    if (A.id === "meet") return gtMeetView(I.ivs, g.pick, b.pick);
+    if (A.id === "coins") return gtCoinView(I.a, g, b);
+    if (A.id === "knap") return gtKnapView(I, g, b, R.cut);
+    return gtJumpView(I.nums, g, b);
+  }
+  const gtStat = (v, l) => h("div", { class: "stat" }, h("div", { class: "stat-v" }, v), h("div", { class: "stat-l" }, l));
+
+  /* ---------- 03 v2 · RULE TOURNAMENT: call every contender, the judge runs them, the honest question, the truth ---------- */
+  function gtTourney(box, api) {
+    const ctx = api.ctx;
+    const G = SESSION.greedy;
+    G.tour = G.tour || { aid: GT_IDS[0], st: {} };
+    const arenaTabs = h("div", { class: "gr-tabs gt-arenas", role: "tablist", "aria-label": "Tournament arenas" });
+    const stage = h("div", { class: "gt-stage" });
+    box.append(arenaTabs, stage);
+    let timer = 0;
+    let live = null; // the meters a running tournament paints
+    const reduced = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const st = (aid) => {
+      aid = aid || G.tour.aid;
+      return (G.tour.st[aid] = G.tour.st[aid] || { preds: {}, phase: "predict", honest: null, hOrder: U.shuffle([0, 1, 2]), calls: {}, pattern: null, hPattern: false, score: null });
+    };
+    const survivors = (aid) => GT[aid].rules.filter((R) => !grRun(aid).res[R.id].first);
+    const nextAid = (aid, d) => GT_IDS[(GT_IDS.indexOf(aid) + (d || 1) + GT_IDS.length) % GT_IDS.length];
+
+    function renderTabs() {
+      const rec = RS("greedy").tour || {};
+      arenaTabs.replaceChildren(
+        ...GT_IDS.map((aid) => {
+          const r = rec[aid];
+          const on = G.tour.aid === aid;
+          return h(
+            "button",
+            {
+              class: "gr-tab" + (on ? " on" : ""),
+              role: "tab",
+              "aria-selected": on ? "true" : "false",
+              onclick: () => {
+                if (on) return;
+                sfx("select");
+                openArena(aid);
+              },
+            },
+            h("span", { class: "gr-tabname" }, GT[aid].tab),
+            h("span", { class: "chip " + (r ? (r.best === 5 ? "chip--mint" : "chip--amber") : "") }, r ? `BEST ${r.best}/5` : "NEW"),
+          );
+        }),
+      );
+    }
+    function openArena(aid) {
+      if (st().phase === "running") finishRun(G.tour.aid);
+      G.tour.aid = aid;
+      renderTabs();
+      render();
+    }
+    function paintMeter(bar, cnt, res, done, N) {
+      let lost = 0;
+      for (const k of res.lossAt) if (k < done) lost++;
+      bar.style.width = (100 * done) / N + "%";
+      bar.classList.toggle("is-lost", lost > 0);
+      if (done < N) cnt.textContent = `TESTED ${done} · LOST ${lost}`;
+      else cnt.textContent = lost ? `MATCHED THE JUDGE ON ${res.wins}/${N} · LOST ${lost}` : `SURVIVED ${N}/${N}`;
+    }
+
+    function render() {
+      const A = GT[G.tour.aid];
+      const s = st();
+      const run = grRun(A.id);
+      live = s.phase === "running" ? { N: run.N, rows: [] } : null;
+      const brief = h(
+        "div",
+        { class: "card card--flat gt-brief" },
+        h("div", { class: "gt-btop" }, h("div", null, h("div", { class: "label label--red" }, "ARENA · " + A.tab), h("div", { class: "h3 gt-btitle" }, A.title)), h("span", { class: "chip chip--cyan" }, `${run.N} INPUTS`)),
+        h("p", { class: "gt-task" }, A.task),
+        h("div", { class: "gt-facts" }, h("div", { class: "gt-fact" }, h("span", { class: "label label--mint" }, "THE JUDGE"), h("span", null, A.judge)), h("div", { class: "gt-fact" }, h("span", { class: "label label--cyan" }, "THE TEST"), h("span", null, A.test))),
+        h("p", { class: "gt-def" }, h("b", null, "SURVIVES"), " = never loses to the judge on ANY input, not only the ones tested. ", h("b", null, "BREAKS"), " = some input beats it."),
+      );
+      const grid = h(
+        "div",
+        { class: "gt-grid" },
+        A.rules.map((R, k) => ruleCard(A, R, k, s, run)),
+      );
+      const parts = [brief, grid, actionRow(A, s)];
+      if ((s.phase === "ran" || s.phase === "revealed") && survivors(A.id).length) parts.push(honestCard(A, s, run));
+      if (s.phase === "revealed" && s.score) parts.push(scoreCard(A, s));
+      stage.replaceChildren(...parts.filter(Boolean));
+    }
+    function ruleCard(A, R, k, s, run) {
+      const res = run.res[R.id];
+      const p = s.preds[R.id];
+      const call = s.calls[R.id];
+      const out = s.phase === "ran" || s.phase === "revealed";
+      const broken = !!res.first;
+      let cls = "card card--flat gt-rule";
+      if (out) cls += broken ? " is-broken" : " is-alive";
+      if (out && !broken && s.phase === "revealed") cls += gtCorrect(R) ? " is-true" : " is-false"; // a survivor's colour follows what it really is
+      const kids = [h("div", { class: "gt-rhead" }, h("span", { class: "gt-rkey" }, String(k + 1)), h("div", { class: "gt-rname" }, h("b", null, R.name), R.sub ? h("span", null, R.sub) : null))];
+      if (R.rule) kids.push(h("p", { class: "gt-rtext", html: OPT.ui.inlineCode(R.rule) }));
+      if (R.code) kids.push(h("code", { class: "gt-rcode" }, R.code));
+      let row = null;
+      if (s.phase === "predict") {
+        const b = (v, label) => h("button", { class: p === v ? "on" : "", "aria-pressed": p === v ? "true" : "false", onclick: () => setPred(R, v) }, label);
+        kids.push(h("div", { class: "seg gt-pred", role: "group", "aria-label": "Your call for " + R.name }, b("s", "SURVIVES"), b("b", "BREAKS")));
+      } else {
+        kids.push(h("div", { class: "gt-callrow" }, h("span", { class: "label" }, "YOUR CALL"), h("span", { class: "gt-callv" + (p === "s" ? " is-s" : " is-b") }, p === "s" ? "SURVIVES" : "BREAKS"), call ? h("span", { class: "gt-callok " + (call.ok ? "is-ok" : "is-bad") }, call.ok ? "✓ RIGHT" : "✗ WRONG") : out && !broken ? h("span", { class: "gt-callok" }, "VERDICT BELOW") : null));
+        const bar = h("i");
+        const cnt = h("span", { class: "gt-cnt" });
+        kids.push(h("div", { class: "gt-meter" }, h("div", { class: "gt-mbar" }, bar), cnt));
+        paintMeter(bar, cnt, res, s.phase === "running" ? 0 : res.N, run.N);
+        if (live) row = { res, bar, cnt, card: null, flipped: false };
+        if (out) kids.push(broken ? brokenBlock(A, R, res) : aliveBlock(A, R, res, s));
+        if (call) kids.push(h("div", { class: "gt-why" + (call.ok ? "" : " is-bad") }, !call.ok && call.m ? h("span", { class: "xr-otag" }, GRMIS[call.m].short) : null, h("span", null, R.why)));
+      }
+      const card = h("div", { class: cls, "data-rid": R.id }, kids);
+      if (row) {
+        row.card = card;
+        live.rows.push(row);
+      }
+      return card;
+    }
+    function brokenBlock(A, R, res) {
+      const f = res.first;
+      return h(
+        "div",
+        { class: "gt-out gt-out--broken" },
+        h("div", { class: "gt-outhead" }, h("span", { class: "gt-stamp" }, "BROKEN"), h("span", { class: "gt-outsub" }, `SMALLEST LOSS · INPUT ${f.k + 1} OF ${res.N}`)),
+        gtView(A, R, f.I, f.g, f.b),
+        gtVs(A, f.g, f.b),
+      );
+    }
+    function aliveBlock(A, R, res, s) {
+      const kids = [h("div", { class: "gt-outhead" }, h("span", { class: "gt-stamp gt-stamp--alive" }, "SURVIVED"), h("span", { class: "chip chip--amber gt-neq", title: "Surviving the tests is not a proof" }, "SURVIVED ≠ PROVEN"))];
+      if (s.phase !== "revealed") kids.push(h("p", { class: "gt-outp" }, "No test input beat it. That isn't a proof yet: answer the honest question below to see what it really is."));
+      else if (R.truth === "proven") kids.push(h("div", { class: "gt-truth" }, h("span", { class: "label label--mint" }, "PROVEN · EXCHANGE ARGUMENT"), h("p", null, `A proof covers every input, not only these ${res.N}.`), h("div", { class: "row" }, h("button", { class: "btn btn--sm btn--mint", onclick: () => api.openProof(R.proof) }, "BUILD THE PROOF ▸"))));
+      else if (R.truth === "true") kids.push(h("div", { class: "gt-truth" }, h("span", { class: "label label--mint" }, "TRUE"), h("p", null, R.note)));
+      else {
+        const hd = grHidden(A.id, R);
+        kids.push(h("div", { class: "gt-truth gt-truth--bad" }, h("span", { class: "label label--red" }, "STILL WRONG"), h("p", null, R.ceNote), gtView(A, R, hd.I, hd.g, hd.b), gtVs(A, hd.g, hd.b)));
+      }
+      return h("div", { class: "gt-out gt-out--alive" }, kids);
+    }
+    function actionRow(A, s) {
+      if (s.phase === "predict") {
+        const n = A.rules.filter((R) => s.preds[R.id]).length;
+        const all = n === A.rules.length;
+        return h(
+          "div",
+          { class: "gt-actions" },
+          h("div", { class: "row gt-runrow" }, h("button", { class: "btn btn--lg gt-run", disabled: !all, onclick: () => run() }, all ? "RUN THE TOURNAMENT ▶" : `CALL ALL ${A.rules.length} FIRST · ${n}/${A.rules.length}`)),
+          h("span", { class: "dim gt-keys" }, isCoarse() ? "TAP SURVIVES OR BREAKS ON EVERY CONTENDER" : "1–4 FLIP A CALL · ENTER RUNS · ← → ARENA"),
+        );
+      }
+      if (s.phase === "running") return h("div", { class: "gt-actions" }, h("button", { class: "btn btn--ghost btn--sm", onclick: () => finishRun(A.id) }, "SKIP ▸▸"), h("span", { class: "dim gt-keys" }, `JUDGING ${grRun(A.id).N} INPUTS, SMALLEST FIRST…`));
+      return null;
+    }
+    function honestCard(A, s, run) {
+      const sv = survivors(A.id);
+      const answered = s.honest !== null;
+      const q = `${sv.map((R) => R.name).join(" and ")} survived all ${run.N} inputs. Can you trust ${sv.length === 1 ? "it" : "them"} now?`;
+      const opts = h(
+        "div",
+        { class: "xr-dopts xr-dopts--long gt-hopts" },
+        s.hOrder.map((j, pos) => {
+          const o = GHONEST.options[j];
+          const cls = !answered ? "" : o.ok ? " is-ok" : j === s.honest ? " is-bad" : " is-off";
+          return h("button", { class: "xr-dopt" + cls, disabled: answered, onclick: () => answerHonest(pos) }, h("span", { class: "key" }, String(pos + 1)), h("span", { class: "xr-dov" }, o.v), answered && j === s.honest && !o.ok ? h("span", { class: "xr-otag" }, GRMIS[o.m].short) : null);
+        }),
+      );
+      const kids = [h("div", { class: "label label--amber" }, "THE HONEST QUESTION"), h("div", { class: "gt-hq" }, q), opts];
+      if (answered) {
+        const o = GHONEST.options[s.honest];
+        kids.push(
+          h(
+            "div",
+            { class: "xr-dfb" },
+            h("div", { class: "label " + (o.ok ? "label--mint" : "label--red") }, o.ok ? "RIGHT · SURVIVED ≠ PROVEN" : "NOT QUITE · SURVIVED ≠ PROVEN"),
+            h("div", { class: "xr-dwhy" }, GHONEST.why),
+            o.ok ? null : api.misNote(o.m, s.hPattern),
+            h("div", { class: "gt-reveal" }, sv.map((R) => h("div", { class: "gt-revrow " + (gtCorrect(R) ? "is-ok" : "is-bad") }, h("b", null, R.name), h("span", null, R.truth === "proven" ? "PROVEN — its card has the proof" : R.truth === "true" ? "TRUE — its card says why" : "STILL WRONG — its card shows the input that beats it")))),
+          ),
+        );
+      }
+      return h("div", { class: "card card--flat gt-honest" + (answered ? " is-done" : "") }, kids);
+    }
+    function scoreCard(A, s) {
+      const sc = s.score;
+      const nx = nextAid(A.id);
+      const wrong = A.rules.filter((R) => s.calls[R.id] && !s.calls[R.id].ok);
+      const note = s.pattern ? api.misNote(s.pattern, true) : wrong.length ? api.misNote(s.calls[wrong[0].id].m, false) : null;
+      return h(
+        "div",
+        { class: "card card--flat xr-dres gt-score" + (sc.total === 5 ? " is-perfect" : "") },
+        h("div", { class: "label " + (sc.total === 5 ? "label--mint" : "label--amber") }, sc.total === 5 ? `${A.tab} · EVERY CALL RIGHT` : `${A.tab} · TOURNAMENT OVER`),
+        h("div", { class: "xr-dresrow" }, h("div", { class: "xr-dbig" }, h("b", null, String(sc.total)), h("span", null, "/5")), h("div", { class: "xr-dstats" }, gtStat(`${sc.calls}/${A.rules.length}`, "CALLS"), gtStat(sc.honestOk ? "✓" : "✗", "HONEST"), gtStat("+" + sc.xp, "XP"))),
+        note,
+        h("div", { class: "xr-drule" }, h("b", null, "THE RULE · "), "Test a greedy idea against a brute force on tiny inputs. If it breaks, you have your counterexample. If it survives, it still needs a proof — or treat it as DP."),
+        h("div", { class: "row xr-dcta" }, h("button", { class: "btn btn--amber", onclick: () => (sfx("select"), openArena(nx)) }, `NEXT: ${GT[nx].tab} ↵`), h("button", { class: "btn btn--ghost", onclick: () => again() }, "CALL IT AGAIN")),
+      );
+    }
+
+    function setPred(R, v) {
+      const s = st();
+      if (s.phase !== "predict") return;
+      s.preds[R.id] = v;
+      sfx("tick");
+      render();
+    }
+    function resolve(aid, R) {
+      const s = st(aid);
+      if (s.calls[R.id]) return;
+      const correct = gtCorrect(R);
+      const ok = (s.preds[R.id] === "s") === correct;
+      const m = ok ? null : correct ? "never" : R.m;
+      s.calls[R.id] = { ok, m };
+      if (api.note(m, ok).pattern) s.pattern = m;
+    }
+    function run() {
+      const aid = G.tour.aid;
+      const s = st(aid);
+      if (s.phase !== "predict") return;
+      if (!GT[aid].rules.every((R) => s.preds[R.id])) {
+        sfx("wrong");
+        return;
+      }
+      s.phase = "running";
+      sfx("click");
+      render();
+      if (reduced()) return finishRun(aid);
+      const N = grRun(aid).N;
+      const per = Math.max(1, Math.ceil(N / 26));
+      let done = 0;
+      const tick = () => {
+        if (st(aid).phase !== "running") return;
+        done = Math.min(N, done + per);
+        if (live) {
+          live.rows.forEach((row) => {
+            paintMeter(row.bar, row.cnt, row.res, done, N);
+            if (!row.flipped && row.res.first && row.res.first.k < done) {
+              row.flipped = true;
+              restartAnim(row.card, "is-losing");
+              sfx("tick");
+            }
+          });
+        }
+        timer = done >= N ? ctx.timeout(() => finishRun(aid), 300) : ctx.timeout(tick, 55);
+      };
+      timer = ctx.timeout(tick, 180);
+    }
+    function finishRun(aid) {
+      const s = st(aid);
+      if (s.phase !== "running") return;
+      ctx.clear(timer);
+      timer = 0;
+      s.phase = "ran";
+      GT[aid].rules.forEach((R) => {
+        if (grRun(aid).res[R.id].first) resolve(aid, R);
+      });
+      if (!survivors(aid).length) {
+        s.phase = "revealed";
+        score(aid);
+      }
+      if (G.tour.aid !== aid) return;
+      render();
+      sfx(GT[aid].rules.some((R) => s.calls[R.id] && !s.calls[R.id].ok) ? "wrong" : "lock");
+      const hq = stage.querySelector(".gt-honest");
+      if (hq) ctx.timeout(() => hq.isConnected && hq.scrollIntoView({ block: "nearest", behavior: "smooth" }), 120);
+    }
+    function answerHonest(pos) {
+      const aid = G.tour.aid;
+      const s = st(aid);
+      if (s.phase !== "ran" || s.honest !== null) return;
+      const j = s.hOrder[pos];
+      const o = GHONEST.options[j];
+      if (!o) return;
+      s.honest = j;
+      const r = api.note(o.ok ? null : o.m, !!o.ok);
+      s.hPattern = r.pattern;
+      if (r.pattern) s.pattern = o.m;
+      survivors(aid).forEach((R) => resolve(aid, R));
+      s.phase = "revealed";
+      score(aid);
+      render();
+      sfx(o.ok ? "correct" : "wrong");
+      const card = stage.querySelector(".gt-score");
+      if (card && s.score.xp) gainXP(s.score.xp, "range: greedy tournament", card.querySelector(".xr-dbig") || card);
+      if (card && s.score.total === 5) burstAt(card, ["#3ef0b8", "#ffc24b", "#4fd1ff"]);
+      const hq = stage.querySelector(".gt-honest");
+      if (hq) ctx.timeout(() => hq.isConnected && hq.scrollIntoView({ block: "nearest", behavior: "smooth" }), 120);
+    }
+    function score(aid) {
+      const s = st(aid);
+      const A = GT[aid];
+      const calls = A.rules.filter((R) => s.calls[R.id] && s.calls[R.id].ok).length;
+      const honestOk = s.honest !== null && !!GHONEST.options[s.honest].ok;
+      const total = calls + (honestOk ? 1 : 0);
+      const rec = (RS("greedy").tour || {})[aid];
+      const xp = !rec ? 10 + 3 * calls + (honestOk ? 3 : 0) : total > rec.best ? 4 : 0;
+      RSet("greedy", (g) => {
+        g.tour = g.tour || {};
+        const r = g.tour[aid] || { runs: 0, best: 0, perfect: 0 };
+        r.runs++;
+        r.best = Math.max(r.best, total);
+        if (total === 5) r.perfect++;
+        r.t = Date.now();
+        g.tour[aid] = r;
+      });
+      s.score = { calls, honestOk, total, xp };
+      OPT.player.log("range");
+      award("range_greedy_tour", "TOURNAMENT DIRECTOR", "Ran your first greedy rule tournament against a brute-force judge.");
+      if (total === 5) award("range_greedy_oracle", "ORACLE", "Called every contender in a greedy tournament right, and didn't trust the survivors blindly.");
+      renderTabs();
+    }
+    function again() {
+      G.tour.st[G.tour.aid] = null;
+      sfx("whoosh");
+      render();
+      const y = arenaTabs.getBoundingClientRect().top + window.scrollY - 96;
+      if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+    function onKey(e, onBtn) {
+      const s = st();
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        sfx("select");
+        openArena(nextAid(G.tour.aid, e.key === "ArrowRight" ? 1 : -1));
+        return;
+      }
+      if (/^[1-4]$/.test(e.key)) {
+        const k = +e.key - 1;
+        if (s.phase === "predict") {
+          const R = GT[G.tour.aid].rules[k];
+          if (R) {
+            e.preventDefault();
+            setPred(R, s.preds[R.id] === "s" ? "b" : "s");
+          }
+        } else if (s.phase === "ran" && s.honest === null && k < GHONEST.options.length) {
+          e.preventDefault();
+          answerHonest(k);
+        }
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && !onBtn) {
+        e.preventDefault();
+        if (s.phase === "predict") run();
+        else if (s.phase === "running") finishRun(G.tour.aid);
+        else if (s.phase === "revealed") {
+          sfx("select");
+          openArena(nextAid(G.tour.aid));
+        }
+      }
+    }
+    return {
+      onKey,
+      show() {
+        renderTabs();
+        render();
+      },
+      pause() {
+        if (st().phase === "running") finishRun(G.tour.aid);
+      },
+    };
+  }
+
+  /* ---------- 03 v2 · PROVE IT: an exchange argument as a Parsons puzzle (CHECK marks the first line out of place) ---------- */
+  function gtProofs(box, api) {
+    const ctx = api.ctx;
+    const G = SESSION.greedy;
+    G.proofs = G.proofs || { pid: GPROOFS[0].id, st: {} };
+    const ORD = {};
+    GPROOFS.forEach((P) => (ORD[P.id] = grOrders(P)));
+    const picker = h("div", { class: "gr-tabs gt-ptabs", role: "tablist", "aria-label": "Proofs" });
+    const stage = h("div", { class: "gt-pstage" });
+    box.append(picker, stage);
+    let kbd = false; // the keyboard cursor shows only once the keys are used
+    const PF = () => GPROOFS.find((P) => P.id === G.proofs.pid) || GPROOFS[0];
+    function fresh(P) {
+      let pool = U.shuffle(P.lines.map((l) => Object.assign({ decoy: false }, l)).concat(P.decoys.map((d) => Object.assign({ decoy: true }, d))));
+      if (ORD[P.id].some((o) => o.every((id, k) => pool[k].id === id))) pool = pool.reverse();
+      return { pool, sol: [], marks: null, msg: null, done: false, checks: 0, hints: 0, xp: 0, noted: {}, cursor: { zone: "pool", i: 0 }, lift: null };
+    }
+    const st = () => (G.proofs.st[PF().id] = G.proofs.st[PF().id] || fresh(PF()));
+
+    function renderPicker() {
+      const rec = RS("greedy").proof || {};
+      picker.replaceChildren(
+        ...GPROOFS.map((P, i) => {
+          const on = P.id === PF().id;
+          const r = rec[P.id];
+          return h(
+            "button",
+            {
+              class: "gr-tab" + (on ? " on" : ""),
+              role: "tab",
+              "aria-selected": on ? "true" : "false",
+              onclick: () => {
+                if (on) return;
+                sfx("select");
+                open(P.id);
+              },
+            },
+            h("span", { class: "gr-tabnum" }, String(i + 1)),
+            h("span", { class: "gr-tabname" }, P.tab),
+            h("span", { class: "chip " + (r && r.solved ? "chip--mint" : "") }, r && r.solved ? "✓ BUILT" : "NEW"),
+          );
+        }),
+      );
+    }
+    function lineEl(s, l, zone, i) {
+      const cls = ["gt-pl"];
+      if (kbd && s.cursor.zone === zone && s.cursor.i === i) cls.push("cur");
+      if (zone === "sol" && s.marks) {
+        if (i < s.marks.upto) cls.push("good");
+        else if (i === s.marks.wrongAt) cls.push("bad");
+        if (s.marks.hinted === i) cls.push("hinted");
+      }
+      const el = h(
+        "button",
+        {
+          class: cls.join(" "),
+          onclick: () => {
+            s.cursor = { zone, i };
+            moveAcross(zone, i);
+          },
+        },
+        zone === "sol" ? h("span", { class: "gt-ln" }, String(i + 1)) : null,
+        h("span", { class: "gt-plt" }, l.t),
+        zone === "sol" && s.marks && i === s.marks.wrongAt ? h("span", { class: "gt-flag" }, l.decoy ? "DECOY" : "FIRST WRONG") : null,
+      );
+      if (zone !== "sol") return el;
+      const lifted = s.lift === l.id;
+      return h(
+        "div",
+        { class: "gt-plrow" + (lifted ? " lifted" : "") },
+        el,
+        h(
+          "button",
+          {
+            class: "gt-lift",
+            type: "button",
+            title: lifted ? "Cancel the move" : "Move this line: tap here, then tap where it should go",
+            "aria-label": lifted ? `Cancel moving line ${i + 1}` : `Move line ${i + 1}`,
+            "aria-pressed": lifted ? "true" : "false",
+            onclick: (e) => {
+              e.stopPropagation();
+              s.lift = lifted ? null : l.id;
+              sfx(s.lift ? "select" : "click");
+              render();
+            },
+          },
+          lifted ? "✕" : "⇅",
+        ),
+      );
+    }
+    function render() {
+      const P = PF();
+      const s = st();
+      renderPicker();
+      const head = h(
+        "div",
+        { class: "gt-phead" },
+        h("div", { class: "label label--cyan" }, `PROOF ${GPROOFS.indexOf(P) + 1} · EXCHANGE ARGUMENT · ${P.lines.length} LINES + ${P.decoys.length} DECOYS`),
+        h("div", { class: "h3 gt-ptitle" }, P.title),
+        h("div", { class: "gt-claim" }, h("span", { class: "label" }, "CLAIM"), h("span", null, P.claim)),
+        h("div", { class: "gt-shape" }, h("span", { class: "label" }, "THE SHAPE"), h("div", { class: "gt-beats" }, GBEATS.map((b, k) => h("span", { class: "gt-beatstep" }, h("b", null, String(k + 1)), b.label)))),
+      );
+      if (s.done) {
+        stage.replaceChildren(h("div", { class: "card card--flat gt-pcard is-won" }, head, explain(P, s)));
+        return;
+      }
+      const poolBox = h("div", { class: "gt-plist gt-pool" });
+      const solBox = h("div", { class: "gt-plist gt-sol" });
+      if (!s.pool.length) poolBox.appendChild(h("div", { class: "gt-pempty" }, "BIN EMPTY"));
+      s.pool.forEach((l, i) => poolBox.appendChild(lineEl(s, l, "pool", i)));
+      const from = s.lift ? s.sol.findIndex((l) => l.id === s.lift) : -1;
+      if (from < 0) s.lift = null;
+      const slot = (k) => h("button", { class: "gt-place", type: "button", onclick: () => placeAt(k) }, "▸ PLACE HERE");
+      s.sol.forEach((l, i) => {
+        if (from >= 0 && i !== from && i !== from + 1) solBox.appendChild(slot(i));
+        solBox.appendChild(lineEl(s, l, "sol", i));
+      });
+      if (from >= 0 && from !== s.sol.length - 1) solBox.appendChild(slot(s.sol.length));
+      if (s.sol.length < P.lines.length) solBox.appendChild(h("div", { class: "gt-pslot" + (s.marks && s.marks.wrongAt === -1 && s.marks.upto === s.sol.length ? " next" : "") }, `${P.lines.length - s.sol.length} MORE LINE${P.lines.length - s.sol.length === 1 ? "" : "S"} …`));
+      const msg = s.msg ? h("div", { class: "gt-pmsg gt-pmsg--" + s.msg.kind }, s.msg.t) : null;
+      const note = s.msg && s.msg.m ? api.misNote(s.msg.m, s.msg.pattern) : null;
+      stage.replaceChildren(
+        h(
+          "div",
+          { class: "card card--flat gt-pcard" },
+          head,
+          h("div", { class: "gt-pgrid" }, h("div", { class: "gt-pcol" }, h("div", { class: "label" }, "PARTS BIN · TAP TO ADD"), poolBox), h("div", { class: "gt-pcol" }, h("div", { class: "label label--cyan" }, "YOUR PROOF · TAP TO REMOVE · ⇅ TO MOVE"), solBox)),
+          msg,
+          note,
+          h(
+            "div",
+            { class: "row gt-pacts" },
+            h("button", { class: "btn btn--cyan", disabled: !s.sol.length, onclick: () => check() }, "CHECK"),
+            h("button", { class: "btn btn--ghost btn--sm", onclick: () => hint() }, "HINT"),
+            h("button", { class: "btn btn--ghost btn--sm", disabled: !s.sol.length, onclick: () => reset() }, "RESET"),
+            isCoarse() ? null : h("span", { class: "dim gt-keys" }, "C CHECK · H HINT · ↑↓ ← → MOVE · ENTER PLACE · ALT ↑↓ REORDER"),
+          ),
+        ),
+      );
+    }
+    function explain(P, s) {
+      const nx = GPROOFS[(GPROOFS.indexOf(P) + 1) % GPROOFS.length];
+      return h(
+        "div",
+        { class: "gt-explain" },
+        h("div", { class: "gt-qed" }, h("b", null, "Q.E.D."), h("span", null, `${s.checks} CHECK${s.checks === 1 ? "" : "S"} · ${s.hints} HINT${s.hints === 1 ? "" : "S"}` + (s.xp ? ` · +${s.xp} XP` : ""))),
+        h("div", { class: "label label--cyan" }, "WHY EACH STEP"),
+        h(
+          "ol",
+          { class: "gt-steps" },
+          s.sol.map((l) => h("li", { class: "gt-step gt-step--" + l.beat }, h("span", { class: "gt-beat" }, GBEATS.find((b) => b.id === l.beat).label), h("div", { class: "gt-steptxt" }, l.t), h("div", { class: "gt-stepwhy" }, l.why))),
+        ),
+        h("div", { class: "label label--amber" }, "WHY THE DECOYS DON'T BELONG"),
+        h("div", { class: "gt-decoys" }, P.decoys.map((d) => h("div", { class: "gt-decoy" }, h("div", { class: "gt-decoyt" }, h("span", { class: "xr-otag" }, GRMIS[d.m].short), h("span", null, d.t)), h("div", { class: "gt-stepwhy" }, d.why)))),
+        h(
+          "div",
+          { class: "row xr-dcta" },
+          h("button", { class: "btn btn--cyan", onclick: () => open(nx.id) }, `NEXT PROOF: ${nx.tab} ↵`),
+          h(
+            "button",
+            {
+              class: "btn btn--ghost",
+              onclick: () => {
+                G.tour.aid = P.arena;
+                api.setMode("tour", true);
+              },
+            },
+            "BACK TO THE TOURNAMENT",
+          ),
+          h(
+            "button",
+            {
+              class: "btn btn--ghost",
+              onclick: () => {
+                G.proofs.st[P.id] = fresh(P);
+                sfx("whoosh");
+                render();
+              },
+            },
+            "BUILD IT AGAIN",
+          ),
+        ),
+      );
+    }
+    function changed() {
+      const s = st();
+      s.marks = null;
+      s.msg = null;
+      render();
+    }
+    function moveAcross(zone, i) {
+      const s = st();
+      if (s.done) return;
+      s.lift = null;
+      if (zone === "pool" && s.pool[i]) s.sol.push(s.pool.splice(i, 1)[0]);
+      else if (zone === "sol" && s.sol[i]) s.pool.push(s.sol.splice(i, 1)[0]);
+      else return;
+      sfx("select");
+      changed();
+    }
+    function placeAt(k) {
+      const s = st();
+      const from = s.sol.findIndex((l) => l.id === s.lift);
+      s.lift = null;
+      if (from < 0 || s.done) return render();
+      const [l] = s.sol.splice(from, 1);
+      if (from < k) k -= 1;
+      s.sol.splice(k, 0, l);
+      s.cursor = { zone: "sol", i: k };
+      sfx("select");
+      changed();
+    }
+    const prefix = (P, ids) => {
+      let best = 0;
+      let bestO = ORD[P.id][0];
+      ORD[P.id].forEach((o) => {
+        let k = 0;
+        while (k < ids.length && o[k] === ids[k]) k++;
+        if (k > best) {
+          best = k;
+          bestO = o;
+        }
+      });
+      return { best, bestO };
+    };
+    function check() {
+      const P = PF();
+      const s = st();
+      if (s.done || !s.sol.length) return;
+      s.lift = null;
+      s.checks++;
+      const ids = s.sol.map((l) => l.id);
+      if (ORD[P.id].some((o) => o.length === ids.length && o.every((id, k) => id === ids[k]))) return solved();
+      const { best } = prefix(P, ids);
+      if (best === ids.length) {
+        s.marks = { upto: best, wrongAt: -1 };
+        s.msg = { kind: "info", t: `All ${best} placed line${best === 1 ? " is" : "s are"} right — ${P.lines.length - best} to go.` };
+        sfx("lock");
+      } else {
+        s.marks = { upto: best, wrongAt: best };
+        const w = s.sol[best];
+        if (w.decoy) {
+          const first = !s.noted[w.id];
+          s.noted[w.id] = true;
+          s.msg = { kind: "bad", t: `Line ${best + 1} doesn't belong in this proof: it's a decoy.`, m: w.m, pattern: first ? api.note(w.m, false).pattern : false };
+        } else s.msg = { kind: "bad", t: `Line ${best + 1} is the first one out of place.` + (s.sol.some((l) => l.decoy) ? " Heads-up: a decoy is in your proof too." : "") };
+        sfx("wrong");
+      }
+      render();
+      if (s.marks.wrongAt >= 0) {
+        const bad = stage.querySelector(".gt-sol");
+        if (bad) restartAnim(bad, "is-shake");
+      }
+    }
+    function hint() {
+      const P = PF();
+      const s = st();
+      if (s.done) return;
+      s.lift = null;
+      const { best, bestO } = prefix(P, s.sol.map((l) => l.id));
+      s.pool = s.pool.concat(s.sol.splice(best));
+      const k = s.pool.findIndex((l) => l.id === bestO[best]);
+      if (k < 0) return render();
+      const l = s.pool.splice(k, 1)[0];
+      s.sol.push(l);
+      s.hints++;
+      s.marks = { upto: s.sol.length - 1, wrongAt: -1, hinted: s.sol.length - 1 };
+      s.msg = { kind: "info", t: `Hint: line ${s.sol.length} placed for you — the ${GBEATS.find((b) => b.id === l.beat).label} step. Anything after it went back to the bin.` };
+      sfx("lock");
+      s.cursor = { zone: "pool", i: 0 };
+      if (s.sol.length === P.lines.length) return solved();
+      render();
+    }
+    function reset() {
+      const s = st();
+      if (s.done || !s.sol.length) return;
+      s.pool = s.pool.concat(s.sol);
+      s.sol = [];
+      s.cursor = { zone: "pool", i: 0 };
+      sfx("whoosh");
+      changed();
+    }
+    function solved() {
+      const P = PF();
+      const s = st();
+      s.done = true;
+      s.lift = null;
+      s.marks = null;
+      s.msg = null;
+      const rec = (RS("greedy").proof || {})[P.id];
+      const firstTry = s.checks <= 1 && s.hints === 0;
+      s.xp = !rec || !rec.solved ? Math.max(10, 25 - 3 * s.hints) + (firstTry ? 10 : 0) : 5; // each hint costs 3 XP on the first build
+      RSet("greedy", (g) => {
+        g.proof = g.proof || {};
+        const r = g.proof[P.id] || { solved: 0, bestChecks: null, firstTry: false };
+        r.solved++;
+        r.bestChecks = r.bestChecks === null ? s.checks : Math.min(r.bestChecks, s.checks);
+        r.firstTry = r.firstTry || firstTry;
+        r.t = Date.now();
+        g.proof[P.id] = r;
+      });
+      api.note(null, true);
+      OPT.player.log("range");
+      award("range_greedy_qed", "Q.E.D.", "Assembled your first exchange-argument proof.");
+      if (GPROOFS.every((Q) => ((RS("greedy").proof || {})[Q.id] || {}).solved)) award("range_greedy_qed_all", "PROOF ENGINEER", "Assembled every exchange-argument proof in the Greedy Lab.");
+      render();
+      sfx("lock");
+      ctx.timeout(() => sfx("correct"), 140);
+      const q = stage.querySelector(".gt-qed");
+      if (q) {
+        gainXP(s.xp, "range: greedy proof", q);
+        burstAt(q, ["#4FD1FF", "#3EF0B8", "#ECE8E1"]);
+        ctx.timeout(() => q.isConnected && q.scrollIntoView({ block: "nearest", behavior: "smooth" }), 120);
+      }
+    }
+    function open(pid) {
+      G.proofs.pid = pid;
+      kbd = false;
+      render();
+    }
+    function onKey(e, onBtn) {
+      const P = PF();
+      const s = st();
+      if (!e.altKey && /^[1-9]$/.test(e.key)) {
+        const Q = GPROOFS[+e.key - 1];
+        if (Q) {
+          e.preventDefault();
+          if (Q.id !== P.id) {
+            sfx("select");
+            open(Q.id);
+          }
+        }
+        return;
+      }
+      if (s.done) {
+        if ((e.key === "Enter" || e.key === " ") && !onBtn) {
+          e.preventDefault();
+          open(GPROOFS[(GPROOFS.indexOf(P) + 1) % GPROOFS.length].id);
+        }
+        return;
+      }
+      const arr = () => (s.cursor.zone === "pool" ? s.pool : s.sol);
+      const fix = () => {
+        if (!arr().length) s.cursor = { zone: s.cursor.zone === "pool" ? "sol" : "pool", i: s.cursor.i };
+        s.cursor.i = clamp(s.cursor.i, 0, Math.max(0, arr().length - 1));
+      };
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (!e.altKey && k === "c") {
+        e.preventDefault();
+        check();
+        return;
+      }
+      if (!e.altKey && k === "h") {
+        e.preventDefault();
+        hint();
+        return;
+      }
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        kbd = true;
+        const d = e.key === "ArrowDown" ? 1 : -1;
+        if (e.altKey && s.cursor.zone === "sol") {
+          const j = s.cursor.i + d;
+          if (j >= 0 && j < s.sol.length) {
+            [s.sol[s.cursor.i], s.sol[j]] = [s.sol[j], s.sol[s.cursor.i]];
+            s.cursor.i = j;
+            sfx("select");
+            changed();
+          }
+          return;
+        }
+        s.cursor.i += d;
+        fix();
+        sfx("hover");
+        render();
+        return;
+      }
+      if (e.altKey) return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        kbd = true;
+        s.cursor = { zone: e.key === "ArrowLeft" ? "pool" : "sol", i: s.cursor.i };
+        fix();
+        sfx("hover");
+        render();
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && !onBtn) {
+        e.preventDefault();
+        kbd = true;
+        fix();
+        moveAcross(s.cursor.zone, s.cursor.i);
+        return;
+      }
+      if ((e.key === "Backspace" || e.key === "Delete") && s.sol.length) {
+        e.preventDefault();
+        moveAcross("sol", s.cursor.zone === "sol" ? clamp(s.cursor.i, 0, s.sol.length - 1) : s.sol.length - 1);
+      }
+    }
+    return { onKey, show: () => render(), open };
+  }
+
   function renderGreedy(root, ctx, params) {
     RS("greedy");
     const G = SESSION.greedy;
@@ -7289,9 +8605,25 @@ def _opt_run(src, entry, cfg_json):
     const tabs = h("div", { class: "gr-tabs", role: "tablist" });
     const body = h("div", { class: "gr-body" });
     root.appendChild(labHeader("greedy"));
-    root.appendChild(h("p", { class: "lead rg-lead" }, "Each tab holds a tempting greedy rule. Feed it inputs. We run the greedy AND a correct algorithm side by side. Make the greedy lose and you've BROKEN it. Small, sneaky inputs work best."));
-    root.appendChild(tabs);
-    root.appendChild(body);
+    /* v2: TOURNAMENT (call the rules, then the judge runs them) · PROVE IT (exchange arguments as Parsons puzzles) ·
+       BREAK IT (craft your own counterexamples). The misconception tally sits beside the tabs. */
+    const MODES = {
+      tour: { label: "TOURNAMENT", key: "T", title: "Call which greedy rules survive, then watch a brute-force judge test them (T)", lead: "Greedy rules are tempting, and most of them are wrong. Call which contenders survive, then a brute-force judge runs every one on hundreds of small random inputs, smallest first. A survivor still isn't proven." },
+      proof: { label: "PROVE IT", key: "P", title: "Assemble the exchange argument for a rule that's actually right (P)", lead: "Experiments don't prove a rule. For the rules that really are optimal, put the exchange argument together line by line: set up, first difference, swap, not worse, repeat. Two lines are decoys." },
+      break: { label: "BREAK IT", key: "B", title: "Craft your own inputs that make greedy rules lose (B)", lead: "Each tab holds a tempting greedy rule. Feed it inputs. We run the greedy AND a correct algorithm side by side. Make the greedy lose and you've BROKEN it. Small, sneaky inputs work best." },
+    };
+    G.mode = MODES[params.mode] ? params.mode : params.c ? "break" : MODES[G.mode] ? G.mode : "tour";
+    const lead = root.appendChild(h("p", { class: "lead rg-lead" }));
+    const modeSeg = h(
+      "div",
+      { class: "seg xr-modeseg gt-modeseg", role: "tablist", "aria-label": "Greedy Lab mode" },
+      Object.keys(MODES).map((id) => h("button", { role: "tab", title: MODES[id].title, "data-mode": id, onclick: () => setMode(id, true) }, MODES[id].label)),
+    );
+    const misBox = h("div", { class: "xr-misreads gt-mis" });
+    root.appendChild(h("div", { class: "xr-modebar" }, modeSeg, misBox));
+    const tourBox = root.appendChild(h("div", { class: "gt-box hidden" }));
+    const proofBox = root.appendChild(h("div", { class: "gt-box hidden" }));
+    const breakBox = root.appendChild(h("div", { class: "gr-break hidden" }, tabs, body));
     let cur = null;
     let cleanup = null;
 
@@ -7961,7 +9293,7 @@ def _opt_run(src, entry, cfg_json):
           ),
           h("p", { class: "muted", style: { margin: 0 } }, "The other three rules fail exactly where this swap fails: their first pick can end late and crowd out more than one interval."),
         ),
-        actions: [{ label: first ? "GOT IT" : "CLOSE", kind: first ? "mint" : "" }],
+        actions: [{ label: "BUILD IT YOURSELF ▸", kind: "ghost", onClick: () => openProof("end") }, { label: first ? "GOT IT" : "CLOSE", kind: first ? "mint" : "" }],
       });
     }
 
@@ -8355,8 +9687,125 @@ def _opt_run(src, entry, cfg_json):
       renderHist("knap", hist);
     }
 
+    /* ---------- v2 · misconceptions: the tally (state.range.greedy.mis + recent), the note, the modals ---------- */
+    function noteGrMis(m, ok) {
+      RSet("greedy", (g) => {
+        g.recent = (Array.isArray(g.recent) ? g.recent : []).concat([ok ? "ok" : m || "x"]).slice(-8);
+        g.mis = g.mis || {};
+        if (!ok && m) g.mis[m] = (g.mis[m] || 0) + 1;
+      });
+      // a pattern = the same misconception behind 2 of your last 5 answers
+      const pattern = !ok && !!m && RS("greedy").recent.slice(-5).filter((v) => v === m).length >= 2;
+      renderGrMis(!ok && m ? m : null);
+      return { pattern };
+    }
+    function grMisNote(m, pattern) {
+      const M = m && GRMIS[m];
+      if (!M) return null;
+      return h(
+        "div",
+        { class: "xr-mnote" + (pattern ? " is-pattern" : "") },
+        h("div", { class: "label " + (pattern ? "label--amber" : "label--cyan") }, (pattern ? "PATTERN · " : "THAT CALL · ") + M.name),
+        h("div", { class: "xr-msay" }, pattern ? M.say : M.what),
+        pattern ? h("div", { class: "xr-mfix" }, M.fix) : null,
+      );
+    }
+    function renderGrMis(flash) {
+      const ms = RS("greedy").mis || {};
+      const ids = GRMIS_IDS.filter((id) => ms[id] > 0).sort((a, b) => ms[b] - ms[a]);
+      const kids = [h("span", { class: "label xr-mrlbl" }, "MISCONCEPTIONS")];
+      if (!ids.length) kids.push(h("span", { class: "xr-mrnone" }, "NONE YET · each wrong call is matched to the misconception behind it"));
+      ids.forEach((id, i) => {
+        const b = h("button", { class: "xr-mr has" + (i === 0 && ms[id] >= 2 ? " is-top" : ""), title: GRMIS[id].name + ": what it is, and the fix", onclick: () => showGrMis(id) }, h("span", null, GRMIS[id].short), h("b", null, String(ms[id])));
+        if (id === flash) restartAnim(b, "is-flash");
+        kids.push(b);
+      });
+      kids.push(h("button", { class: "xr-mr dp2-misall", title: "What each misconception is", onclick: () => showGrMisAll() }, h("span", null, `ALL ${GRMIS_IDS.length}`), h("b", null, "?")));
+      misBox.replaceChildren(...kids);
+    }
+    function showGrMis(id) {
+      const M = GRMIS[id];
+      const c = (RS("greedy").mis || {})[id] || 0;
+      sfx("click");
+      OPT.ui.modal({
+        kicker: `GREEDY MISCONCEPTION · ${c} CALL${c === 1 ? "" : "S"} SO FAR`,
+        title: M.name,
+        body: h("div", { class: "stack xr-mmodal" }, h("p", { class: "muted", style: { margin: 0 } }, M.what), h("div", { class: "feedback feedback--info" }, M.say), h("p", { style: { margin: 0 } }, h("b", null, "THE FIX · "), M.fix)),
+        actions: [{ label: "GOT IT" }],
+      });
+    }
+    function showGrMisAll() {
+      const ms = RS("greedy").mis || {};
+      sfx("click");
+      let list = null; // closed before a detail opens, so modals never stack
+      list = OPT.ui.modal({
+        kicker: "GREEDY LAB · RESEARCH A §F7",
+        title: "THE GREEDY MISCONCEPTIONS",
+        wide: true,
+        body: h(
+          "div",
+          { class: "stack dp2-misall-list" },
+          h("p", { class: "muted", style: { margin: 0 } }, "Every wrong call in the tournament, and every decoy in the proofs, is matched to one of these: trusting the locally best move, trusting experiments as proof, reusing a rule on a look-alike problem — or over-correcting and trusting no greedy at all."),
+          GRMIS_IDS.map((id) =>
+            h(
+              "button",
+              {
+                class: "dp2-misrow",
+                onclick: () => {
+                  if (list) list.close();
+                  showGrMis(id);
+                },
+              },
+              h("span", { class: "dp2-misname" }, h("b", null, GRMIS[id].name), h("span", { class: "chip" + (ms[id] ? " chip--amber" : "") }, `×${ms[id] || 0}`)),
+              h("span", { class: "dp2-miswhat" }, GRMIS[id].what),
+            ),
+          ),
+        ),
+        actions: [{ label: "GOT IT" }],
+      });
+    }
+
+    /* ---------- v2 · modes ---------- */
+    const api = { ctx, note: noteGrMis, misNote: grMisNote, setMode: (id, user) => setMode(id, user), openProof: (pid) => openProof(pid) };
+    const T = gtTourney(tourBox, api);
+    const P = gtProofs(proofBox, api);
+    function setMode(id, user) {
+      if (user && G.mode === id) return;
+      G.mode = id;
+      if (user) sfx("select");
+      Array.from(modeSeg.children).forEach((b) => {
+        const on = b.getAttribute("data-mode") === id;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      lead.textContent = MODES[id].lead;
+      if (id !== "tour") T.pause();
+      tourBox.classList.toggle("hidden", id !== "tour");
+      proofBox.classList.toggle("hidden", id !== "proof");
+      breakBox.classList.toggle("hidden", id !== "break");
+      if (id === "tour") T.show();
+      if (id === "proof") P.show();
+      if (id === "break" && cur && cur.id === "jump") window.dispatchEvent(new Event("resize")); // the arcs measure the tiles
+    }
+    function openProof(pid) {
+      P.open(pid);
+      setMode("proof", true);
+      const y = modeSeg.getBoundingClientRect().top + window.scrollY - 96; // clear of the sticky top bar
+      if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+
     ctx.on(document, "keydown", (e) => {
-      if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey || document.querySelector(".modal-wrap")) return;
+      if (isTyping(e.target) || e.ctrlKey || e.metaKey || document.querySelector(".modal-wrap")) return;
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (!e.altKey && (k === "t" || k === "p" || k === "b")) {
+        e.preventDefault();
+        setMode(k === "t" ? "tour" : k === "p" ? "proof" : "break", true);
+        return;
+      }
+      const onBtn = !!e.target && e.target.tagName === "BUTTON";
+      if (G.mode === "tour") return void (e.altKey || T.onKey(e, onBtn));
+      if (G.mode === "proof") return void P.onKey(e, onBtn);
+      if (e.altKey) return;
       const i = "1234".indexOf(e.key);
       if (i >= 0 && CHALLENGES[i] !== cur) {
         sfx("select");
@@ -8365,6 +9814,8 @@ def _opt_run(src, entry, cfg_json):
     });
     ctx.add(() => cleanup && cleanup());
     open(start);
+    renderGrMis(null);
+    setMode(G.mode, false);
   }
 
   /* ================================================================== *
@@ -8450,15 +9901,30 @@ def _opt_run(src, entry, cfg_json):
           return kids;
         })(),
       },
-      greedy: {
-        rows: [
-          [`${broken}/6`, "GREEDIES BROKEN"],
-          [gs.unbreakable ? "FOUND" : "???", "THE UNBREAKABLE"],
-          [fmt(gs.attempts), "ATTEMPTS"],
-        ],
-        prog: (broken + (gs.unbreakable ? 1 : 0)) / 7,
-        progTxt: `${broken + (gs.unbreakable ? 1 : 0)}/7 TARGETS`,
-      },
+      greedy: (() => {
+        const tours = GT_IDS.filter((id) => (gs.tour || {})[id]).length;
+        const proofs = GPROOFS.filter((P) => ((gs.proof || {})[P.id] || {}).solved).length;
+        const targets = BREAKABLE.length + 1 + GT_IDS.length + GPROOFS.length;
+        const got = broken + (gs.unbreakable ? 1 : 0) + tours + proofs;
+        return {
+          rows: [
+            [`${tours}/${GT_IDS.length}`, "TOURNAMENTS"],
+            [`${proofs}/${GPROOFS.length}`, "PROOFS BUILT"],
+            [`${broken}/${BREAKABLE.length}`, "BROKEN BY HAND"],
+          ],
+          prog: got / targets,
+          progTxt: `${got}/${targets} TARGETS`,
+          // the greedy misconceptions behind wrong calls (research A §F7), most frequent first
+          note: (() => {
+            const ms = gs.mis || {};
+            const top = GRMIS_IDS.filter((id) => ms[id] > 0).sort((a, b) => ms[b] - ms[a]);
+            const kids = [h("span", { class: "label" }, "MISCONCEPTIONS")];
+            if (!top.length) kids.push(h("span", { class: "rg-mrnone" }, "none yet"));
+            top.slice(0, 3).forEach((id, i) => kids.push(h("span", { class: "rg-mr" + (i === 0 && ms[id] >= 2 ? " is-top" : "") }, `${GRMIS[id].short} ×${ms[id]}`)));
+            return kids;
+          })(),
+        };
+      })(),
       stress: (() => {
         const ss = OPT.stressStats ? OPT.stressStats() : { fixed: 0, total: 5, runs: 0, tests: 0 };
         return {
@@ -8573,6 +10039,8 @@ def _opt_run(src, entry, cfg_json):
       RETURN_PRESETS, MODELS, popModels, popChoices, popModelOf, orderOptions, printLines, loopLines, activeLines, fifoLines, ssNoUndo, ssOuterFirst, combineText, unfoldTrace, baseValue, pyPrint, DRILL, DRILL_TOTAL,
       // DP Lab v2 (checked by tools/check_dp_lab.py)
       DP2, DPB, DPMIS, DP_SLOTS, DPPROBES, dpPretty, dpRun, dpTest, dpSuite, dpFirstWrong,
+      // Greedy Lab v2 (checked by tools/check_greedy_lab.py)
+      GRMIS, GT, GT_IDS, GPROOFS, GBEATS, GHONEST, grRng, grSuite, grRun, grHidden, grOrders, gtLost, gtCorrect, knapL, knapBest, fmtMoney, meetBrute, jumpRun, JUMP_PICK, KNAP_ORDER,
     },
   });
 })();
