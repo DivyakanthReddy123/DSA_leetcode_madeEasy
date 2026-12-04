@@ -335,3 +335,9 @@ real-device phone testing.
   8 new tree problems, all 17 tagged; hints checked on 2,000 random trees) verified and committed; a new "Tree BFS (level
   order)" pattern family for 102 / 199. Greedy Lab v2 (#11) is being built by an agent. Next: Greedy Lab v2, FSRS
   rematch retirement, X-Ray Trust mode, S02 · E10 "Tries".
+
+- 23:45 → 01:10 — **Research Phase 2 #11 — Greedy Lab v2** (rule tournament judged by a brute force with "survived ≠
+  proven", exchange-argument Parsons proofs, misconception tally; `tools/check_greedy_lab.py` 728,259 checks) and the
+  **rematch ladder** finishing #8 (retire after 3 clean due rematches on different days, sibling problems, 20-review
+  calibration multiplier; `tools/check_rematch.js`) verified and committed. All three lab upgrades (X-Ray, DP, Greedy)
+  are in. E10 "Tries" is being built. Next: #12 mastery gate + calibration panel, then E11 "Heaps & Top-K".

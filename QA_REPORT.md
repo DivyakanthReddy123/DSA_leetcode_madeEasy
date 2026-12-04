@@ -266,3 +266,12 @@ Both built by background agents (each cut off once by the usage limit and resume
 | E09 content | `compute_numbers.py` ALL NUMBERS CHECKED (167 `T.word` phrases, every listing in a fresh process, every checkpoint option); `tools/check_hints_ep09.py` ALL OK (8 new problems vs a brute force on 2,000 random trees each + 21 LeetCode examples) | ✅ |
 | E09 site | Briefings card (07:43 · level 9 · 1250–1850); player loads `ep09.mp4` (463.94 s); checkpoints C, A, D, B; the pre-question card appears at 95.32 s (pauseAt 95.267) — a first attempt stalled because the page was a background tab, playback resumed fine; lobby track E06–E09 + E10 SOON; 0 console errors | ✅ |
 | Pattern families | LC 102 / 199 (level order) moved to a new "Tree BFS (level order)" family; `check_patterns.js`: 96 problems → 15 families, ALL OK | ✅ |
+
+## Greedy Lab v2 + the rematch ladder — 2026-12-03/04, 23:45 → 01:10
+
+| Area | Test | Result |
+|---|---|---|
+| Greedy Lab v2 | `tools/check_greedy_lab.py` ALL OK (728,259 checks; catches 9 deliberately broken copies); `check_dp_lab.py` (12,639) and `check_xray.py` (991) still pass | ✅ |
+| Greedy Lab v2 site | 1280: TOURNAMENT / PROVE IT / BREAK IT tabs, misconception tally, 4 arenas, contender cards with SURVIVES / BREAKS calls; 375: scrollWidth 375, no target under 44 px; 0 console errors | ✅ |
+| Rematch ladder | `tools/check_rematch.js` ALL OK (81 checks: retirement on 3 different days, ladder reset on a miss, sibling choice, the ×0.8 / ×1.2 multiplier); `check_fsrs.js` research vectors and `check_patterns.js` still pass | ✅ |
+| Rematch ladder site | Review → REMATCHES shows the ladder rule and "CLEAN 0/3" per problem; `state.srsCal` initialised on an existing save `{mult: 1, done: 0}`; the Review intro now describes FSRS (the old "1, 3, 7, 16 days" line was stale); 375 px scrollWidth 375; 0 console errors | ✅ |
