@@ -51,7 +51,10 @@
 .season-node .chip { align-self: flex-start; }
 .season-node.soon { cursor: default; opacity: 0.45; }
 .season-node.soon:hover { transform: none; background: var(--bg-deep); }
-@media (max-width: 700px) { .season-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .season-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .season-node.sn-far { display: none; } /* phones: only the 4 nodes around the next briefing */
+}
 .mode-tile, .mode-pick { min-height: 170px; }
 .mode-top { align-items: flex-start; margin: 4px 0 14px; }
 .mode-name { margin-bottom: 6px; }

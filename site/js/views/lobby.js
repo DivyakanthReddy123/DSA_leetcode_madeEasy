@@ -101,7 +101,15 @@
       const pad2 = (n) => String(n).padStart(2, "0");
       const season = h("div", { class: "card" }, h("div", { class: "row row--between" }, h("div", { class: "h3" }, `${cur.code} // ${cur.short}`), h("span", { class: "label" }, `${sIds.filter((e) => st.episodes[e] && st.episodes[e].watched).length}/${sIds.length}`)));
       const track = h("div", { class: "season-track" });
-      sIds.forEach((id) => {
+      // built episodes, then planned ones (docs/CURRICULUM.md) in rows of 5, always ending on at least one planned slot.
+      // Phones keep 4 nodes around your next briefing (`sn-far` hides the rest there); the link below opens them all.
+      const builtNums = new Set(sIds.map((id) => OPT.episodeNum(id)));
+      const soon = (cur.upcoming || []).filter((u) => !builtNums.has(u.num)); // a built episode replaces its placeholder
+      const nSoon = Math.max(0, Math.min(soon.length, Math.ceil((sIds.length + 1) / 5) * 5 - sIds.length));
+      const atNext = sIds.indexOf(next);
+      const nearFrom = atNext >= 0 ? Math.max(0, Math.min(atNext - 1, sIds.length + nSoon - 4)) : Math.max(0, sIds.length - 4);
+      const far = (i) => (i < nearFrom || i >= nearFrom + 4 ? "sn-far" : "");
+      sIds.forEach((id, i) => {
         const ep = OPT_DATA.episodes && OPT_DATA.episodes[id];
         if (!ep) return;
         const done = st.episodes[id] && st.episodes[id].watched;
@@ -110,7 +118,7 @@
           h(
             "div",
             {
-              class: `season-node ${done ? "done" : ""} ${isNext ? "next" : ""}`,
+              class: `season-node ${done ? "done" : ""} ${isNext ? "next" : ""} ${far(i)}`,
               onclick: () => {
                 OPT.sfx.play("click");
                 OPT.go("briefings", { ep: id });
@@ -124,15 +132,12 @@
           ),
         );
       });
-      // planned episodes fill the rest of the track, dimmed and not clickable
-      (cur.upcoming || [])
-        .filter((u) => !sIds.some((id) => OPT.episodeNum(id) === u.num)) // a built episode replaces its placeholder
-        .slice(0, Math.max(0, 5 - sIds.length))
-        .forEach((u) =>
+      // planned episodes, dimmed and not clickable
+      soon.slice(0, nSoon).forEach((u, j) =>
         track.appendChild(
           h(
             "div",
-            { class: "season-node soon", title: `Coming next: E${pad2(u.num)} — ${u.title}` },
+            { class: `season-node soon ${far(sIds.length + j)}`, title: `Coming next: E${pad2(u.num)} — ${u.title}` },
             h("div", { class: "sn-num" }, `E${pad2(u.num)}`),
             h("div", { class: "sn-title" }, u.title),
             h("div", { class: "sn-meta" }, "IN PRODUCTION"),
@@ -141,6 +146,7 @@
         ),
       );
       season.appendChild(track);
+      if (sIds.length > 4) season.appendChild(h("div", { class: "row mt" }, h("a", { href: "#/briefings", class: "label label--cyan link-tap" }, `SEE ALL ${sIds.length} BRIEFINGS →`)));
 
       root.appendChild(h("div", { class: "grid lobby-grid mt-l" }, missions, season));
 

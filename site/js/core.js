@@ -258,10 +258,13 @@
       short: "LINEAR PATTERNS → TREES → GRAPHS",
       lead: "The interview patterns in the order the major roadmaps teach them: linear patterns first, then trees and graphs. Every episode runs the solver's loop — constraints, brute force, small cases, reduce, prove, template, stress test. New episodes land here as they're made.",
       upcoming: [
-        { num: 7, title: "Binary Search the Answer" },
-        { num: 8, title: "Stacks & Monotonic Stacks" },
-        { num: 9, title: "Trees Think Recursively" },
-        { num: 10, title: "Tries" },
+        { num: 13, title: "Order of Operations" },
+        { num: 14, title: "Who's Connected?" },
+        { num: 15, title: "The Weighted Road" },
+        { num: 16, title: "Two Strings, One Table" },
+        { num: 17, title: "Knapsack & Interval DP" },
+        { num: 18, title: "Intervals & Sweep" },
+        { num: 19, title: "Bits" },
       ],
     },
   ];
