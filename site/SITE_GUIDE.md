@@ -41,6 +41,11 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
   also drives the **rematch ladder** (3 clean due rematches on different days retire a problem — `retired`, un-retire in
   Review; a sibling from the same pattern family within ±150 can stand in, `via`) and `state.srsCal` (every 20 rematch
   reviews, predicted vs actual recall moves a 0.5–2× interval multiplier). `node tools/check_rematch.js` tests both.
+  `queue()` = today's due items within the **daily caps** (2 rematches + 30 cards; a first attempt isn't a rematch) →
+  `{items, held, done, caps}` — badges, the lobby, Plan and Review use it (`#/review?all=1` shows everything due).
+  `gradeFromResult(score, seconds, difficulty)`: a clean solve over 1.5 × the target time (20 / 35 / 50 min) is Hard;
+  `easyEligible` + `feltEasy(id)` upgrade today's Good review to Easy (the result card's FELT EASY button).
+  `node tools/check_srs_daily.js` tests both.
   Ids: `p:<pid>` rematches, `f:<ep>:<i>` briefing flashcards, `i:<pid>` missing-insight cards (text in `state.insights`).
 - `OPT.sfx.play(name)`: `click hover select correct wrong lock tick whoosh rankup match defuse boom`.
 - `OPT.ui`: `toast(msg, kind, ms, sub)`, `modal({kicker, title, body, actions, wide})`, `mcq({prompt, code, options, answer, explain, kind, onAnswer})`,

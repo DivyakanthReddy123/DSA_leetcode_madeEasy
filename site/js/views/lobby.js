@@ -10,7 +10,7 @@
     if (!st.profile.calibrated) return { label: "CALIBRATE", sub: "12 quick rounds set your starting rank — skip the basics you already know", go: ["calibration"] };
     if (st.activeMatch) return { label: "RESUME MATCH", sub: `#${st.activeMatch.pid} is still on the clock`, go: ["ranked"] };
     const today = OPT.player.today();
-    const due = OPT.srs.due().length;
+    const due = OPT.srs.queue().items.length; // within the daily caps
     if (due >= 5 && (today.reviews || 0) < 5) return { label: "WARM UP", sub: `${due} reviews due — recall before you learn`, go: ["review"] };
     const nx = OPT.plan.nextEpisode();
     if (nx && (today.episodes || 0) < 1) {
@@ -152,7 +152,7 @@
 
       /* ---------------- modes ---------------- */
       root.appendChild(OPT.ui.section("", "GAME MODES"));
-      const due = OPT.srs.due().length;
+      const due = OPT.srs.queue().items.length; // within the daily caps
       const nEps = OPT.episodeIds().length;
       const modes = [
         { id: "ranked", g: "ranked", t: "RANKED", d: "Real LeetCode problems matched to your rating. Win → climb.", tag: `${info.label}`, c: "var(--red)" },

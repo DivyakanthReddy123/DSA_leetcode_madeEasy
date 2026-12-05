@@ -25,7 +25,7 @@
   plan.missionsToday = function () {
     const R = OPT_DATA.routine;
     const today = OPT.player.today();
-    const dueAtStart = OPT.srs.due().length;
+    const dueAtStart = OPT.srs.queue().items.length; // within the daily caps
     const list = [];
     for (const [key, count] of R.budgets[plan.budget()]) {
       const def = R.missions[key];

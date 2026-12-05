@@ -315,7 +315,7 @@
           );
         }
         paintModes();
-        const due = OPT.srs.due("p:").length;
+        const due = OPT.srs.queue().items.filter((x) => x.id.startsWith("p:")).length; // within the daily cap
         root.appendChild(
           h(
             "div",
@@ -1091,7 +1091,7 @@
           const r0 = OPT.player.rating(p.topic);
           const res = rated ? OPT.player.rate({ topic: p.topic, difficulty: p.rating, score, source: "match" }) : null;
           const xp = Math.round((rated ? 40 : 20) + (rated ? 60 : 30) * score);
-          const grade = OPT.srs.gradeFromScore(score);
+          const grade = OPT.srs.gradeFromResult(score, seconds, p.difficulty); // a slow clean solve is Hard (research B §2.1.4)
           // a sibling counts as the original's review: schedule (and climb) the original's card
           const of = a.siblingOf && byId[a.siblingOf] ? byId[a.siblingOf] : null;
           const sid = `p:${(of || p).id}`;
@@ -1144,7 +1144,9 @@
             if (last3.length === 3 && last3.every((x) => x.score >= 0.85)) OPT.player.award("hat-trick", "HAT TRICK", "Three wins in a row.");
           }
           if (wins.length >= 10) OPT.player.award("ten-wins", "DOUBLE DIGITS", "Ten ranked wins.");
-          showResult(p, o, score, res, xp, srs, a, seconds, insight, { step: lad.step, of, id: sid });
+          const slow = grade === 1 && OPT.srs.gradeFromScore(score) === 2; // clean, but over 1.5 × the target time
+          const easy = grade === 2 && OPT.srs.easyEligible(score, seconds, p.difficulty); // may be marked "felt easy"
+          showResult(p, o, score, res, xp, srs, a, seconds, insight, { step: lad.step, of, id: sid, slow, easy, difficulty: p.difficulty });
           if (recal) {
             const f = recal.last.factor;
             OPT.ui.toast(f < 1 ? `REMATCH INTERVALS SHORTENED · ×${recal.mult.toFixed(2)}` : f > 1 ? `REMATCH INTERVALS STRETCHED · ×${recal.mult.toFixed(2)}` : `REMATCH INTERVALS CHECKED · ×${recal.mult.toFixed(2)}`, "cyan", 6500, recal.note);
@@ -1164,15 +1166,16 @@
         );
       }
       /** what this review did to the ladder, in one line */
-      function stepNote(step, L) {
+      function stepNote(step, L, lad) {
         const more = L.of - L.rungs;
         const toGo = more === 1 ? "One more clean rematch on a later day retires it." : `${more} more clean rematches on later days retire it.`;
+        const slowNote = lad && lad.slow ? `Clean, but slower than 1.5 × the ${OPT.srs.TARGET_MIN[lad.difficulty] || 35}-minute target for ${lad.difficulty || "Medium"}, so FSRS counts it as Hard` : "";
         const notes = {
-          first: `${L.of} clean rematches (no hints), each on its own day, retire it.`,
+          first: slowNote ? `${slowNote} and brings it back sooner. ${L.of} clean rematches (no hints), each on its own day, retire it.` : `${L.of} clean rematches (no hints), each on its own day, retire it.`,
           miss: `It comes back soon. ${L.of} clean rematches (no hints), each on its own day, retire it.`,
           reset: `A miss restarts the ladder: ${L.of} new clean rematches on different days retire it.`,
           unretire: "A miss on a retired problem puts it back on the ladder.",
-          assisted: `A pass, but not a clean one (a hint, or 3+ wrong submissions), so the ladder holds. ${toGo}`,
+          assisted: slowNote ? `${slowNote}, and the ladder holds. ${toGo}` : `A pass, but not a clean one (a hint, or 3+ wrong submissions), so the ladder holds. ${toGo}`,
           early: `It wasn't due yet, so FSRS logged it but the ladder didn't move: only spaced rematches climb. ${toGo}`,
           kept: `Back on the ladder: it stays in the queue until ${L.of} new clean rematches on different days.`,
         };
@@ -1212,13 +1215,37 @@
             );
             return;
           }
-          box.append(
+          // research B §2.1.4: Easy needs a clean solve within 0.6 × the target time AND the learner's say-so
+          const easyIn = lad.easy && !lad.felt ? OPT.srs.easyPreview(lad.id) : null;
+          const parts = [
             h("div", { class: "label" }, "REMATCH SCHEDULED"),
             h("div", { class: "display cyan rl-big" }, `${card.interval}D`),
             h("div", { class: "label" }, `ON ${card.due}`),
             R.ladderPips(lad.id),
-            h("p", { class: "muted rl-note" }, stepNote(lad.step, L)),
-          );
+            h("p", { class: "muted rl-note" }, stepNote(lad.step, L, lad)),
+            lad.felt ? h("p", { class: "muted rl-note" }, "Marked easy: FSRS spaced the next rematch out further.") : null,
+            easyIn && easyIn > card.interval
+              ? h(
+                  "div",
+                  { class: "rl-keep" },
+                  h(
+                    "button",
+                    {
+                      class: "btn btn--sm btn--ghost",
+                      title: "Solved clean in well under the target time. Only if it really felt easy: it comes back later.",
+                      onclick: () => {
+                        if (!OPT.srs.feltEasy(lad.id)) return;
+                        OPT.sfx.play("select");
+                        lad.felt = true;
+                        paint();
+                      },
+                    },
+                    `FELT EASY → ${easyIn}D`,
+                  ),
+                )
+              : null,
+          ];
+          box.append(...parts.filter(Boolean)); // append() would print a null as the text "null"
         };
         paint();
         return box;

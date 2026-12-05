@@ -27,10 +27,16 @@
     render(root, params) {
       let onKey = null;
       const isCard = (id) => id.startsWith("f:") || id.startsWith("i:");
-      const dueCards = OPT.srs.due().filter((x) => isCard(x.id)).map((x) => cardFor(x.id)).filter(Boolean);
-      const dueMatches = OPT.srs.due("p:");
-      const dueTpl = OPT.srs.due("t:").map((x) => (OPT_DATA.templates || []).find((t) => `t:${t.id}` === x.id)).filter(Boolean);
+      // today's queue keeps to the daily caps (2 rematches, 30 cards — research B §2.1.5); ?all=1 shows everything due
+      const q = OPT.srs.queue();
+      const showAll = params.all === "1";
+      const dueList = showAll ? OPT.srs.due() : q.items;
+      const held = showAll ? 0 : q.held.rematches + q.held.cards;
+      const dueCards = dueList.filter((x) => isCard(x.id)).map((x) => cardFor(x.id)).filter(Boolean);
+      const dueMatches = dueList.filter((x) => x.id.startsWith("p:"));
+      const dueTpl = dueList.filter((x) => x.id.startsWith("t:")).map((x) => (OPT_DATA.templates || []).find((t) => `t:${t.id}` === x.id)).filter(Boolean);
       let tab = params.tab || (dueCards.length || (!dueMatches.length && !dueTpl.length) ? "cards" : dueMatches.length ? "matches" : "templates");
+      const goTab = (t) => OPT.go("review", showAll ? { tab: t, all: "1" } : { tab: t });
 
       root.appendChild(
         h(
@@ -44,11 +50,23 @@
       const tabs = h(
         "div",
         { class: "seg mt" },
-        h("button", { class: tab === "cards" ? "on" : "", onclick: () => OPT.go("review", { tab: "cards" }) }, `FLASHCARDS · ${dueCards.length}`),
-        h("button", { class: tab === "matches" ? "on" : "", onclick: () => OPT.go("review", { tab: "matches" }) }, `REMATCHES · ${dueMatches.length}`),
-        h("button", { class: tab === "templates" ? "on" : "", onclick: () => OPT.go("review", { tab: "templates" }) }, `TEMPLATES · ${dueTpl.length}`),
+        h("button", { class: tab === "cards" ? "on" : "", onclick: () => goTab("cards") }, `FLASHCARDS · ${dueCards.length}`),
+        h("button", { class: tab === "matches" ? "on" : "", onclick: () => goTab("matches") }, `REMATCHES · ${dueMatches.length}`),
+        h("button", { class: tab === "templates" ? "on" : "", onclick: () => goTab("templates") }, `TEMPLATES · ${dueTpl.length}`),
       );
       root.appendChild(tabs);
+      if (held) {
+        const parts = [q.held.rematches ? `${q.held.rematches} rematch${q.held.rematches === 1 ? "" : "es"}` : "", q.held.cards ? `${q.held.cards} card${q.held.cards === 1 ? "" : "s"}` : ""].filter(Boolean).join(" and ");
+        root.appendChild(
+          h(
+            "div",
+            { class: "feedback feedback--info mt rv-cap" },
+            h("div", { class: "label label--cyan" }, `DAILY CAP · ${q.caps.rematches} REMATCHES · ${q.caps.cards} CARDS`),
+            h("p", { class: "muted", style: { margin: "6px 0 0", fontSize: "14px" } }, `${parts} ${held === 1 ? "is" : "are"} still due. ${held === 1 ? "It waits" : "They wait"} for tomorrow: FSRS counts the real gap, so a late review costs nothing, and a short daily queue keeps each re-solve cold.`),
+            h("div", { class: "row mt-s" }, h("a", { href: "#/review?tab=" + tab + "&all=1", class: "label label--cyan link-tap" }, "SHOW ALL DUE →")),
+          ),
+        );
+      }
       const stage = h("div", { class: "mt-l" });
       root.appendChild(stage);
 
@@ -83,7 +101,8 @@
       function renderMatches() {
         const L = OPT.srs.LADDER;
         stage.appendChild(h("p", { class: "muted rl-intro" }, `The rematch ladder: ${L.RUNGS} clean rematches (no hints), each on a different day, retire a problem. A miss restarts its ladder; a pass that needed help holds it.`));
-        if (!dueMatches.length) stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "NO REMATCHES DUE"), h("p", null, "Every ranked match schedules its own rematch. Keep playing.")));
+        if (!dueMatches.length && !showAll && q.held.rematches) stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "TODAY'S REMATCHES ARE DONE"), h("p", null, `${q.done.rematches} rematch${q.done.rematches === 1 ? "" : "es"} today. The rest wait for tomorrow.`)));
+        else if (!dueMatches.length) stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "NO REMATCHES DUE"), h("p", null, "Every ranked match schedules its own rematch. Keep playing.")));
         else stage.appendChild(h("div", { class: "grid grid-auto stagger" }, dueMatches.map(dueCard)));
         stage.appendChild(h("div", { class: "grid grid-2 mt-l rl-panels" }, retiredCard(), calibrationCard()));
       }
@@ -154,6 +173,10 @@
 
       function renderCards(queue, ahead) {
         stage.innerHTML = "";
+        if (!queue.length && !ahead && !showAll && q.held.cards) {
+          stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "TODAY'S CARDS ARE DONE"), h("p", null, `${q.done.cards} card${q.done.cards === 1 ? "" : "s"} today. The rest wait for tomorrow.`)));
+          return;
+        }
         if (!queue.length) {
           const all = Object.keys(S().srs).filter(isCard).map(cardFor).filter(Boolean);
           stage.appendChild(

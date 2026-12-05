@@ -334,6 +334,17 @@
   function gradeOfScore(score) {
     return score >= 0.95 ? 2 : score >= 0.7 ? 1 : 0;
   }
+  /** Interview-like target times per difficulty, in minutes (research B §2.1.4 [ours]). */
+  const TARGET_MIN = { Easy: 20, Medium: 35, Hard: 50 };
+  const targetSec = (difficulty) => (TARGET_MIN[difficulty] || TARGET_MIN.Medium) * 60;
+  /** The full outcome → grade table (research B §2.1.4): a clean solve slower than 1.5 × the target time is Hard; a
+   *  clean one within 0.6 × the target that the learner says felt easy is Easy; otherwise the score decides. */
+  function gradeOfResult(score, seconds, difficulty, feltEasy) {
+    const g = gradeOfScore(score);
+    if (g < 2 || !(seconds > 0)) return g;
+    if (seconds > 1.5 * targetSec(difficulty)) return 1;
+    return feltEasy && seconds <= 0.6 * targetSec(difficulty) ? 3 : 2;
+  }
   /** One review's effect on a problem card's ladder.
    *  card {clean: [days], retired, retiredOn} · r {grade 0–3, hints, day, elapsed: days since the previous review (null for
    *  the first attempt), due: was it a scheduled rematch?} → {clean, retired, retiredOn, step}
@@ -1002,6 +1013,43 @@
      a struggled win or one hint is HARD; 2+ hints, the solution or a forfeit is AGAIN (re-solve tomorrow).
      (Fix from docs/research/B_adaptive_practice.md: the old ≥0.85 → Easy rule rewarded struggled wins.) */
   SRS.gradeFromScore = gradeOfScore;
+  SRS.gradeFromResult = gradeOfResult;
+  SRS.TARGET_MIN = TARGET_MIN;
+  /** may this result be upgraded to Easy? (clean, and within 0.6 × the target time) */
+  SRS.easyEligible = (score, seconds, difficulty) => gradeOfScore(score) >= 2 && seconds > 0 && seconds <= 0.6 * targetSec(difficulty);
+  /** index of the latest review log row for `id` (−1 if none) */
+  const lastRowIndex = (id) => {
+    const log = state.revlog || [];
+    for (let i = log.length - 1; i >= 0; i--) if (log[i] && log[i].id === id) return i;
+    return -1;
+  };
+  /** today's Good review of `id` regraded Easy, from the state before it (the review log keeps S0, D0 and the elapsed
+   *  days): {i: the log row, nx: the new plan} or null when the latest review isn't today's Good */
+  function easyRegrade(id) {
+    const today = U.todayKey();
+    const i = lastRowIndex(id);
+    const row = i >= 0 ? state.revlog[i] : null;
+    if (!row || row.day !== today || row.grade !== 3 || !state.srs[id]) return null;
+    const prev = row.S0 != null ? { S: row.S0, D: row.D0, last: U.addDays(today, -(row.elapsed || 0)) } : null;
+    return { i, nx: plan(id, prev, 3, today) };
+  }
+  /** days until the next review if today's Good review of `id` becomes Easy (null if it can't) */
+  SRS.easyPreview = (id) => {
+    const e = easyRegrade(id);
+    return e ? e.nx.I : null;
+  };
+  /** "FELT EASY": upgrade today's Good review of `id` to Easy. The ladder and calibration treat Good and Easy alike
+   *  (both are clean passes), so only S, D and the next date change. Returns the card, or null if it can't. */
+  SRS.feltEasy = function (id) {
+    const e = easyRegrade(id);
+    if (!e) return null;
+    const today = U.todayKey();
+    OPT.store.update((s) => {
+      Object.assign(s.srs[id], { S: e.nx.S, D: e.nx.D, interval: e.nx.I, due: U.addDays(today, e.nx.I) });
+      Object.assign(s.revlog[e.i], { grade: 4, R: r3(e.nx.R), S1: r3(e.nx.S), D1: r3(e.nx.D), felt: "easy" });
+    });
+    return state.srs[id];
+  };
   /** due items in rotation (retired problems are out), most at risk first (lowest predicted recall), then the oldest due date */
   SRS.due = function (prefix) {
     const today = U.todayKey();
@@ -1009,6 +1057,34 @@
       .filter(([id, it]) => (!prefix || id.startsWith(prefix)) && it && !it.retired && it.due && it.due <= today)
       .map(([id, it]) => Object.assign({ id, R: SRS.recall(it, today) }, it))
       .sort((a, b) => a.R - b.R || (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
+  };
+  /* Daily caps (research B §2.1.5 [ours]): at most 2 rematches and 30 cards (flashcards, insight cards, templates) a day.
+     The rest wait for tomorrow (still most at risk first): FSRS uses the real elapsed time, so a late review costs nothing. */
+  const CAPS = { rematches: 2, cards: 30 };
+  SRS.CAPS = CAPS;
+  const capOf = (id) => (isProblem(id) ? "rematches" : "cards");
+  /** reviews done today per cap; a problem's first attempt (its enrolment, no elapsed time) isn't a rematch */
+  SRS.doneToday = function () {
+    const today = U.todayKey();
+    const out = { rematches: 0, cards: 0 };
+    for (const r of state.revlog || []) if (r && r.day === today && !(isProblem(r.id) && r.elapsed == null)) out[capOf(r.id)]++;
+    return out;
+  };
+  /** today's queue: the due items (most at risk first) that fit in what's left of the daily caps.
+   *  {items, held: {rematches, cards} still due but left for tomorrow, done: doneToday(), caps} */
+  SRS.queue = function () {
+    const done = SRS.doneToday();
+    const left = { rematches: Math.max(0, CAPS.rematches - done.rematches), cards: Math.max(0, CAPS.cards - done.cards) };
+    const held = { rematches: 0, cards: 0 };
+    const items = [];
+    for (const it of SRS.due()) {
+      const k = capOf(it.id);
+      if (left[k] > 0) {
+        left[k]--;
+        items.push(it);
+      } else held[k]++;
+    }
+    return { items, held, done, caps: CAPS };
   };
   SRS.get = (id) => state.srs[id];
 

@@ -11,7 +11,7 @@
     { id: "raids", label: "RAIDS" },
     { id: "range", label: "RANGE" },
     { id: "drills", label: "DRILLS" },
-    { id: "review", label: "REVIEW", badge: () => OPT.srs.due().length },
+    { id: "review", label: "REVIEW", badge: () => OPT.srs.queue().items.length },
     { id: "career", label: "CAREER" },
     { id: "plan", label: "PLAN" },
   ];
