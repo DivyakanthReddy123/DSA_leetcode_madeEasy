@@ -341,3 +341,10 @@ real-device phone testing.
   **rematch ladder** finishing #8 (retire after 3 clean due rematches on different days, sibling problems, 20-review
   calibration multiplier; `tools/check_rematch.js`) verified and committed. All three lab upgrades (X-Ray, DP, Greedy)
   are in. E10 "Tries" is being built. Next: #12 mastery gate + calibration panel, then E11 "Heaps & Top-K".
+
+## 2026-12-04 — E10, mastery + calibration, E11
+- **S02 · E10 "Tries"** (5:41; 208, 211, 212; a new trie family) and a fix to E09's tree-bank check; **Research Phase 2
+  #12 — mastery gate + calibration panel** (Career MASTERY / CALIBRATION, a gentle Plan/lobby note; `check_mastery.js`);
+  **S02 · E11 "Heaps & Top-K"** (7:57; 7 new heap problems + 347; a new heap family; 106 problems) — all verified and
+  committed. Agents were cut off by the usage limit several times and resumed after each reset. Next: S02 · E12
+  "Flood the Map", X-Ray Trust mode, comparison modes / faded Parsons (#13).

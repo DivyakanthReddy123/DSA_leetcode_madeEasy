@@ -275,3 +275,12 @@ Both built by background agents (each cut off once by the usage limit and resume
 | Greedy Lab v2 site | 1280: TOURNAMENT / PROVE IT / BREAK IT tabs, misconception tally, 4 arenas, contender cards with SURVIVES / BREAKS calls; 375: scrollWidth 375, no target under 44 px; 0 console errors | ✅ |
 | Rematch ladder | `tools/check_rematch.js` ALL OK (81 checks: retirement on 3 different days, ladder reset on a miss, sibling choice, the ×0.8 / ×1.2 multiplier); `check_fsrs.js` research vectors and `check_patterns.js` still pass | ✅ |
 | Rematch ladder site | Review → REMATCHES shows the ladder rule and "CLEAN 0/3" per problem; `state.srsCal` initialised on an existing save `{mult: 1, done: 0}`; the Review intro now describes FSRS (the old "1, 3, 7, 16 days" line was stale); 375 px scrollWidth 375; 0 console errors | ✅ |
+
+## S02 · E10 "Tries", mastery + calibration (#12), S02 · E11 "Heaps & Top-K" — 2026-12-04
+
+| Area | Test | Result |
+|---|---|---|
+| E10 | `verify_media.py ep10`: sync worst 0 ms over 26 beats (341.25 s); motion audit 0 / 0 / 0; compute_numbers ALL NUMBERS CHECKED; `check_hints_ep10.py` ALL OK (trie-free brute forces); site: Briefings card (05:41, level 10, 3 checkpoints C D B, 4 matches), player, lobby E06–E10, 0 console errors | ✅ |
+| E09 checker fix | ep09's compute_numbers asserted every tree-topic problem is E09's — scoped to its own 17; numbers.json byte-identical | ✅ fixed |
+| Mastery + calibration | `tools/check_mastery.js` ALL OK (90); `check_fsrs.js`, `check_rematch.js` still pass; Career shows MASTERY ("thresholds are conventions", 0/6 mastered, criteria) and CALIBRATION ("not enough data yet: 8 of 10"); no overflow; the one console error was a transient `ERR_NO_BUFFER_SPACE` on an earlier page load | ✅ |
+| E11 | `verify_media.py ep11`: sync worst 0 ms over 31 beats (477.14 s); agent's final motion audit 0 pops; compute_numbers ALL NUMBERS CHECKED; `check_hints_ep11.py` ALL OK; `check_patterns.js` 106 problems → 17 families; E06–E10 numbers.json unchanged | ✅ |
