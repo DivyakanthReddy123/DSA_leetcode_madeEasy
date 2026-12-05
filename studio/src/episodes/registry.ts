@@ -37,6 +37,9 @@ import { EP11_SCENES } from "./ep11/scenes";
 import l12 from "./ep12/layout.json";
 import s12 from "./ep12/script.json";
 import { EP12_SCENES } from "./ep12/scenes";
+import l13 from "./ep13/layout.json";
+import s13 from "./ep13/script.json";
+import { EP13_SCENES } from "./ep13/scenes";
 import lr1 from "./raid01/layout.json";
 import sr1 from "./raid01/script.json";
 import { RAID01_SCENES } from "./raid01/scenes";
@@ -67,6 +70,7 @@ export const EPISODES: Record<string, EpisodeEntry> = {
   ep10: { layout: l10 as unknown as EpisodeLayout, script: s10 as unknown as EpisodeScript, scenes: EP10_SCENES },
   ep11: { layout: l11 as unknown as EpisodeLayout, script: s11 as unknown as EpisodeScript, scenes: EP11_SCENES },
   ep12: { layout: l12 as unknown as EpisodeLayout, script: s12 as unknown as EpisodeScript, scenes: EP12_SCENES },
+  ep13: { layout: l13 as unknown as EpisodeLayout, script: s13 as unknown as EpisodeScript, scenes: EP13_SCENES },
   // BOSS RAID build-up videos (series "raids")
   raid01: { layout: lr1 as unknown as EpisodeLayout, script: sr1 as unknown as EpisodeScript, scenes: RAID01_SCENES },
   raid02: { layout: lr2 as unknown as EpisodeLayout, script: sr2 as unknown as EpisodeScript, scenes: RAID02_SCENES },

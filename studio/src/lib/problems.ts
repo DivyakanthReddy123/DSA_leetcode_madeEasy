@@ -88,6 +88,13 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   130: { id: 130, title: "Surrounded Regions", difficulty: "Medium", rating: 1550 },
   417: { id: 417, title: "Pacific Atlantic Water Flow", difficulty: "Medium", rating: 1650 },
   127: { id: 127, title: "Word Ladder", difficulty: "Hard", rating: 1850 },
+  // S02 · E13 Order of Operations
+  207: { id: 207, title: "Course Schedule", difficulty: "Medium", rating: 1500 },
+  210: { id: 210, title: "Course Schedule II", difficulty: "Medium", rating: 1550 },
+  2115: { id: 2115, title: "Find All Possible Recipes from Given Supplies", difficulty: "Medium", rating: 1700 },
+  1462: { id: 1462, title: "Course Schedule IV", difficulty: "Medium", rating: 1700 },
+  802: { id: 802, title: "Find Eventual Safe States", difficulty: "Medium", rating: 1950 },
+  2050: { id: 2050, title: "Parallel Courses III", difficulty: "Hard", rating: 2100 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

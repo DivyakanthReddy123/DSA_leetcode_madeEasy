@@ -1,0 +1,1111 @@
+{
+ "small": {
+  "n": 6,
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "arrows": [
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "indeg": [
+   0,
+   1,
+   2,
+   0,
+   2,
+   2
+  ],
+  "order": [
+   0,
+   3,
+   1,
+   5,
+   4,
+   2
+  ],
+  "trace": [
+   {
+    "k": "init",
+    "indeg": [
+     0,
+     1,
+     2,
+     0,
+     2,
+     2
+    ],
+    "queue": [
+     0,
+     3
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 0,
+    "queue": [
+     3
+    ],
+    "order": [
+     0
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 0,
+    "x": 5,
+    "to": 1,
+    "push": false,
+    "queue": [
+     3
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 3,
+    "queue": [],
+    "order": [
+     0,
+     3
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 3,
+    "x": 1,
+    "to": 0,
+    "push": true,
+    "queue": [
+     1
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 3,
+    "x": 5,
+    "to": 0,
+    "push": true,
+    "queue": [
+     1,
+     5
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 1,
+    "queue": [
+     5
+    ],
+    "order": [
+     0,
+     3,
+     1
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 1,
+    "x": 4,
+    "to": 1,
+    "push": false,
+    "queue": [
+     5
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 1,
+    "x": 2,
+    "to": 1,
+    "push": false,
+    "queue": [
+     5
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 5,
+    "queue": [],
+    "order": [
+     0,
+     3,
+     1,
+     5
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 5,
+    "x": 4,
+    "to": 0,
+    "push": true,
+    "queue": [
+     4
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 4,
+    "queue": [],
+    "order": [
+     0,
+     3,
+     1,
+     5,
+     4
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 4,
+    "x": 2,
+    "to": 0,
+    "push": true,
+    "queue": [
+     2
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 2,
+    "queue": [],
+    "order": [
+     0,
+     3,
+     1,
+     5,
+     4,
+     2
+    ]
+   }
+  ],
+  "nOrders": 5,
+  "cp1": [
+   [
+    0,
+    1,
+    3,
+    5,
+    4,
+    2
+   ],
+   [
+    3,
+    0,
+    1,
+    5,
+    4,
+    2
+   ],
+   [
+    3,
+    0,
+    5,
+    4,
+    1,
+    2
+   ],
+   [
+    0,
+    3,
+    1,
+    2,
+    5,
+    4
+   ]
+  ],
+  "cp1Broken": [
+   [
+    [
+     3,
+     1
+    ]
+   ],
+   [],
+   [
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     4,
+     2
+    ]
+   ]
+  ],
+  "cyc": [
+   4,
+   0
+  ],
+  "cycOrder": [
+   3,
+   1
+  ],
+  "cycTrace": [
+   {
+    "k": "init",
+    "indeg": [
+     1,
+     1,
+     2,
+     0,
+     2,
+     2
+    ],
+    "queue": [
+     3
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 3,
+    "queue": [],
+    "order": [
+     3
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 3,
+    "x": 1,
+    "to": 0,
+    "push": true,
+    "queue": [
+     1
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 3,
+    "x": 5,
+    "to": 1,
+    "push": false,
+    "queue": [
+     1
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 1,
+    "queue": [],
+    "order": [
+     3,
+     1
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 1,
+    "x": 4,
+    "to": 1,
+    "push": false,
+    "queue": []
+   },
+   {
+    "k": "dec",
+    "c": 1,
+    "x": 2,
+    "to": 1,
+    "push": false,
+    "queue": []
+   }
+  ],
+  "left": [
+   0,
+   2,
+   4,
+   5
+  ]
+ },
+ "kahn": {
+  "code": "from collections import deque\n\ndef can_finish(n, prerequisites):\n    unlocks = [[] for _ in range(n)]\n    indeg = [0] * n                    # prerequisites left\n    for course, pre in prerequisites:\n        unlocks[pre].append(course)    # arrow pre -> course\n        indeg[course] += 1\n    queue = deque(c for c in range(n) if indeg[c] == 0)\n    order = []\n    while queue:\n        c = queue.popleft()            # a ready course\n        order.append(c)\n        for nxt in unlocks[c]:         # cross off its arrows\n            indeg[nxt] -= 1\n            if indeg[nxt] == 0:        # its last prerequisite\n                queue.append(nxt)\n    return len(order) == n             # short: a cycle",
+  "lines": {
+   "build": [
+    4,
+    8
+   ],
+   "queue": 9,
+   "pop": [
+    11,
+    13
+   ],
+   "cross": [
+    14,
+    17
+   ],
+   "ret": 18
+  }
+ },
+ "prove": {
+  "walk": [
+   2,
+   4,
+   5,
+   0,
+   4
+  ],
+  "cycle": [
+   0,
+   5,
+   4
+  ],
+  "c4": [
+   [
+    1,
+    1
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  "kahnSteps": 7000,
+  "bruteChecks": 14000000,
+  "ratio": 2000
+ },
+ "colors": {
+  "code210": "from collections import deque\n\ndef find_order(n, prerequisites):\n    unlocks = [[] for _ in range(n)]\n    indeg = [0] * n                    # prerequisites left\n    for course, pre in prerequisites:\n        unlocks[pre].append(course)    # arrow pre -> course\n        indeg[course] += 1\n    queue = deque(c for c in range(n) if indeg[c] == 0)\n    order = []\n    while queue:\n        c = queue.popleft()            # a ready course\n        order.append(c)\n        for nxt in unlocks[c]:         # cross off its arrows\n            indeg[nxt] -= 1\n            if indeg[nxt] == 0:        # its last prerequisite\n                queue.append(nxt)\n    return order if len(order) == n else []   # short: a cycle",
+  "ret210": "    return order if len(order) == n else []   # short: a cycle",
+  "events": [
+   {
+    "k": "enter",
+    "c": 0,
+    "path": [
+     0
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 5,
+    "path": [
+     0,
+     5
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 4,
+    "path": [
+     0,
+     5,
+     4
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 2,
+    "path": [
+     0,
+     5,
+     4,
+     2
+    ]
+   },
+   {
+    "k": "finish",
+    "c": 2,
+    "finished": [
+     2
+    ]
+   },
+   {
+    "k": "finish",
+    "c": 4,
+    "finished": [
+     2,
+     4
+    ]
+   },
+   {
+    "k": "finish",
+    "c": 5,
+    "finished": [
+     2,
+     4,
+     5
+    ]
+   },
+   {
+    "k": "finish",
+    "c": 0,
+    "finished": [
+     2,
+     4,
+     5,
+     0
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 1,
+    "path": [
+     1
+    ]
+   },
+   {
+    "k": "skip",
+    "c": 1,
+    "x": 4
+   },
+   {
+    "k": "skip",
+    "c": 1,
+    "x": 2
+   },
+   {
+    "k": "finish",
+    "c": 1,
+    "finished": [
+     2,
+     4,
+     5,
+     0,
+     1
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 3,
+    "path": [
+     3
+    ]
+   },
+   {
+    "k": "skip",
+    "c": 3,
+    "x": 1
+   },
+   {
+    "k": "skip",
+    "c": 3,
+    "x": 5
+   },
+   {
+    "k": "finish",
+    "c": 3,
+    "finished": [
+     2,
+     4,
+     5,
+     0,
+     1,
+     3
+    ]
+   }
+  ],
+  "finished": [
+   2,
+   4,
+   5,
+   0,
+   1,
+   3
+  ],
+  "reversed": [
+   3,
+   1,
+   0,
+   5,
+   4,
+   2
+  ],
+  "cycEvents": [
+   {
+    "k": "enter",
+    "c": 0,
+    "path": [
+     0
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 5,
+    "path": [
+     0,
+     5
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 4,
+    "path": [
+     0,
+     5,
+     4
+    ]
+   },
+   {
+    "k": "enter",
+    "c": 2,
+    "path": [
+     0,
+     5,
+     4,
+     2
+    ]
+   },
+   {
+    "k": "finish",
+    "c": 2,
+    "finished": [
+     2
+    ]
+   },
+   {
+    "k": "cycle",
+    "c": 4,
+    "x": 0,
+    "path": [
+     0,
+     5,
+     4
+    ]
+   }
+  ]
+ },
+ "family": {
+  "g802": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    5
+   ],
+   [
+    0
+   ],
+   [
+    5
+   ],
+   [],
+   []
+  ],
+  "removed802": [
+   5,
+   6,
+   2,
+   4
+  ],
+  "steps802": [
+   {
+    "k": "init",
+    "queue": [
+     5,
+     6
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 5,
+    "queue": [
+     6
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 5,
+    "x": 2,
+    "to": 0,
+    "push": true,
+    "queue": [
+     6,
+     2
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 5,
+    "x": 4,
+    "to": 0,
+    "push": true,
+    "queue": [
+     6,
+     2,
+     4
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 6,
+    "queue": [
+     2,
+     4
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 2,
+    "queue": [
+     4
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 2,
+    "x": 0,
+    "to": 1,
+    "push": false,
+    "queue": [
+     4
+    ]
+   },
+   {
+    "k": "dec",
+    "c": 2,
+    "x": 1,
+    "to": 1,
+    "push": false,
+    "queue": [
+     4
+    ]
+   },
+   {
+    "k": "pop",
+    "c": 4,
+    "queue": []
+   }
+  ],
+  "order1462": [
+   0,
+   3,
+   1,
+   5,
+   4,
+   2
+  ],
+  "sets1462": [
+   [
+    0,
+    []
+   ],
+   [
+    3,
+    []
+   ],
+   [
+    1,
+    [
+     3
+    ]
+   ],
+   [
+    5,
+    [
+     0,
+     3
+    ]
+   ],
+   [
+    4,
+    [
+     0,
+     1,
+     3,
+     5
+    ]
+   ],
+   [
+    2,
+    [
+     0,
+     1,
+     3,
+     4,
+     5
+    ]
+   ]
+  ],
+  "p3": {
+   "n": 5,
+   "time": [
+    4,
+    2,
+    4,
+    1,
+    2
+   ],
+   "rel": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "fin": [
+    4,
+    2,
+    8,
+    3,
+    10
+   ],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ans": 10,
+   "earliest": 6,
+   "monthsOnly": 8,
+   "sum": 13
+  },
+  "rec": [
+   "bread",
+   "sandwich",
+   "burger"
+  ],
+  "ing": [
+   [
+    "yeast",
+    "flour"
+   ],
+   [
+    "bread",
+    "meat"
+   ],
+   [
+    "sandwich",
+    "meat",
+    "bread"
+   ]
+  ],
+  "sup": [
+   "yeast",
+   "flour",
+   "meat"
+  ],
+  "made": [
+   "bread",
+   "sandwich",
+   "burger"
+  ],
+  "steps2115": [
+   {
+    "pop": "yeast",
+    "made": []
+   },
+   {
+    "pop": "flour",
+    "made": [
+     "bread"
+    ]
+   },
+   {
+    "pop": "meat",
+    "made": [
+     "bread"
+    ]
+   },
+   {
+    "pop": "bread",
+    "made": [
+     "bread",
+     "sandwich"
+    ]
+   },
+   {
+    "pop": "sandwich",
+    "made": [
+     "bread",
+     "sandwich",
+     "burger"
+    ]
+   },
+   {
+    "pop": "burger",
+    "made": [
+     "bread",
+     "sandwich",
+     "burger"
+    ]
+   }
+  ]
+ },
+ "stress": {
+  "draft": "def can_finish(n, prerequisites):\n    unlocks = [[] for _ in range(n)]\n    for course, pre in prerequisites:\n        unlocks[pre].append(course)\n    visited = set()\n\n    def cycle_from(c):\n        if c in visited:\n            return True          # seen before: a cycle?\n        visited.add(c)\n        return any(cycle_from(x) for x in unlocks[c])\n\n    for c in range(n):\n        if c not in visited and cycle_from(c):\n            return False\n    return True",
+  "fixed": "def can_finish(n, prerequisites):\n    unlocks = [[] for _ in range(n)]\n    for course, pre in prerequisites:\n        unlocks[pre].append(course)\n    color = [0] * n              # 0 white · 1 grey · 2 black\n\n    def cycle_from(c):\n        if color[c] != 0:\n            return color[c] == 1     # grey: back on the path\n        color[c] = 1             # grey: on the current path\n        if any(cycle_from(x) for x in unlocks[c]):\n            return True\n        color[c] = 2             # black: finished\n        return False\n\n    for c in range(n):\n        if color[c] == 0 and cycle_from(c):\n            return False\n    return True",
+  "harness": "def stress(fast):\n    rng, test = random.Random(13), 0\n    for n in range(1, 7):        # n courses, small first\n        for _ in range(100):\n            test += 1\n            pre = [[a, b] for a in range(n) for b in range(n)\n                   if a != b and rng.random() < 0.3]\n            if fast(n, pre) != brute(n, pre):    # the oracle\n                return test, n, pre\n    return f'all {test} tests pass'",
+  "seed": 13,
+  "first": {
+   "test": 101,
+   "n": 2,
+   "pre": [
+    [
+     0,
+     1
+    ]
+   ],
+   "draft": false,
+   "brute": true
+  },
+  "perSize": [
+   {
+    "n": 1,
+    "bad": 0
+   },
+   {
+    "n": 2,
+    "bad": 31
+   },
+   {
+    "n": 3,
+    "bad": 37
+   },
+   {
+    "n": 4,
+    "bad": 37
+   },
+   {
+    "n": 5,
+    "bad": 30
+   },
+   {
+    "n": 6,
+    "bad": 14
+   }
+  ],
+  "total": 600,
+  "trace": [
+   {
+    "k": "search",
+    "c": 0
+   },
+   {
+    "k": "visit",
+    "c": 0,
+    "depth": 1
+   },
+   {
+    "k": "done",
+    "c": 0,
+    "depth": 1
+   },
+   {
+    "k": "search",
+    "c": 1
+   },
+   {
+    "k": "visit",
+    "c": 1,
+    "depth": 1
+   },
+   {
+    "k": "seen",
+    "c": 0,
+    "depth": 2
+   }
+  ],
+  "draftLines": {
+   "visited": 5,
+   "seen": [
+    8,
+    9
+   ],
+   "mark": 10,
+   "loop": [
+    13,
+    15
+   ]
+  },
+  "fixedLines": {
+   "color": 5,
+   "grey": [
+    8,
+    9
+   ],
+   "mark": 10,
+   "black": 13
+  }
+ },
+ "open": {
+  "hook": [
+   "PROGRAMMING",
+   "DATA STRUCTURES",
+   "ALGORITHMS"
+  ],
+  "nmax": 2000,
+  "emax": 5000,
+  "steps": 7000,
+  "factDigits": 5736,
+  "factLead": "33",
+  "depth": 2000,
+  "limit": 1000,
+  "bruteCode": "def can_finish_brute(n, prerequisites):\n    taken = [False] * n\n    for _ in range(n):                     # one course a round\n        missing = [0] * n\n        for course, pre in prerequisites:  # recount them all\n            if not taken[pre]:\n                missing[course] += 1\n        ready = [c for c in range(n)\n                 if not taken[c] and missing[c] == 0]\n        if not ready:\n            return False                   # stuck: a cycle\n        taken[ready[0]] = True\n    return True",
+  "bruteChecks": 14000000,
+  "bruteSec": 1.4,
+  "mini": {
+   "n": 4,
+   "pairs": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "rounds": [
+    {
+     "missing": [
+      0,
+      1,
+      1,
+      2
+     ],
+     "ready": [
+      0
+     ],
+     "take": 0
+    },
+    {
+     "missing": [
+      null,
+      0,
+      0,
+      2
+     ],
+     "ready": [
+      1,
+      2
+     ],
+     "take": 1
+    },
+    {
+     "missing": [
+      null,
+      null,
+      0,
+      1
+     ],
+     "ready": [
+      2
+     ],
+     "take": 2
+    },
+    {
+     "missing": [
+      null,
+      null,
+      null,
+      0
+     ],
+     "ready": [
+      3
+     ],
+     "take": 3
+    }
+   ],
+   "checks": 32
+  }
+ },
+ "widths": {
+  "brute": {
+   "fs": 20,
+   "w": 900
+  },
+  "kahn": {
+   "fs": 21,
+   "w": 900
+  },
+  "draft": {
+   "fs": 20,
+   "w": 860
+  },
+  "fixed": {
+   "fs": 20,
+   "w": 860
+  },
+  "harness": {
+   "fs": 20,
+   "w": 860
+  }
+ },
+ "outro": {
+  "tWordPhrases": 146
+ }
+}
