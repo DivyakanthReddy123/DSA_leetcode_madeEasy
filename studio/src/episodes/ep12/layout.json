@@ -1,0 +1,1362 @@
+{
+ "id": "ep12",
+ "fps": 30,
+ "durationInFrames": 14462,
+ "seconds": 482.067,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2417,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 117,
+     "audio": "audio/ep12/open-a.wav",
+     "text": "Season two, episode twelve. Flood the map.",
+     "segments": [
+      {
+       "text": "Season two, episode twelve.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 72,
+       "w": [0.6, 20.4, 38.9, 58.8]
+      },
+      {
+       "text": "Flood the map.",
+       "c": 28,
+       "from": 85,
+       "durationInFrames": 30,
+       "w": [84.6, 98.1, 104.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 156,
+     "durationInFrames": 286,
+     "audio": "audio/ep12/open-b.wav",
+     "text": "Here's a map: land, and water. How many islands? Your eyes see them all at once. A program sees one cell at a time.",
+     "segments": [
+      {
+       "text": "Here's a map: land, and water.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 75,
+       "w": [0.6, 12.3, 18.1, 37.8, 50.3, 59.7]
+      },
+      {
+       "text": "How many islands?",
+       "c": 31,
+       "from": 87,
+       "durationInFrames": 39,
+       "w": [87.0, 95.3, 106.4]
+      },
+      {
+       "text": "Your eyes see them all at once.",
+       "c": 49,
+       "from": 141,
+       "durationInFrames": 57,
+       "w": [141.2, 149.3, 157.4, 165.6, 173.7, 181.9, 187.3]
+      },
+      {
+       "text": "A program sees one cell at a time.",
+       "c": 81,
+       "from": 210,
+       "durationInFrames": 75,
+       "w": [209.8, 215.2, 236.5, 247.1, 255.1, 263.1, 268.4, 273.7]
+      }
+     ],
+     "key": {
+      "text": "one cell at a time",
+      "at": 247
+     }
+    },
+    {
+     "id": "c",
+     "from": 460,
+     "durationInFrames": 470,
+     "audio": "audio/ep12/open-c.wav",
+     "text": "That's LeetCode two hundred: Number of Islands. The grid holds ones for land, and zeros for water. Land cells that touch up, down, left or right belong to the same island. Return the number of islands.",
+     "segments": [
+      {
+       "text": "That's LeetCode two hundred: Number of Islands.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 97,
+       "w": [0.6, 10.1, 29.1, 36.2, 63.3, 75.6, 80.5]
+      },
+      {
+       "text": "The grid holds ones for land, and zeros for water.",
+       "c": 48,
+       "from": 109,
+       "durationInFrames": 111,
+       "w": [109.1, 113.9, 123.3, 137.5, 146.9, 156.4, 176.3, 183.3, 199.5, 208.7]
+      },
+      {
+       "text": "Land cells that touch up, down, left or right belong to the same island.",
+       "c": 99,
+       "from": 232,
+       "durationInFrames": 168,
+       "w": [232.0, 243.3, 254.6, 263.0, 274.3, 292.0, 320.5, 330.7, 338.4, 348.6, 361.4, 369.0, 374.1, 384.4]
+      },
+      {
+       "text": "Return the number of islands.",
+       "c": 172,
+       "from": 411,
+       "durationInFrames": 57,
+       "w": [411.0, 426.5, 431.7, 444.6, 449.8]
+      }
+     ],
+     "key": {
+      "text": "up, down, left or right",
+      "at": 274
+     }
+    },
+    {
+     "id": "d",
+     "from": 948,
+     "durationInFrames": 155,
+     "audio": "audio/ep12/open-d.wav",
+     "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 152,
+       "w": [0.6, 9.8, 16.7, 21.3, 37.3, 58.5, 71.3, 84.0, 94.3, 122.4, 130.0, 142.8]
+      }
+     ],
+     "key": {
+      "text": "from constraints to stress test",
+      "at": 84
+     }
+    },
+    {
+     "id": "e",
+     "from": 1121,
+     "durationInFrames": 561,
+     "audio": "audio/ep12/open-e.wav",
+     "text": "Step one: constraints. The grid is up to three hundred by three hundred: ninety thousand cells. A few visits per cell take well under a second. One warning: a recursive search can go ninety thousand calls deep. Python stops at about a thousand.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "The grid is up to three hundred by three hundred: ninety thousand cells.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 146,
+       "w": [62.5, 66.9, 75.6, 80.0, 84.4, 90.9, 99.7, 114.9, 121.5, 130.2, 158.6, 176.2, 196.7]
+      },
+      {
+       "text": "A few visits per cell take well under a second.",
+       "c": 96,
+       "from": 219,
+       "durationInFrames": 93,
+       "w": [219.4, 224.4, 234.5, 249.7, 257.3, 264.9, 275.0, 282.5, 292.6, 297.7]
+      },
+      {
+       "text": "One warning: a recursive search can go ninety thousand calls deep.",
+       "c": 144,
+       "from": 325,
+       "durationInFrames": 151,
+       "w": [324.5, 333.0, 367.3, 372.3, 392.4, 405.0, 412.6, 420.1, 435.2, 452.8, 465.4]
+      },
+      {
+       "text": "Python stops at about a thousand.",
+       "c": 211,
+       "from": 487,
+       "durationInFrames": 72,
+       "w": [487.1, 502.6, 518.1, 523.3, 536.2, 541.4]
+      }
+     ],
+     "key": {
+      "text": "ninety thousand calls deep",
+      "at": 420
+     }
+    },
+    {
+     "id": "f",
+     "from": 1700,
+     "durationInFrames": 678,
+     "audio": "audio/ep12/open-f.wav",
+     "text": "Step two: brute force, anyway. For each land cell, search its island from scratch. Count the cell if it comes first in its island, top to bottom, left to right. Obviously right. But a big island is searched once from each of its cells. That's up to eight billion steps. Keep it as your oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "For each land cell, search its island from scratch.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 108,
+       "w": [85.8, 95.9, 106.0, 116.0, 135.6, 147.7, 154.9, 169.5, 179.1]
+      },
+      {
+       "text": "Count the cell if it comes first in its island, top to bottom, left to right.",
+       "c": 83,
+       "from": 205,
+       "durationInFrames": 163,
+       "w": [205.4, 216.8, 221.4, 228.3, 232.9, 237.5, 246.6, 258.1, 262.7, 269.6, 297.2, 307.4, 315.2, 338.6, 349.5, 357.6]
+      },
+      {
+       "text": "Obviously right.",
+       "c": 161,
+       "from": 380,
+       "durationInFrames": 40,
+       "w": [380.3, 408.2]
+      },
+      {
+       "text": "But a big island is searched once from each of its cells.",
+       "c": 178,
+       "from": 432,
+       "durationInFrames": 103,
+       "w": [432.3, 439.5, 444.3, 451.5, 466.0, 470.8, 485.2, 494.8, 504.4, 514.0, 518.8, 526.0]
+      },
+      {
+       "text": "That's up to eight billion steps.",
+       "c": 236,
+       "from": 547,
+       "durationInFrames": 63,
+       "w": [547.4, 558.4, 563.9, 572.1, 580.4, 596.9]
+      },
+      {
+       "text": "Keep it as your oracle.",
+       "c": 270,
+       "from": 622,
+       "durationInFrames": 53,
+       "w": [622.4, 634.2, 640.2, 646.1, 655.0]
+      }
+     ],
+     "key": {
+      "text": "Keep it as your oracle",
+      "at": 622
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2417,
+   "durationInFrames": 1509,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 350,
+     "audio": "audio/ep12/small-a.wav",
+     "text": "Step three: small cases. Here's a four by five map. Land connects up, down, left and right, never diagonally. How many islands does it have?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Here's a four by five map.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 59,
+       "w": [72.5, 84.3, 90.2, 102.1, 111.0, 122.8]
+      },
+      {
+       "text": "Land connects up, down, left and right, never diagonally.",
+       "c": 52,
+       "from": 143,
+       "durationInFrames": 137,
+       "w": [143.4, 154.0, 172.6, 187.8, 198.6, 209.5, 217.6, 240.0, 251.5]
+      },
+      {
+       "text": "How many islands does it have?",
+       "c": 110,
+       "from": 292,
+       "durationInFrames": 56,
+       "w": [292.0, 299.7, 309.8, 327.6, 335.3, 340.4]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 614,
+     "durationInFrames": 321,
+     "audio": "audio/ep12/small-b.wav",
+     "text": "Five. The middle cell touches three islands, but only at their corners. So it's an island on its own, like the single cell at the bottom left.",
+     "segments": [
+      {
+       "text": "Five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 22,
+       "w": [0.6]
+      },
+      {
+       "text": "The middle cell touches three islands, but only at their corners.",
+       "c": 6,
+       "from": 34,
+       "durationInFrames": 129,
+       "w": [34.2, 39.7, 53.4, 61.6, 78.0, 89.0, 118.8, 125.5, 136.7, 141.2, 148.0]
+      },
+      {
+       "text": "So it's an island on its own, like the single cell at the bottom left.",
+       "c": 72,
+       "from": 175,
+       "durationInFrames": 143,
+       "w": [175.2, 183.1, 191.0, 196.3, 212.1, 217.4, 225.3, 244.8, 255.0, 260.1, 275.3, 283.0, 288.1, 293.1, 308.4]
+      }
+     ],
+     "key": {
+      "text": "only at their corners",
+      "at": 126
+     }
+    },
+    {
+     "id": "c",
+     "from": 953,
+     "durationInFrames": 517,
+     "audio": "audio/ep12/small-c.wav",
+     "text": "Now run the brute force. It searches the square island four times, once from each cell. An island of k cells costs k squared. On this map, that's thirty-one cell visits, for eleven land cells. Every repeat is wasted work.",
+     "segments": [
+      {
+       "text": "Now run the brute force.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 51,
+       "w": [0.6, 9.1, 17.5, 23.1, 37.2]
+      },
+      {
+       "text": "It searches the square island four times, once from each cell.",
+       "c": 25,
+       "from": 63,
+       "durationInFrames": 131,
+       "w": [63.0, 68.4, 87.5, 92.9, 106.5, 122.8, 133.7, 158.1, 167.6, 177.1, 186.7]
+      },
+      {
+       "text": "An island of k cells costs k squared.",
+       "c": 88,
+       "from": 206,
+       "durationInFrames": 89,
+       "w": [205.5, 211.3, 228.6, 234.3, 243.0, 254.5, 268.9, 277.6]
+      },
+      {
+       "text": "On this map, that's thirty-one cell visits, for eleven land cells.",
+       "c": 126,
+       "from": 307,
+       "durationInFrames": 129,
+       "w": [306.6, 312.4, 321.1, 333.3, 343.5, 363.8, 371.4, 390.4, 400.6, 415.7, 425.8]
+      },
+      {
+       "text": "Every repeat is wasted work.",
+       "c": 193,
+       "from": 447,
+       "durationInFrames": 68,
+       "w": [446.9, 458.8, 476.7, 482.6, 503.4]
+      }
+     ],
+     "key": {
+      "text": "costs k squared",
+      "at": 254
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 389,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "flood",
+   "label": "Flood Fill",
+   "index": 2,
+   "from": 3926,
+   "durationInFrames": 1661,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 424,
+     "audio": "audio/ep12/flood-a.wav",
+     "text": "Step four: reduce. Treat the grid as a graph. Each land cell is a node, with an edge to each land neighbour. An island is a connected piece of this graph. So we're counting pieces.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "Treat the grid as a graph.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 52,
+       "w": [60.6, 74.2, 79.7, 90.6, 96.0, 101.5]
+      },
+      {
+       "text": "Each land cell is a node, with an edge to each land neighbour.",
+       "c": 46,
+       "from": 124,
+       "durationInFrames": 122,
+       "w": [124.0, 135.4, 146.7, 155.2, 160.9, 166.6, 190.1, 197.1, 201.8, 208.8, 215.8, 225.2, 234.6]
+      },
+      {
+       "text": "An island is a connected piece of this graph.",
+       "c": 109,
+       "from": 258,
+       "durationInFrames": 100,
+       "w": [258.0, 264.1, 282.3, 288.3, 294.4, 318.6, 330.8, 336.8, 345.9]
+      },
+      {
+       "text": "So we're counting pieces.",
+       "c": 155,
+       "from": 370,
+       "durationInFrames": 52,
+       "w": [369.7, 377.9, 386.1, 405.2]
+      }
+     ],
+     "key": {
+      "text": "Treat the grid as a graph",
+      "at": 61
+     }
+    },
+    {
+     "id": "b",
+     "from": 463,
+     "durationInFrames": 360,
+     "audio": "audio/ep12/flood-b.wav",
+     "text": "Keep one set of marked cells, shared by every search. Then scan the map in reading order. At a land cell that isn't marked yet, count a new island. And flood it.",
+     "segments": [
+      {
+       "text": "Keep one set of marked cells, shared by every search.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 117,
+       "w": [0.6, 10.6, 18.1, 25.6, 30.6, 45.6, 68.6, 80.7, 89.9, 102.1]
+      },
+      {
+       "text": "Then scan the map in reading order.",
+       "c": 54,
+       "from": 129,
+       "durationInFrames": 66,
+       "w": [129.0, 136.9, 147.5, 152.8, 160.8, 166.0, 181.9]
+      },
+      {
+       "text": "At a land cell that isn't marked yet, count a new island.",
+       "c": 90,
+       "from": 207,
+       "durationInFrames": 109,
+       "w": [206.8, 211.3, 215.8, 224.7, 231.4, 238.1, 249.2, 262.6, 282.0, 292.6, 296.9, 303.3]
+      },
+      {
+       "text": "And flood it.",
+       "c": 148,
+       "from": 328,
+       "durationInFrames": 30,
+       "w": [327.8, 337.9, 351.3]
+      }
+     ],
+     "key": {
+      "text": "one set of marked cells",
+      "at": 11
+     }
+    },
+    {
+     "id": "c",
+     "from": 841,
+     "durationInFrames": 576,
+     "audio": "audio/ep12/flood-c.wav",
+     "text": "To flood, mark the cell, and push it on a stack. Then pop a cell. Push each land neighbour that isn't marked, and mark it as you push. When the bottom-right cell is popped, its left neighbour is already marked. So it's skipped. When the stack is empty, the island is done.",
+     "segments": [
+      {
+       "text": "To flood, mark the cell, and push it on a stack.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 92,
+       "w": [0.6, 9.0, 20.2, 34.1, 39.7, 48.1, 56.5, 64.9, 70.5, 76.1, 81.7]
+      },
+      {
+       "text": "Then pop a cell.",
+       "c": 49,
+       "from": 105,
+       "durationInFrames": 37,
+       "w": [104.5, 113.8, 126.2, 132.4]
+      },
+      {
+       "text": "Push each land neighbour that isn't marked, and mark it as you push.",
+       "c": 66,
+       "from": 153,
+       "durationInFrames": 128,
+       "w": [153.5, 160.7, 170.5, 180.2, 192.3, 199.6, 211.8, 236.9, 244.3, 256.8, 261.8, 266.8, 274.2]
+      },
+      {
+       "text": "When the bottom-right cell is popped, its left neighbour is already marked.",
+       "c": 135,
+       "from": 293,
+       "durationInFrames": 133,
+       "w": [293.2, 300.4, 305.1, 328.8, 335.9, 340.6, 363.1, 370.2, 379.6, 391.3, 396.0, 412.5]
+      },
+      {
+       "text": "So it's skipped.",
+       "c": 211,
+       "from": 438,
+       "durationInFrames": 32,
+       "w": [438.1, 446.9, 455.8]
+      },
+      {
+       "text": "When the stack is empty, the island is done.",
+       "c": 228,
+       "from": 482,
+       "durationInFrames": 92,
+       "w": [482.2, 489.9, 495.0, 505.2, 510.3, 534.4, 540.5, 558.8, 564.9]
+      }
+     ],
+     "key": {
+      "text": "mark it as you push",
+      "at": 244
+     }
+    },
+    {
+     "id": "d",
+     "from": 1435,
+     "durationInFrames": 187,
+     "audio": "audio/ep12/flood-d.wav",
+     "text": "Then the scan moves on, skipping every marked cell. Five floods: five islands.",
+     "segments": [
+      {
+       "text": "Then the scan moves on, skipping every marked cell.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 104,
+       "w": [0.6, 8.7, 14.1, 24.8, 38.3, 54.9, 70.7, 81.2, 97.0]
+      },
+      {
+       "text": "Five floods: five islands.",
+       "c": 52,
+       "from": 117,
+       "durationInFrames": 68,
+       "w": [116.5, 130.2, 147.2, 160.8]
+      }
+     ],
+     "key": {
+      "text": "Five floods: five islands",
+      "at": 116
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "prove",
+   "label": "Prove It",
+   "index": 3,
+   "from": 5587,
+   "durationInFrames": 1663,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 514,
+     "audio": "audio/ep12/prove-a.wav",
+     "text": "Step five: prove it. First, each island is counted exactly once. A flood steps only between land neighbours, and reaches every cell of its island. So the scan meets each island unmarked just once: at its first cell.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "First, each island is counted exactly once.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 105,
+       "w": [62.6, 89.3, 99.3, 114.4, 119.4, 137.0, 157.1]
+      },
+      {
+       "text": "A flood steps only between land neighbours, and reaches every cell of its island.",
+       "c": 65,
+       "from": 179,
+       "durationInFrames": 170,
+       "w": [178.5, 183.7, 194.0, 206.9, 219.8, 237.9, 248.2, 276.8, 284.4, 302.3, 312.5, 320.1, 325.2, 332.9]
+      },
+      {
+       "text": "So the scan meets each island unmarked just once: at its first cell.",
+       "c": 147,
+       "from": 360,
+       "durationInFrames": 152,
+       "w": [359.8, 367.3, 372.3, 382.2, 394.7, 404.6, 419.5, 439.5, 451.9, 476.8, 482.2, 490.3, 503.7]
+      }
+     ],
+     "key": {
+      "text": "counted exactly once",
+      "at": 119
+     }
+    },
+    {
+     "id": "b",
+     "from": 553,
+     "durationInFrames": 282,
+     "audio": "audio/ep12/prove-b.wav",
+     "text": "Second: the cost. The scan starts a new flood, for every island. So why is the whole run still linear, in the number of cells?",
+     "segments": [
+      {
+       "text": "Second: the cost.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 20.4, 27.0]
+      },
+      {
+       "text": "The scan starts a new flood, for every island.",
+       "c": 18,
+       "from": 52,
+       "durationInFrames": 100,
+       "w": [51.9, 56.5, 65.7, 81.8, 86.4, 93.3, 113.7, 124.7, 135.6]
+      },
+      {
+       "text": "So why is the whole run still linear, in the number of cells?",
+       "c": 65,
+       "from": 164,
+       "durationInFrames": 116,
+       "w": [163.8, 171.9, 180.0, 185.4, 190.8, 201.6, 209.7, 220.5, 245.9, 250.4, 255.0, 266.5, 271.0]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 1078,
+     "durationInFrames": 546,
+     "audio": "audio/ep12/prove-c.wav",
+     "text": "Marks never come off. A cell is pushed only when it gets its mark, so no cell is pushed twice, in any flood. Each pop checks four neighbours. Ninety thousand cells make at most three hundred sixty thousand checks. The brute force took eight billion.",
+     "segments": [
+      {
+       "text": "Marks never come off.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 49,
+       "w": [0.6, 20.2, 33.2, 43.0]
+      },
+      {
+       "text": "A cell is pushed only when it gets its mark, so no cell is pushed twice, in any flood.",
+       "c": 22,
+       "from": 61,
+       "durationInFrames": 184,
+       "w": [60.8, 65.7, 73.0, 77.9, 87.7, 99.9, 107.2, 112.1, 121.9, 129.2, 152.6, 161.5, 170.3, 179.1, 185.0, 196.7, 220.0, 225.6, 234.1]
+      },
+      {
+       "text": "Each pop checks four neighbours.",
+       "c": 109,
+       "from": 257,
+       "durationInFrames": 60,
+       "w": [257.0, 267.4, 277.8, 290.7, 301.1]
+      },
+      {
+       "text": "Ninety thousand cells make at most three hundred sixty thousand checks.",
+       "c": 142,
+       "from": 328,
+       "durationInFrames": 141,
+       "w": [328.3, 343.1, 360.5, 370.3, 380.2, 385.2, 397.6, 407.5, 424.8, 439.6, 456.9]
+      },
+      {
+       "text": "The brute force took eight billion.",
+       "c": 214,
+       "from": 480,
+       "durationInFrames": 64,
+       "w": [480.4, 485.7, 499.0, 512.4, 520.4, 528.4]
+      }
+     ],
+     "key": {
+      "text": "Marks never come off",
+      "at": 1
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 853,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "layers",
+   "label": "Rings & Many Sources",
+   "index": 4,
+   "from": 7250,
+   "durationInFrames": 2087,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 464,
+     "audio": "audio/ep12/layers-a.wav",
+     "text": "Step six: the template. Swap the stack for a queue, and you get breadth-first search. It marks the same cells, but in rings: one step from the start, then two, then three. So a cell's ring is its shortest distance.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Swap the stack for a queue, and you get breadth-first search.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 111,
+       "w": [66.5, 77.6, 82.1, 91.0, 99.9, 104.3, 125.9, 132.3, 138.8, 145.3, 166.9]
+      },
+      {
+       "text": "It marks the same cells, but in rings: one step from the start, then two, then three.",
+       "c": 86,
+       "from": 189,
+       "durationInFrames": 181,
+       "w": [189.2, 194.7, 211.1, 216.6, 227.6, 238.6, 246.8, 252.3, 280.8, 287.6, 296.6, 305.6, 310.1, 327.8, 337.6, 347.4, 357.3]
+      },
+      {
+       "text": "So a cell's ring is its shortest distance.",
+       "c": 172,
+       "from": 382,
+       "durationInFrames": 80,
+       "w": [382.1, 389.6, 394.6, 404.6, 412.1, 417.1, 424.6, 444.6]
+      }
+     ],
+     "key": {
+      "text": "Swap the stack for a queue",
+      "at": 66
+     }
+    },
+    {
+     "id": "b",
+     "from": 503,
+     "durationInFrames": 579,
+     "audio": "audio/ep12/layers-b.wav",
+     "text": "LeetCode nine ninety-four: Rotting Oranges. Every minute, each rotten orange rots the fresh oranges next to it. Return the minutes until none is fresh, or minus one if that never happens. Here, two oranges start rotten. How many minutes does it take?",
+     "segments": [
+      {
+       "text": "LeetCode nine ninety-four: Rotting Oranges.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 104,
+       "w": [0.6, 20.6, 30.5, 66.2, 82.7]
+      },
+      {
+       "text": "Every minute, each rotten orange rots the fresh oranges next to it.",
+       "c": 44,
+       "from": 116,
+       "durationInFrames": 144,
+       "w": [116.4, 127.5, 151.6, 161.5, 174.0, 188.8, 201.3, 206.2, 216.1, 236.0, 248.4, 255.9]
+      },
+      {
+       "text": "Return the minutes until none is fresh, or minus one if that never happens.",
+       "c": 112,
+       "from": 272,
+       "durationInFrames": 163,
+       "w": [272.3, 288.1, 293.3, 309.1, 322.2, 330.1, 335.3, 360.2, 368.6, 385.4, 393.8, 399.4, 407.8, 419.0]
+      },
+      {
+       "text": "Here, two oranges start rotten.",
+       "c": 188,
+       "from": 447,
+       "durationInFrames": 67,
+       "w": [447.4, 455.4, 463.4, 484.8, 500.9]
+      },
+      {
+       "text": "How many minutes does it take?",
+       "c": 220,
+       "from": 526,
+       "durationInFrames": 51,
+       "w": [526.0, 533.0, 542.3, 556.3, 563.3, 567.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 1325,
+     "durationInFrames": 460,
+     "audio": "audio/ep12/layers-c.wav",
+     "text": "Two. Both rotten oranges spread at the same time. So put every rotten orange in the queue before the first minute. Then each round of the queue is one minute. Spreading from one corner alone would take four.",
+     "segments": [
+      {
+       "text": "Two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 19,
+       "w": [0.6]
+      },
+      {
+       "text": "Both rotten oranges spread at the same time.",
+       "c": 5,
+       "from": 31,
+       "durationInFrames": 96,
+       "w": [31.2, 42.5, 56.7, 79.4, 93.6, 99.3, 105.0, 116.3]
+      },
+      {
+       "text": "So put every rotten orange in the queue before the first minute.",
+       "c": 50,
+       "from": 139,
+       "durationInFrames": 128,
+       "w": [139.2, 147.4, 155.5, 166.4, 180.0, 196.3, 201.8, 207.2, 218.1, 234.4, 239.8, 253.4]
+      },
+      {
+       "text": "Then each round of the queue is one minute.",
+       "c": 115,
+       "from": 279,
+       "durationInFrames": 79,
+       "w": [278.7, 286.6, 297.1, 310.2, 315.4, 320.6, 331.1, 336.4, 344.2]
+      },
+      {
+       "text": "Spreading from one corner alone would take four.",
+       "c": 159,
+       "from": 369,
+       "durationInFrames": 88,
+       "w": [369.0, 386.2, 396.1, 403.4, 418.2, 430.5, 437.8, 447.7]
+      }
+     ],
+     "key": {
+      "text": "every rotten orange in the queue",
+      "at": 156
+     }
+    },
+    {
+     "id": "d",
+     "from": 1803,
+     "durationInFrames": 245,
+     "audio": "audio/ep12/layers-d.wav",
+     "text": "When the queue runs dry, look for a fresh orange. If one is left, it can never rot. Return minus one.",
+     "segments": [
+      {
+       "text": "When the queue runs dry, look for a fresh orange.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 99,
+       "w": [0.6, 8.1, 13.0, 23.0, 32.9, 53.7, 61.0, 70.8, 75.7, 85.4]
+      },
+      {
+       "text": "If one is left, it can never rot.",
+       "c": 50,
+       "from": 111,
+       "durationInFrames": 75,
+       "w": [111.1, 116.9, 125.6, 131.4, 150.2, 155.6, 163.8, 174.7]
+      },
+      {
+       "text": "Return minus one.",
+       "c": 84,
+       "from": 197,
+       "durationInFrames": 46,
+       "w": [197.3, 215.7, 234.0]
+      }
+     ],
+     "key": {
+      "text": "Return minus one",
+      "at": 197
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1100,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "template",
+   "label": "One Flood, Many Maps",
+   "index": 5,
+   "from": 9337,
+   "durationInFrames": 1712,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 364,
+     "audio": "audio/ep12/template-a.wav",
+     "text": "The same flood solves the whole family. Number of provinces swaps the grid for a friendship table. Each person is a node, so count the floods, just like islands.",
+     "segments": [
+      {
+       "text": "The same flood solves the whole family.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 82,
+       "w": [0.6, 6.5, 18.2, 30.0, 47.7, 53.5, 65.3]
+      },
+      {
+       "text": "Number of provinces swaps the grid for a friendship table.",
+       "c": 40,
+       "from": 95,
+       "durationInFrames": 122,
+       "w": [94.6, 107.1, 112.1, 137.0, 152.0, 156.9, 166.9, 176.9, 181.9, 201.8]
+      },
+      {
+       "text": "Each person is a node, so count the floods, just like islands.",
+       "c": 99,
+       "from": 228,
+       "durationInFrames": 134,
+       "w": [228.3, 238.1, 252.8, 257.8, 262.7, 284.4, 291.5, 303.3, 308.1, 327.4, 338.3, 347.1]
+      }
+     ],
+     "key": {
+      "text": "count the floods",
+      "at": 292
+     }
+    },
+    {
+     "id": "b",
+     "from": 403,
+     "durationInFrames": 376,
+     "audio": "audio/ep12/template-b.wav",
+     "text": "Clone graph gives each node a list of its neighbours: an adjacency list. Flood it with a dictionary from each old node to its copy. The dictionary doubles as the marks.",
+     "segments": [
+      {
+       "text": "Clone graph gives each node a list of its neighbours: an adjacency list.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 154,
+       "w": [0.6, 13.3, 23.5, 33.7, 43.9, 54.1, 59.2, 69.3, 74.4, 82.1, 112.2, 117.5, 144.1]
+      },
+      {
+       "text": "Flood it with a dictionary from each old node to its copy.",
+       "c": 73,
+       "from": 166,
+       "durationInFrames": 127,
+       "w": [165.9, 176.7, 182.1, 190.2, 195.5, 219.8, 230.6, 241.3, 252.1, 262.9, 271.0, 279.0]
+      },
+      {
+       "text": "The dictionary doubles as the marks.",
+       "c": 132,
+       "from": 304,
+       "durationInFrames": 70,
+       "w": [304.2, 309.3, 332.6, 348.1, 353.2, 358.4]
+      }
+     ],
+     "key": {
+      "text": "The dictionary doubles as the marks",
+      "at": 304
+     }
+    },
+    {
+     "id": "c",
+     "from": 797,
+     "durationInFrames": 521,
+     "audio": "audio/ep12/template-c.wav",
+     "text": "Sometimes you flood from the border. In surrounded regions, flood inward from every O on the edge: whatever stays unmarked gets captured. Pacific Atlantic floods uphill from each ocean, and keeps the cells both floods reach.",
+     "segments": [
+      {
+       "text": "Sometimes you flood from the border.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 19.8, 27.1, 36.7, 46.3, 51.1]
+      },
+      {
+       "text": "In surrounded regions, flood inward from every O on the edge: whatever stays unmarked gets captured.",
+       "c": 37,
+       "from": 77,
+       "durationInFrames": 237,
+       "w": [77.2, 82.1, 104.2, 135.3, 147.3, 162.4, 174.4, 186.5, 192.5, 198.5, 204.6, 230.4, 247.1, 261.1, 283.4, 294.6]
+      },
+      {
+       "text": "Pacific Atlantic floods uphill from each ocean, and keeps the cells both floods reach.",
+       "c": 138,
+       "from": 326,
+       "durationInFrames": 193,
+       "w": [325.8, 345.0, 367.0, 380.7, 394.4, 405.4, 416.3, 444.4, 452.5, 465.8, 471.2, 481.9, 492.6, 505.9]
+      }
+     ],
+     "key": {
+      "text": "flood from the border",
+      "at": 27
+     }
+    },
+    {
+     "id": "d",
+     "from": 1336,
+     "durationInFrames": 337,
+     "audio": "audio/ep12/template-d.wav",
+     "text": "And word ladder is a breadth-first search on words. Words that are one letter apart share an edge. So the shortest chain ends in the layer, where the end word shows up.",
+     "segments": [
+      {
+       "text": "And word ladder is a breadth-first search on words.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 99,
+       "w": [0.6, 8.6, 19.3, 29.9, 35.3, 40.6, 67.3, 80.6, 86.0]
+      },
+      {
+       "text": "Words that are one letter apart share an edge.",
+       "c": 52,
+       "from": 110,
+       "durationInFrames": 84,
+       "w": [110.3, 123.4, 131.3, 139.2, 147.1, 157.6, 173.4, 181.3, 186.5]
+      },
+      {
+       "text": "So the shortest chain ends in the layer, where the end word shows up.",
+       "c": 99,
+       "from": 206,
+       "durationInFrames": 130,
+       "w": [205.8, 212.8, 217.5, 236.2, 247.9, 257.3, 262.0, 266.7, 287.7, 295.7, 301.1, 309.1, 319.7, 330.4]
+      }
+     ],
+     "key": {
+      "text": "a breadth-first search on words",
+      "at": 35
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 6,
+   "from": 11049,
+   "durationInFrames": 2455,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 453,
+     "audio": "audio/ep12/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft for max area of island, LeetCode six ninety-five. It floods each island with a stack, marks each cell as it pops it, and adds one to the area.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft for max area of island, LeetCode six ninety-five.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 163,
+       "w": [71.7, 81.5, 86.4, 98.7, 111.0, 120.9, 130.7, 140.5, 145.4, 173.5, 195.6, 206.7]
+      },
+      {
+       "text": "It floods each island with a stack, marks each cell as it pops it, and adds one to the area.",
+       "c": 96,
+       "from": 245,
+       "durationInFrames": 206,
+       "w": [245.5, 250.8, 263.9, 274.5, 290.3, 298.2, 303.5, 326.6, 342.5, 353.1, 361.1, 366.4, 371.7, 384.9, 403.3, 411.3, 419.3, 427.3, 435.3, 440.6]
+      }
+     ],
+     "key": {
+      "text": "adds one to the area",
+      "at": 411
+     }
+    },
+    {
+     "id": "b",
+     "from": 492,
+     "durationInFrames": 366,
+     "audio": "audio/ep12/stress-b.wav",
+     "text": "Test it against the brute force on tiny random grids: one by one, then two by two, up to four by four. A hundred tests per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against the brute force on tiny random grids: one by one, then two by two, up to four by four.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 259,
+       "w": [0.6, 10.9, 16.0, 31.4, 36.5, 49.3, 62.1, 67.3, 80.1, 95.5, 125.9, 136.6, 147.2, 166.5, 176.3, 186.2, 196.0, 215.9, 221.3, 229.4, 240.2, 248.4]
+      },
+      {
+       "text": "A hundred tests per size, smallest first.",
+       "c": 103,
+       "from": 271,
+       "durationInFrames": 93,
+       "w": [270.9, 275.6, 291.9, 303.5, 310.5, 328.8, 350.7]
+      }
+     ],
+     "key": {
+      "text": "tiny random grids",
+      "at": 67
+     }
+    },
+    {
+     "id": "c",
+     "from": 876,
+     "durationInFrames": 346,
+     "audio": "audio/ep12/stress-c.wav",
+     "text": "The first mismatch is test one hundred thirty-four: a two by two block of land. The draft says five. The brute force says four. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test one hundred thirty-four: a two by two block of land.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 184,
+       "w": [0.6, 6.0, 19.6, 38.6, 44.0, 54.8, 63.0, 81.9, 123.2, 128.8, 137.2, 145.7, 154.1, 168.2, 173.8]
+      },
+      {
+       "text": "The draft says five.",
+       "c": 80,
+       "from": 197,
+       "durationInFrames": 44,
+       "w": [196.8, 203.1, 218.9, 228.4]
+      },
+      {
+       "text": "The brute force says four.",
+       "c": 101,
+       "from": 253,
+       "durationInFrames": 48,
+       "w": [252.8, 257.9, 270.6, 283.4, 291.0]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 128,
+       "from": 313,
+       "durationInFrames": 31,
+       "w": [312.9, 322.2, 334.6]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1465,
+     "durationInFrames": 660,
+     "audio": "audio/ep12/stress-d.wav",
+     "text": "Watch the stack. The top-left cell pushes both of its neighbours. Then the bottom-right cell pushes the bottom-left one again: it isn't marked yet, because it hasn't been popped. So it's popped twice, and counted twice. The fix: mark a cell when you push it. Run it again: all four hundred tests pass.",
+     "segments": [
+      {
+       "text": "Watch the stack.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 37,
+       "w": [0.6, 17.5, 24.3]
+      },
+      {
+       "text": "The top-left cell pushes both of its neighbours.",
+       "c": 17,
+       "from": 50,
+       "durationInFrames": 93,
+       "w": [49.5, 55.1, 77.7, 86.1, 100.2, 111.5, 117.1, 125.6]
+      },
+      {
+       "text": "Then the bottom-right cell pushes the bottom-left one again: it isn't marked yet, because it hasn't been popped.",
+       "c": 66,
+       "from": 154,
+       "durationInFrames": 219,
+       "w": [154.0, 161.9, 167.1, 193.2, 201.1, 214.1, 219.4, 245.5, 253.4, 281.1, 285.5, 296.7, 310.2, 327.9, 338.6, 342.9, 355.7, 362.1]
+      },
+      {
+       "text": "So it's popped twice, and counted twice.",
+       "c": 179,
+       "from": 384,
+       "durationInFrames": 83,
+       "w": [384.4, 391.4, 398.4, 410.1, 429.9, 437.4, 455.1]
+      },
+      {
+       "text": "The fix: mark a cell when you push it.",
+       "c": 220,
+       "from": 479,
+       "durationInFrames": 72,
+       "w": [479.4, 484.7, 495.2, 508.5, 513.8, 521.8, 529.7, 537.6, 545.6]
+      },
+      {
+       "text": "Run it again: all four hundred tests pass.",
+       "c": 259,
+       "from": 563,
+       "durationInFrames": 96,
+       "w": [562.6, 572.2, 578.6, 604.3, 611.6, 621.4, 638.6, 650.8]
+      }
+     ],
+     "key": {
+      "text": "all four hundred tests pass",
+      "at": 604
+     }
+    },
+    {
+     "id": "e",
+     "from": 2143,
+     "durationInFrames": 273,
+     "audio": "audio/ep12/stress-e.wav",
+     "text": "Four cells were enough. The grid templates are in the Drills, under Template Sprint. Type them from memory, until they stick.",
+     "segments": [
+      {
+       "text": "Four cells were enough.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 43,
+       "w": [0.6, 12.2, 23.7, 32.4]
+      },
+      {
+       "text": "The grid templates are in the Drills, under Template Sprint.",
+       "c": 24,
+       "from": 56,
+       "durationInFrames": 121,
+       "w": [55.6, 60.6, 70.6, 90.5, 98.0, 103.0, 108.0, 132.8, 143.1, 161.2]
+      },
+      {
+       "text": "Type them from memory, until they stick.",
+       "c": 85,
+       "from": 188,
+       "durationInFrames": 83,
+       "w": [188.1, 197.1, 203.8, 212.8, 237.5, 251.5, 259.9]
+      }
+     ],
+     "key": {
+      "text": "Type them from memory",
+      "at": 188
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1240,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 7,
+   "from": 13504,
+   "durationInFrames": 958,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep12/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 384,
+     "audio": "audio/ep12/outro-b.wav",
+     "text": "Constraints first. A grid is a graph. Mark a cell when you push it. For layers, use a queue, with every source in it from the start. And stress test, smallest first.",
+     "segments": [
+      {
+       "text": "Constraints first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 29.3]
+      },
+      {
+       "text": "A grid is a graph.",
+       "c": 19,
+       "from": 54,
+       "durationInFrames": 43,
+       "w": [54.0, 60.1, 72.3, 78.3, 84.4]
+      },
+      {
+       "text": "Mark a cell when you push it.",
+       "c": 38,
+       "from": 108,
+       "durationInFrames": 50,
+       "w": [107.9, 119.9, 124.8, 131.9, 139.2, 146.3, 153.5]
+      },
+      {
+       "text": "For layers, use a queue, with every source in it from the start.",
+       "c": 68,
+       "from": 170,
+       "durationInFrames": 127,
+       "w": [170.0, 180.7, 194.0, 204.6, 210.0, 233.5, 240.3, 249.5, 260.9, 265.4, 270.0, 279.1, 283.7]
+      },
+      {
+       "text": "And stress test, smallest first.",
+       "c": 133,
+       "from": 309,
+       "durationInFrames": 73,
+       "w": [309.1, 317.7, 332.1, 347.2, 368.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 493,
+     "durationInFrames": 253,
+     "audio": "audio/ep12/outro-c.wav",
+     "text": "Eight matches are queued, from Number of Islands at about thirteen fifty, up to Word Ladder at about eighteen fifty.",
+     "segments": [
+      {
+       "text": "Eight matches are queued, from Number of Islands at about thirteen fifty, up to Word Ladder at about eighteen fifty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 250,
+       "w": [0.6, 9.4, 26.9, 35.6, 61.1, 70.4, 82.0, 86.6, 102.9, 107.6, 119.2, 135.5, 163.1, 168.7, 177.2, 188.4, 199.7, 205.4, 219.5, 236.4]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 764,
+     "durationInFrames": 95,
+     "audio": "audio/ep12/outro-d.wav",
+     "text": "Next episode: order of operations.",
+     "segments": [
+      {
+       "text": "Next episode: order of operations.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 92,
+       "w": [0.6, 16.2, 50.9, 62.4, 67.1]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 2806
+  },
+  {
+   "id": "cp2",
+   "sceneId": "prove",
+   "frame": 6440
+  },
+  {
+   "id": "cp3",
+   "sceneId": "layers",
+   "frame": 8350
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 12289
+  }
+ ]
+}

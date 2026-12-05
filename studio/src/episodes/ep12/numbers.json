@@ -1,0 +1,2436 @@
+{
+ "open": {
+  "teaser": [
+   "0011000000001110",
+   "0111100110001100",
+   "0011000111000000",
+   "0000000010000110",
+   "1100110000001111",
+   "1100111000000110",
+   "0000011000110000",
+   "0011000000111000",
+   "0111100100000011",
+   "0010000110000001"
+  ],
+  "teaserComp": [
+   [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    4,
+    4,
+    0
+   ],
+   [
+    5,
+    5,
+    0,
+    0,
+    6,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    4,
+    4,
+    4
+   ],
+   [
+    5,
+    5,
+    0,
+    0,
+    6,
+    6,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    4,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    6,
+    0,
+    0,
+    0,
+    7,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    8,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    8,
+    8,
+    8,
+    8,
+    0,
+    0,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    10
+   ],
+   [
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    9,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+   ]
+  ],
+  "teaserCount": 10,
+  "mmax": 300,
+  "cells": 90000,
+  "checks": 360000,
+  "floodSteps": 450000,
+  "floodSec": 0.045,
+  "depth": 90000,
+  "limit": 1000,
+  "bruteSteps": 8100000000,
+  "bruteSec": 810.0,
+  "bruteCode": "def num_islands_brute(grid):\n    cells = [(r, c) for r, row in enumerate(grid)\n             for c, v in enumerate(row) if v == \"1\"]\n    land = set(cells)\n\n    def island(cell):                # search from scratch\n        found, stack = {cell}, [cell]\n        while stack:\n            r, c = stack.pop()\n            for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n                if nb in land and nb not in found:\n                    found.add(nb)\n                    stack.append(nb)\n        return found\n\n    # count the cells that come first in their island\n    return sum(min(island(cell)) == cell for cell in cells)",
+  "recCode": "def flood(r, c):                         # one call per cell\n    seen.add((r, c))\n    for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n        if nb in land and nb not in seen:\n            flood(*nb)",
+  "bmini": [
+   "1100",
+   "1001",
+   "1100"
+  ],
+  "bminiSearch": [
+   {
+    "cell": [
+     0,
+     0
+    ],
+    "order": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "first": true
+   },
+   {
+    "cell": [
+     0,
+     1
+    ],
+    "order": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "first": false
+   },
+   {
+    "cell": [
+     1,
+     0
+    ],
+    "order": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "first": false
+   },
+   {
+    "cell": [
+     1,
+     3
+    ],
+    "order": [
+     [
+      1,
+      3
+     ]
+    ],
+    "first": true
+   },
+   {
+    "cell": [
+     2,
+     0
+    ],
+    "order": [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "first": false
+   },
+   {
+    "cell": [
+     2,
+     1
+    ],
+    "order": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "first": false
+   }
+  ]
+ },
+ "small": {
+  "squareSearch": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  ],
+  "repeats": 20,
+  "grid": [
+   "11001",
+   "11011",
+   "00100",
+   "10011"
+  ],
+  "comp": [
+   [
+    1,
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    1,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    0,
+    5,
+    5
+   ]
+  ],
+  "sizes": [
+   4,
+   3,
+   1,
+   1,
+   2
+  ],
+  "firsts": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "diag": 2,
+  "noSingles": 3,
+  "land": 11,
+  "mid": [
+   2,
+   2
+  ],
+  "corner": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "visits": 31,
+  "cp1": [
+   2,
+   3,
+   5,
+   11
+  ]
+ },
+ "flood": {
+  "code": "def num_islands(grid):\n    cells = [(r, c) for r, row in enumerate(grid)\n             for c, v in enumerate(row) if v == \"1\"]\n    land, seen, count = set(cells), set(), 0\n    for start in cells:                  # reading order\n        if start in seen:\n            continue                     # already flooded\n        count += 1                       # a new island\n        seen.add(start)                  # mark when pushed\n        stack = [start]\n        while stack:                     # flood it\n            r, c = stack.pop()\n            for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n                if nb in land and nb not in seen:\n                    seen.add(nb)         # mark when pushed\n                    stack.append(nb)\n    return count",
+  "edges": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  ],
+  "adj00": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "trace": [
+   {
+    "k": "scan",
+    "cell": [
+     0,
+     0
+    ],
+    "seen": false,
+    "stack": []
+   },
+   {
+    "k": "count",
+    "n": 1,
+    "cell": [
+     0,
+     0
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     0,
+     0
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     0
+    ],
+    "by": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "k": "push",
+    "cell": [
+     0,
+     1
+    ],
+    "by": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     0,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     1
+    ],
+    "by": [
+     0,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "k": "skip",
+    "cell": [
+     0,
+     1
+    ],
+    "nb": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "k": "skip",
+    "cell": [
+     1,
+     1
+    ],
+    "nb": [
+     0,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "k": "skip",
+    "cell": [
+     1,
+     1
+    ],
+    "nb": [
+     1,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     0
+    ],
+    "stack": []
+   },
+   {
+    "k": "skip",
+    "cell": [
+     1,
+     0
+    ],
+    "nb": [
+     0,
+     0
+    ],
+    "stack": []
+   },
+   {
+    "k": "skip",
+    "cell": [
+     1,
+     0
+    ],
+    "nb": [
+     1,
+     1
+    ],
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     0,
+     1
+    ],
+    "seen": true,
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     0,
+     4
+    ],
+    "seen": false,
+    "stack": []
+   },
+   {
+    "k": "count",
+    "n": 2,
+    "cell": [
+     0,
+     4
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     0,
+     4
+    ],
+    "stack": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     0,
+     4
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     4
+    ],
+    "by": [
+     0,
+     4
+    ],
+    "stack": [
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     4
+    ],
+    "stack": []
+   },
+   {
+    "k": "skip",
+    "cell": [
+     1,
+     4
+    ],
+    "nb": [
+     0,
+     4
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     3
+    ],
+    "by": [
+     1,
+     4
+    ],
+    "stack": [
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     3
+    ],
+    "stack": []
+   },
+   {
+    "k": "skip",
+    "cell": [
+     1,
+     3
+    ],
+    "nb": [
+     1,
+     4
+    ],
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     1,
+     0
+    ],
+    "seen": true,
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     1,
+     1
+    ],
+    "seen": true,
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     1,
+     3
+    ],
+    "seen": true,
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     1,
+     4
+    ],
+    "seen": true,
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     2,
+     2
+    ],
+    "seen": false,
+    "stack": []
+   },
+   {
+    "k": "count",
+    "n": 3,
+    "cell": [
+     2,
+     2
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     2,
+     2
+    ],
+    "stack": [
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     2,
+     2
+    ],
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     3,
+     0
+    ],
+    "seen": false,
+    "stack": []
+   },
+   {
+    "k": "count",
+    "n": 4,
+    "cell": [
+     3,
+     0
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     3,
+     0
+    ],
+    "stack": [
+     [
+      3,
+      0
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     3,
+     0
+    ],
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     3,
+     3
+    ],
+    "seen": false,
+    "stack": []
+   },
+   {
+    "k": "count",
+    "n": 5,
+    "cell": [
+     3,
+     3
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     3,
+     3
+    ],
+    "stack": [
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     3,
+     3
+    ],
+    "stack": []
+   },
+   {
+    "k": "push",
+    "cell": [
+     3,
+     4
+    ],
+    "by": [
+     3,
+     3
+    ],
+    "stack": [
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "k": "pop",
+    "cell": [
+     3,
+     4
+    ],
+    "stack": []
+   },
+   {
+    "k": "skip",
+    "cell": [
+     3,
+     4
+    ],
+    "nb": [
+     3,
+     3
+    ],
+    "stack": []
+   },
+   {
+    "k": "scan",
+    "cell": [
+     3,
+     4
+    ],
+    "seen": true,
+    "stack": []
+   }
+  ],
+  "count": 5
+ },
+ "prove": {
+  "cb8": [
+   "10101010",
+   "01010101",
+   "10101010",
+   "01010101",
+   "10101010",
+   "01010101"
+  ],
+  "cb8Count": 24,
+  "pushMax": 90000,
+  "checkMax": 360000,
+  "checker": 45000,
+  "floodAll": 90000,
+  "ratio": 22500.0
+ },
+ "layers": {
+  "ringsCode": "from collections import deque\n\ndef rings(start, land):              # BFS from one cell\n    dist = {start: 0}                # marked when pushed\n    q = deque([start])\n    while q:\n        r, c = q.popleft()           # the oldest cell first\n        for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n            if nb in land and nb not in dist:\n                dist[nb] = dist[(r, c)] + 1\n                q.append(nb)\n    return dist",
+  "open": [
+   "1111111",
+   "1001011",
+   "1111011",
+   "1010001",
+   "1111111"
+  ],
+  "start": [
+   2,
+   3
+  ],
+  "dist": [
+   [
+    5,
+    4,
+    3,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    4,
+    -1,
+    -1,
+    1,
+    -1,
+    5,
+    6
+   ],
+   [
+    3,
+    2,
+    1,
+    0,
+    -1,
+    6,
+    7
+   ],
+   [
+    4,
+    -1,
+    2,
+    -1,
+    -1,
+    -1,
+    8
+   ],
+   [
+    5,
+    4,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "maxDist": 8,
+  "ringSizes": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   5,
+   3,
+   2,
+   1
+  ],
+  "qOrder": [
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "far": [
+   3,
+   6
+  ],
+  "farPath": [
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "orangesCode": "from collections import deque\n\ndef oranges_rotting(grid):\n    state = {(r, c): v for r, row in enumerate(grid)\n             for c, v in enumerate(row) if v}\n    q = deque(cell for cell, v in state.items() if v == 2)\n    fresh = sum(v == 1 for v in state.values())\n    minutes = 0\n    while q and fresh:\n        minutes += 1                 # one round = one minute\n        for _ in range(len(q)):\n            r, c = q.popleft()\n            for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n                if state.get(nb) == 1:\n                    state[nb] = 2    # rots when pushed\n                    fresh -= 1\n                    q.append(nb)\n    return minutes if fresh == 0 else -1",
+  "cp3": [
+   [
+    2,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    2
+   ]
+  ],
+  "cp3Min": [
+   [
+    0,
+    1,
+    2,
+    2
+   ],
+   [
+    1,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    2,
+    1,
+    0
+   ]
+  ],
+  "alone": [
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "multi": 2,
+  "single": 4,
+  "walk": 5,
+  "ruleA": [
+   [
+    2,
+    1,
+    1,
+    1
+   ]
+  ],
+  "ruleAMin": [
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "ruleB": [
+   [
+    2,
+    1,
+    0,
+    1
+   ]
+  ],
+  "ruleBMin": [
+   [
+    0,
+    1,
+    -1,
+    -1
+   ]
+  ],
+  "ex2": [
+   [
+    2,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  "ex2Min": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    -1,
+    2,
+    3
+   ],
+   [
+    -1,
+    -1,
+    4
+   ]
+  ],
+  "cutOff": [
+   [
+    2,
+    0
+   ]
+  ]
+ },
+ "template": {
+  "p547": [
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "provincesCode": "def find_circle_num(is_connected):\n    n, seen, count = len(is_connected), set(), 0\n    for start in range(n):\n        if start in seen:\n            continue\n        count += 1                       # a new province\n        seen.add(start)\n        stack = [start]\n        while stack:\n            i = stack.pop()\n            for j in range(n):\n                if is_connected[i][j] and j not in seen:\n                    seen.add(j)\n                    stack.append(j)\n    return count",
+  "adj133": [
+   [
+    2,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "order133": [
+   1,
+   4,
+   3,
+   2
+  ],
+  "made133": [
+   1,
+   2,
+   4,
+   3
+  ],
+  "edges127": [
+   [
+    "hit",
+    "hot"
+   ],
+   [
+    "hot",
+    "dot"
+   ],
+   [
+    "hot",
+    "lot"
+   ],
+   [
+    "dot",
+    "dog"
+   ],
+   [
+    "dot",
+    "lot"
+   ],
+   [
+    "dog",
+    "log"
+   ],
+   [
+    "dog",
+    "cog"
+   ],
+   [
+    "lot",
+    "log"
+   ],
+   [
+    "log",
+    "cog"
+   ]
+  ],
+  "cloneCode": "def clone_graph(node):\n    if not node:\n        return None\n    copy = {node: Node(node.val)}        # old -> new: the marks\n    stack = [node]\n    while stack:\n        old = stack.pop()\n        for nb in old.neighbors:\n            if nb not in copy:\n                copy[nb] = Node(nb.val)  # marked when pushed\n                stack.append(nb)\n            copy[old].neighbors.append(copy[nb])\n    return copy[node]",
+  "b130": [
+   [
+    "X",
+    "X",
+    "X",
+    "X"
+   ],
+   [
+    "X",
+    "O",
+    "O",
+    "X"
+   ],
+   [
+    "X",
+    "X",
+    "O",
+    "X"
+   ],
+   [
+    "X",
+    "O",
+    "X",
+    "X"
+   ]
+  ],
+  "w130": [
+   [
+    "X",
+    "X",
+    "X",
+    "X"
+   ],
+   [
+    "X",
+    "X",
+    "X",
+    "X"
+   ],
+   [
+    "X",
+    "X",
+    "X",
+    "X"
+   ],
+   [
+    "X",
+    "O",
+    "X",
+    "X"
+   ]
+  ],
+  "safe130": [
+   [
+    3,
+    1
+   ]
+  ],
+  "captured": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "h417": [
+   [
+    1,
+    2,
+    2,
+    3,
+    5
+   ],
+   [
+    3,
+    2,
+    3,
+    4,
+    4
+   ],
+   [
+    2,
+    4,
+    5,
+    3,
+    1
+   ],
+   [
+    6,
+    7,
+    1,
+    4,
+    5
+   ],
+   [
+    5,
+    1,
+    1,
+    2,
+    4
+   ]
+  ],
+  "pac": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  "atl": [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ]
+  ],
+  "both": [
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  "words127": [
+   "hot",
+   "dot",
+   "dog",
+   "lot",
+   "log",
+   "cog"
+  ],
+  "layers127": [
+   [
+    "hit"
+   ],
+   [
+    "hot"
+   ],
+   [
+    "dot",
+    "lot"
+   ],
+   [
+    "dog",
+    "log"
+   ],
+   [
+    "cog"
+   ]
+  ],
+  "ladderCode": "from collections import deque\n\ndef ladder_length(begin, end, word_list):\n    words = set(word_list)\n    dist, q = {begin: 1}, deque([begin])\n    while q:\n        w = q.popleft()\n        if w == end:\n            return dist[w]                 # words in the chain\n        for i in range(len(w)):\n            for ch in \"abcdefghijklmnopqrstuvwxyz\":\n                nxt = w[:i] + ch + w[i + 1:]\n                if nxt in words and nxt not in dist:\n                    dist[nxt] = dist[w] + 1\n                    q.append(nxt)\n    return 0"
+ },
+ "stress": {
+  "draft": "def max_area(grid):\n    cells = [(r, c) for r, row in enumerate(grid)\n             for c, v in enumerate(row) if v == 1]\n    land, seen, best = set(cells), set(), 0\n    for start in cells:                  # reading order\n        if start in seen:\n            continue\n        area, stack = 0, [start]\n        while stack:                     # flood it\n            r, c = stack.pop()\n            seen.add((r, c))             # mark it\n            area += 1\n            for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n                if nb in land and nb not in seen:\n                    stack.append(nb)\n        best = max(best, area)\n    return best",
+  "fixed": "def max_area(grid):\n    cells = [(r, c) for r, row in enumerate(grid)\n             for c, v in enumerate(row) if v == 1]\n    land, seen, best = set(cells), set(), 0\n    for start in cells:                  # reading order\n        if start in seen:\n            continue\n        area, stack = 0, [start]\n        seen.add(start)                  # mark when pushed\n        while stack:                     # flood it\n            r, c = stack.pop()\n            area += 1\n            for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n                if nb in land and nb not in seen:\n                    seen.add(nb)         # mark when pushed\n                    stack.append(nb)\n        best = max(best, area)\n    return best",
+  "harness": "def stress(fast):\n    rng, test = random.Random(12), 0\n    for n in range(1, 5):        # n x n, small first\n        for _ in range(100):\n            test += 1\n            grid = [[rng.randint(0, 1) for _ in range(n)]\n                    for _ in range(n)]\n            if fast(grid) != brute(grid):   # the oracle\n                return test, grid\n    return f'all {test} tests pass'",
+  "seed": 12,
+  "first": {
+   "test": 134,
+   "n": 2,
+   "grid": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "draft": 5,
+   "brute": 4
+  },
+  "perSize": [
+   {
+    "n": 1,
+    "bad": 0
+   },
+   {
+    "n": 2,
+    "bad": 9
+   },
+   {
+    "n": 3,
+    "bad": 16
+   },
+   {
+    "n": 4,
+    "bad": 43
+   }
+  ],
+  "total": 400,
+  "ex1": [
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "ex1Big": [
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    5,
+    10
+   ]
+  ],
+  "dtrace": [
+   {
+    "k": "push",
+    "cell": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      0,
+      0
+     ]
+    ],
+    "area": 0
+   },
+   {
+    "k": "pop",
+    "cell": [
+     0,
+     0
+    ],
+    "stack": [],
+    "area": 1
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     0
+    ],
+    "by": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 1
+   },
+   {
+    "k": "push",
+    "cell": [
+     0,
+     1
+    ],
+    "by": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "area": 1
+   },
+   {
+    "k": "pop",
+    "cell": [
+     0,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 2
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     1
+    ],
+    "by": [
+     0,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "area": 2
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 3
+   },
+   {
+    "k": "dup",
+    "cell": [
+     1,
+     0
+    ],
+    "by": [
+     1,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 3
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 4
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     0
+    ],
+    "stack": [],
+    "area": 5
+   }
+  ],
+  "ftrace": [
+   {
+    "k": "push",
+    "cell": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      0,
+      0
+     ]
+    ],
+    "area": 0
+   },
+   {
+    "k": "pop",
+    "cell": [
+     0,
+     0
+    ],
+    "stack": [],
+    "area": 1
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     0
+    ],
+    "by": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 1
+   },
+   {
+    "k": "push",
+    "cell": [
+     0,
+     1
+    ],
+    "by": [
+     0,
+     0
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "area": 1
+   },
+   {
+    "k": "pop",
+    "cell": [
+     0,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 2
+   },
+   {
+    "k": "push",
+    "cell": [
+     1,
+     1
+    ],
+    "by": [
+     0,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "area": 2
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     1
+    ],
+    "stack": [
+     [
+      1,
+      0
+     ]
+    ],
+    "area": 3
+   },
+   {
+    "k": "pop",
+    "cell": [
+     1,
+     0
+    ],
+    "stack": [],
+    "area": 4
+   }
+  ]
+ },
+ "widths": {
+  "brute": {
+   "fs": 21,
+   "w": 880
+  },
+  "islands": {
+   "fs": 21,
+   "w": 900
+  },
+  "rings": {
+   "fs": 21,
+   "w": 880
+  },
+  "oranges": {
+   "fs": 20,
+   "w": 860
+  },
+  "draft": {
+   "fs": 20,
+   "w": 830
+  },
+  "fixed": {
+   "fs": 20,
+   "w": 830
+  },
+  "harness": {
+   "fs": 20,
+   "w": 800
+  }
+ },
+ "outro": {
+  "tWordPhrases": 125
+ }
+}

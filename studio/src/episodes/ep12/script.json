@@ -1,0 +1,368 @@
+{
+  "id": "ep12",
+  "series": "season02",
+  "code": "S02 · E12",
+  "title": "Flood the Map",
+  "tagline": "A grid is a graph: flood each island once, marking cells as you push.",
+  "topic": "trees",
+  "level": 12,
+  "ratingBand": [
+    1350,
+    1850
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 300 × 300 = 9·10⁴ cells, so the budget is a few visits per cell; a recursive flood can go 9·10⁴ calls deep (Python stops near 1,000), so use your own stack",
+    "Treat a grid as a graph (cells are nodes; up, down, left and right neighbours share an edge) and count islands as connected pieces: one set of marks, a reading-order scan, one flood per unmarked land cell",
+    "Prove the count is exact and the run is O(m·n): marks never come off, so no cell is pushed twice",
+    "Swap the stack for a queue to flood in rings (BFS gives shortest steps), start a multi-source BFS with every source in the queue (LC 994), and stress test a draft that marks cells when they're popped"
+  ],
+  "matches": [
+    200,
+    695,
+    547,
+    133,
+    994,
+    130,
+    417,
+    127
+  ],
+  "patternCard": {
+    "name": "FLOOD FILL & BFS",
+    "rules": [
+      "CONSTRAINTS FIRST — about one visit per cell",
+      "A GRID IS A GRAPH — 4 neighbours, no diagonals",
+      "MARK WHEN YOU PUSH — each cell enters once",
+      "LAYERS NEED A QUEUE — start with every source",
+      "STRESS TEST — tiny inputs, smallest first"
+    ],
+    "template": "def flood(start, land, seen):   # one island\n    seen.add(start)             # mark when pushed\n    stack, size = [start], 0    # a deque for BFS\n    while stack:\n        r, c = stack.pop()      # popleft() for BFS\n        size += 1\n        for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n            if nb in land and nb not in seen:\n                seen.add(nb)    # mark when pushed\n                stack.append(nb)\n    return size"
+  },
+  "flashcards": [
+    {
+      "q": "Number of Islands (LC 200): the grid can be 300 × 300. What's the budget, and what's the catch with a recursive flood in Python?",
+      "a": "9·10⁴ cells: visit each a few times, O(m·n), about 4.5·10⁵ steps (well under a second). The catch: on an all-land grid a recursive flood goes 9·10⁴ calls deep, and Python stops near 1,000. Use your own stack (or a queue)."
+    },
+    {
+      "q": "A brute force searches each land cell's island from scratch, and counts the cell if it comes first in its island. Why is it so slow?",
+      "a": "An island of k cells is searched k times: k² cell visits. One all-land 300 × 300 island costs 9·10⁴ × 9·10⁴ ≈ 8.1·10⁹ steps (about 13.5 minutes at 10⁷ a second). The 4 × 5 example: 31 visits for 11 land cells."
+    },
+    {
+      "q": "How do you count islands in O(m·n)?",
+      "a": "Treat the grid as a graph (land cells are nodes; up, down, left and right land neighbours share an edge) and count its connected pieces: one set of marks for the whole map, a scan in reading order, and at each unmarked land cell count one and flood its island (mark and push; pop; push each unmarked land neighbour, marking it as you push)."
+    },
+    {
+      "q": "The scan starts a flood for every island (a 300 × 300 checkerboard has 45,000). Why is the whole run still O(m·n)?",
+      "a": "Marks never come off, and a cell is pushed only when it gets its mark, so no cell is pushed twice in the whole run. Each pop checks 4 neighbours: at most 9·10⁴ pushes and 3.6·10⁵ checks. (Four neighbours alone isn't the reason: without marks, two land cells push each other forever.)"
+    },
+    {
+      "q": "Rotting Oranges (LC 994): how do you count the minutes, and when is the answer −1?",
+      "a": "Multi-source BFS: put every rotten orange in the queue first; each round of the queue is one minute, so an orange rots at its distance from the nearest rotten one. A 3 × 4 grid with rotten corners takes 2 minutes (one corner alone: 4). If a fresh orange is left when the queue runs dry, return −1."
+    },
+    {
+      "q": "A max-area draft marks each cell when it pops it. What does a stress test find?",
+      "a": "Test 134 of 400, the first 2 × 2 block of land: draft 5, brute force 4. The bottom-left cell is pushed twice (by the top-left and the bottom-right cells) before its first pop, so it's counted twice. Fix: mark when you push; then all 400 pass."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Land (1) connects up, down, left and right, never diagonally. How many islands are on this map?",
+      "code": "1 1 0 0 1\n1 1 0 1 1\n0 0 1 0 0\n1 0 0 1 1",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "11"
+      ],
+      "answer": 2,
+      "explain": "5: the square top left, the L top right, the pair bottom right, and two single cells. The middle cell touches three islands only at their corners, so it stands alone, like the cell bottom left. Joining at corners gives 2, skipping single cells gives 3, and 11 counts every land cell."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHY LINEAR?",
+      "prompt": "The scan starts a new flood for every island. Why is the whole run still O(m·n)?",
+      "options": [
+        "Each cell has at most four neighbours",
+        "Marks never come off, so no cell is pushed twice in the whole run",
+        "A grid only holds a few islands",
+        "Each flood stays small"
+      ],
+      "answer": 1,
+      "explain": "A cell is pushed only when it gets its mark, and marks are never removed, so no flood pushes it again: at most m·n pushes and 4·m·n neighbour checks. Four neighbours only bounds one pop's work: without marks, two land cells push each other forever. And a 300 × 300 checkerboard has 45,000 islands, while one all-land flood covers 90,000 cells."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · TWO SOURCES",
+      "prompt": "Each minute, every rotten orange (2) rots the fresh oranges (1) next to it: up, down, left, right. How many minutes until no orange is fresh?",
+      "code": "2 1 1 1\n1 1 1 1\n1 1 1 2",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 0,
+      "explain": "2. Both rotten oranges spread at once, so an orange rots at its distance from the nearer one: 4 oranges in minute 1, the other 6 in minute 2. The top-left orange alone would need 4 minutes; 3 counts minute zero as a minute; and 5 is the walk from one rotten orange to the other."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "max_area([[1, 1], [1, 1]]): the draft says 5, the brute force says 4. What went wrong?",
+      "code": "while stack:                     # flood it\n    r, c = stack.pop()\n    seen.add((r, c))             # mark it\n    area += 1\n    for nb in (r+1,c), (r-1,c), (r,c+1), (r,c-1):\n        if nb in land and nb not in seen:\n            stack.append(nb)",
+      "options": [
+        "It also counts diagonal neighbours",
+        "The stack should be a queue",
+        "The brute force is wrong: the block's area is 5",
+        "A cell is pushed twice before it's popped, so it's counted twice"
+      ],
+      "answer": 3,
+      "explain": "The bottom-left cell is pushed by the top-left cell, and again by the bottom-right one: it isn't marked until it's popped. So it's popped twice and counted twice. Mark a cell when you push it; then all 400 tests pass. Only up, down, left and right are checked; a queue double-counts too (it also says 5); and the block has 4 cells."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode twelve. Flood the map.",
+          "v": "Title slam S02 · E12 // FLOOD THE MAP"
+        },
+        {
+          "id": "b",
+          "say": "Here's a map: land, and water. How many islands? Your eyes see them all at once. A program sees one cell at a time.",
+          "key": "one cell at a time",
+          "v": "A 10 × 16 map cascades in (land tiles, dark water); HOW MANY ISLANDS? with a pulsing ?; every island outlines at once (10 ISLANDS · AT A GLANCE); then the outlines fade and a scan cursor reads the map cell by cell, each cell flipping to its 1 or 0: A PROGRAM: ONE CELL AT A TIME"
+        },
+        {
+          "id": "c",
+          "say": "That's LeetCode two hundred: Number of Islands. The grid holds ones for land, and zeros for water. Land cells that touch up, down, left or right belong to the same island. Return the number of islands.",
+          "key": "up, down, left or right",
+          "v": "Card LC 200 · NUMBER OF ISLANDS (MEDIUM · ≈1350 EST.); grid = [[\"1\",\"1\",\"0\"...]] chips; a cell with four arrows (up, down, left, right ✓) and dashed diagonals ✗; return → the number of islands"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. The grid is up to three hundred by three hundred: ninety thousand cells. A few visits per cell take well under a second. One warning: a recursive search can go ninety thousand calls deep. Python stops at about a thousand.",
+          "key": "ninety thousand calls deep",
+          "v": "Loop 1 lit; constraints panel (m == grid.length, n == grid[i].length, 1 ≤ m, n ≤ 300, grid[i][j] is '0' or '1'); 90,000 CELLS; ≈ 4.5·10⁵ STEPS ≈ 0.05 s ✓; a 300 × 300 mini map with a recursive flood snaking down and up its columns, a DEPTH meter racing past PYTHON'S LIMIT ≈ 1,000 → RecursionError ✗ up to 90,000; USE YOUR OWN STACK"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. For each land cell, search its island from scratch. Count the cell if it comes first in its island, top to bottom, left to right. Obviously right. But a big island is searched once from each of its cells. That's up to eight billion steps. Keep it as your oracle.",
+          "key": "Keep it as your oracle",
+          "v": "Loop 2 lit; brute.py (island(cell) searches from scratch; count the cells that come first); a 3 × 4 mini map: every land cell starts its own search (the island lights in search order), FIRST ✓ +1 / NOT FIRST; 6 searches, 2 islands, 26 cell visits; cost: 9·10⁴ SEARCHES × 9·10⁴ CELLS ≈ 8.1·10⁹ ≈ 810 s ✗; ORACLE"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Here's a four by five map. Land connects up, down, left and right, never diagonally. How many islands does it have?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; the 4 × 5 map 11001 / 11011 / 00100 / 10011 cascades in with its 1s and 0s; 4 arrows ✓, diagonals ✗; ? ISLANDS"
+        },
+        {
+          "id": "b",
+          "say": "Five. The middle cell touches three islands, but only at their corners. So it's an island on its own, like the single cell at the bottom left.",
+          "key": "only at their corners",
+          "v": "The islands light one by one with mint badges 1-5; the middle cell's three corner contacts flash amber with ✗ CORNERS DON'T CONNECT; the single cells get their badges; 5 ISLANDS ✓"
+        },
+        {
+          "id": "c",
+          "say": "Now run the brute force. It searches the square island four times, once from each cell. An island of k cells costs k squared. On this map, that's thirty-one cell visits, for eleven land cells. Every repeat is wasted work.",
+          "key": "costs k squared",
+          "v": "The square island is searched from each of its 4 cells (4 ripples, a visit counter 4 → 16); k CELLS → k² VISITS; per island 16 + 9 + 1 + 1 + 4 = 31 VISITS vs 11 LAND CELLS; WASTED WORK"
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "label": "Flood Fill",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. Treat the grid as a graph. Each land cell is a node, with an edge to each land neighbour. An island is a connected piece of this graph. So we're counting pieces.",
+          "key": "Treat the grid as a graph",
+          "v": "Loop 4 lit; the map's land cells shrink into nodes, 7 edges grow between up/down/left/right land neighbours (the square is a cycle); dashed diagonal non-edges ✗; (0, 0) → (1, 0), (0, 1); the 5 pieces outline: ISLAND = CONNECTED PIECE"
+        },
+        {
+          "id": "b",
+          "say": "Keep one set of marked cells, shared by every search. Then scan the map in reading order. At a land cell that isn't marked yet, count a new island. And flood it.",
+          "key": "one set of marked cells",
+          "v": "islands.py lines 1-8 type in (cells, land, seen, the scan, count += 1); SEEN = {} chip; a scan cursor at (0, 0): COUNT 1"
+        },
+        {
+          "id": "c",
+          "say": "To flood, mark the cell, and push it on a stack. Then pop a cell. Push each land neighbour that isn't marked, and mark it as you push. When the bottom-right cell is popped, its left neighbour is already marked. So it's skipped. When the stack is empty, the island is done.",
+          "key": "mark it as you push",
+          "v": "Lines 9-16; the square floods step by step with a stack strip: push (0,0); pop it → push (1,0), (0,1) (marked mint as pushed); pop (0,1) → push (1,1); pop (1,1): its left neighbour (1,0) is MARKED → SKIP; pop (1,0); STACK EMPTY ✓"
+        },
+        {
+          "id": "d",
+          "say": "Then the scan moves on, skipping every marked cell. Five floods: five islands.",
+          "key": "Five floods: five islands",
+          "v": "The cursor runs on, skipping marked cells (SKIP ticks); floods 2-5 run fast, each badge counting up: COUNT 5 ✓"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. First, each island is counted exactly once. A flood steps only between land neighbours, and reaches every cell of its island. So the scan meets each island unmarked just once: at its first cell.",
+          "key": "counted exactly once",
+          "v": "Loop 5 lit; CLAIM 1 · EACH ISLAND COUNTED ONCE; the map: a flood never crosses water, and covers its whole island; each island's first cell rings (UNMARKED → COUNT), its later cells show MARKED"
+        },
+        {
+          "id": "b",
+          "say": "Second: the cost. The scan starts a new flood, for every island. So why is the whole run still linear, in the number of cells?",
+          "checkpoint": "cp2",
+          "v": "CLAIM 2 · O(m·n); a checkerboard of single-cell islands, a flood starting at every one; ?"
+        },
+        {
+          "id": "c",
+          "say": "Marks never come off. A cell is pushed only when it gets its mark, so no cell is pushed twice, in any flood. Each pop checks four neighbours. Ninety thousand cells make at most three hundred sixty thousand checks. The brute force took eight billion.",
+          "key": "Marks never come off",
+          "v": "Mark = push lock icons; counters PUSHES ≤ 9·10⁴, CHECKS ≤ 4 × 9·10⁴ = 3.6·10⁵; log-scale bars: FLOOD 3.6·10⁵ ✓ vs BRUTE FORCE 8.1·10⁹ ✗ (22,500×)"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "label": "Rings & Many Sources",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Swap the stack for a queue, and you get breadth-first search. It marks the same cells, but in rings: one step from the start, then two, then three. So a cell's ring is its shortest distance.",
+          "key": "Swap the stack for a queue",
+          "v": "Loop 6 lit; bfs.py (rings: deque, popleft, dist marked when pushed); a 5 × 7 map floods from its start in rings 0, 1, 2 … 7 with the distance in each cell; the queue strip holds one ring, then the next; RING = SHORTEST DISTANCE"
+        },
+        {
+          "id": "b",
+          "say": "LeetCode nine ninety-four: Rotting Oranges. Every minute, each rotten orange rots the fresh oranges next to it. Return the minutes until none is fresh, or minus one if that never happens. Here, two oranges start rotten. How many minutes does it take?",
+          "checkpoint": "cp3",
+          "v": "Card LC 994 · ROTTING ORANGES (MEDIUM · ≈1500 EST.); rules: each minute, rotten → fresh neighbours; return minutes, or −1; the 3 × 4 grid with rotten corners; ? MINUTES"
+        },
+        {
+          "id": "c",
+          "say": "Two. Both rotten oranges spread at the same time. So put every rotten orange in the queue before the first minute. Then each round of the queue is one minute. Spreading from one corner alone would take four.",
+          "key": "every rotten orange in the queue",
+          "v": "oranges.py; the queue starts with both corners; minute 1 rots 4, minute 2 the other 6: 2 MINUTES ✓; a small ghost grid: ONE CORNER ALONE → 4 ✗"
+        },
+        {
+          "id": "d",
+          "say": "When the queue runs dry, look for a fresh orange. If one is left, it can never rot. Return minus one.",
+          "key": "Return minus one",
+          "v": "LC 994 example 2 grid: the rot spreads, the queue empties, the orange at the bottom left is still fresh (walled off) → −1; the return line glows"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "One Flood, Many Maps",
+      "beats": [
+        {
+          "id": "a",
+          "say": "The same flood solves the whole family. Number of provinces swaps the grid for a friendship table. Each person is a node, so count the floods, just like islands.",
+          "key": "count the floods",
+          "v": "#547: the table [[1,1,0],[1,1,0],[0,0,1]] → people 1 2 3 as nodes, an edge 1-2; floods: {1, 2}, {3} → 2 PROVINCES"
+        },
+        {
+          "id": "b",
+          "say": "Clone graph gives each node a list of its neighbours: an adjacency list. Flood it with a dictionary from each old node to its copy. The dictionary doubles as the marks.",
+          "key": "The dictionary doubles as the marks",
+          "v": "#133: the 4-cycle 1-2-3-4 with its adjacency list [[2,4],[1,3],[2,4],[1,3]]; copies appear as nodes are pushed (copy = {old: new}); the clone's edges draw in"
+        },
+        {
+          "id": "c",
+          "say": "Sometimes you flood from the border. In surrounded regions, flood inward from every O on the edge: whatever stays unmarked gets captured. Pacific Atlantic floods uphill from each ocean, and keeps the cells both floods reach.",
+          "key": "flood from the border",
+          "v": "#130: the 4 × 4 X/O board; the border O is marked SAFE, the inner O's turn to X: CAPTURED; #417: the 5 × 5 heights; the Pacific (top, left) and the Atlantic (bottom, right) flood uphill; the 7 cells both reach glow mint"
+        },
+        {
+          "id": "d",
+          "say": "And word ladder is a breadth-first search on words. Words that are one letter apart share an edge. So the shortest chain ends in the layer, where the end word shows up.",
+          "key": "a breadth-first search on words",
+          "v": "#127: hit → hot → dot, lot → dog, log → cog in BFS layers 1-5; cog appears in layer 5 → 5 WORDS"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft for max area of island, LeetCode six ninety-five. It floods each island with a stack, marks each cell as it pops it, and adds one to the area.",
+          "key": "adds one to the area",
+          "v": "Loop 7 lit; draft.py (max_area: the flood marks (r, c) after the pop, area += 1); the mark line glows amber"
+        },
+        {
+          "id": "b",
+          "say": "Test it against the brute force on tiny random grids: one by one, then two by two, up to four by four. A hundred tests per size, smallest first.",
+          "key": "tiny random grids",
+          "v": "stress.py harness (n × n grids, small first; brute = step two's search); the terminal opens, tests tick"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test one hundred thirty-four: a two by two block of land. The draft says five. The brute force says four. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "Terminal: tests 1-133 ✓ · test 134 · [[1, 1], [1, 1]] · draft 5 ≠ brute force 4 ✗; the 2 × 2 block"
+        },
+        {
+          "id": "d",
+          "say": "Watch the stack. The top-left cell pushes both of its neighbours. Then the bottom-right cell pushes the bottom-left one again: it isn't marked yet, because it hasn't been popped. So it's popped twice, and counted twice. The fix: mark a cell when you push it. Run it again: all four hundred tests pass.",
+          "key": "all four hundred tests pass",
+          "v": "Trace on the block with a stack strip: push (0,0); pop → push (1,0), (0,1); pop (0,1) → push (1,1); pop (1,1) → push (1,0) AGAIN (red); pop (1,0): AREA 4; pop (1,0) again: AREA 5 ✗; fixed.py (seen.add(start), seen.add(nb) at the push); rerun 400 / 400 ✓"
+        },
+        {
+          "id": "e",
+          "say": "Four cells were enough. The grid templates are in the Drills, under Template Sprint. Type them from memory, until they stick.",
+          "key": "Type them from memory",
+          "v": "Mismatches per 100 tests by size: 0 · 9 · 16 · 43; FIRST FAILURE: THE FIRST 2 × 2 BLOCK; card DRILLS → TEMPLATE SPRINT: BFS · shortest path on a grid / DFS · iterative with visited"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card FLOOD FILL & BFS"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first. A grid is a graph. Mark a cell when you push it. For layers, use a queue, with every source in it from the start. And stress test, smallest first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Eight matches are queued, from Number of Islands at about thirteen fifty, up to Word Ladder at about eighteen fifty.",
+          "v": "Eight match cards in two rows: 200 (IN THIS VIDEO) · 695 · 547 · 133 · 994 · 130 · 417 · 127 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: order of operations.",
+          "v": "Teaser NEXT · S02 · E13 // ORDER OF OPERATIONS"
+        }
+      ]
+    }
+  ]
+}

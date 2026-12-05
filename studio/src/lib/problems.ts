@@ -79,6 +79,15 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   621: { id: 621, title: "Task Scheduler", difficulty: "Medium", rating: 1700 },
   23: { id: 23, title: "Merge k Sorted Lists", difficulty: "Hard", rating: 1750 },
   295: { id: 295, title: "Find Median from Data Stream", difficulty: "Hard", rating: 1850 },
+  // S02 · E12 Flood the Map
+  200: { id: 200, title: "Number of Islands", difficulty: "Medium", rating: 1350 },
+  695: { id: 695, title: "Max Area of Island", difficulty: "Medium", rating: 1400 },
+  547: { id: 547, title: "Number of Provinces", difficulty: "Medium", rating: 1400 },
+  133: { id: 133, title: "Clone Graph", difficulty: "Medium", rating: 1450 },
+  994: { id: 994, title: "Rotting Oranges", difficulty: "Medium", rating: 1500 },
+  130: { id: 130, title: "Surrounded Regions", difficulty: "Medium", rating: 1550 },
+  417: { id: 417, title: "Pacific Atlantic Water Flow", difficulty: "Medium", rating: 1650 },
+  127: { id: 127, title: "Word Ladder", difficulty: "Hard", rating: 1850 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */
