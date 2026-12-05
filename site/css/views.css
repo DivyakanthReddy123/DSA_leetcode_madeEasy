@@ -405,6 +405,42 @@
 .cal-mult { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-faint); }
 .cal-x { font-size: 48px; line-height: 0.95; }
 .cal-mult .cal-note { margin: 4px 0 6px; font-size: 14px; }
+/* held-out check (roadmap #17): Career section 04 + the #/probe view */
+.pb-table { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.pb-table tr.is-last td { color: var(--text); font-weight: 600; }
+.pb-table tr:not(.is-last) td { color: var(--muted); }
+.pb-delta { font-family: var(--f-head); font-size: 13px; letter-spacing: 0.06em; color: var(--dim); }
+.pb-foot { gap: 10px 16px; flex-wrap: wrap; margin-top: 14px; }
+.pb-intro, .pb-q, .pb-done { max-width: 860px; }
+.pb-lead { margin: 10px 0 8px; }
+.pb-q { display: flex; flex-direction: column; gap: 16px; }
+.pb-prog { flex: 0 1 180px; }
+.pb-prompt { font-size: 21px; font-weight: 600; line-height: 1.35; }
+.pb-plain { letter-spacing: 0.3em; line-height: 1.6; }
+/* the implicit grid column would grow to the code's unwrapped width; clamp it to the card */
+.pb-q .options { grid-template-columns: minmax(0, 1fr); }
+.pb-q .options--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pb-q .option { min-width: 0; }
+/* options stay clickable after a pick (you can change it), so keep the amber pick visible under (sticky) hover */
+.pb-q .option.selected, .pb-q .option.selected:hover:not([disabled]) { box-shadow: inset 0 0 0 2px var(--amber); background: var(--amber-soft); }
+.pb-opt-code { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; font-size: 14px; line-height: 1.5; white-space: pre; overflow-x: auto; min-width: 0; }
+.pb-keys { font-size: 13px; }
+.pb-total { font-size: 72px; line-height: 0.95; margin: 6px 0; }
+.pb-areas { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 6px; }
+.pb-area { display: grid; grid-template-columns: 190px minmax(0, 1fr) 76px; gap: 12px; align-items: center; }
+.pb-area b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pb-note { margin: 12px 0 16px; }
+.pb-table td:first-child { white-space: nowrap; }
+@media (max-width: 700px) {
+  .pb-table th, .pb-table td { padding: 8px 5px; }
+  .pb-q .options--2 { grid-template-columns: minmax(0, 1fr); }
+  .pb-q .option.pb-code-opt { flex-direction: column; align-items: flex-start; gap: 8px; } /* the letter above, the loops get the full width */
+  .pb-opt-code { font-size: 12px; max-width: 100%; }
+  .pb-area { grid-template-columns: minmax(0, 1fr) 76px; }
+  .pb-area .bar { grid-column: 1 / -1; order: 3; }
+  .pb-prompt { font-size: 18px; }
+  .pb-keys { display: none; } /* phones answer by tapping */
+}
 .gate-note { margin-top: 14px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--cyan) 50%, transparent); background: color-mix(in srgb, var(--cyan) 7%, transparent); }
 .gate-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .gate-top .label { min-width: 0; }

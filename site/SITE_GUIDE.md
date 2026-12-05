@@ -60,6 +60,10 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
 - Mastery & calibration (research B §2.3): `OPT.mastery(topic)` → M1 skill / M2 form / M3 durable + rusty + interview-ready
   and what's missing (thresholds are conventions — revisit after 6 weeks); `OPT.calib` → predicted vs actual for Elo win
   chances and FSRS recall; `OPT.plan.masteryGate()` → a gentle note in Plan/lobby, never a lock. `node tools/check_mastery.js`.
+- Held-out probes (roadmap #17): `data/probes.js` = 12 recursion / DP / greedy items used nowhere else, retaken every 28
+  days from Career's 4-WEEK CHECK (the `#/probe` view lives in `views/career.js`). Options are shuffled per run, nothing is
+  marked and answers are never shown; runs go to `state.probes` (`{day, set, picks, score, seconds}`; bump `set` when items
+  change). `python tools/check_probes.py` runs every item and checks it stays held out — keep these items out of other content.
 - Episodes: `OPT.episodeIds()` (every season in order, never the raid videos), `OPT.SEASONS` (code, name, lead text,
   `upcoming` planned episodes), `OPT.seasonOf(id)` (an episode's `series`, default `season01`), `OPT.seasonEpisodeIds(season)`,
   `OPT.episodeNum(id)`. Briefings shows one group per season; the lobby track shows the season of your next briefing.

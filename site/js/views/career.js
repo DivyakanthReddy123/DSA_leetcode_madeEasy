@@ -1,4 +1,5 @@
-/* CAREER — stats, rating curve, hexagon, mastery gate, calibration, heatmap, playbook (pattern notes), achievements, history. */
+/* CAREER — stats, rating curve, hexagon, mastery gate, calibration, the 4-week held-out check (+ its #/probe view),
+   heatmap, playbook (pattern notes), achievements, history. */
 (function () {
   "use strict";
   const { h, fmtClock } = OPT.util;
@@ -119,6 +120,91 @@
       ),
     );
   }
+  /* ------------------------------------------------------------------ *
+   * Held-out probes (roadmap #17; research A, "Measuring honestly"):   *
+   * 12 recursion / DP / greedy items used nowhere else in the app      *
+   * (site/data/probes.js, checked by tools/check_probes.py), retaken   *
+   * every 4 weeks. Answers are never shown, so the next check still    *
+   * measures skill rather than memory of the items.                    *
+   * state.probes = [{day, set, picks: {itemId: option}, score:         *
+   * {area: correct}, seconds}] — only runs of the current set count.   *
+   * ------------------------------------------------------------------ */
+  const PB = () => (window.OPT_DATA && OPT_DATA.probes) || null;
+  const probeRuns = () => (PB() ? (S().probes || []).filter((r) => r && r.set === PB().set && r.score) : []);
+  const probeTotal = (r) => Object.values(r.score).reduce((a, b) => a + b, 0);
+  const areaSize = (area) => PB().items.filter((it) => it.area === area).length;
+  /** {last, prev, runs, due, next: the day the next check opens, daysLeft} */
+  function probeStatus() {
+    const runs = probeRuns();
+    const last = runs[runs.length - 1] || null;
+    if (!last) return { last: null, prev: null, runs, due: true, next: null, daysLeft: 0 };
+    const next = OPT.util.addDays(last.day, PB().everyDays);
+    const daysLeft = Math.max(0, OPT.util.daysBetween(OPT.util.todayKey(), next));
+    return { last, prev: runs[runs.length - 2] || null, runs, due: daysLeft === 0, next, daysLeft };
+  }
+  const signed = (d) => (d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "±0");
+  function probePanel() {
+    const P = PB();
+    if (!P) return h("div", { class: "card card--flat empty" }, "The held-out check isn't loaded.");
+    const s = probeStatus();
+    const n = P.items.length;
+    const box = h(
+      "div",
+      { class: "card card--flat pb-card" },
+      h("div", { class: "row row--between" }, h("div", { class: "label label--cyan" }, `HELD-OUT CHECK · ${n} ITEMS · EVERY ${Math.round(P.everyDays / 7)} WEEKS`), h("span", { class: "label" }, s.last ? `${s.runs.length} RUN${s.runs.length === 1 ? "" : "S"}` : "NO BASELINE YET")),
+      h("p", { class: "cal-note" }, `${n} recursion, DP and greedy items that appear nowhere else in the app. Retaking them every ${Math.round(P.everyDays / 7)} weeks shows whether your training carries over to problems you haven't practised. The answers stay hidden, so the next check still measures skill, not memory of these ${n}.`),
+    );
+    if (s.last) {
+      const cols = P.areas.map((a) => a.short || a.name);
+      box.appendChild(
+        h(
+          "div",
+          { style: { overflowX: "auto" } },
+          h(
+            "table",
+            { class: "table pb-table" },
+            h("thead", null, h("tr", null, ["DATE", ...cols, "TOTAL"].map((x) => h("th", null, x)))),
+            h(
+              "tbody",
+              null,
+              s.runs.slice(-6).map((r, i, a) => {
+                const before = i > 0 ? a[i - 1] : s.runs[s.runs.length - a.length - 1];
+                return h(
+                  "tr",
+                  { class: i === a.length - 1 ? "is-last" : "" },
+                  h("td", null, r.day),
+                  P.areas.map((ar) => h("td", null, `${r.score[ar.id] || 0}/${areaSize(ar.id)}`)),
+                  h("td", null, h("b", null, `${probeTotal(r)}/${n}`), before ? h("span", { class: "pb-delta" }, ` ${signed(probeTotal(r) - probeTotal(before))}`) : null),
+                );
+              }),
+            ),
+          ),
+        ),
+      );
+    }
+    box.appendChild(
+      h(
+        "div",
+        { class: "row row--between pb-foot" },
+        h("div", { class: "label" }, s.last ? (s.due ? "DUE NOW" : `NEXT CHECK OPENS ${s.next} · IN ${s.daysLeft} DAY${s.daysLeft === 1 ? "" : "S"}`) : `TAKES ABOUT ${Math.round(n * 0.8)} MINUTES`),
+        s.due
+          ? h(
+              "button",
+              {
+                class: "btn btn--sm",
+                onclick: () => {
+                  OPT.sfx.play("click");
+                  OPT.go("probe");
+                },
+              },
+              s.last ? "TAKE THE CHECK" : "TAKE THE BASELINE",
+            )
+          : null,
+      ),
+    );
+    return box;
+  }
+
   /** the numbers behind both panels as Markdown, for the 6-week revisit */
   function calibrationReport() {
     const R = OPT.mastery.RULES;
@@ -270,8 +356,12 @@
       );
       root.appendChild(h("div", { class: "grid grid-2 cal-grid" }, rankedCard(OPT.calib.ranked()), memoryCard(OPT.calib.memory())));
 
+      /* held-out probes (roadmap #17): does the training carry over to items you never practised? */
+      root.appendChild(OPT.ui.section("04", "4-WEEK CHECK"));
+      root.appendChild(probePanel());
+
       /* heatmap */
-      root.appendChild(OPT.ui.section("04", "ACTIVITY"));
+      root.appendChild(OPT.ui.section("05", "ACTIVITY"));
       // 16 week-columns, Sunday on top, ending with today (no future cells)
       const today = OPT.util.todayKey();
       const start = OPT.util.addDays(today, -new Date().getDay() - 7 * 15);
@@ -293,7 +383,7 @@
       /* playbook */
       root.appendChild(
         OPT.ui.section(
-          "05",
+          "06",
           "YOUR PLAYBOOK",
           h(
             "button",
@@ -328,7 +418,7 @@
         );
 
       /* achievements */
-      root.appendChild(OPT.ui.section("06", "ACHIEVEMENTS"));
+      root.appendChild(OPT.ui.section("07", "ACHIEVEMENTS"));
       const known = new Set(ACH.map((a) => a[0]));
       const extra = Object.keys(st.achievements).filter((k) => !known.has(k)).map((k) => [k, k.replace(/[-_]/g, " ").toUpperCase(), "Unlocked in Drills / Range"]);
       root.appendChild(
@@ -343,7 +433,7 @@
       );
 
       /* history */
-      root.appendChild(OPT.ui.section("07", "MATCH HISTORY"));
+      root.appendChild(OPT.ui.section("08", "MATCH HISTORY"));
       if (!matches.length) root.appendChild(h("div", { class: "card card--flat empty" }, "No matches yet."));
       else
         root.appendChild(
@@ -395,6 +485,154 @@
         }, 60);
         return () => clearTimeout(t);
       }
+    },
+  });
+
+  /* ---------------- #/probe — taking the held-out check: one item at a time, nothing marked on screen ---------------- */
+  OPT.register("probe", {
+    title: "4-Week Check",
+    render(root) {
+      const P = PB();
+      const st0 = probeStatus();
+      const back = () => OPT.go("career");
+      root.appendChild(h("div", { class: "stagger" }, h("div", { class: "label label--red" }, "HELD-OUT CHECK // MEASURE, DON'T PRACTISE"), h("div", { class: "h1" }, "4-WEEK CHECK")));
+      if (!P || !st0.due) {
+        root.appendChild(
+          h(
+            "div",
+            { class: "card card--flat empty mt" },
+            h("div", { class: "h2" }, P ? "NOT DUE YET" : "NOT LOADED"),
+            h("p", null, P ? `The next check opens ${st0.next}, in ${st0.daysLeft} day${st0.daysLeft === 1 ? "" : "s"}. Spacing the checks is what makes the trend honest.` : "The held-out items didn't load."),
+            h("button", { class: "btn btn--sm", onclick: back }, "BACK TO CAREER"),
+          ),
+        );
+        return;
+      }
+      const items = P.items;
+      const rnd = OPT.util.rng((st0.runs.length + 1) * 7919 + 17);
+      // options are shuffled per run so positions can't be remembered; picks keep the ORIGINAL option index
+      const orders = items.map((it) => OPT.util.shuffle(it.options.map((_, i) => i), rnd));
+      const picks = {};
+      let startedAt = 0;
+      let onKey = null;
+      const stage = h("div", { class: "mt-l" });
+      root.appendChild(stage);
+      const keyHandler = (e) => onKey && onKey(e);
+      document.addEventListener("keydown", keyHandler);
+
+      const counts = P.areas.map((a) => `${areaSize(a.id)} ${a.word || a.name}`).join(", ");
+      stage.appendChild(
+        h(
+          "div",
+          { class: "card pb-intro" },
+          h("div", { class: "label label--cyan" }, st0.last ? `RUN ${st0.runs.length + 1} · LAST ONE ${st0.last.day}` : "YOUR BASELINE"),
+          h("p", { class: "lead pb-lead" }, `${items.length} items: ${counts}. No hints and no clock — about ${Math.round(items.length * 0.8)} minutes. Answer on your own: no editor, no search.`),
+          h("p", { class: "muted" }, "Nothing is marked as you go, and the answers stay hidden afterwards. These items are kept out of every other part of the app, so each check measures what carries over from your training — not what you remember of these questions."),
+          h(
+            "div",
+            { class: "row mt" },
+            h(
+              "button",
+              {
+                class: "btn btn--lg",
+                onclick: () => {
+                  OPT.sfx.play("click");
+                  startedAt = Date.now();
+                  show(0);
+                },
+              },
+              "START",
+            ),
+            h("button", { class: "btn btn--ghost btn--lg", onclick: back }, "NOT NOW"),
+          ),
+        ),
+      );
+
+      function show(i) {
+        const it = items[i];
+        const area = P.areas.find((a) => a.id === it.area);
+        let sel = null;
+        const lock = h("button", { class: "btn btn--lg", disabled: true, onclick: () => commit() }, i === items.length - 1 ? "LOCK IN · FINISH" : "LOCK IN →");
+        const opts = orders[i].map((oi, j) =>
+          h(
+            "button",
+            { class: `option${it.codeOptions ? " pb-code-opt" : ""}`, onclick: () => choose(j), onmouseenter: () => OPT.sfx.play("hover") },
+            h("span", { class: "key" }, "ABCD"[j]),
+            it.codeOptions ? h("pre", { class: "pb-opt-code", html: OPT.util.highlightPy(it.options[oi].t) }) : h("span", { html: OPT.ui.inlineCode(it.options[oi].t) }),
+          ),
+        );
+        function choose(j) {
+          sel = j;
+          opts.forEach((b, x) => b.classList.toggle("selected", x === j));
+          lock.disabled = false;
+          OPT.sfx.play("select");
+        }
+        function commit() {
+          if (sel == null) return;
+          picks[it.id] = orders[i][sel];
+          OPT.sfx.play("lock");
+          if (i + 1 < items.length) show(i + 1);
+          else finish();
+        }
+        onKey = (e) => {
+          const n = Number(e.key);
+          if (n >= 1 && n <= opts.length) choose(n - 1);
+          else if (e.key === "Enter" && sel != null) commit();
+        };
+        const two = !it.codeOptions && it.options.every((o) => o.t.length <= 46);
+        stage.replaceChildren(
+          h(
+            "div",
+            { class: "card pb-q" },
+            h("div", { class: "row row--between" }, h("div", { class: "label label--cyan" }, `${i + 1} / ${items.length} · ${area.name}`), h("div", { class: "bar pb-prog", role: "img", "aria-label": `${i} of ${items.length} answered` }, h("i", { style: { width: `${(i / items.length) * 100}%` } }))),
+            h("div", { class: "pb-prompt", html: OPT.ui.inlineCode(it.prompt) }),
+            it.code ? (it.plain ? h("pre", { class: "code pb-plain" }, it.code) : OPT.ui.code(it.code)) : null,
+            h("div", { class: `options ${two ? "options--2" : ""}` }, opts),
+            h("div", { class: "row row--between pb-foot" }, h("span", { class: "dim pb-keys" }, "1–4 to choose · Enter to lock in"), lock),
+          ),
+        );
+      }
+
+      function finish() {
+        onKey = null;
+        const score = {};
+        P.areas.forEach((a) => (score[a.id] = 0));
+        items.forEach((it) => {
+          if (picks[it.id] === it.answer) score[it.area]++;
+        });
+        const run = { day: OPT.util.todayKey(), set: P.set, picks: Object.assign({}, picks), score, seconds: Math.round((Date.now() - startedAt) / 1000) };
+        const prev = st0.last;
+        OPT.store.update((s) => {
+          s.probes = (Array.isArray(s.probes) ? s.probes : []).concat([run]);
+        });
+        OPT.player.addXP(40, "probe");
+        const total = probeTotal(run);
+        stage.replaceChildren(
+          h(
+            "div",
+            { class: "card pb-done" },
+            h("div", { class: "label label--mint" }, prev ? "CHECK SAVED" : "BASELINE SAVED"),
+            h("div", { class: "display pb-total" }, `${total}/${items.length}`),
+            h("div", { class: "label" }, prev ? `LAST TIME ${probeTotal(prev)}/${items.length} · ${signed(total - probeTotal(prev))}` : "THE NUMBER TO BEAT IN 4 WEEKS"),
+            h(
+              "div",
+              { class: "pb-areas" },
+              P.areas.map((a) =>
+                h(
+                  "div",
+                  { class: "pb-area" },
+                  h("div", { class: "label" }, a.name),
+                  h("div", { class: "bar bar--thick" }, h("i", { style: { width: `${(score[a.id] / areaSize(a.id)) * 100}%` } })),
+                  h("b", null, `${score[a.id]}/${areaSize(a.id)}${prev ? ` (${signed(score[a.id] - (prev.score[a.id] || 0))})` : ""}`),
+                ),
+              ),
+            ),
+            h("p", { class: "muted pb-note" }, `The answers stay hidden — that keeps the next check honest. It opens ${OPT.util.addDays(run.day, P.everyDays)}; your results live in Career.`),
+            h("button", { class: "btn", onclick: back }, "BACK TO CAREER"),
+          ),
+        );
+      }
+      return () => document.removeEventListener("keydown", keyHandler);
     },
   });
 })();

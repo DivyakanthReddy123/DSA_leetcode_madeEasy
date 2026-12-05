@@ -147,7 +147,7 @@ forfeit → Again (re-solve tomorrow). *(B §0.2)*
 |---|---|---|---|
 | 15 | **Season 2 reorder:** linear patterns first (two pointers & sliding window → binary search → stacks/monotonic) → trees → tries → heaps → graphs (flood fill → topological sort → union-find → Dijkstra) → 2-D DP → knapsack/interval DP → intervals → bits; pool from 70 → ~170 with pattern tags. Calibration can compress the linear arc into one bootcamp episode. | Every roadmap agrees on this order; full table with LeetCode IDs in C (b) | L |
 | 16 | **Mock Room:** 45-min hidden-pattern interview, think-aloud box, Claude as interviewer, 4-axis rubric; unlocks at ~60 % of Season 2 | Interview performance is noisy; practice with feedback (C #6) | M |
-| 17 | **Held-out probes every 4 weeks** (recursion / DP / greedy items never practised in between) | Most studies are CS1/CS2 classrooms — measure whether each change works *for you* (A) | S |
+| 17 | ✅ *(2026-12-05: 12 items — 4 recursion, 4 DP, 4 greedy — in Career's 4-WEEK CHECK, every one verified by `tools/check_probes.py`; answers never shown)* **Held-out probes every 4 weeks** (recursion / DP / greedy items never practised in between) | Most studies are CS1/CS2 classrooms — measure whether each change works *for you* (A) | S |
 
 **Don't:** implement BKT/deep knowledge tracing (nothing to fit with one learner) · update each problem's rating from
 your own results · chase FSRS-7 · optimise for session length · add badges for trivial actions or comparative
