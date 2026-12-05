@@ -356,3 +356,9 @@ real-device phone testing.
   around the next briefing on phones; `OPT.SEASONS` lists E13–E19 as planned. CURRICULUM's E10 row is now marked built.
 - Started (agents): **S02 · E13 "Order of Operations"** (topological sort) and **research #13 — comparison modes +
   faded / adaptive Parsons** in Drills.
+- **FSRS daily caps + time-aware grading** (research #8 finished): 2 rematches + 30 cards a day, most at risk first,
+  with SHOW ALL DUE; a clean solve over 1.5 × the target time is Hard, and FELT EASY (≤ 0.6 × target) regrades a Good
+  review to Easy. `tools/check_srs_daily.js`.
+- **4-week held-out check** (research #17): 12 recursion / DP / greedy items used nowhere else, in Career section 04 and
+  the `#/probe` view; answers never shown. `tools/check_probes.py`.
+- The usage limit stopped both agents at ~00:55; they were resumed at 04:21 after checking their files on disk.
