@@ -362,3 +362,7 @@ real-device phone testing.
 - **4-week held-out check** (research #17): 12 recursion / DP / greedy items used nowhere else, in Career section 04 and
   the `#/probe` view; answers never shown. `tools/check_probes.py`.
 - The usage limit stopped both agents at ~00:55; they were resumed at 04:21 after checking their files on disk.
+- **Research #13** — faded, adaptive Code Assembly (14 per-pattern puzzles, L1–L3, structural help first) and the
+  COMPARE drill (17 twin pairs, 14 solution pairs) — verified and committed. **S02 · E13 "Order of Operations"**
+  (8:21; 207, 210, 2115, 1462, 802, 2050; a new topo family; 120 problems) — verified and committed.
+- Started (agents): **X-Ray Trust mode** (the last piece of #9) and **S02 · E14 "Who's Connected?"** (Union-Find).
