@@ -1,6 +1,6 @@
 /* =====================================================================
-   DRILLS — the arcade: Pattern Flick · Defuse · Code Assembly · Trace Shot · Constraint Flick · Template Sprint
-   Hub: #/drills   Deep links: #/drills?mode=flick|defuse|assembly|trace|constraint|sprint
+   DRILLS — the arcade: Pattern Flick · Defuse · Code Assembly · Trace Shot · Constraint Flick · Template Sprint · Compare
+   Hub: #/drills   Deep links: #/drills?mode=flick|defuse|assembly|trace|constraint|sprint|compare
    Progress lives in state.drills.<mode>. Drills award XP only — they
    never touch rating (interleaved practice should feel hard for free).
    ===================================================================== */
@@ -33,11 +33,11 @@
       why: "Debugging is pattern recognition for failure: missing base cases, shared lists, stale memo keys, off-by-one loops. Spotting them fast in someone else's code is how you stop writing them.",
     },
     {
-      id: "assembly", name: "CODE ASSEMBLY", tag: "PARSONS", color: "cyan", unit: "2 PUZZLES · NO CLOCK",
-      blurb: "A correct solution, shredded. Rebuild it line by line — and leave the decoys on the floor.",
-      rules: ["Lines keep their indentation; you choose the order.", "1–2 decoy lines don't belong anywhere.", "CHECK marks the first line that's out of place.", "Fewer checks, no hints and a quick build score highest."],
-      keys: [["↑ ↓ ← →", "move the cursor"], ["ENTER / SPACE", "move line across"], ["ALT + ↑ ↓", "reorder your solution"], ["C / CTRL+ENTER", "check"], ["H", "hint"], ["ESC", "quit"]],
-      why: "Parsons problems teach as much as writing the code from scratch in a fraction of the time — you rehearse the template's structure without fighting syntax.",
+      id: "assembly", name: "CODE ASSEMBLY", tag: "FADED PARSONS", color: "cyan", unit: "2 PATTERNS · NO CLOCK",
+      blurb: "A core template, shredded. Rebuild it at your level: order the lines, then fill in the key token, then type the key line.",
+      rules: ["One canonical puzzle per pattern, at that pattern's level — L1: order the lines (1–2 decoys don't belong) · L2: also fill in the key token · L3: also type the key line.", "CHECK runs the template's hidden tests in Python, in your browser.", "After 2 failed checks the help is structural — a decoy goes, two lines join — before any text hint.", "A clean solve (first check, no help) moves that pattern up a level; a struggle moves it down. CLASSIC keeps the original 14 puzzles."],
+      keys: [["↑ ↓ ← →", "move the cursor"], ["ENTER / SPACE", "move a block across"], ["ALT + ↑ ↓", "reorder your solution"], ["TAB · ENTER", "type in the gaps"], ["C / CTRL+ENTER", "check"], ["H", "help"], ["ESC", "quit"]],
+      why: "In a 237-student study, faded Parsons — order the lines AND fill the gaps — taught programming patterns better than writing or tracing the code. Help that reshapes the puzzle (a decoy goes, two lines join) keeps you solving instead of reading hints.",
     },
     {
       id: "trace", name: "TRACE SHOT", tag: "PREDICT OUTPUT", color: "mint", unit: "8 SNIPPETS · STREAK",
@@ -60,6 +60,13 @@
       keys: [["CTRL + ENTER", "run the tests"], ["TAB", "indent 4 spaces"], ["ESC", "quit"]],
       why: "Templates you can write in under two minutes make you fast AND correct under pressure: your attention goes to the problem, not to off-by-ones. Spaced, cold rewrites are what move them into long-term memory.",
     },
+    {
+      id: "compare", name: "COMPARE", tag: "SIDE BY SIDE", color: "amber", unit: "4 PAIRS · NO CLOCK",
+      blurb: "Two problems, or two solutions, side by side. Name what you see and commit — then the principle.",
+      rules: ["TWIN PROBLEMS — two stories. Name each one's pattern, then call it: same principle or different? The principle shows only after you commit.", "TWO SOLUTIONS — one problem, two Python answers. Pick the correct one (or the faster one), then say why.", "Then an input that separates them, with both real outputs — every one produced by running the code.", "4 pairs per round, alternating. No clock: compare first, decide second."],
+      keys: [["1–4 / A–D", "pick an option"], ["S / D", "same / different"], ["ENTER / SPACE", "next pair"], ["ESC", "quit the round"]],
+      why: "Comparing cases side by side beats studying them one at a time (d ≈ 0.50 across 57 experiments) — most when you hunt for what they share and the principle comes after. Experts sort problems by solution principle; novices by surface story.",
+    },
   ];
   const MODE = (id) => MODES.find((m) => m.id === id);
 
@@ -72,6 +79,7 @@
 
   ICONS.constraint = '<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 38h36"/><path d="M8 36C16 35 22 28 26 18s8-12 14-13"/><path d="M8 36c10 0 18-2 30-10" stroke-dasharray="3 3"/><circle cx="26" cy="18" r="3" fill="currentColor"/></svg>';
   ICONS.sprint = '<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="24" cy="27" r="15"/><path d="M24 27l7-6M20 6h8M24 6v6"/><path d="M12 15l-3-3M36 15l3-3"/></svg>';
+  ICONS.compare = '<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="3" y="8" width="16" height="32" rx="2.5"/><rect x="29" y="8" width="16" height="32" rx="2.5"/><path d="M7.5 16h7M7.5 22h5M7.5 28h7M33.5 16h7M33.5 22h7M33.5 28h4"/><path d="M22 20.5h4M22 27.5h4"/></svg>';
 
   /* ------------------------------------------------------------------ *
    * Persistence — state.drills.<mode>                                   *
@@ -171,7 +179,7 @@
     title: "Drills",
     render(root, params) {
       root.classList.add("drills");
-      const ctx = { root, onKey: null, timers: [], clocks: [], dead: false };
+      const ctx = { root, onKey: null, timers: [], clocks: [], offs: [], dead: false };
       ctx.later = (fn, ms) => {
         const id = setTimeout(() => !ctx.dead && fn(), ms);
         ctx.timers.push(id);
@@ -182,6 +190,10 @@
         ctx.timers = [];
         ctx.clocks.forEach((c) => c.stop());
         ctx.clocks = [];
+        ctx.offs.forEach((f) => {
+          try { f(); } catch (e) {}
+        });
+        ctx.offs = [];
         ctx.onKey = null;
         document.body.classList.remove("dr-shake-body");
       };
@@ -234,7 +246,7 @@
       const mode = MODE(params.mode) ? params.mode : null;
       if (mode && params.play) {
         try { history.replaceState(null, "", `#/drills?mode=${mode}`); } catch (e) {}
-        ctx.play(mode, { puzzle: params.puzzle });
+        ctx.play(mode, { puzzle: params.puzzle, set: params.set });
       } else if (mode) ctx.mode(mode);
       else ctx.hub();
 
@@ -256,7 +268,15 @@
     const d = D();
     if (id === "flick") return [["BEST SCORE", b.score != null ? fmtInt(b.score) : "—"], ["BEST COMBO", b.combo != null ? `×${b.combo}` : "—"], ["BEST ACC", b.acc != null ? pct(b.acc) : "—"]];
     if (id === "defuse") return [["BEST SCORE", b.score != null ? fmtInt(b.score) : "—"], ["DEFUSED", fmtInt(s.defused || 0)], ["ARCHIVE", `${Object.keys(s.ids || {}).length}/${(d.defuse || []).length}`]];
-    if (id === "assembly") return [["BEST SCORE", b.score != null ? fmtInt(b.score) : "—"], ["SOLVED", `${Object.keys(s.solved || {}).length}/${(d.parsons || []).length}`], ["FIRST TRY", fmtInt(s.firstTry || 0)]];
+    if (id === "assembly") {
+      const fp = d.faded || [];
+      const top = fp.filter((p) => fpLv(p.id) >= 3).length;
+      return [["BEST SCORE", b.score != null ? fmtInt(b.score) : "—"], ["AT LEVEL 3", `${top}/${fp.length}`], ["CLASSIC", `${Object.keys(s.solved || {}).length}/${(d.parsons || []).length}`]];
+    }
+    if (id === "compare") {
+      const total = (d.twins || []).length + (d.solpairs || []).length;
+      return [["BEST SCORE", b.score != null ? fmtInt(b.score) : "—"], ["BEST ACC", b.acc != null ? pct(b.acc) : "—"], ["PAIRS SEEN", `${Object.keys(s.seen || {}).length}/${total}`]];
+    }
     if (id === "constraint") return [["BEST SCORE", b.score != null ? fmtInt(b.score) : "—"], ["BEST COMBO", b.combo != null ? `×${b.combo}` : "—"], ["BEST ACC", b.acc != null ? pct(b.acc) : "—"]];
     if (id === "sprint") {
       const q = OPT.sprintQueue ? OPT.sprintQueue() : { due: [], fresh: [] };
@@ -270,7 +290,8 @@
     const when = ago(l.t);
     if (id === "flick") return `LAST · ${l.correct}/${l.total} · ${fmtInt(l.score)} PTS · COMBO ×${l.combo} · ${when}`;
     if (id === "defuse") return `LAST · ${l.defusedCount}/${l.total} DEFUSED · ${fmtInt(l.score)} PTS · ${when}`;
-    if (id === "assembly") return `LAST · ${l.solvedCount}/${l.total} BUILT · ${l.checks} CHECKS · ${fmtInt(l.score)} PTS · ${when}`;
+    if (id === "assembly") return `LAST · ${l.set === "faded" ? "FADED" : "CLASSIC"} · ${l.solvedCount}/${l.total} BUILT · ${l.checks} CHECKS · ${fmtInt(l.score)} PTS · ${when}`;
+    if (id === "compare") return `LAST · ${l.marks}/${l.maxMarks} CALLS RIGHT · ${fmtInt(l.score)} PTS · ${when}`;
     if (id === "constraint") return `LAST · ${l.correct}/${l.total} · ${l.fast}/${l.total} INSIDE 3 S · ${fmtInt(l.score)} PTS · ${when}`;
     if (id === "sprint") return `LAST · ${l.correct}/${l.total} TEMPLATES PASSED · ${when}`;
     return `LAST · ${l.correct}/${l.total} · STREAK ${l.streak} · ${fmtInt(l.score)} PTS · ${when}`;
@@ -324,7 +345,7 @@
         { class: "dr-hero" },
         h("div", { class: "label label--red" }, "DRILLS // AIM TRAINER FOR ALGORITHMS"),
         h("div", { class: "h1 dr-title" }, "DRILLS", h("span", { class: "slash" }, "//")),
-        h("p", { class: "lead" }, "Short, replayable rounds that build split-second instincts: name the pattern, defuse the bug, assemble the template, call the output, read the constraints, type the templates from memory. Two to four minutes each. Run them cold, run them often."),
+        h("p", { class: "lead" }, "Short, replayable rounds that build split-second instincts: name the pattern, defuse the bug, assemble the template, call the output, read the constraints, type the templates from memory, compare look-alikes. Two to four minutes each. Run them cold, run them often."),
         h(
           "div",
           { class: "dr-hero-stats" },
@@ -341,11 +362,11 @@
         h("div", { class: "h3" }, "PYTHON CP IDIOMS"),
         h("p", { class: "muted", style: { margin: 0 } }, `${(OPT_DATA.idioms || []).length} snippets with real outputs: heapq, bisect, deque, Counter, @cache, deep recursion, fast input…`),
       ),
-      h("p", { class: "muted dr-foot" }, "Drills award XP and never touch your rating — mixed practice is supposed to feel hard. ", h("span", { class: "kbd-hint" }, kbd("1"), "–", kbd("6"), " open a drill.")),
+      h("p", { class: "muted dr-foot" }, "Drills award XP and never touch your rating — mixed practice is supposed to feel hard. ", h("span", { class: "kbd-hint" }, kbd("1"), "–", kbd(String(MODES.length)), " open a drill.")),
     );
     ctx.screen(node);
     ctx.onKey = (e) => {
-      const i = /^[1-6]$/.test(e.key) ? Number(e.key) - 1 : -1;
+      const i = /^[1-9]$/.test(e.key) ? Number(e.key) - 1 : -1;
       if (i >= 0 && MODES[i]) {
         sfx("click");
         OPT.go("drills", { mode: MODES[i].id });
@@ -458,30 +479,8 @@
         ),
       };
     }
-    if (id === "assembly") {
-      const solved = s.solved || {};
-      return {
-        right: h(
-          "div",
-          { class: "card card--flat" },
-          h("div", { class: "label label--cyan" }, "PUZZLE BAY · PICK ONE TO PRACTISE"),
-          h(
-            "div",
-            { class: "dr-bay" },
-            (D().parsons || []).map((p) =>
-              h(
-                "button",
-                { class: `dr-bayitem ${solved[p.id] ? "on" : ""}`, onclick: () => (sfx("select"), ctx.play("assembly", { puzzle: p.id })), onmouseenter: () => sfx("hover") },
-                h("span", { class: "dr-bay-check" }, solved[p.id] ? "✓" : ""),
-                h("span", { class: "dr-bay-name" }, p.title),
-                h("span", { class: `chip chip--${topicChip(p.topic)}` }, OPT.topic(p.topic).short),
-                solved[p.id] ? h("span", { class: "muted dr-bay-t" }, U.fmtClock(solved[p.id].time)) : null,
-              ),
-            ),
-          ),
-        ),
-      };
-    }
+    if (id === "assembly") return assemblyExtra(ctx);
+    if (id === "compare") return compareExtra();
     // trace: timer toggle
     const timed = s.timed !== false;
     const seg = h(
@@ -514,7 +513,7 @@
    * ------------------------------------------------------------------ */
   function startRound(ctx, id, opts) {
     const d = D();
-    const empty = { flick: d.flick, defuse: d.defuse, assembly: d.parsons, trace: d.trace, constraint: [1], sprint: OPT_DATA.templates }[id];
+    const empty = { flick: d.flick, defuse: d.defuse, assembly: (d.faded || []).concat(d.parsons || []), trace: d.trace, constraint: [1], sprint: OPT_DATA.templates, compare: (d.twins || []).concat(d.solpairs || []) }[id];
     if (!empty || !empty.length) {
       OPT.ui.toast("DRILL CONTENT MISSING", "red", 3000, "data/drills.js did not load.");
       return ctx.mode(id);
@@ -525,7 +524,8 @@
     if (id === "constraint") return playConstraint(ctx);
     if (id === "sprint") return playSprint(ctx);
     if (id === "defuse") return playDefuse(ctx);
-    return playAssembly(ctx, opts.puzzle);
+    if (id === "compare") return playCompare(ctx);
+    return playAssembly(ctx, opts.puzzle, opts.set);
   }
   /** HUD bar: mode name, progress pips, score, quit button. */
   function hud(ctx, id, total) {
@@ -1884,10 +1884,22 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * CODE ASSEMBLY (Parsons)                                             *
+   * CODE ASSEMBLY — router: v2 faded puzzles (default) or CLASSIC       *
+   * ------------------------------------------------------------------ */
+  function playAssembly(ctx, puzzleId, set) {
+    const fp = FP();
+    const one = puzzleId && fp.find((p) => p.id === puzzleId);
+    if (one) return playFaded(ctx, [one]);
+    const useSet = set === "classic" || set === "faded" ? set : st("assembly").set === "classic" ? "classic" : "faded";
+    if (puzzleId || useSet === "classic" || !fp.length) return playClassic(ctx, puzzleId);
+    return playFaded(ctx, fpPick(FP_N));
+  }
+
+  /* ------------------------------------------------------------------ *
+   * CODE ASSEMBLY · CLASSIC (the original 14 Parsons puzzles)           *
    * ------------------------------------------------------------------ */
   const ASM_N = 2;
-  function playAssembly(ctx, puzzleId) {
+  function playClassic(ctx, puzzleId) {
     const all = D().parsons || [];
     const solvedMap = st("assembly").solved || {};
     const one = puzzleId && all.find((p) => p.id === puzzleId);
@@ -2325,7 +2337,7 @@
   function finishAssembly(ctx, run, list) {
     const N = list.length;
     remember("assembly", list.map((p) => p.id), 8);
-    const flags = finishRound("assembly", { score: run.score, solvedCount: run.log.length, total: N, checks: run.checks }, ["score"]);
+    const flags = finishRound("assembly", { score: run.score, solvedCount: run.log.length, total: N, checks: run.checks, set: "classic" }, ["score"]);
     if (flags.score === "new") sfx("rankup");
     const ft = run.log.filter((r) => r.firstTry).length;
     results(ctx, "assembly", {
@@ -2353,7 +2365,1405 @@
           ),
         ),
       ),
-      again: () => ctx.play("assembly"),
+      again: () => ctx.play("assembly", { set: "classic" }),
+    });
+  }
+
+  /* ==================================================================== *
+   * CODE ASSEMBLY v2 — faded, adaptive Parsons (research A F11)           *
+   * One canonical puzzle per template (data/drills.js → faded), served at *
+   * that pattern's level: L1 order the lines (+ 1–2 decoys) · L2 also     *
+   * fill the key token(s) · L3 also type the key line. CHECK runs the     *
+   * template's hidden tests in Pyodide (offline: the answer key). A clean *
+   * solve raises the level, a struggle lowers it (state.drills.assembly.  *
+   * lv[id]). After 2 failed checks the help is structural — a decoy goes, *
+   * two lines join — before any text hint. tools/check_parsons.py proves  *
+   * the key and the tests agree.                                          *
+   * ==================================================================== */
+  const FP = () => D().faded || [];
+  const FP_N = 2;
+  const FP_MERGES = 3; // structural joins per puzzle before text hints take over
+  const FP_LEVELS = ["", "ORDER THE LINES", "FILL IN THE KEY TOKEN", "TYPE THE KEY LINE"];
+  const fpLv = (id) => clamp(((st("assembly").lv || {})[id]) || 1, 1, 3);
+  /** answer normaliser: compare token streams, so spacing and quote style don't matter (tools/check_parsons.py norm()) */
+  const FP_TOK = /[A-Za-z_]\w*|\d+\.\d*|\.\d+|\d+|'[^']*'|"[^"]*"|\*\*=?|\/\/=?|==|!=|<=|>=|->|:=|[-+*\/%&|^<>]=|\S/g;
+  const fpNorm = (s) => (String(s).match(FP_TOK) || []).map((t) => (t[0] === '"' ? `'${t.slice(1, -1)}'` : t)).join(" ");
+  const fpAccepts = (fade, val) => fade.ok.some((x) => fpNorm(x) === fpNorm(val));
+  /** a token's first occurrence in its line — a whole word when the token is a plain identifier */
+  function fpFind(line, token) {
+    if (/^\w+$/.test(token)) {
+      const m = new RegExp(`\\b${token}\\b`).exec(line);
+      return m ? m.index : -1;
+    }
+    return line.indexOf(token);
+  }
+  /* The judge: tools/check_parsons.py runs candidates exactly like this — the learner's code compiled as assembly.py
+     (the worker itself runs this driver as solution.py), a step budget per test. */
+  const FADED_DRIVER = [
+    "import sys, json, io, contextlib, traceback",
+    "LIMIT = 400000",
+    "class _Budget(Exception):",
+    "    pass",
+    "def _err(e):",
+    "    line = None",
+    "    if isinstance(e, SyntaxError) and e.filename == 'assembly.py':",
+    "        line = e.lineno",
+    "    for f in traceback.extract_tb(e.__traceback__):",
+    "        if f.filename == 'assembly.py':",
+    "            line = f.lineno",
+    "    if isinstance(e, _Budget):",
+    "        return {'type': 'StepLimit', 'msg': 'over 400,000 steps: a loop that never ends?', 'line': line}",
+    "    msg = e.msg if isinstance(e, SyntaxError) else str(e)",
+    "    return {'type': type(e).__name__, 'msg': str(msg)[:300], 'line': line}",
+    "def _guard(f):",
+    "    n = [0]",
+    "    def tr(frame, event, arg):",
+    "        if frame.f_code.co_filename != 'assembly.py':",
+    "            return None",
+    "        if event == 'line':",
+    "            n[0] += 1",
+    "            if n[0] > LIMIT:",
+    "                raise _Budget()",
+    "        return tr",
+    "    sys.settrace(tr)",
+    "    try:",
+    "        return f()",
+    "    finally:",
+    "        sys.settrace(None)",
+    "def _main():",
+    "    cfg = json.loads(sys.stdin.read())",
+    "    sys.setrecursionlimit(800)",
+    "    ns = {'__name__': 'solution'}",
+    "    try:",
+    "        code = compile(cfg['code'], 'assembly.py', 'exec')",
+    "        with contextlib.redirect_stdout(io.StringIO()):",
+    "            _guard(lambda: exec(code, ns))",
+    "    except Exception as e:",
+    "        return {'ok': False, 'stage': 'load', 'error': _err(e)}",
+    "    if cfg['fn'] not in ns:",
+    "        return {'ok': False, 'stage': 'load', 'error': {'type': 'NameError', 'msg': cfg['fn'] + ' is never defined', 'line': None}}",
+    "    if cfg['setup']:",
+    "        exec(cfg['setup'], ns)",
+    "    out = []",
+    "    for t in cfg['tests']:",
+    "        try:",
+    "            with contextlib.redirect_stdout(io.StringIO()):",
+    "                got = _guard(lambda: eval(t['call'], ns))",
+    "            want = eval(t['expect'], {})",
+    "            out.append({'ok': got == want, 'got': repr(got)[:200], 'want': repr(want)[:200]})",
+    "        except Exception as e:",
+    "            out.append({'ok': False, 'error': _err(e)})",
+    "    return {'ok': all(r['ok'] for r in out), 'tests': out}",
+    "print(json.dumps(_main()))",
+  ].join("\n");
+
+  /** the puzzle as played at level lv: lines (with their fades), movable blocks, the decoys shown, accepted orders */
+  function fpModel(P, lv) {
+    const n = P.lines.length;
+    const keyText = P.lines[P.key.line].trim();
+    const specs =
+      lv === 2 ? P.blanks.map((b) => ({ line: b.line, token: b.token, ok: [b.token].concat(b.alts || []), hint: b.hint }))
+      : lv === 3 ? [{ line: P.key.line, token: keyText, ok: [keyText].concat(P.key.alts || []), hint: P.key.hint, whole: true }]
+      : [];
+    const faded = new Set(specs.map((f) => f.line));
+    const decoys = lv === 1 ? P.decoys : P.decoys.filter((d) => !faded.has(d.vs)).slice(0, 1);
+    const lines = P.lines.map((text, k) => {
+      const ind = indentOf(text);
+      const f = specs.find((x) => x.line === k);
+      let fade = null;
+      if (f) {
+        const at = f.whole ? ind : fpFind(text, f.token);
+        fade = { pre: text.slice(ind, at), post: text.slice(at + f.token.length), token: f.token, ok: f.ok, hint: f.hint, whole: !!f.whole, val: "", state: null };
+      }
+      return { k, text, ind, fade };
+    });
+    const ends = {};
+    (P.blocks || []).forEach(([a, b]) => (ends[a] = b));
+    const blocks = [];
+    for (let i = 0; i < n; ) {
+      const end = ends[i] != null ? ends[i] : i;
+      blocks.push({ uid: `B${i}`, lines: lines.slice(i, end + 1) });
+      i = end + 1;
+    }
+    decoys.forEach((d, j) => blocks.push({ uid: `X${j}`, decoy: d, lines: [{ k: -1 - j, text: d.text, ind: indentOf(d.text), fade: null, decoy: d }] }));
+    return { lines, blocks, decoys, fades: lines.filter((l) => l.fade), accepted: [lines.map((l) => l.k)].concat(P.alts || []) };
+  }
+  const fpLineText = (l) => (l.fade ? " ".repeat(l.ind) + l.fade.pre + l.fade.val + l.fade.post : l.text);
+  /** new patterns first, then the lowest levels, then the ones not seen lately */
+  function fpPick(n) {
+    const seen = st("assembly").fp || {};
+    return pickItems(FP(), n, "assembly", (p) => (seen[p.id] ? 0 : 0.8) + (3 - fpLv(p.id)) * 0.15);
+  }
+  const lvPips = (lv, extra) => h("span", { class: `dr-fp-lv ${extra || ""}`, role: "img", "aria-label": `Level ${lv} of 3`, title: `Level ${lv} of 3` }, [1, 2, 3].map((k) => h("i", { class: k <= lv ? "on" : "" })));
+
+  /** briefing: what PLAY starts, the pattern bay (levels), the classic bay */
+  function assemblyExtra(ctx) {
+    const s = st("assembly");
+    const d = D();
+    const set = s.set === "classic" ? "classic" : "faded";
+    const seg = h(
+      "div",
+      { class: "seg" },
+      [["FADED · BY PATTERN", "faded"], ["CLASSIC · 14 PUZZLES", "classic"]].map(([lab, v]) =>
+        h("button", { class: set === v ? "on" : "", "aria-pressed": set === v ? "true" : "false", onclick: (e) => {
+          sfx("select");
+          save("assembly", (m) => (m.set = v));
+          [...e.currentTarget.parentNode.children].forEach((b) => (b.classList.remove("on"), b.setAttribute("aria-pressed", "false")));
+          e.currentTarget.classList.add("on");
+          e.currentTarget.setAttribute("aria-pressed", "true");
+        } }, lab),
+      ),
+    );
+    const fpst = s.fp || {};
+    const solved = s.solved || {};
+    const bay = h(
+      "div",
+      { class: "dr-bay" },
+      FP().map((p) =>
+        h(
+          "button",
+          { class: `dr-bayitem dr-fp-bayitem ${fpst[p.id] ? "on" : ""}`, onclick: () => (sfx("select"), ctx.play("assembly", { puzzle: p.id })), onmouseenter: () => sfx("hover") },
+          lvPips(fpLv(p.id)),
+          h("span", { class: "dr-bay-name" }, p.name, h("span", { class: "muted dr-bay-sub" }, ` · ${p.title}`)),
+          fpst[p.id] ? h("span", { class: "muted dr-bay-t" }, U.fmtClock(fpst[p.id].time)) : null,
+        ),
+      ),
+    );
+    const classic = h(
+      "details",
+      { class: "dr-classic" },
+      h("summary", null, `CLASSIC SET · ${Object.keys(solved).length}/${(d.parsons || []).length} SOLVED`),
+      h(
+        "div",
+        { class: "dr-bay" },
+        (d.parsons || []).map((p) =>
+          h(
+            "button",
+            { class: `dr-bayitem ${solved[p.id] ? "on" : ""}`, onclick: () => (sfx("select"), ctx.play("assembly", { puzzle: p.id })), onmouseenter: () => sfx("hover") },
+            h("span", { class: "dr-bay-check" }, solved[p.id] ? "✓" : ""),
+            h("span", { class: "dr-bay-name" }, p.title),
+            h("span", { class: `chip chip--${topicChip(p.topic)}` }, OPT.topic(p.topic).short),
+            solved[p.id] ? h("span", { class: "muted dr-bay-t" }, U.fmtClock(solved[p.id].time)) : null,
+          ),
+        ),
+      ),
+    );
+    return {
+      beforePlay: h("div", { class: "dr-timer-opt" }, h("div", { class: "label" }, "PLAY STARTS"), seg),
+      right: h(
+        "div",
+        { class: "card card--flat" },
+        h("div", { class: "label label--cyan" }, "PATTERN BAY · TAP ONE TO PRACTISE"),
+        h("p", { class: "muted dr-bay-note" }, "◆ = your level for that pattern. ◆◇◇ order the lines · ◆◆◇ fill in the key token · ◆◆◆ type the key line."),
+        bay,
+        classic,
+      ),
+    };
+  }
+
+  function playFaded(ctx, list) {
+    const run = { i: 0, score: 0, log: [], checks: 0 };
+    const H = hud(ctx, "assembly", list.length);
+    const stage = h("div", { class: "dr-stage" });
+    ctx.screen(h("div", { class: "dr-round dr-c-cyan" }, H.el, stage));
+    if (OPT.pyrun && OPT.pyrun.state === "idle") OPT.pyrun.load(); // warm Python up while the puzzle is read (cached after the first time)
+    puzzle();
+
+    function puzzle() {
+      const P = list[run.i];
+      const T = (OPT_DATA.templates || []).find((t) => t.id === P.tpl) || { tests: [], fn: "", setup: "" };
+      const tests = T.tests.concat(P.more || []);
+      const lv = fpLv(P.id);
+      const M = fpModel(P, lv);
+      const N = P.lines.length;
+      let pool = shuffle(M.blocks.slice());
+      if (pool.every((b, k) => b === M.blocks[k])) pool.reverse();
+      let sol = [];
+      const rec = { P, lv, lvAfter: lv, checks: 0, fails: 0, help: 0, hints: 0, time: 0, pts: 0, offline: false, clean: false };
+      let cursor = { zone: "pool", i: 0 };
+      let done = false;
+      let busy = false;
+      let dragUid = null;
+      let lift = null; // uid of a solution block picked up with its ⇅ handle (tap-to-place)
+      let errAt = -1; // solution line a failed check points at
+      let flagText = "";
+      let merges = 0;
+      let hinted = false;
+      const fadeHinted = new Set();
+      const t0 = now();
+
+      const clockEl = h("span", { class: "dr-clock dr-clock--sm" }, "00:00");
+      const tick = setInterval(() => !done && !ctx.dead && (clockEl.textContent = U.fmtClock((now() - t0) / 1000)), 500);
+      ctx.timers.push(tick);
+      const py = h("div", { class: "dr-fp-py" });
+      const msg = h("div", { class: "dr-asm-msg", "aria-live": "polite" });
+      const helpBox = h("div", { class: "dr-asm-msg dr-fp-out is-help", "aria-live": "polite" });
+      const poolBox = h("div", { class: "dr-asm-list dr-asm-pool" });
+      const solBox = h("div", { class: "dr-asm-list dr-asm-sol" });
+      const checkBtn = h("button", { class: "btn btn--cyan", onclick: () => check() }, "CHECK");
+      const helpBtn = h("button", { class: "btn btn--ghost btn--sm", onclick: () => help() }, "HELP");
+      const resetBtn = h("button", { class: "btn btn--ghost btn--sm", onclick: () => reset() }, "RESET");
+      const after = h("div", { class: "dr-asm-after" });
+      const toType = M.fades.length;
+      const card = h(
+        "div",
+        { class: "card dr-asm dr-fp" },
+        h(
+          "div",
+          { class: "dr-asm-top" },
+          h(
+            "div",
+            null,
+            h("div", { class: "row gap-s" }, h("span", { class: "label label--cyan" }, `PUZZLE ${run.i + 1} / ${list.length}`), h("span", { class: "chip chip--cyan" }, P.name), h("span", { class: "dr-fp-lvtag" }, lvPips(lv), h("span", { class: "label" }, `L${lv} · ${FP_LEVELS[lv]}`))),
+            h("div", { class: "h3" }, P.title),
+            h("div", { class: "muted dr-brieftext", html: OPT.ui.inlineCode(P.task) }),
+          ),
+          h("div", { class: "dr-asm-meta" }, h("span", { class: "label" }, "TIME"), clockEl, h("span", { class: "label" }, `${N} LINES · ${M.decoys.length} DECOY${M.decoys.length === 1 ? "" : "S"}${toType ? ` · ${toType} TO TYPE` : ""}`)),
+        ),
+        h(
+          "div",
+          { class: "dr-asm-grid" },
+          h("div", { class: "dr-asm-col" }, h("div", { class: "label" }, "PARTS BIN · TAP TO ADD"), poolBox),
+          h("div", { class: "dr-asm-col" }, h("div", { class: "label label--cyan" }, toType ? "YOUR SOLUTION · TYPE IN THE GAPS · ⇅ TO MOVE" : "YOUR SOLUTION · TAP TO REMOVE · ⇅ TO MOVE"), solBox),
+        ),
+        msg,
+        helpBox,
+        h("div", { class: "row dr-asm-actions" }, checkBtn, helpBtn, resetBtn, h("span", { class: "muted dr-hint" }, kbd("C"), " check · ", kbd("H"), " help · ", kbd("ALT ↑↓"), " reorder")),
+        py,
+        after,
+      );
+      stage.innerHTML = "";
+      stage.appendChild(card);
+      flash(card, "dr-slide");
+
+      /* ---- Python status line ---- */
+      function pyStatus() {
+        const R = OPT.pyrun;
+        if (!R || done) return;
+        const ok = R.state === "ready";
+        const off = R.state === "failed";
+        py.className = `dr-fp-py ${ok ? "is-ready" : off ? "is-off" : ""}`;
+        py.textContent = ok ? `PYTHON ${R.python} READY · CHECK RUNS ${tests.length} HIDDEN TESTS` : off ? "PYTHON UNAVAILABLE · CHECK USES THE ANSWER KEY INSTEAD" : `CHECK RUNS ${tests.length} HIDDEN TESTS · ${R.statusText()}`;
+      }
+      const offPy = OPT.pyrun ? OPT.pyrun.on(() => !ctx.dead && pyStatus()) : () => {};
+      ctx.offs.push(offPy);
+      pyStatus();
+
+      /* ---- blocks ---- */
+      const allBlocks = () => pool.concat(sol);
+      const solLines = () => sol.flatMap((b) => b.lines);
+      const findBlock = (uid) => {
+        let i = pool.findIndex((b) => b.uid === uid);
+        if (i >= 0) return { zone: "pool", i };
+        i = sol.findIndex((b) => b.uid === uid);
+        return i >= 0 ? { zone: "sol", i } : null;
+      };
+      function take(uid) {
+        const at = findBlock(uid);
+        if (!at) return null;
+        return (at.zone === "pool" ? pool : sol).splice(at.i, 1)[0];
+      }
+      function changed() {
+        errAt = -1;
+        flagText = "";
+        msg.textContent = "";
+        msg.className = "dr-asm-msg";
+        draw();
+      }
+      function toggleLift(uid) {
+        if (done) return;
+        lift = lift === uid ? null : uid;
+        sfx(lift ? "select" : "click");
+        draw();
+      }
+      function placeAt(k) {
+        const from = sol.findIndex((b) => b.uid === lift);
+        lift = null;
+        if (from < 0 || done) return draw();
+        const [b] = sol.splice(from, 1);
+        if (from < k) k -= 1;
+        sol.splice(k, 0, b);
+        cursor = { zone: "sol", i: k };
+        sfx("select");
+        changed();
+      }
+      function moveAcross(zone, i) {
+        if (done || busy) return;
+        lift = null;
+        if (zone === "pool" && pool[i]) sol.push(pool.splice(i, 1)[0]);
+        else if (zone === "sol" && sol[i]) pool.push(sol.splice(i, 1)[0]);
+        else return;
+        sfx("select");
+        changed();
+      }
+      function fadeEl(l, zone) {
+        const f = l.fade;
+        const live = zone === "sol" && !done && !busy;
+        const w = f.whole ? null : `${Math.max(3, f.token.length + 1)}ch`;
+        let slot;
+        if (live) {
+          slot = h("input", { class: `dr-blank${f.whole ? " dr-blank--line" : ""}${f.state ? ` is-${f.state}` : ""}`, value: f.val, style: w ? { width: w } : null, spellcheck: "false", autocomplete: "off", autocapitalize: "off", autocorrect: "off", enterkeyhint: "next", "aria-label": f.whole ? "Type the missing line" : "Type the missing code", placeholder: f.whole ? "type the line" : "" });
+          slot.addEventListener("input", () => {
+            f.val = slot.value;
+            if (f.state) {
+              f.state = null;
+              slot.classList.remove("is-bad", "is-given");
+            }
+          });
+          slot.addEventListener("click", (e) => e.stopPropagation());
+          slot.addEventListener("focus", () => {
+            const p = slot.closest(".dr-pl");
+            if (p) p.setAttribute("draggable", "false");
+          });
+          slot.addEventListener("blur", () => {
+            const p = slot.closest(".dr-pl");
+            if (p && !done) p.setAttribute("draggable", "true");
+          });
+          slot.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              e.stopPropagation();
+              const ins = [...solBox.querySelectorAll("input.dr-blank")];
+              const k = ins.indexOf(slot);
+              if (k + 1 < ins.length) ins[k + 1].focus();
+              else check();
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              e.stopPropagation();
+              slot.blur();
+            }
+          });
+        } else slot = h("span", { class: `dr-blank-ph${f.val ? " has" : ""}`, style: w ? { minWidth: w } : null }, f.val || (f.whole ? "type the line here" : "▁▁▁"));
+        return h("span", { class: "dr-src dr-fade" }, f.pre ? h("span", { html: U.highlightPy(f.pre) }) : null, slot, f.post ? h("span", { html: U.highlightPy(f.post) }) : null);
+      }
+      function lineRow(l, zone, ln) {
+        return h(
+          "div",
+          { class: "dr-pl-row" },
+          zone === "sol" ? h("span", { class: "dr-ln" }, String(ln + 1)) : null,
+          l.ind ? h("span", { class: "dr-ind", style: { "--ind": String(l.ind) } }) : null,
+          l.fade ? fadeEl(l, zone) : h("span", { class: "dr-src", html: U.highlightPy(l.text.slice(l.ind)) }),
+          zone === "sol" && errAt === ln && flagText ? h("span", { class: "dr-flag" }, flagText) : null,
+        );
+      }
+      function blockEl(b, zone, i, ln0) {
+        const cls = ["dr-pl", "dr-fpb"];
+        if (b.lines.length > 1) cls.push("dr-pl--multi");
+        if (cursor.zone === zone && cursor.i === i && !done) cls.push("cur");
+        if (zone === "sol" && errAt >= ln0 && errAt < ln0 + b.lines.length) cls.push("bad");
+        if (b.fresh) cls.push("dr-fpb--new");
+        const el = h(
+          "div",
+          {
+            class: cls.join(" "),
+            role: "button",
+            tabindex: "-1",
+            "aria-label": `${zone === "sol" ? "Send back to the bin" : "Add to your solution"}: ${b.lines.map((l) => l.text.trim()).join(" / ")}`,
+            draggable: done ? null : "true",
+            onclick: (e) => {
+              if (done || (e.target.closest && e.target.closest("input"))) return;
+              cursor = { zone, i };
+              moveAcross(zone, i);
+            },
+            onmouseenter: () => !done && sfx("hover"),
+            ondragstart: (e) => {
+              if (busy) return e.preventDefault();
+              dragUid = b.uid;
+              try {
+                e.dataTransfer.setData("text/plain", b.uid);
+                e.dataTransfer.effectAllowed = "move";
+              } catch (_) {}
+              el.classList.add("dragging");
+            },
+            ondragend: () => {
+              dragUid = null;
+              el.classList.remove("dragging");
+              clearDrop();
+            },
+          },
+          b.lines.map((l, j) => lineRow(l, zone, ln0 + j)),
+        );
+        if (zone !== "sol" || done) return el;
+        const lifted = lift === b.uid;
+        return h(
+          "div",
+          { class: `dr-plrow ${lifted ? "lifted" : ""}` },
+          el,
+          h(
+            "button",
+            {
+              class: "dr-lift",
+              type: "button",
+              title: lifted ? "Cancel the move" : "Move this block: tap here, then tap where it should go",
+              "aria-label": lifted ? `Cancel moving block ${i + 1}` : `Move block ${i + 1}`,
+              "aria-pressed": lifted ? "true" : "false",
+              onclick: (e) => {
+                e.stopPropagation();
+                toggleLift(b.uid);
+              },
+            },
+            lifted ? "✕" : "⇅",
+          ),
+        );
+      }
+      const slotBtn = (k) => h("button", { class: "dr-place", type: "button", onclick: () => placeAt(k) }, "▸ PLACE HERE");
+      function clearDrop() {
+        card.querySelectorAll(".drop-before, .drop-end").forEach((n) => n.classList.remove("drop-before", "drop-end"));
+      }
+      function dropIndex(e) {
+        const kids = [...solBox.querySelectorAll(".dr-pl")];
+        for (let k = 0; k < kids.length; k++) {
+          const r = kids[k].getBoundingClientRect();
+          if (e.clientY < r.top + r.height / 2) return k;
+        }
+        return kids.length;
+      }
+      solBox.addEventListener("dragover", (e) => {
+        if (!dragUid || done) return;
+        e.preventDefault();
+        clearDrop();
+        const k = dropIndex(e);
+        const kids = solBox.querySelectorAll(".dr-pl");
+        if (kids[k]) kids[k].classList.add("drop-before");
+        else solBox.classList.add("drop-end");
+      });
+      solBox.addEventListener("dragleave", (e) => e.target === solBox && clearDrop());
+      solBox.addEventListener("drop", (e) => {
+        if (!dragUid || done) return;
+        e.preventDefault();
+        let k = dropIndex(e);
+        const from = findBlock(dragUid);
+        if (from && from.zone === "sol" && from.i < k) k -= 1;
+        const b = take(dragUid);
+        if (b) sol.splice(k, 0, b);
+        cursor = { zone: "sol", i: k };
+        dragUid = null;
+        clearDrop();
+        sfx("select");
+        changed();
+      });
+      poolBox.addEventListener("dragover", (e) => {
+        if (!dragUid || done) return;
+        e.preventDefault();
+        poolBox.classList.add("drop-end");
+      });
+      poolBox.addEventListener("dragleave", (e) => e.target === poolBox && poolBox.classList.remove("drop-end"));
+      poolBox.addEventListener("drop", (e) => {
+        if (!dragUid || done) return;
+        e.preventDefault();
+        const from = findBlock(dragUid);
+        if (from && from.zone === "sol") pool.push(take(dragUid));
+        dragUid = null;
+        clearDrop();
+        sfx("select");
+        changed();
+      });
+
+      function draw() {
+        const focusIdx = [...solBox.querySelectorAll("input.dr-blank")].indexOf(document.activeElement);
+        poolBox.innerHTML = "";
+        solBox.innerHTML = "";
+        if (!pool.length) poolBox.appendChild(h("div", { class: "dr-asm-empty" }, done ? "" : "BIN EMPTY"));
+        pool.forEach((b, i) => poolBox.appendChild(blockEl(b, "pool", i, 0)));
+        const from = lift && !done ? sol.findIndex((b) => b.uid === lift) : -1;
+        if (from < 0) lift = null;
+        let ln = 0;
+        sol.forEach((b, i) => {
+          if (from >= 0 && i !== from && i !== from + 1) solBox.appendChild(slotBtn(i));
+          solBox.appendChild(blockEl(b, "sol", i, ln));
+          ln += b.lines.length;
+        });
+        if (from >= 0 && from !== sol.length - 1) solBox.appendChild(slotBtn(sol.length));
+        const left = N - ln;
+        if (!done && left > 0) solBox.appendChild(h("div", { class: "dr-asm-slot" }, `${left} MORE LINE${left === 1 ? "" : "S"} …`));
+        if (!done && left < 0) solBox.appendChild(h("div", { class: "dr-asm-slot over" }, `${-left} LINE${left === -1 ? "" : "S"} TOO MANY`));
+        allBlocks().forEach((b) => (b.fresh = false));
+        const ready = rec.fails >= 2;
+        checkBtn.disabled = done || busy || !sol.length;
+        helpBtn.disabled = done || busy || !ready;
+        helpBtn.textContent = ready ? "HELP" : `HELP · AFTER ${2 - rec.fails} CHECK${2 - rec.fails === 1 ? "" : "S"}`;
+        resetBtn.disabled = done || busy || !sol.length;
+        if (focusIdx >= 0) {
+          const ins = solBox.querySelectorAll("input.dr-blank");
+          if (ins[focusIdx]) ins[focusIdx].focus({ preventScroll: true });
+        }
+      }
+
+      function say(text, kind) {
+        msg.className = `dr-asm-msg ${kind || ""}`;
+        msg.replaceChildren(text);
+      }
+      /** best match against the accepted orders, counting whole blocks only */
+      function bestOrder() {
+        let best = { lines: 0, blocks: 0, order: M.accepted[0] };
+        M.accepted.forEach((a) => {
+          let n = 0;
+          let k = 0;
+          for (const b of sol) {
+            if (b.lines.every((l, j) => a[n + j] === l.k)) {
+              n += b.lines.length;
+              k++;
+            } else break;
+          }
+          if (n > best.lines) best = { lines: n, blocks: k, order: a };
+        });
+        return best;
+      }
+      const orderRight = () => solLines().length === N && bestOrder().lines === N;
+      const wrongFade = () => solLines().find((l) => l.fade && !fpAccepts(l.fade, l.fade.val));
+
+      async function check() {
+        if (done || busy || !sol.length) return;
+        lift = null;
+        const seq = solLines();
+        if (seq.length < N) {
+          sfx("lock");
+          say(`Place all ${N} lines first — ${N - seq.length} still in the bin.`, "info");
+          return draw();
+        }
+        if (seq.length > N) {
+          sfx("wrong");
+          say(`That's ${seq.length - N} line${seq.length - N === 1 ? "" : "s"} too many: something in your solution doesn't belong.`, "bad");
+          return draw();
+        }
+        const empty = seq.find((l) => l.fade && !l.fade.val.trim());
+        if (empty) {
+          sfx("lock");
+          say(empty.fade.whole ? `Type the missing line (line ${seq.indexOf(empty) + 1}) first.` : `Fill in the gap on line ${seq.indexOf(empty) + 1} first.`, "info");
+          draw();
+          const ins = [...solBox.querySelectorAll("input.dr-blank")].find((x) => !x.value.trim());
+          if (ins) ins.focus();
+          return;
+        }
+        rec.checks += 1;
+        run.checks += 1;
+        helpBox.replaceChildren();
+        const R = OPT.pyrun;
+        let v = null;
+        if (R && R.state !== "failed") {
+          busy = true;
+          draw();
+          checkBtn.textContent = R.state === "ready" ? "RUNNING…" : "LOADING PYTHON…";
+          say(R.state === "ready" ? `Running ${tests.length} hidden tests…` : `${R.statusText()} — then ${tests.length} hidden tests.`, "info");
+          const code = seq.map(fpLineText).join("\n") + "\n";
+          const r = await R.runJSON(FADED_DRIVER, JSON.stringify({ code, fn: T.fn, setup: T.setup || "", tests }), 9000);
+          busy = false;
+          checkBtn.textContent = "CHECK";
+          if (ctx.dead || done || !card.isConnected) return;
+          if (r.kind === "json") v = fromTests(r.data);
+          else if (r.kind === "timeout") v = { ok: false, head: "TIME LIMIT", text: "Python ran for 9 s and was restarted — a loop that never ends?", line: -1 };
+          else if (r.kind === "crash") v = { ok: false, head: "PYTHON CRASHED", text: OPT.pyrun.crashText(r.msg), line: -1 };
+          else if (r.kind !== "unavailable") v = { retry: true, text: "The run didn't finish — CHECK again." };
+        }
+        if (!v) v = offline(seq);
+        if (v.retry) {
+          rec.checks -= 1;
+          run.checks -= 1;
+          sfx("lock");
+          say(v.text, "info");
+          return draw();
+        }
+        if (v.ok) return solved(v);
+        rec.fails += 1;
+        sfx("wrong");
+        flash(solBox, "dr-shake");
+        errAt = v.line != null ? v.line : -1;
+        flagText = v.offline ? "FIRST WRONG" : "HERE";
+        if (v.fade) v.fade.state = "bad";
+        showFail(v);
+        draw();
+        // the failure points into a gap: put the cursor back there (not on touch screens — no surprise keyboard)
+        const flagged = errAt >= 0 && solLines()[errAt];
+        if (flagged && flagged.fade && !(window.matchMedia && matchMedia("(pointer: coarse)").matches)) {
+          const ins = [...solBox.querySelectorAll("input.dr-blank")];
+          const at = solLines().filter((l, k) => l.fade && k <= errAt).length - 1;
+          if (ins[at]) ins[at].focus({ preventScroll: true });
+        }
+        if (rec.fails === 2) ctx.later(() => help(true), 700);
+      }
+      function fromTests(d) {
+        if (d.stage === "load") {
+          const e = d.error || {};
+          return { ok: false, line: e.line ? e.line - 1 : -1, head: /SyntaxError|IndentationError/.test(e.type) ? "DOESN'T COMPILE" : "FAILS TO LOAD", text: `${e.type}: ${e.msg}${e.line ? ` (line ${e.line})` : ""}` };
+        }
+        const okN = d.tests.filter((x) => x.ok).length;
+        if (d.ok) return { ok: true, okN, n: d.tests.length };
+        const i = d.tests.findIndex((x) => !x.ok);
+        const f = d.tests[i];
+        return { ok: false, okN, n: d.tests.length, call: tests[i].call, line: f.error && f.error.line ? f.error.line - 1 : -1, err: f.error ? `${f.error.type}: ${f.error.msg}` : null, got: f.got, want: f.want };
+      }
+      function offline(seq) {
+        const b = bestOrder();
+        if (b.lines < N) return { ok: false, offline: true, line: b.lines, head: "OFFLINE CHECK", text: `Line ${b.lines + 1} is the first one out of place.` };
+        const bad = wrongFade();
+        if (bad) return { ok: false, offline: true, line: seq.indexOf(bad), fade: bad.fade, head: "OFFLINE CHECK", text: `The order is right — the ${bad.fade.whole ? "typed line" : "gap"} on line ${seq.indexOf(bad) + 1} isn't.` };
+        return { ok: true, offline: true };
+      }
+      function showFail(v) {
+        msg.className = "dr-asm-msg dr-fp-out is-bad";
+        const head = v.head || `${v.okN}/${v.n} TESTS PASS`;
+        const kids = [h("div", { class: "label label--red" }, `${head} · CHECK ${rec.checks}`)];
+        if (v.call) kids.push(h("code", { class: "dr-sp-err" }, v.call));
+        if (v.err) kids.push(h("div", { class: "dr-sp-err red" }, v.err));
+        else if (v.got != null) kids.push(h("div", { class: "dr-sp-err" }, h("span", { class: "red" }, `got ${v.got}`), "  ·  ", h("span", { class: "mint" }, `want ${v.want}`)));
+        if (v.text) kids.push(h("div", { class: "dr-sp-err" }, v.text));
+        if (rec.fails === 1) kids.push(h("div", { class: "muted dr-fp-next" }, "One more failed check unlocks HELP — it reshapes the puzzle before it gives hints."));
+        msg.replaceChildren(...kids);
+      }
+
+      /** structural help first (a decoy goes, two neighbouring lines join), then text: the gap's hint, the order hint, a placed line */
+      function help(auto) {
+        if (done || busy || rec.fails < 2) return;
+        lift = null;
+        const best = bestOrder();
+        const right = orderRight();
+        const decoyIn = sol.find((b) => b.decoy);
+        const decoyAny = decoyIn || pool.find((b) => b.decoy);
+        const bad = right ? wrongFade() : null;
+        let note;
+        if (decoyIn || (!right && decoyAny)) {
+          const b = decoyIn || decoyAny;
+          pool = pool.filter((x) => x !== b);
+          sol = sol.filter((x) => x !== b);
+          rec.help += 1;
+          note = { head: "HELP · A DECOY IS OUT", code: b.lines[0].text.trim(), text: b.decoy.why };
+        } else if (!right && merges < FP_MERGES && join(best)) {
+          merges += 1;
+          rec.help += 1;
+          note = { head: "HELP · TWO LINES JOINED", text: "Two lines that sit next to each other in the answer now travel as one block (outlined)." };
+        } else if (bad && !fadeHinted.has(bad.k)) {
+          fadeHinted.add(bad.k);
+          rec.hints += 1;
+          note = { head: `HINT · LINE ${solLines().indexOf(bad) + 1}`, text: bad.fade.hint };
+        } else if (bad) {
+          bad.fade.val = bad.fade.ok[0];
+          bad.fade.state = "given";
+          rec.hints += 1;
+          note = { head: `HINT · LINE ${solLines().indexOf(bad) + 1} FILLED IN`, text: "That's the canonical form — CHECK it." };
+        } else if (!right && !hinted) {
+          hinted = true;
+          rec.hints += 1;
+          note = { head: "HINT", text: P.hint };
+        } else if (!right) {
+          placeNext(best);
+          rec.hints += 1;
+          note = { head: `HINT · LINE ${best.lines + 1} PLACED`, text: "Blocks after it went back to the bin." };
+        } else note = { head: "THE ORDER AND THE GAPS LOOK RIGHT", text: "CHECK it." };
+        errAt = -1;
+        flagText = "";
+        helpBox.replaceChildren(...[h("div", { class: "label label--cyan" }, note.head), note.code ? h("code", { class: "dr-sp-err" }, note.code) : null, h("div", { class: "dr-fp-help", html: OPT.ui.inlineCode(note.text) })].filter(Boolean));
+        flash(helpBox, "dr-slide");
+        sfx(auto ? "whoosh" : "lock");
+        draw();
+      }
+      /** glue the next needed line to the line before it (in the closest accepted order); else any canonical neighbours */
+      function join(best) {
+        const blockOf = (k) => allBlocks().find((b) => b.lines.some((l) => l.k === k));
+        const tryPair = (x, y) => {
+          const bx = blockOf(x);
+          const by = blockOf(y);
+          if (!bx || !by || bx === by || bx.decoy || by.decoy) return false;
+          if (bx.lines[bx.lines.length - 1].k !== x || by.lines[0].k !== y) return false;
+          const merged = { uid: `${bx.uid}+${by.uid}`, lines: bx.lines.concat(by.lines), fresh: true };
+          const ix = sol.indexOf(bx);
+          const iy = sol.indexOf(by);
+          const px = pool.indexOf(bx);
+          pool = pool.filter((b) => b !== bx && b !== by);
+          sol = sol.filter((b) => b !== bx && b !== by);
+          if (ix >= 0) sol.splice(ix - (iy >= 0 && iy < ix ? 1 : 0), 0, merged);
+          else if (iy >= 0) sol.splice(iy, 0, merged);
+          else pool.splice(Math.min(pool.length, Math.max(0, px)), 0, merged);
+          return true;
+        };
+        const a = best.order;
+        const k = best.lines;
+        if (k > 0 && k < N && tryPair(a[k - 1], a[k])) return true;
+        if (k === 0 && tryPair(a[0], a[1])) return true;
+        for (let i = 0; i + 1 < N; i++) if (tryPair(i, i + 1)) return true;
+        return false;
+      }
+      function placeNext(best) {
+        pool = pool.concat(sol.splice(best.blocks));
+        const want = best.order[best.lines];
+        const k = pool.findIndex((b) => !b.decoy && b.lines[0].k === want);
+        const j = k >= 0 ? k : pool.findIndex((b) => b.lines.some((l) => l.k === want));
+        if (j >= 0) sol.push(pool.splice(j, 1)[0]);
+        cursor = { zone: "pool", i: 0 };
+      }
+      function reset() {
+        if (done || busy || !sol.length) return;
+        lift = null;
+        pool = pool.concat(sol);
+        sol = [];
+        cursor = { zone: "pool", i: 0 };
+        sfx("whoosh");
+        changed();
+      }
+
+      function solved(v) {
+        done = true;
+        clearInterval(tick);
+        offPy();
+        const secs = (now() - t0) / 1000;
+        rec.time = secs;
+        rec.offline = !!v.offline;
+        rec.clean = rec.fails === 0 && rec.help === 0 && rec.hints === 0;
+        const struggle = rec.fails >= 2 || rec.help > 0 || rec.hints > 0;
+        rec.lvAfter = rec.clean ? Math.min(3, lv + 1) : struggle ? Math.max(1, lv - 1) : lv;
+        rec.pts = Math.max(100, Math.round((1000 - 6 * secs - 120 * rec.fails - 100 * rec.help - 200 * rec.hints) * [1, 1, 1.25, 1.5][lv]));
+        run.score += rec.pts;
+        H.score(run.score);
+        H.pip(run.i, "ok");
+        run.log.push(rec);
+        const xp = rec.clean ? 6 : struggle ? 2 : 4;
+        OPT.player.addXP(xp, "Code Assembly solve");
+        const s0 = st("assembly");
+        const firstEver = !Object.keys(s0.fp || {}).length && !Object.keys(s0.solved || {}).length;
+        save("assembly", (m) => {
+          m.lv = m.lv || {};
+          m.lv[P.id] = rec.lvAfter;
+          m.fp = m.fp || {};
+          const prev = m.fp[P.id];
+          m.fp[P.id] = { n: (prev ? prev.n : 0) + 1, clean: (prev ? prev.clean : 0) + (rec.clean ? 1 : 0), time: Math.round(prev && prev.time != null ? Math.min(prev.time, secs) : secs), at: Date.now() };
+          if (rec.clean) m.firstTry = (m.firstTry || 0) + 1;
+        });
+        if (firstEver) OPT.player.award("drills-asm-first", "ASSEMBLED", "Rebuilt your first solution from parts.");
+        if (rec.clean) OPT.player.award("drills-asm-firsttry", "FIRST TRY", "Solved a Code Assembly puzzle on the first check, no hints.");
+        if (rec.clean && lv === 3) OPT.player.award("drills-asm-fadeout", "FADED OUT", "Typed a pattern's key line yourself and passed every hidden test on the first check.");
+        sfx("lock");
+        ctx.later(() => sfx(rec.lvAfter > lv ? "rankup" : "correct"), 140);
+        burstAt(solBox, ["#4FD1FF", "#3EF0B8", "#ECE8E1"]);
+        card.classList.add("won");
+        msg.textContent = "";
+        msg.className = "dr-asm-msg";
+        helpBox.replaceChildren();
+        py.remove();
+        draw();
+        const lvLine =
+          rec.lvAfter > lv ? { cls: "up", t: `LEVEL ${lv} → ${rec.lvAfter} · NEXT TIME: ${FP_LEVELS[rec.lvAfter]}` }
+          : rec.lvAfter < lv ? { cls: "down", t: `LEVEL ${lv} → ${rec.lvAfter} · MORE SCAFFOLD NEXT TIME — THAT'S THE POINT` }
+          : lv === 3 && rec.clean ? { cls: "up", t: "LEVEL 3 · NO SCAFFOLD LEFT — NOW WRITE IT COLD IN TEMPLATE SPRINT" }
+          : lv === 3 ? { cls: "", t: "STAYS AT LEVEL 3 · ONE CLEAN SOLVE (FIRST CHECK, NO HELP) AND IT'S READY FOR TEMPLATE SPRINT" }
+          : { cls: "", t: `STAYS AT LEVEL ${lv} · A CLEAN SOLVE (FIRST CHECK, NO HELP) MOVES IT UP` };
+        const typed = M.fades.filter((l) => fpNorm(l.fade.val) !== fpNorm(l.fade.ok[0]));
+        const lastOne = run.i + 1 >= list.length;
+        const next = h("button", { class: "btn btn--cyan dr-next", onclick: () => advance() }, lastOne ? "DEBRIEF ▸" : "NEXT PUZZLE ▸");
+        after.appendChild(
+          h(
+            "div",
+            { class: "dr-solved" },
+            h("div", { class: "dr-verdict-bar win" }, h("div", { class: "dr-big" }, rec.clean ? "CLEAN BUILD" : "ASSEMBLED"), h("div", { class: "dr-verdict-sub" }, `+${rec.pts} · ${U.fmtClock(secs)} · ${rec.checks} CHECK${rec.checks === 1 ? "" : "S"} · ${rec.help + rec.hints} HELP · +${xp} XP`)),
+            h("div", { class: `dr-fp-lvline ${lvLine.cls}` }, lvPips(rec.lvAfter), h("span", null, lvLine.t)),
+            h("div", { class: "muted dr-hint" }, v.offline ? "CHECKED OFFLINE AGAINST THE ANSWER KEY (PYTHON WASN'T AVAILABLE)" : `ALL ${v.n} HIDDEN TESTS PASS IN PYTHON`),
+            OPT.ui.code(solLines().map(fpLineText).join("\n")),
+            typed.length ? h("div", { class: "dr-fp-typed" }, typed.map((l) => h("div", { class: "muted", html: `You typed ${OPT.ui.inlineCode("`" + l.fade.val.trim() + "`")} — the canonical form is ${OPT.ui.inlineCode("`" + l.fade.ok[0] + "`")}. Both pass the tests.` }))) : null,
+            h("div", { class: "feedback feedback--info" }, h("div", { class: "label label--cyan" }, "KEY IDEA"), h("div", { class: "mt-s", html: OPT.ui.inlineCode(P.idea) })),
+            M.decoys.length ? h("div", { class: "card card--flat dr-fp-decoys" }, h("div", { class: "label label--amber" }, `WHY THE DECOY${M.decoys.length === 1 ? "" : "S"} FAIL`), M.decoys.map((d) => h("div", { class: "dr-fp-decoy" }, h("code", null, d.text.trim()), h("div", { class: "muted", html: OPT.ui.inlineCode(d.why) })))) : null,
+            h("div", { class: "dr-next-row" }, next, h("span", { class: "muted dr-hint" }, kbd("ENTER"), " / ", kbd("SPACE"))),
+          ),
+        );
+        flash(after, "dr-slide");
+        ctx.later(() => next.scrollIntoView && next.scrollIntoView({ block: "nearest", behavior: "smooth" }), 250);
+      }
+      let advanced = false;
+      function advance() {
+        if (!done || advanced) return;
+        advanced = true;
+        sfx("whoosh");
+        run.i += 1;
+        if (run.i >= list.length) finishFaded(ctx, run, list);
+        else puzzle();
+      }
+
+      ctx.onKey = (e) => {
+        if (e.key === "Escape") {
+          quit(ctx, "assembly");
+          return true;
+        }
+        if (done) {
+          if (isGo(e)) {
+            advance();
+            return true;
+          }
+          return;
+        }
+        if (busy) return;
+        const zoneArr = () => (cursor.zone === "pool" ? pool : sol);
+        const fix = () => {
+          if (!zoneArr().length) cursor = { zone: cursor.zone === "pool" ? "sol" : "pool", i: cursor.i };
+          cursor.i = clamp(cursor.i, 0, Math.max(0, zoneArr().length - 1));
+        };
+        if ((e.key === "Enter" && e.ctrlKey) || e.key === "c" || e.key === "C") {
+          check();
+          return true;
+        }
+        if (e.key === "h" || e.key === "H") {
+          help();
+          return true;
+        }
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          const d = e.key === "ArrowDown" ? 1 : -1;
+          if (e.altKey && cursor.zone === "sol") {
+            const j = cursor.i + d;
+            if (j >= 0 && j < sol.length) {
+              [sol[cursor.i], sol[j]] = [sol[j], sol[cursor.i]];
+              cursor.i = j;
+              sfx("select");
+              changed();
+            }
+            return true;
+          }
+          cursor.i += d;
+          fix();
+          sfx("hover");
+          draw();
+          return true;
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          cursor = { zone: e.key === "ArrowLeft" ? "pool" : "sol", i: cursor.i };
+          fix();
+          sfx("hover");
+          draw();
+          return true;
+        }
+        if (isGo(e)) {
+          fix();
+          moveAcross(cursor.zone, cursor.i);
+          fix();
+          draw();
+          return true;
+        }
+        if (e.key === "Backspace" || e.key === "Delete") {
+          if (sol.length) {
+            moveAcross("sol", cursor.zone === "sol" ? cursor.i : sol.length - 1);
+            fix();
+            draw();
+          }
+          return true;
+        }
+      };
+      draw();
+    }
+  }
+
+  function finishFaded(ctx, run, list) {
+    const N = list.length;
+    remember("assembly", list.map((p) => p.id), 8);
+    const flags = finishRound("assembly", { score: run.score, solvedCount: run.log.length, total: N, checks: run.checks, set: "faded" }, ["score"]);
+    if (flags.score === "new") sfx("rankup");
+    const clean = run.log.filter((r) => r.clean).length;
+    results(ctx, "assembly", {
+      verdict: clean === N ? "CLEAN BUILD" : "BUILD COMPLETE",
+      sub: "Each pattern climbs at its own pace: order the lines → fill in the key token → type the key line. Then write it cold in Template Sprint.",
+      stats: [countStat("SCORE", run.score, flags.score), stat("CLEAN", `${clean}/${N}`), stat("CHECKS", String(run.checks)), stat("TIME", U.fmtClock(run.log.reduce((s, r) => s + r.time, 0)))],
+      blocks: h(
+        "div",
+        { class: "dr-res-blocks" },
+        h(
+          "div",
+          { class: "card card--flat" },
+          h("div", { class: "label" }, "BUILD LOG · LEVELS"),
+          h(
+            "div",
+            { class: "dr-review" },
+            run.log.map((r) =>
+              h(
+                "div",
+                { class: `dr-rv ${r.clean ? "ok" : "meh"}` },
+                h("span", { class: "dr-rv-mark" }, r.clean ? "★" : "✓"),
+                h(
+                  "div",
+                  { style: { minWidth: 0 } },
+                  h("div", { class: "dr-rv-t" }, h("b", null, `${r.P.name} · ${r.P.title}`), ` — ${U.fmtClock(r.time)}, ${r.checks} check${r.checks === 1 ? "" : "s"}, ${r.help + r.hints} help, +${r.pts}`),
+                  h("div", { class: "row gap-s dr-rv-chips" }, lvPips(r.lvAfter), h("span", { class: `chip ${r.lvAfter > r.lv ? "chip--mint" : r.lvAfter < r.lv ? "chip--amber" : ""}` }, r.lvAfter > r.lv ? `LEVEL ${r.lv} → ${r.lvAfter}` : r.lvAfter < r.lv ? `LEVEL ${r.lv} → ${r.lvAfter}` : `LEVEL ${r.lv}`)),
+                  h("div", { class: "muted dr-rv-tell", html: OPT.ui.inlineCode(r.P.idea) }),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      again: () => ctx.play("assembly", { set: "faded" }),
+    });
+  }
+
+  /* ==================================================================== *
+   * COMPARE (research A F12) — twin problems and two solutions, side by   *
+   * side. Twins: name both families, call same / different, THEN the      *
+   * principle. Solutions: pick the correct (or faster) one and why, THEN  *
+   * an input that separates them with both real outputs. Content: data/   *
+   * drills.js → twins, solpairs (verified by tools/check_compare.py).     *
+   * Progress: state.drills.compare {seen, confusion, …}.                  *
+   * TODO (roadmap #13): a Pattern Flick "sort" variant (drag 6 cards into *
+   * family bins); an SRS hook for missed pairs once Review can show them. *
+   * ==================================================================== */
+  const CMP_N = 4;
+  const FAMS = () => OPT_DATA.patternFamilies || [];
+  const famById = (id) => FAMS().find((f) => f.id === id);
+  const famName = (id) => (famById(id) || { name: id }).name;
+  function famOf(p) {
+    const hits = FAMS().filter((f) => f.prefixes.some((x) => p.pattern.startsWith(x)));
+    return hits.length === 1 ? hits[0].id : null;
+  }
+  const probById = (id) => (OPT_DATA.problems || []).find((p) => p.id === id);
+
+  function compareExtra() {
+    const s = st("compare");
+    const d = D();
+    const conf = Object.entries(s.confusion || {}).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    const fams = new Set();
+    (d.twins || []).forEach((t) => [t.a, t.b].forEach((id) => probById(id) && fams.add(famOf(probById(id)))));
+    (d.solpairs || []).forEach((x) => probById(x.pid) && fams.add(famOf(probById(x.pid))));
+    return {
+      right: h(
+        "div",
+        { class: "card card--flat" },
+        h("div", { class: "label label--amber" }, "MOST CONFUSED FAMILIES · ALL-TIME"),
+        conf.length
+          ? h("div", { class: "dr-conf" }, conf.map(([k, n]) => {
+              const [a, b] = k.split(">");
+              return h("div", { class: "dr-confrow" }, h("span", { class: "chip chip--mint" }, famName(a)), h("span", { class: "muted" }, "called"), h("span", { class: "chip chip--red" }, famName(b)), h("span", { class: "dr-confn" }, `×${n}`));
+            }))
+          : h("p", { class: "muted", style: { margin: "8px 0 0" } }, "No mix-ups yet. When you name a twin's family wrong, the pair shows up here."),
+      ),
+      left: h(
+        "div",
+        { class: "card card--flat" },
+        h("div", { class: "label" }, "THE DECK"),
+        h("p", { class: "muted", style: { margin: "8px 0 0" } }, `${(d.twins || []).length} twin pairs — stories that look alike but need different patterns, or look different and share one — and ${(d.solpairs || []).length} solution pairs (a subtle bug, a tempting shortcut, or brute force vs the real thing), across ${fams.size} pattern families of the ranked bank.`),
+      ),
+    };
+  }
+
+  function cmpDeck() {
+    const d = D();
+    const seen = st("compare").seen || {};
+    const twins = pickItems((d.twins || []).filter((t) => probById(t.a) && probById(t.b) && famOf(probById(t.a)) && famOf(probById(t.b))), 99, "compare", (t) => (seen[t.id] ? 0 : 0.6));
+    const sols = pickItems((d.solpairs || []).filter((x) => probById(x.pid)), 99, "compare", (x) => (seen[x.id] ? 0 : 0.6));
+    const deck = [];
+    const used = new Set();
+    for (let k = 0; k < CMP_N; k++) {
+      if (k % 2 === 0) {
+        const t = twins.find((x) => !used.has(x.a) && !used.has(x.b));
+        if (t) {
+          twins.splice(twins.indexOf(t), 1);
+          used.add(t.a);
+          used.add(t.b);
+          deck.push({ type: "twin", it: t });
+        }
+      } else {
+        const x = sols.find((y) => !used.has(y.pid));
+        if (x) {
+          sols.splice(sols.indexOf(x), 1);
+          used.add(x.pid);
+          deck.push({ type: "sol", it: x });
+        }
+      }
+    }
+    return deck;
+  }
+
+  function playCompare(ctx) {
+    const deck = cmpDeck();
+    if (!deck.length) {
+      OPT.ui.toast("COMPARE CONTENT MISSING", "red", 3000, "data/drills.js or data/problems.js did not load.");
+      return ctx.mode("compare");
+    }
+    const run = { i: 0, score: 0, marks: 0, max: 0, perfect: 0, log: [], confusion: {} };
+    const H = hud(ctx, "compare", deck.length);
+    const stage = h("div", { class: "dr-stage" });
+    ctx.screen(h("div", { class: "dr-round dr-c-amber" }, H.el, stage));
+    const optBtn = (i, label, onPick) => h("button", { class: "option dr-opt dr-cmp-opt", onclick: () => onPick(i), onmouseenter: (e) => !e.currentTarget.disabled && sfx("hover") }, h("span", { class: "key" }, optLetter(i)), h("span", { class: "dr-opt-t" }, label));
+    const head = (kicker, chips) => h("div", { class: "dr-qhead" }, h("span", { class: "label" }, `${kicker} · PAIR ${run.i + 1} / ${deck.length}`), chips || null);
+    show();
+
+    function show() {
+      const e = deck[run.i];
+      const card = e.type === "twin" ? twinCard(e.it) : solCard(e.it);
+      stage.innerHTML = "";
+      stage.appendChild(card);
+      flash(card, "dr-slide");
+    }
+    /** shared end of a pair: score it, show NEXT, wire ENTER */
+    function finishItem(card, rec) {
+      const perfect = rec.marks === rec.max;
+      const pts = 100 * rec.marks + (perfect ? 50 : 0);
+      rec.pts = pts;
+      run.score += pts;
+      run.marks += rec.marks;
+      run.max += rec.max;
+      if (perfect) run.perfect += 1;
+      run.log.push(rec);
+      H.score(run.score);
+      H.pip(run.i, perfect ? "ok" : "bad");
+      if (rec.marks) OPT.player.addXP(1 + rec.marks + (perfect ? 1 : 0), "COMPARE pair");
+      sfx(perfect ? "correct" : rec.marks ? "lock" : "wrong");
+      if (perfect) burstAt(card.querySelector(".dr-cmp-verdict") || card, ["#FFC24B", "#3EF0B8", "#ECE8E1"]);
+      const last = run.i + 1 >= deck.length;
+      const next = h("button", { class: `btn ${perfect ? "btn--mint" : "btn--amber"} dr-next`, onclick: () => advance() }, last ? "DEBRIEF ▸" : "NEXT PAIR ▸");
+      card.appendChild(h("div", { class: "dr-next-row" }, next, h("span", { class: "muted dr-hint" }, kbd("ENTER"), " / ", kbd("SPACE"))));
+      ctx.later(() => next.scrollIntoView && next.scrollIntoView({ block: "nearest", behavior: "smooth" }), 300);
+      let advanced = false;
+      function advance() {
+        if (advanced) return;
+        advanced = true;
+        sfx("whoosh");
+        run.i += 1;
+        if (run.i >= deck.length) finishCompare(ctx, run);
+        else show();
+      }
+      ctx.onKey = (e) => {
+        if (e.key === "Escape") {
+          quit(ctx, "compare");
+          return true;
+        }
+        if (isGo(e)) {
+          advance();
+          return true;
+        }
+      };
+    }
+    /* ---- twin problems ---- */
+    function twinCard(t) {
+      const rec = { id: t.id, type: "twin", t, marks: 0, max: 3 };
+      const sides = ["a", "b"].map((s) => {
+        const p = probById(t[s]);
+        const fam = famOf(p);
+        const ok = new Set([fam].concat(((t.ok || {})[s]) || []));
+        const other = famOf(probById(t[s === "a" ? "b" : "a"]));
+        const opts = [fam];
+        const add = (id) => id && !ok.has(id) && !opts.includes(id) && opts.length < 4 && famById(id) && opts.push(id);
+        add(other);
+        shuffle((famById(fam) || {}).confusable || []).forEach(add);
+        shuffle(FAMS().map((f) => f.id)).forEach(add);
+        return { s, p, fam, ok, opts: shuffle(opts), pick: null, btns: [] };
+      });
+      let judged = null;
+      let locked = false;
+      const sideEls = sides.map((sd, idx) => {
+        sd.btns = sd.opts.map((f, i) => optBtn(i, famName(f), (j) => pick(idx, j)));
+        sd.reveal = h("div", { class: "dr-cmp-side-reveal" });
+        sd.el = h(
+          "div",
+          { class: "dr-cmp-side" },
+          h("div", { class: "row row--between" }, h("span", { class: "label label--amber" }, `PROBLEM ${idx ? "B" : "A"}`), h("span", { class: `chip diff-${sd.p.difficulty}` }, sd.p.difficulty)),
+          h("div", { class: "dr-cmp-story", html: OPT.ui.inlineCode(sd.p.hook) }),
+          h("div", { class: "label dr-cmp-ask" }, "ITS PATTERN?"),
+          h("div", { class: "options dr-cmp-opts" }, sd.btns),
+          sd.reveal,
+        );
+        return sd.el;
+      });
+      const same = h("button", { class: "option dr-opt dr-cmp-judge-btn", disabled: "", onclick: () => judge(true) }, h("span", { class: "key" }, "S"), h("span", { class: "dr-opt-t" }, "SAME PRINCIPLE"));
+      const diff = h("button", { class: "option dr-opt dr-cmp-judge-btn", disabled: "", onclick: () => judge(false) }, h("span", { class: "key" }, "D"), h("span", { class: "dr-opt-t" }, "DIFFERENT PRINCIPLE"));
+      const judgeNote = h("span", { class: "muted dr-cmp-judge-note" }, "Name both patterns first.");
+      const out = h("div", { class: "dr-cmp-out" });
+      const card = h(
+        "div",
+        { class: "card dr-qcard dr-cmp dr-cmp--twin" },
+        head("TWIN PROBLEMS", h("span", { class: "chip chip--amber" }, "COMPARE")),
+        h("div", { class: "dr-prompt dr-prompt--sm" }, "Two problems. Name each one's pattern — then call it: same principle, or different?"),
+        h("div", { class: "dr-cmp-pair" }, sideEls),
+        h("div", { class: "dr-cmp-judge" }, h("div", { class: "label" }, "SAME SOLUTION PRINCIPLE?"), h("div", { class: "options options--2" }, same, diff), judgeNote),
+        out,
+      );
+      function active() {
+        const i = sides.findIndex((sd) => sd.pick === null);
+        sides.forEach((sd, j) => sd.el.classList.toggle("is-active", !locked && j === i));
+        return i;
+      }
+      function pick(idx, j) {
+        if (locked) return;
+        const sd = sides[idx];
+        sd.pick = j;
+        sd.btns.forEach((b, k) => b.classList.toggle("selected", k === j));
+        sfx("select");
+        const both = sides.every((x) => x.pick !== null);
+        same.disabled = diff.disabled = !both;
+        judgeNote.textContent = both ? "Now judge the pair: S same · D different." : `Now name problem ${sides[0].pick === null ? "A" : "B"}'s pattern.`;
+        if (both) [same, diff].forEach((b) => flash(b, "dr-cmp-wake"));
+        active();
+      }
+      function judge(v) {
+        if (locked || !sides.every((x) => x.pick !== null)) return;
+        locked = true;
+        judged = v;
+        active();
+        sides.forEach((sd) => {
+          const chosen = sd.opts[sd.pick];
+          const ok = sd.ok.has(chosen);
+          if (ok) rec.marks += 1;
+          else run.confusion[`${sd.fam}>${chosen}`] = (run.confusion[`${sd.fam}>${chosen}`] || 0) + 1;
+          sd.right = ok;
+          sd.btns.forEach((b, k) => {
+            b.disabled = true;
+            b.classList.remove("selected");
+            if (sd.ok.has(sd.opts[k])) b.classList.add("correct");
+            else if (k === sd.pick) b.classList.add("wrong");
+            else b.classList.add("dr-dim");
+          });
+          const f = famById(sd.fam);
+          sd.reveal.appendChild(
+            h(
+              "div",
+              { class: `feedback ${ok ? "feedback--good" : "feedback--bad"} dr-cmp-fb` },
+              h("div", { class: "dr-fb-head" }, h("span", { class: `label ${ok ? "label--mint" : "label--red"}` }, ok ? "RIGHT" : "NOT QUITE"), h("a", { class: "dr-cmp-title", href: U.lcUrl(sd.p.slug), target: "_blank", rel: "noopener" }, `#${sd.p.id} ${sd.p.title} ↗`)),
+              h("div", { class: "dr-cmp-fam" }, h("b", null, famName(sd.fam)), f ? ` — ${f.signal}` : ""),
+              h("div", { class: "muted dr-cmp-insight" }, sd.p.insight),
+            ),
+          );
+        });
+        const jOk = judged === t.same;
+        if (jOk) rec.marks += 1;
+        rec.judgedOk = jOk;
+        rec.picks = sides.map((sd) => sd.right);
+        [same, diff].forEach((b) => (b.disabled = true));
+        (t.same ? same : diff).classList.add("correct");
+        if (!jOk) (judged ? same : diff).classList.add("wrong");
+        judgeNote.remove();
+        const kind = t.same ? (t.cross ? "DIFFERENT LABELS · SAME PRINCIPLE" : "SAME PRINCIPLE") : "LOOK ALIKE · DIFFERENT PRINCIPLES";
+        out.appendChild(
+          h(
+            "div",
+            { class: "dr-cmp-principle" },
+            h("div", { class: "row row--between dr-cmp-verdict" }, h("span", { class: "label label--amber" }, `THE PRINCIPLE · ${kind}`), h("span", { class: `chip ${rec.marks === 3 ? "chip--mint" : "chip--amber"}` }, `${rec.marks}/3 CALLS`)),
+            h("div", { class: "dr-cmp-ptext", html: OPT.ui.inlineCode(t.principle) }),
+          ),
+        );
+        flash(out, "dr-slide");
+        finishItem(card, rec);
+      }
+      ctx.onKey = (e) => {
+        if (e.key === "Escape") {
+          quit(ctx, "compare");
+          return true;
+        }
+        if (locked) return;
+        const k = e.key.toLowerCase();
+        const both = sides.every((x) => x.pick !== null);
+        if (both && (k === "s" || k === "d")) {
+          sfx("select");
+          judge(k === "s");
+          return true;
+        }
+        const i = optKey(e);
+        const a = active();
+        if (i >= 0 && a >= 0 && i < sides[a].opts.length) {
+          pick(a, i);
+          return true;
+        }
+      };
+      active();
+      return card;
+    }
+
+    /* ---- two solutions, one problem ---- */
+    function solCard(x) {
+      const rec = { id: x.id, type: "sol", x, marks: 0, max: 2 };
+      const p = probById(x.pid);
+      const flip = Math.random() < 0.5; // which solution sits on the left — no position to learn
+      const left = flip ? "b" : "a";
+      const letter = (side) => (side === left ? "A" : "B");
+      const fill = (s) => String(s).replace(/\{a\}/g, letter("a")).replace(/\{b\}/g, letter("b"));
+      rec.fill = fill;
+      const shown = [left, left === "a" ? "b" : "a"];
+      const marksL = cmpDiff(x[shown[0]], x[shown[1]]);
+      const panel = (side, diffSet) =>
+        h(
+          "div",
+          { class: "dr-cmp-sol" },
+          h("div", { class: "label label--amber" }, `SOLUTION ${letter(side)}`),
+          h("pre", { class: "code dr-cmp-code" }, h("div", { class: "dr-cmp-lines" }, x[side].map((ln, i) => h("span", { class: `dr-cmp-ln${diffSet.has(i) ? " is-diff" : ""}`, html: U.highlightPy(ln) || " " })))),
+        );
+      const speed = x.kind === "speed";
+      const q = speed ? "Both are correct. Which one is faster on big inputs?" : x.kind === "greedy" ? "One is a tempting shortcut. Which one is always correct?" : "One has a subtle bug. Which one is correct?";
+      const whichBtns = ["A", "B"].map((L, i) => h("button", { class: "option dr-opt dr-cmp-which", onclick: () => pickWhich(i) }, h("span", { class: "key" }, L), h("span", { class: "dr-opt-t" }, speed ? `${L} IS FASTER` : `${L} IS CORRECT`)));
+      const whyOrder = shuffle([0, 1, 2]);
+      const whyBtns = whyOrder.map((wi, i) => h("button", { class: "option dr-opt", onclick: () => pickWhy(i) }, h("span", { class: "key" }, optLetter(i)), h("span", { class: "dr-opt-t", html: OPT.ui.inlineCode(fill(x.why[wi])) })));
+      const whyBox = h("div", { class: "dr-cmp-step hidden" }, h("div", { class: "label" }, "WHY?"), h("div", { class: "options dr-cmp-why" }, whyBtns));
+      const out = h("div", { class: "dr-cmp-out" });
+      let which = null;
+      let locked = false;
+      const card = h(
+        "div",
+        { class: "card dr-qcard dr-cmp dr-cmp--sol" },
+        head("TWO SOLUTIONS", h("span", { class: "chip chip--amber" }, famName(famOf(p)))),
+        h("div", { class: "dr-cmp-prob" }, h("div", { class: "h3" }, `#${p.id} ${p.title}`), h("div", { class: "muted dr-brieftext", html: OPT.ui.inlineCode(x.task) })),
+        h("div", { class: "dr-cmp-pair" }, panel(shown[0], marksL[0]), panel(shown[1], marksL[1])),
+        h("div", { class: "muted dr-cmp-legend" }, h("i", null), "lines that differ between the two"),
+        h("div", { class: "dr-cmp-step" }, h("div", { class: "dr-prompt dr-prompt--sm" }, q), h("div", { class: "options options--2" }, whichBtns)),
+        whyBox,
+        out,
+      );
+      function pickWhich(i) {
+        if (locked) return;
+        which = i;
+        whichBtns.forEach((b, k) => b.classList.toggle("selected", k === i));
+        sfx("select");
+        if (whyBox.classList.contains("hidden")) {
+          whyBox.classList.remove("hidden");
+          flash(whyBox, "dr-slide");
+        }
+      }
+      function pickWhy(i) {
+        if (locked || which === null) return;
+        locked = true;
+        const ansLetter = letter(x.ans);
+        const whichOk = ["A", "B"][which] === ansLetter;
+        const whyOk = whyOrder[i] === x.whyAns;
+        rec.marks = (whichOk ? 1 : 0) + (whyOk ? 1 : 0);
+        rec.whichOk = whichOk;
+        rec.whyOk = whyOk;
+        whichBtns.forEach((b, k) => {
+          b.disabled = true;
+          b.classList.remove("selected");
+          if (["A", "B"][k] === ansLetter) b.classList.add("correct");
+          else if (k === which) b.classList.add("wrong");
+          else b.classList.add("dr-dim");
+        });
+        whyBtns.forEach((b, k) => {
+          b.disabled = true;
+          if (whyOrder[k] === x.whyAns) b.classList.add("correct");
+          else if (k === i) b.classList.add("wrong");
+          else b.classList.add("dr-dim");
+        });
+        const sep = x.sep;
+        const row = (side) => {
+          const right = sep[side] === sep.want;
+          return h(
+            "div",
+            { class: `dr-cmp-run ${speed ? "" : right ? "ok" : "bad"}` },
+            h("span", { class: "dr-cmp-who" }, letter(side)),
+            h("code", null, `→ ${sep[side]}`),
+            speed ? h("span", { class: "dr-cmp-ops" }, `${fmtInt(sep.ops[side])} ${sep.unit}`) : h("span", { class: "dr-cmp-mark" }, right ? "✓" : "✗"),
+            speed && x.big ? h("span", { class: "chip dr-bigo" }, x.big[side]) : null,
+          );
+        };
+        out.appendChild(
+          h(
+            "div",
+            { class: "dr-cmp-sep" },
+            h("div", { class: "row row--between dr-cmp-verdict" }, h("span", { class: "label label--amber" }, speed ? "THE SAME INPUT, MEASURED" : "AN INPUT THAT SEPARATES THEM"), h("span", { class: `chip ${rec.marks === 2 ? "chip--mint" : "chip--amber"}` }, `${rec.marks}/2 CALLS`)),
+            h("code", { class: "dr-cmp-call" }, sep.call),
+            shown.map(row),
+            speed ? null : h("div", { class: "dr-cmp-run want" }, h("span", { class: "dr-cmp-who" }, "✓"), h("code", null, `want ${sep.want}`)),
+            h("div", { class: "dr-cmp-explain", html: OPT.ui.inlineCode(fill(x.explain)) }),
+          ),
+        );
+        flash(out, "dr-slide");
+        finishItem(card, rec);
+      }
+      ctx.onKey = (e) => {
+        if (e.key === "Escape") {
+          quit(ctx, "compare");
+          return true;
+        }
+        if (locked) return;
+        const k = e.key.toLowerCase();
+        if (which === null || whyBox.classList.contains("hidden")) {
+          const i = k === "a" || k === "1" ? 0 : k === "b" || k === "2" ? 1 : -1;
+          if (i >= 0) {
+            pickWhich(i);
+            return true;
+          }
+          return;
+        }
+        const i = optKey(e);
+        if (i >= 0 && i < whyBtns.length) {
+          pickWhy(i);
+          return true;
+        }
+      };
+      return card;
+    }
+  }
+  /** line indices that differ between two snippets (outside their longest common subsequence) */
+  function cmpDiff(A, B) {
+    const n = A.length;
+    const m = B.length;
+    const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i].trim() === B[j].trim() ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const inA = new Set();
+    const inB = new Set();
+    let i = 0;
+    let j = 0;
+    while (i < n && j < m) {
+      if (A[i].trim() === B[j].trim()) {
+        inA.add(i++);
+        inB.add(j++);
+      } else if (L[i + 1][j] >= L[i][j + 1]) i++;
+      else j++;
+    }
+    const diffA = new Set(A.map((_, k) => k).filter((k) => !inA.has(k) && A[k].trim()));
+    const diffB = new Set(B.map((_, k) => k).filter((k) => !inB.has(k) && B[k].trim()));
+    return [diffA, diffB];
+  }
+
+  function finishCompare(ctx, run) {
+    const N = run.log.length;
+    const acc = run.max ? run.marks / run.max : 0;
+    save("compare", (m) => {
+      m.seen = m.seen || {};
+      run.log.forEach((r) => (m.seen[r.id] = (m.seen[r.id] || 0) + 1));
+      m.confusion = m.confusion || {};
+      Object.entries(run.confusion).forEach(([k, n]) => (m.confusion[k] = (m.confusion[k] || 0) + n));
+      const tw = run.log.filter((r) => r.type === "twin");
+      m.twinCalls = (m.twinCalls || 0) + tw.length;
+      m.twinPerfect = (m.twinPerfect || 0) + tw.filter((r) => r.marks === r.max).length;
+    });
+    remember("compare", run.log.map((r) => r.id), 12);
+    const flags = finishRound("compare", { score: run.score, acc, marks: run.marks, maxMarks: run.max, total: N, perfect: run.perfect }, ["score", "acc"]);
+    if (acc === 1) OPT.player.award("drills-compare-perfect", "SIDE BY SIDE", "A perfect COMPARE round: every pattern, every principle, every why.");
+    if (Object.keys(flags).some((k) => flags[k] === "new")) sfx("rankup");
+    results(ctx, "compare", {
+      verdict: acc === 1 ? "SHARP EYE" : acc >= 0.75 ? "GOOD READ" : acc >= 0.5 ? "GETTING THERE" : "LOOK AGAIN",
+      sub: "Experts sort problems by the principle that solves them, not by the story. Read each principle once more below.",
+      stats: [countStat("SCORE", run.score, flags.score), stat("CALLS", `${run.marks}/${run.max}`, flags.acc), stat("PERFECT PAIRS", `${run.perfect}/${N}`)],
+      blocks: h(
+        "div",
+        { class: "dr-res-blocks" },
+        h(
+          "div",
+          { class: "card card--flat" },
+          h("div", { class: "label" }, "PAIR LOG"),
+          h(
+            "div",
+            { class: "dr-review" },
+            run.log.map((r) => {
+              const ok = r.marks === r.max;
+              if (r.type === "twin") {
+                const a = probById(r.t.a);
+                const b = probById(r.t.b);
+                return h(
+                  "div",
+                  { class: `dr-rv ${ok ? "ok" : r.marks ? "meh" : "bad"}` },
+                  h("span", { class: "dr-rv-mark" }, ok ? "✓" : "✗"),
+                  h(
+                    "div",
+                    { style: { minWidth: 0 } },
+                    h("div", { class: "dr-rv-t" }, h("b", null, `${a.title} ⟷ ${b.title}`), ` — ${r.t.same ? "same principle" : "different principles"} · ${r.marks}/3`),
+                    h("div", { class: "row gap-s dr-rv-chips" }, h("span", { class: `chip ${r.picks[0] ? "chip--mint" : "chip--red"}` }, famName(famOf(a))), h("span", { class: `chip ${r.picks[1] ? "chip--mint" : "chip--red"}` }, famName(famOf(b)))),
+                    h("div", { class: "muted dr-rv-tell", html: OPT.ui.inlineCode(r.t.principle) }),
+                  ),
+                );
+              }
+              const p = probById(r.x.pid);
+              return h(
+                "div",
+                { class: `dr-rv ${ok ? "ok" : r.marks ? "meh" : "bad"}` },
+                h("span", { class: "dr-rv-mark" }, ok ? "✓" : "✗"),
+                h(
+                  "div",
+                  { style: { minWidth: 0 } },
+                  h("div", { class: "dr-rv-t" }, h("b", null, `${p.title} · two solutions`), ` — ${r.whichOk ? "right pick" : "wrong pick"}, ${r.whyOk ? "right reason" : "wrong reason"} · ${r.marks}/2`),
+                  h("div", { class: "muted dr-rv-tell", html: OPT.ui.inlineCode(r.fill(r.x.why[r.x.whyAns])) }),
+                ),
+              );
+            }),
+          ),
+        ),
+      ),
+      again: () => ctx.play("compare"),
     });
   }
 })();

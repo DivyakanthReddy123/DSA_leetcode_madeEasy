@@ -23,7 +23,7 @@
   const TABS = ["lobby", "briefings", "ranked", "raids", "review"];
   const SHEET = [
     { id: "range", label: "RANGE", desc: "X-Ray · DP Lab · Break the Greedy · Stress Test" },
-    { id: "drills", label: "DRILLS", desc: "Pattern Flick · Defuse · Assembly · Trace · Constraints · Templates" },
+    { id: "drills", label: "DRILLS", desc: "Pattern Flick · Defuse · Assembly · Trace · Constraints · Templates · Compare" },
     { id: "career", label: "CAREER", desc: "Rating curve, playbook, achievements" },
     { id: "plan", label: "PLAN", desc: "Daily missions, routine, 12-week roadmap" },
   ];

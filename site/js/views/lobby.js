@@ -158,7 +158,7 @@
         { id: "ranked", g: "ranked", t: "RANKED", d: "Real LeetCode problems matched to your rating. Win → climb.", tag: `${info.label}`, c: "var(--red)" },
         { id: "briefings", g: "play", t: "BRIEFINGS", d: "The video series. Every episode pauses itself to quiz you before it explains.", tag: `${nEps} EPISODES`, c: OPT.topic("trees").color },
         { id: "range", g: "range", t: "THE RANGE", d: "X-ray your recursion, fill DP tables by hand, break greedy, stress test your code.", tag: "4 LABS", c: "var(--cyan)" },
-        { id: "drills", g: "drills", t: "DRILLS", d: "Six 3-minute rounds: patterns, bugs, Parsons, traces, constraints, templates.", tag: "6 GAMES", c: "var(--amber)" },
+        { id: "drills", g: "drills", t: "DRILLS", d: "Seven short rounds: patterns, bugs, faded Parsons, traces, constraints, templates, side-by-side comparisons.", tag: "7 GAMES", c: "var(--amber)" },
         { id: "review", g: "review", t: "REVIEW", d: "Spaced rematches, flashcards and templates. Remember what you won.", tag: due ? `${due} DUE` : "ALL CLEAR", c: "var(--mint)" },
         { id: "raids", g: "raids", t: "BOSS RAIDS", d: "Climb a rung tower of ideas, then fight the boss problem with the judge.", tag: OPT.raids ? OPT.raids.tag() : "NEW", c: "var(--violet)" },
       ];
