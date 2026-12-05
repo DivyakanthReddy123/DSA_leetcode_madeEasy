@@ -1,0 +1,354 @@
+{
+  "id": "ep11",
+  "series": "season02",
+  "code": "S02 · E11",
+  "title": "Heaps & Top-K",
+  "tagline": "Keep the top k in a min-heap: its smallest is the doorkeeper.",
+  "topic": "foundations",
+  "level": 11,
+  "ratingBand": [
+    1200,
+    1850
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 10⁴ starting numbers and 10⁴ adds, so re-sorting after every add (≈ 2·10⁹ steps, over three minutes) is out; the budget is about O(log n) per add",
+    "See why only the k largest matter (numbers never leave) and keep them in a min-heap: its top, the doorkeeper, is the k-th largest",
+    "Store a heap in a list (the children of i at 2i + 1 and 2i + 2), push by sifting up, pop by sifting down, and prove an add costs O(log k)",
+    "Use heapq's min-heap for the whole family (negate for a max-heap, two heaps for a median, the k list heads for a merge) and stress test a draft that keeps a max-heap of size k"
+  ],
+  "matches": [
+    1046,
+    703,
+    215,
+    973,
+    347,
+    621,
+    23,
+    295
+  ],
+  "patternCard": {
+    "name": "HEAPS & TOP-K",
+    "rules": [
+      "CONSTRAINTS FIRST — an add gets about log n",
+      "KEEP THE TOP K — in a min-heap of size k",
+      "THE DOORKEEPER — beat the top, or stay out",
+      "FLIP IT — k smallest: a max-heap (push −x)",
+      "STRESS TEST — tiny inputs, smallest first"
+    ],
+    "template": "import heapq\n\nclass KthLargest:                     # LC 703\n    def __init__(self, k, nums):\n        self.k, self.heap = k, []     # a min-heap\n        for x in nums:\n            self.add(x)\n    def add(self, val):\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)  # doorkeeper out\n        return self.heap[0]           # the kth largest"
+  },
+  "flashcards": [
+    {
+      "q": "Kth Largest Element in a Stream (LC 703): up to 10⁴ starting numbers, then up to 10⁴ adds. Why not re-sort after every add, and what's the budget?",
+      "a": "Re-sorting costs n log n per add: about 2.1·10⁹ steps in total, over three minutes at ≈ 10⁷ simple steps a second. Even one pass over all the numbers per add is 1.5·10⁸ steps (15 s). Budget: about O(log n) per add."
+    },
+    {
+      "q": "In the stream, why do only the k largest numbers so far matter?",
+      "a": "Numbers only arrive, never leave. A number with k bigger numbers above it can never be the k-th largest again. And you need all k: with k = 3 and 4, 5, 8, 2, 3 so far (top three 8, 5, 4), adding 10 makes 5 the answer."
+    },
+    {
+      "q": "How is a min-heap stored, and how do push and pop work?",
+      "a": "In a list: the root at index 0, the children of i at 2i + 1 and 2i + 2, every parent ≤ its children. Push: append, then swap with the parent while smaller (sift up). Pop: take the root, move the last item to the top, swap it with its smaller child while bigger (sift down). Both walk one path: O(log n)."
+    },
+    {
+      "q": "Write the size-k heap for the k-th largest in a stream, and say why the top is the answer.",
+      "a": "add(val): heappush(heap, val); if len(heap) > k: heappop(heap); return heap[0]. The heap holds the k largest so far, and its top is the smallest of them: the k-th largest. k = 3, start 4, 5, 8, 2, then add 3, 5, 10, 9, 4 → 4, 5, 5, 8, 8."
+    },
+    {
+      "q": "Which heap for which job: the k largest, the k smallest, a running median, merging k sorted lists?",
+      "a": "k largest: a min-heap of size k (pop the smallest). k smallest: a max-heap of size k (push −x in heapq; pop the largest). Median: a max-heap for the lower half and a min-heap for the upper half, sizes within 1. Merge: a heap of the k list heads as (value, list index) → O(N log k)."
+    },
+    {
+      "q": "A draft for the k-th largest pushes −x and pops when the heap holds more than k. What does a stress test find?",
+      "a": "Test 101 of 600, the first array with two numbers: [3, 7], k = 1 → draft 3, sorting 7. Popping a max-heap removes the biggest, so the draft keeps the k smallest and returns the k-th smallest. Fix: push x into a min-heap and return heap[0]; then all 600 pass."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "k = 3, and so far the stream holds 4, 5, 8, 2, 3 (the 3rd largest is 4). How many of these numbers must you keep to answer every future add?",
+      "options": [
+        "All 5: any of them could matter later",
+        "3: the three largest",
+        "1: just the current answer",
+        "4: the top three plus a spare"
+      ],
+      "answer": 1,
+      "explain": "3. 2 and 3 already sit below three bigger numbers (8, 5, 4), and numbers never leave, so neither can be 3rd largest again. One isn't enough: if 10 arrives, the answer becomes 5, so the 5 must be kept too. And a spare never helps: whatever drops out of the top three is out for good."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · LET IT SINK",
+      "prompt": "Pop: the last item, 3, moves to the root of the min-heap. Its children are 4 (left) and 2 (right). Which one does it swap with?",
+      "options": [
+        "4, the left child",
+        "Neither: it's already smaller than 4",
+        "2, the smaller child",
+        "Neither: at the root, the pop is done"
+      ],
+      "answer": 2,
+      "explain": "2, the smaller child. A parent must be at most both children: swap with 4 and the new root 4 would sit above 2. Swapped with 2, the 3 has one child left, 8, and stops: the heap is [2, 4, 3, 7, 5, 8] again. Checking only the left child misses the 2, and stopping at the root leaves 3 above 2."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHY DROP IT?",
+      "prompt": "Each pop drops the smallest of k + 1 numbers. Why will it never be needed again?",
+      "options": [
+        "The heap only has room for k numbers",
+        "It will be popped later anyway",
+        "It's the smallest number seen so far",
+        "The k bigger numbers never leave, so it can't get back into the top k"
+      ],
+      "answer": 3,
+      "explain": "Numbers only arrive: the k numbers above it stay, and new ones can only push it further down, so it can never be among the k largest again. The size limit is how the code drops it, not why that's safe. And it needn't be the smallest so far: in the example, 2 and 3 were already gone when 4 was popped."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "kth_largest([3, 7], 1): the draft says 3, sorting says 7. What went wrong?",
+      "code": "for x in nums:\n    heapq.heappush(heap, -x)\n    if len(heap) > k:\n        heapq.heappop(heap)\nreturn -heap[0]",
+      "options": [
+        "Popping a max-heap drops the biggest, so it keeps the k smallest",
+        "It should pop before it pushes",
+        "Negating fails when numbers are equal",
+        "Sorting is wrong: k = 1 asks for the smallest"
+      ],
+      "answer": 0,
+      "explain": "With −x pushed, the top is the biggest number, and a pop removes it: 7 goes, 3 stays. So the draft keeps the k smallest and returns the k-th smallest. Push x itself (a min-heap) and return heap[0]; then all 600 tests pass. Popping first only moves the bug ([7, 3] still fails), 3 and 7 aren't equal, and LC 215 asks for the k-th largest: 7."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode eleven. Heaps, and top K.",
+          "v": "Title slam S02 · E11 // HEAPS & TOP-K"
+        },
+        {
+          "id": "b",
+          "say": "Sorting finds the third largest number in a list. Easy. But what if the numbers never stop coming?",
+          "key": "the numbers never stop coming",
+          "v": "Tiles 4 5 8 2 sort into a column 8 5 4 2; 3RD LARGEST = 4 glows; then numbers keep dropping in from the right (3, 5, 10, 9 ...) with a ? each time: THE STREAM"
+        },
+        {
+          "id": "c",
+          "say": "That's LeetCode seven oh three: Kth Largest Element in a Stream. You get k, and some starting numbers. Then numbers arrive, one at a time. After each one, return the kth largest so far.",
+          "key": "the kth largest so far",
+          "v": "Card LC 703 · KTH LARGEST ELEMENT IN A STREAM (EASY · ≈1300 EST.); call chips KthLargest(3, [4, 5, 8, 2]) then add(3) → ?, add(5) → ?; a conveyor of arriving numbers"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to ten thousand starting numbers, then up to ten thousand adds. Re-sort after every add? That's about two billion steps. Over three minutes, at ten million a second. Even one pass over all the numbers, per add, is too slow. The budget: about log n per add.",
+          "key": "about log n per add",
+          "v": "Loop 1 lit; constraints panel (0 ≤ nums.length ≤ 10⁴, ≤ 10⁴ calls to add, −10⁴ ≤ val ≤ 10⁴); cost bars: RE-SORT EVERY ADD ≈ 2.1·10⁹ ≈ 208 s ✗; ONE PASS PER ADD 1.5·10⁸ ≈ 15 s ✗; BUDGET ≈ log n PER ADD ✓"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. Append each new number, sort everything, and count k from the top. Too slow, but obviously right. Keep it as your oracle.",
+          "key": "Keep it as your oracle",
+          "v": "Loop 2 lit; brute.py (append; sorted(..., reverse=True)[k - 1]); the list re-sorts, k-th from the top glows; TOO SLOW ✗ OBVIOUSLY RIGHT ✓; ORACLE"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. LeetCode's example: k is three. The stream starts four, five, eight, two. Then three arrives. The three largest are eight, five and four, so the answer is four. Now, how many of these five numbers do you need to keep?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; stream tiles 4 5 8 2, then 3; a ranked column 8 5 4 | 3 2 with a TOP 3 line; ANSWER 4; ? KEEP"
+        },
+        {
+          "id": "b",
+          "say": "Just three: the top three. Two and three already sit below three bigger numbers. And numbers never leave, so they can never be third largest again. But you need all three. If ten arrives, the answer moves up to five.",
+          "key": "numbers never leave",
+          "v": "2 and 3 dim: 3 BIGGER ABOVE · NEVER AGAIN; a ghost 10 enters the top: 10 8 5 → the answer moves up to 5 (it was second): KEEP ALL 3"
+        },
+        {
+          "id": "c",
+          "say": "So the answer is always the smallest number you keep. Call it the doorkeeper. A new number must beat it, to get in. Then the doorkeeper leaves. So you need a box that always knows its smallest item.",
+          "key": "A new number must beat it",
+          "v": "KEPT 8 5 4 with 4 marked DOORKEEPER (amber); 5 arrives, beats 4: 4 leaves, 5 in; new doorkeeper 5; A BOX THAT ALWAYS KNOWS ITS SMALLEST ?"
+        }
+      ]
+    },
+    {
+      "id": "heap",
+      "label": "The Min-Heap",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. That box is a min-heap: a binary tree where every parent is at most its children. So the smallest sits on top. It lives in a plain list. The root is at index zero. The children of index i sit at two i plus one, and two i plus two.",
+          "key": "the smallest sits on top",
+          "v": "Loop 4 lit; min-heap tree [2, 4, 3, 7, 5, 8]; ≤ on the edges; the root glows MIN; the list below with indices 0-5; arcs from 0 to 1, 2 and from 1 to 3, 4; CHILDREN OF i: 2i + 1, 2i + 2"
+        },
+        {
+          "id": "b",
+          "say": "To push: add the item at the end. Then, while it's smaller than its parent, swap them. Push one. Two swaps, and it's on top.",
+          "key": "while it's smaller",
+          "v": "1 lands at index 6 (under 3) in the tree and the list; swaps with 3, then with 2; [1, 4, 2, 7, 5, 8, 3]; 2 SWAPS = 2 LEVELS"
+        },
+        {
+          "id": "c",
+          "say": "To pop, take the root: that's the smallest. Then move the last item to the top, and let it sink. Here, three moves up to the root. Its children are four, and two. So, which one does it swap with?",
+          "checkpoint": "cp2",
+          "v": "The root 1 lifts out: POP → 1; the last item 3 moves to the root; its children 4 and 2 pulse; ?"
+        },
+        {
+          "id": "d",
+          "say": "The smaller child: two. Swapping with four would put four above two. Then three stops above eight. Push and pop each walk one path. So they cost the tree's height: about log n.",
+          "key": "they cost the tree's height",
+          "v": "3 swaps with 2; a ghost of the wrong swap (4 above 2 ✗); 3 stops above 8: [2, 4, 3, 7, 5, 8]; one root-to-leaf path glows: HEIGHT ≈ log₂ n"
+        }
+      ]
+    },
+    {
+      "id": "topk",
+      "label": "Keep the Top K",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Back to the stream. Keep a min-heap of the k largest numbers so far. Its top, the smallest of them, is the kth largest. In code: push each number. If the heap holds more than k, pop the smallest.",
+          "key": "a min-heap of the k largest",
+          "v": "kth.py (class KthLargest); a min-heap of the k largest: TOP = THE kth LARGEST; the push / pop / return lines light with the narration"
+        },
+        {
+          "id": "b",
+          "say": "Run the example. Four, five, and eight go in. Two is pushed, and popped at once. So is three. Five beats the doorkeeper, so four leaves. Ten beats a five. Nine beats the other five. Four loses to eight. The answers match the brute force: four, five, five, eight, eight.",
+          "key": "The answers match the brute force",
+          "v": "A 3-item heap (tree + list) runs the example: every push and pop animates; answers fill 4 5 5 8 8 under the brute force's 4 5 5 8 8 ✓"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. The claim: after every add, the heap holds the k largest numbers so far. A popped number is the smallest of k plus one. So k bigger numbers stay behind. Why can we throw it away, for good?",
+          "checkpoint": "cp3",
+          "v": "Loop 5 lit; INVARIANT: THE HEAP = THE k LARGEST SO FAR; a pop: k + 1 numbers, the smallest falls out, k bigger stay; ?"
+        },
+        {
+          "id": "b",
+          "say": "Numbers only arrive. And those k bigger ones never leave. So the dropped number can never get back into the top k. Now, the cost. Each add is one push, and at most one pop, on at most k plus one items. That's O of log k.",
+          "key": "those k bigger ones never leave",
+          "v": "The k bigger numbers lock in place; new arrivals only stack above: the dropped one stays out ✓; COST: 1 PUSH + ≤ 1 POP, ≤ k + 1 ITEMS → O(log k)"
+        },
+        {
+          "id": "c",
+          "say": "With k up to about ten thousand, that's at most thirteen swaps each way. Twenty thousand numbers make at most about half a million swaps. Re-sorting took two billion steps.",
+          "key": "about half a million swaps",
+          "v": "Heap height 13 for ≤ 10,002 items; 2·10⁴ numbers × 26 swaps ≤ 5.2·10⁵ vs re-sorting ≈ 2.1·10⁹: bars on a log scale"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "One Heap, Many Problems",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Python's heap Q module keeps a min-heap in a plain list. Heap push adds, heap pop takes the smallest, and index zero peeks at it. For a max-heap, push negated numbers. Last stone weight needs one: smash the two heaviest stones, again and again. Task scheduler too: run the task with the most copies left.",
+          "key": "push negated numbers",
+          "v": "Loop 6 lit; heapq cheat sheet (heappush, heappop, heap[0]; push -x for a max-heap); #1046: stones 2 7 4 1 8 1 as negatives: 8 & 7 → 1, 4 & 2 → 2, 2 & 1 → 1, 1 & 1 → 0 → 1 left; #621 chip"
+        },
+        {
+          "id": "b",
+          "say": "For the k smallest, flip it. K closest points keeps a max-heap of the k nearest, and pops the farthest. Top K frequent counts first. Then it keeps the k biggest counts, in a min-heap.",
+          "key": "For the k smallest, flip it",
+          "v": "#973: points (3,3) (5,-1) (-2,4), k = 2: distances 18 26 20; a max-heap of 2 pops 26 → (3,3), (-2,4). #347: [1,1,1,2,2,3], k = 2: counts 3 2 1 → keep 3, 2 → [1, 2]"
+        },
+        {
+          "id": "c",
+          "say": "A running median needs two heaps. A max-heap holds the lower half, and a min-heap holds the upper half, with sizes within one. The median sits at the tops.",
+          "key": "The median sits at the tops",
+          "v": "#295: LOW (max-heap) | HIGH (min-heap); add 1, 2 → median 1.5; add 3 → 2.0"
+        },
+        {
+          "id": "d",
+          "say": "And to merge k sorted lists? Keep only the k heads in a heap, as value and list index pairs. The next smallest is always one of them.",
+          "key": "Keep only the k heads",
+          "v": "#23: lists 1→4→5, 1→3→4, 2→6; the heap holds one (value, list) per list; pop the smallest, push its next: 1 1 2 3 4 4 5 6"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft for the array version, LeetCode two fifteen. Kth largest sounds like a max-heap. So it pushes negated numbers, and pops whenever there are more than k.",
+          "key": "sounds like a max-heap",
+          "v": "Loop 7 lit; draft.py (kth_largest: heappush(heap, -x), pop when len > k, return -heap[0]); the minus signs glow amber"
+        },
+        {
+          "id": "b",
+          "say": "Test it against sorting, on tiny random arrays. One number, then two, up to six. A hundred tests per size, smallest first.",
+          "key": "tiny random arrays",
+          "v": "stress.py harness; terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test one hundred and one: three and seven, with k equal to one. The draft says three. Sorting says seven. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "Terminal: tests 1-100 ✓ · test 101 · [3, 7], k = 1 · draft 3 ≠ sorting 7 ✗"
+        },
+        {
+          "id": "d",
+          "say": "Popping a max-heap removes the biggest. So the draft keeps the k smallest, and returns the kth smallest. The fix: drop both minus signs, and use a min-heap. Run it again: all six hundred tests pass.",
+          "key": "all six hundred tests pass",
+          "v": "Trace: push -3, push -7 → the top is 7 → pop removes 7 → 3 left ✗; edits: heappush(heap, x), return heap[0]; min-heap: pop removes 3 → 7 ✓; rerun 600 / 600 ✓"
+        },
+        {
+          "id": "e",
+          "say": "Two numbers were enough. The size-k heap is in the Drills, under Template Sprint. Type it from memory, until it sticks.",
+          "key": "Type it from memory",
+          "v": "Mismatches per 100 tests by size: 0 · then most; FIRST FAILURE at 2 numbers; card DRILLS → TEMPLATE SPRINT: Heap · top-k largest"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card HEAPS & TOP-K"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first. Keep only the top k, in a min-heap. The top is the doorkeeper: beat it, or stay out. Flip to a max-heap for the k smallest. And stress test, smallest first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Eight matches are queued, from Last Stone Weight at about twelve hundred, up to Find Median from Data Stream at about eighteen fifty.",
+          "v": "Eight match cards in two rows: 1046 · 703 (IN THIS VIDEO) · 215 · 973 · 347 · 621 · 23 · 295 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: flood the map.",
+          "v": "Teaser NEXT · S02 · E12 // FLOOD THE MAP"
+        }
+      ]
+    }
+  ]
+}

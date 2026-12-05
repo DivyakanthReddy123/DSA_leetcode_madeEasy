@@ -70,6 +70,15 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   208: { id: 208, title: "Implement Trie (Prefix Tree)", difficulty: "Medium", rating: 1450 },
   211: { id: 211, title: "Design Add and Search Words Data Structure", difficulty: "Medium", rating: 1650 },
   212: { id: 212, title: "Word Search II", difficulty: "Hard", rating: 2000 },
+  // S02 · E11 Heaps & Top-K
+  1046: { id: 1046, title: "Last Stone Weight", difficulty: "Easy", rating: 1200 },
+  703: { id: 703, title: "Kth Largest Element in a Stream", difficulty: "Easy", rating: 1300 },
+  215: { id: 215, title: "Kth Largest Element in an Array", difficulty: "Medium", rating: 1400 },
+  973: { id: 973, title: "K Closest Points to Origin", difficulty: "Medium", rating: 1450 },
+  347: { id: 347, title: "Top K Frequent Elements", difficulty: "Medium", rating: 1500 },
+  621: { id: 621, title: "Task Scheduler", difficulty: "Medium", rating: 1700 },
+  23: { id: 23, title: "Merge k Sorted Lists", difficulty: "Hard", rating: 1750 },
+  295: { id: 295, title: "Find Median from Data Stream", difficulty: "Hard", rating: 1850 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

@@ -1,0 +1,1392 @@
+{
+ "id": "ep11",
+ "fps": 30,
+ "durationInFrames": 14314,
+ "seconds": 477.133,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2187,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 135,
+     "audio": "audio/ep11/open-a.wav",
+     "text": "Season two, episode eleven. Heaps, and top K.",
+     "segments": [
+      {
+       "text": "Season two, episode eleven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 75,
+       "w": [0.6, 20.8, 40.4, 59.3]
+      },
+      {
+       "text": "Heaps, and top K.",
+       "c": 28,
+       "from": 87,
+       "durationInFrames": 46,
+       "w": [87.2, 102.5, 111.6, 123.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 174,
+     "durationInFrames": 225,
+     "audio": "audio/ep11/open-b.wav",
+     "text": "Sorting finds the third largest number in a list. Easy. But what if the numbers never stop coming?",
+     "segments": [
+      {
+       "text": "Sorting finds the third largest number in a list.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 102,
+       "w": [0.6, 18.0, 32.8, 37.8, 47.7, 70.1, 82.5, 87.4, 92.4]
+      },
+      {
+       "text": "Easy.",
+       "c": 50,
+       "from": 114,
+       "durationInFrames": 22,
+       "w": [114.0]
+      },
+      {
+       "text": "But what if the numbers never stop coming?",
+       "c": 56,
+       "from": 147,
+       "durationInFrames": 76,
+       "w": [147.5, 155.1, 162.7, 167.7, 172.8, 188.0, 198.2, 210.8]
+      }
+     ],
+     "key": {
+      "text": "the numbers never stop coming",
+      "at": 168
+     }
+    },
+    {
+     "id": "c",
+     "from": 417,
+     "durationInFrames": 455,
+     "audio": "audio/ep11/open-c.wav",
+     "text": "That's LeetCode seven oh three: Kth Largest Element in a Stream. You get k, and some starting numbers. Then numbers arrive, one at a time. After each one, return the kth largest so far.",
+     "segments": [
+      {
+       "text": "That's LeetCode seven oh three: Kth Largest Element in a Stream.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 146,
+       "w": [0.6, 11.0, 31.8, 44.8, 50.0, 74.5, 84.2, 105.9, 122.9, 127.7, 132.5]
+      },
+      {
+       "text": "You get k, and some starting numbers.",
+       "c": 65,
+       "from": 159,
+       "durationInFrames": 76,
+       "w": [158.7, 167.1, 175.4, 192.9, 199.2, 205.4, 222.1]
+      },
+      {
+       "text": "Then numbers arrive, one at a time.",
+       "c": 103,
+       "from": 246,
+       "durationInFrames": 80,
+       "w": [246.3, 255.0, 272.3, 295.8, 304.1, 309.7, 315.3]
+      },
+      {
+       "text": "After each one, return the kth largest so far.",
+       "c": 139,
+       "from": 338,
+       "durationInFrames": 115,
+       "w": [338.1, 350.3, 362.4, 383.4, 398.3, 403.2, 413.2, 435.5, 442.9]
+      }
+     ],
+     "key": {
+      "text": "the kth largest so far",
+      "at": 398
+     }
+    },
+    {
+     "id": "d",
+     "from": 890,
+     "durationInFrames": 155,
+     "audio": "audio/ep11/open-d.wav",
+     "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 152,
+       "w": [0.6, 9.8, 16.7, 21.3, 37.3, 58.5, 71.3, 84.0, 94.3, 122.4, 130.0, 142.8]
+      }
+     ],
+     "key": {
+      "text": "from constraints to stress test",
+      "at": 84
+     }
+    },
+    {
+     "id": "e",
+     "from": 1063,
+     "durationInFrames": 695,
+     "audio": "audio/ep11/open-e.wav",
+     "text": "Step one: constraints. Up to ten thousand starting numbers, then up to ten thousand adds. Re-sort after every add? That's about two billion steps. Over three minutes, at ten million a second. Even one pass over all the numbers, per add, is too slow. The budget: about log n per add.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to ten thousand starting numbers, then up to ten thousand adds.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 143,
+       "w": [62.6, 67.4, 74.6, 81.9, 98.8, 118.1, 144.0, 152.9, 158.8, 167.6, 176.5, 197.1]
+      },
+      {
+       "text": "Re-sort after every add?",
+       "c": 90,
+       "from": 217,
+       "durationInFrames": 57,
+       "w": [217.3, 242.7, 255.5, 268.2]
+      },
+      {
+       "text": "That's about two billion steps.",
+       "c": 115,
+       "from": 290,
+       "durationInFrames": 64,
+       "w": [289.9, 301.0, 315.0, 323.3, 340.1]
+      },
+      {
+       "text": "Over three minutes, at ten million a second.",
+       "c": 147,
+       "from": 366,
+       "durationInFrames": 92,
+       "w": [365.8, 375.8, 385.8, 410.3, 415.3, 422.7, 437.7, 442.6]
+      },
+      {
+       "text": "Even one pass over all the numbers, per add, is too slow.",
+       "c": 192,
+       "from": 469,
+       "durationInFrames": 136,
+       "w": [469.3, 481.7, 489.1, 496.6, 506.5, 514.0, 519.0, 544.9, 555.4, 574.0, 580.9, 591.2]
+      },
+      {
+       "text": "The budget: about log n per add.",
+       "c": 250,
+       "from": 617,
+       "durationInFrames": 76,
+       "w": [616.7, 622.9, 649.9, 664.2, 672.8, 678.6, 687.2]
+      }
+     ],
+     "key": {
+      "text": "about log n per add",
+      "at": 650
+     }
+    },
+    {
+     "id": "f",
+     "from": 1776,
+     "durationInFrames": 372,
+     "audio": "audio/ep11/open-f.wav",
+     "text": "Step two: brute force, anyway. Append each new number, sort everything, and count k from the top. Too slow, but obviously right. Keep it as your oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "Append each new number, sort everything, and count k from the top.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 136,
+       "w": [85.8, 97.9, 107.6, 114.9, 137.1, 151.1, 174.8, 181.5, 192.8, 199.6, 208.6, 213.1]
+      },
+      {
+       "text": "Too slow, but obviously right.",
+       "c": 98,
+       "from": 234,
+       "durationInFrames": 71,
+       "w": [233.9, 244.1, 264.9, 272.4, 294.8]
+      },
+      {
+       "text": "Keep it as your oracle.",
+       "c": 129,
+       "from": 316,
+       "durationInFrames": 53,
+       "w": [316.5, 328.4, 334.3, 340.2, 349.1]
+      }
+     ],
+     "key": {
+      "text": "Keep it as your oracle",
+      "at": 316
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2187,
+   "durationInFrames": 1810,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 583,
+     "audio": "audio/ep11/small-a.wav",
+     "text": "Step three: small cases. LeetCode's example: k is three. The stream starts four, five, eight, two. Then three arrives. The three largest are eight, five and four, so the answer is four. Now, how many of these five numbers do you need to keep?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "LeetCode's example: k is three.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 84,
+       "w": [72.5, 95.5, 126.7, 136.6, 143.2]
+      },
+      {
+       "text": "The stream starts four, five, eight, two.",
+       "c": 57,
+       "from": 168,
+       "durationInFrames": 85,
+       "w": [167.9, 173.8, 191.4, 212.0, 223.7, 235.5, 244.3]
+      },
+      {
+       "text": "Then three arrives.",
+       "c": 99,
+       "from": 265,
+       "durationInFrames": 42,
+       "w": [264.6, 274.3, 287.2]
+      },
+      {
+       "text": "The three largest are eight, five and four, so the answer is four.",
+       "c": 119,
+       "from": 318,
+       "durationInFrames": 145,
+       "w": [317.9, 322.7, 332.3, 353.8, 361.0, 375.5, 386.4, 394.5, 418.0, 426.9, 432.9, 444.9, 450.8]
+      },
+      {
+       "text": "Now, how many of these five numbers do you need to keep?",
+       "c": 186,
+       "from": 475,
+       "durationInFrames": 106,
+       "w": [474.5, 498.4, 504.5, 512.8, 516.9, 525.1, 533.4, 545.7, 551.9, 558.1, 566.3, 572.5]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 847,
+     "durationInFrames": 495,
+     "audio": "audio/ep11/small-b.wav",
+     "text": "Just three: the top three. Two and three already sit below three bigger numbers. And numbers never leave, so they can never be third largest again. But you need all three. If ten arrives, the answer moves up to five.",
+     "segments": [
+      {
+       "text": "Just three: the top three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 57,
+       "w": [0.6, 15.6, 27.7, 33.7, 45.7]
+      },
+      {
+       "text": "Two and three already sit below three bigger numbers.",
+       "c": 27,
+       "from": 69,
+       "durationInFrames": 103,
+       "w": [69.5, 77.4, 85.3, 96.0, 114.5, 122.4, 135.7, 146.3, 156.9]
+      },
+      {
+       "text": "And numbers never leave, so they can never be third largest again.",
+       "c": 81,
+       "from": 184,
+       "durationInFrames": 138,
+       "w": [184.2, 192.9, 210.2, 221.7, 243.9, 251.1, 258.2, 265.4, 274.9, 282.0, 291.6, 313.0]
+      },
+      {
+       "text": "But you need all three.",
+       "c": 148,
+       "from": 334,
+       "durationInFrames": 46,
+       "w": [333.7, 341.9, 350.0, 360.9, 369.1]
+      },
+      {
+       "text": "If ten arrives, the answer moves up to five.",
+       "c": 172,
+       "from": 392,
+       "durationInFrames": 101,
+       "w": [391.6, 398.0, 407.6, 437.8, 443.3, 454.4, 468.1, 473.6, 481.9]
+      }
+     ],
+     "key": {
+      "text": "numbers never leave",
+      "at": 193
+     }
+    },
+    {
+     "id": "c",
+     "from": 1360,
+     "durationInFrames": 411,
+     "audio": "audio/ep11/small-c.wav",
+     "text": "So the answer is always the smallest number you keep. Call it the doorkeeper. A new number must beat it, to get in. Then the doorkeeper leaves. So you need a box that always knows its smallest item.",
+     "segments": [
+      {
+       "text": "So the answer is always the smallest number you keep.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 95,
+       "w": [0.6, 7.8, 12.5, 22.1, 26.8, 43.5, 48.3, 67.4, 79.3, 86.5]
+      },
+      {
+       "text": "Call it the doorkeeper.",
+       "c": 54,
+       "from": 108,
+       "durationInFrames": 43,
+       "w": [107.7, 117.8, 122.8, 127.9]
+      },
+      {
+       "text": "A new number must beat it, to get in.",
+       "c": 78,
+       "from": 162,
+       "durationInFrames": 66,
+       "w": [162.3, 166.4, 172.5, 182.7, 190.9, 199.1, 207.3, 215.0, 222.8]
+      },
+      {
+       "text": "Then the doorkeeper leaves.",
+       "c": 116,
+       "from": 240,
+       "durationInFrames": 52,
+       "w": [239.7, 247.8, 253.3, 277.8]
+      },
+      {
+       "text": "So you need a box that always knows its smallest item.",
+       "c": 144,
+       "from": 303,
+       "durationInFrames": 106,
+       "w": [302.9, 309.7, 316.5, 325.5, 330.1, 341.4, 348.2, 364.0, 373.1, 379.9, 398.0]
+      }
+     ],
+     "key": {
+      "text": "A new number must beat it",
+      "at": 162
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 622,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "heap",
+   "label": "The Min-Heap",
+   "index": 2,
+   "from": 3997,
+   "durationInFrames": 2093,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 624,
+     "audio": "audio/ep11/heap-a.wav",
+     "text": "Step four: reduce. That box is a min-heap: a binary tree where every parent is at most its children. So the smallest sits on top. It lives in a plain list. The root is at index zero. The children of index i sit at two i plus one, and two i plus two.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "That box is a min-heap: a binary tree where every parent is at most its children.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 185,
+       "w": [60.6, 69.3, 83.7, 89.5, 95.3, 132.4, 137.4, 154.6, 164.5, 171.9, 181.8, 196.5, 201.5, 206.4, 218.7, 226.1]
+      },
+      {
+       "text": "So the smallest sits on top.",
+       "c": 101,
+       "from": 258,
+       "durationInFrames": 60,
+       "w": [257.6, 265.3, 270.5, 291.3, 301.7, 306.9]
+      },
+      {
+       "text": "It lives in a plain list.",
+       "c": 130,
+       "from": 329,
+       "durationInFrames": 50,
+       "w": [329.0, 333.9, 346.3, 351.2, 356.2, 368.6]
+      },
+      {
+       "text": "The root is at index zero.",
+       "c": 156,
+       "from": 390,
+       "durationInFrames": 61,
+       "w": [390.2, 395.7, 406.7, 412.2, 417.8, 434.3]
+      },
+      {
+       "text": "The children of index i sit at two i plus one, and two i plus two.",
+       "c": 183,
+       "from": 463,
+       "durationInFrames": 160,
+       "w": [462.6, 468.2, 490.5, 496.0, 512.7, 518.3, 526.7, 532.2, 540.6, 546.2, 557.3, 577.8, 586.8, 595.9, 601.9, 613.9]
+      }
+     ],
+     "key": {
+      "text": "the smallest sits on top",
+      "at": 265
+     }
+    },
+    {
+     "id": "b",
+     "from": 663,
+     "durationInFrames": 291,
+     "audio": "audio/ep11/heap-b.wav",
+     "text": "To push: add the item at the end. Then, while it's smaller than its parent, swap them. Push one. Two swaps, and it's on top.",
+     "segments": [
+      {
+       "text": "To push: add the item at the end.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 74,
+       "w": [0.6, 11.0, 32.2, 37.6, 42.9, 56.2, 61.5, 66.9]
+      },
+      {
+       "text": "Then, while it's smaller than its parent, swap them.",
+       "c": 34,
+       "from": 87,
+       "durationInFrames": 94,
+       "w": [86.6, 93.8, 103.4, 110.6, 125.0, 132.2, 139.4, 157.5, 172.2]
+      },
+      {
+       "text": "Push one.",
+       "c": 87,
+       "from": 193,
+       "durationInFrames": 25,
+       "w": [192.8, 205.2]
+      },
+      {
+       "text": "Two swaps, and it's on top.",
+       "c": 97,
+       "from": 229,
+       "durationInFrames": 59,
+       "w": [229.4, 237.8, 254.7, 263.2, 271.7, 277.3]
+      }
+     ],
+     "key": {
+      "text": "while it's smaller",
+      "at": 94
+     }
+    },
+    {
+     "id": "c",
+     "from": 972,
+     "durationInFrames": 429,
+     "audio": "audio/ep11/heap-c.wav",
+     "text": "To pop, take the root: that's the smallest. Then move the last item to the top, and let it sink. Here, three moves up to the root. Its children are four, and two. So, which one does it swap with?",
+     "segments": [
+      {
+       "text": "To pop, take the root: that's the smallest.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 88,
+       "w": [0.6, 8.1, 18.1, 28.2, 33.2, 51.0, 61.7, 67.0]
+      },
+      {
+       "text": "Then move the last item to the top, and let it sink.",
+       "c": 44,
+       "from": 100,
+       "durationInFrames": 105,
+       "w": [100.1, 107.5, 117.3, 122.3, 132.1, 144.5, 151.9, 156.8, 177.0, 183.9, 190.8, 195.4]
+      },
+      {
+       "text": "Here, three moves up to the root.",
+       "c": 97,
+       "from": 216,
+       "durationInFrames": 62,
+       "w": [216.3, 224.4, 235.2, 248.8, 254.2, 262.3, 267.7]
+      },
+      {
+       "text": "Its children are four, and two.",
+       "c": 131,
+       "from": 290,
+       "durationInFrames": 59,
+       "w": [290.3, 297.6, 317.3, 324.6, 334.5, 341.8]
+      },
+      {
+       "text": "So, which one does it swap with?",
+       "c": 163,
+       "from": 361,
+       "durationInFrames": 66,
+       "w": [360.9, 369.5, 380.9, 389.5, 398.0, 403.8, 418.0]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1644,
+     "durationInFrames": 410,
+     "audio": "audio/ep11/heap-d.wav",
+     "text": "The smaller child: two. Swapping with four would put four above two. Then three stops above eight. Push and pop each walk one path. So they cost the tree's height: about log n.",
+     "segments": [
+      {
+       "text": "The smaller child: two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 56,
+       "w": [0.6, 7.2, 26.9, 46.6]
+      },
+      {
+       "text": "Swapping with four would put four above two.",
+       "c": 24,
+       "from": 68,
+       "durationInFrames": 80,
+       "w": [68.1, 86.2, 93.9, 104.2, 111.9, 119.7, 130.0, 140.3]
+      },
+      {
+       "text": "Then three stops above eight.",
+       "c": 69,
+       "from": 160,
+       "durationInFrames": 60,
+       "w": [159.7, 168.8, 180.8, 198.8, 210.9]
+      },
+      {
+       "text": "Push and pop each walk one path.",
+       "c": 99,
+       "from": 232,
+       "durationInFrames": 70,
+       "w": [231.6, 240.3, 249.0, 260.7, 272.3, 283.9, 292.6]
+      },
+      {
+       "text": "So they cost the tree's height: about log n.",
+       "c": 132,
+       "from": 313,
+       "durationInFrames": 95,
+       "w": [312.7, 319.8, 326.9, 336.4, 341.1, 353.0, 375.5, 391.6, 401.3]
+      }
+     ],
+     "key": {
+      "text": "they cost the tree's height",
+      "at": 320
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1419,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "topk",
+   "label": "Keep the Top K",
+   "index": 3,
+   "from": 6090,
+   "durationInFrames": 1237,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 480,
+     "audio": "audio/ep11/topk-a.wav",
+     "text": "Back to the stream. Keep a min-heap of the k largest numbers so far. Its top, the smallest of them, is the kth largest. In code: push each number. If the heap holds more than k, pop the smallest.",
+     "segments": [
+      {
+       "text": "Back to the stream.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 39,
+       "w": [0.6, 8.9, 17.3, 22.8]
+      },
+      {
+       "text": "Keep a min-heap of the k largest numbers so far.",
+       "c": 20,
+       "from": 51,
+       "durationInFrames": 106,
+       "w": [51.2, 61.2, 66.2, 83.8, 88.9, 93.9, 101.4, 124.1, 139.2, 146.7]
+      },
+      {
+       "text": "Its top, the smallest of them, is the kth largest.",
+       "c": 69,
+       "from": 168,
+       "durationInFrames": 117,
+       "w": [168.1, 176.0, 186.5, 191.8, 212.9, 218.1, 236.5, 242.2, 247.9, 259.2]
+      },
+      {
+       "text": "In code: push each number.",
+       "c": 120,
+       "from": 296,
+       "durationInFrames": 65,
+       "w": [296.4, 304.2, 329.6, 337.6, 348.4]
+      },
+      {
+       "text": "If the heap holds more than k, pop the smallest.",
+       "c": 147,
+       "from": 374,
+       "durationInFrames": 105,
+       "w": [373.5, 378.1, 382.6, 391.8, 405.4, 414.6, 421.4, 440.1, 451.0, 456.4]
+      }
+     ],
+     "key": {
+      "text": "a min-heap of the k largest",
+      "at": 61
+     }
+    },
+    {
+     "id": "b",
+     "from": 519,
+     "durationInFrames": 679,
+     "audio": "audio/ep11/topk-b.wav",
+     "text": "Run the example. Four, five, and eight go in. Two is pushed, and popped at once. So is three. Five beats the doorkeeper, so four leaves. Ten beats a five. Nine beats the other five. Four loses to eight. The answers match the brute force: four, five, five, eight, eight.",
+     "segments": [
+      {
+       "text": "Run the example.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 9.7, 15.8]
+      },
+      {
+       "text": "Four, five, and eight go in.",
+       "c": 17,
+       "from": 52,
+       "durationInFrames": 61,
+       "w": [51.9, 64.7, 77.4, 87.0, 96.6, 106.1]
+      },
+      {
+       "text": "Two is pushed, and popped at once.",
+       "c": 46,
+       "from": 124,
+       "durationInFrames": 69,
+       "w": [124.2, 133.1, 139.1, 151.0, 160.0, 174.9, 180.8]
+      },
+      {
+       "text": "So is three.",
+       "c": 81,
+       "from": 204,
+       "durationInFrames": 33,
+       "w": [204.4, 215.3, 222.5]
+      },
+      {
+       "text": "Five beats the doorkeeper, so four leaves.",
+       "c": 94,
+       "from": 249,
+       "durationInFrames": 93,
+       "w": [248.7, 258.4, 270.6, 275.5, 306.6, 315.4, 327.2]
+      },
+      {
+       "text": "Ten beats a five.",
+       "c": 137,
+       "from": 354,
+       "durationInFrames": 43,
+       "w": [353.7, 362.9, 378.1, 384.2]
+      },
+      {
+       "text": "Nine beats the other five.",
+       "c": 155,
+       "from": 408,
+       "durationInFrames": 57,
+       "w": [408.1, 420.8, 436.6, 443.0, 452.5]
+      },
+      {
+       "text": "Four loses to eight.",
+       "c": 182,
+       "from": 477,
+       "durationInFrames": 46,
+       "w": [476.8, 488.4, 505.7, 514.4]
+      },
+      {
+       "text": "The answers match the brute force: four, five, five, eight, eight.",
+       "c": 203,
+       "from": 535,
+       "durationInFrames": 142,
+       "w": [534.7, 540.2, 553.7, 564.5, 569.9, 583.5, 608.7, 623.8, 638.9, 654.0, 665.3]
+      }
+     ],
+     "key": {
+      "text": "The answers match the brute force",
+      "at": 535
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "prove",
+   "label": "Prove It",
+   "index": 4,
+   "from": 7327,
+   "durationInFrames": 1752,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 508,
+     "audio": "audio/ep11/prove-a.wav",
+     "text": "Step five: prove it. The claim: after every add, the heap holds the k largest numbers so far. A popped number is the smallest of k plus one. So k bigger numbers stay behind. Why can we throw it away, for good?",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "The claim: after every add, the heap holds the k largest numbers so far.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 176,
+       "w": [62.6, 68.5, 96.5, 112.9, 129.3, 146.4, 151.1, 160.6, 174.7, 179.5, 186.5, 207.8, 222.0, 229.1]
+      },
+      {
+       "text": "A popped number is the smallest of k plus one.",
+       "c": 94,
+       "from": 250,
+       "durationInFrames": 97,
+       "w": [250.2, 255.6, 269.0, 282.5, 287.9, 293.3, 314.8, 320.2, 328.3, 339.0]
+      },
+      {
+       "text": "So k bigger numbers stay behind.",
+       "c": 141,
+       "from": 359,
+       "durationInFrames": 70,
+       "w": [358.8, 366.6, 374.4, 384.9, 400.5, 410.9]
+      },
+      {
+       "text": "Why can we throw it away, for good?",
+       "c": 174,
+       "from": 441,
+       "durationInFrames": 66,
+       "w": [440.9, 448.4, 456.0, 463.5, 473.6, 478.7, 488.8, 498.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 772,
+     "durationInFrames": 545,
+     "audio": "audio/ep11/prove-b.wav",
+     "text": "Numbers only arrive. And those k bigger ones never leave. So the dropped number can never get back into the top k. Now, the cost. Each add is one push, and at most one pop, on at most k plus one items. That's O of log k.",
+     "segments": [
+      {
+       "text": "Numbers only arrive.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 19.4, 35.0]
+      },
+      {
+       "text": "And those k bigger ones never leave.",
+       "c": 21,
+       "from": 62,
+       "durationInFrames": 72,
+       "w": [62.3, 70.5, 81.5, 89.8, 100.8, 111.8, 122.8]
+      },
+      {
+       "text": "So the dropped number can never get back into the top k.",
+       "c": 58,
+       "from": 145,
+       "durationInFrames": 110,
+       "w": [145.1, 153.0, 158.3, 174.1, 187.2, 195.1, 205.6, 213.5, 221.4, 231.9, 237.1, 247.7]
+      },
+      {
+       "text": "Now, the cost.",
+       "c": 115,
+       "from": 267,
+       "durationInFrames": 35,
+       "w": [267.2, 278.9, 286.7]
+      },
+      {
+       "text": "Each add is one push, and at most one pop, on at most k plus one items.",
+       "c": 130,
+       "from": 314,
+       "durationInFrames": 171,
+       "w": [314.0, 328.7, 336.0, 343.4, 354.3, 376.9, 382.9, 386.9, 396.8, 402.8, 421.4, 426.6, 431.7, 444.4, 452.1, 462.3, 470.0]
+      },
+      {
+       "text": "That's O of log k.",
+       "c": 202,
+       "from": 496,
+       "durationInFrames": 46,
+       "w": [496.5, 509.7, 516.3, 523.0, 532.9]
+      }
+     ],
+     "key": {
+      "text": "those k bigger ones never leave",
+      "at": 70
+     }
+    },
+    {
+     "id": "c",
+     "from": 1335,
+     "durationInFrames": 378,
+     "audio": "audio/ep11/prove-c.wav",
+     "text": "With k up to about ten thousand, that's at most thirteen swaps each way. Twenty thousand numbers make at most about half a million swaps. Re-sorting took two billion steps.",
+     "segments": [
+      {
+       "text": "With k up to about ten thousand, that's at most thirteen swaps each way.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 152,
+       "w": [0.6, 8.8, 17.0, 22.4, 30.6, 44.3, 52.4, 83.1, 92.1, 96.6, 107.9, 123.7, 137.2, 146.2]
+      },
+      {
+       "text": "Twenty thousand numbers make at most about half a million swaps.",
+       "c": 73,
+       "from": 165,
+       "durationInFrames": 128,
+       "w": [164.7, 179.4, 196.6, 211.3, 221.1, 226.0, 238.3, 250.5, 257.9, 262.8, 277.5]
+      },
+      {
+       "text": "Re-sorting took two billion steps.",
+       "c": 138,
+       "from": 303,
+       "durationInFrames": 73,
+       "w": [303.4, 330.3, 338.4, 346.5, 362.6]
+      }
+     ],
+     "key": {
+      "text": "about half a million swaps",
+      "at": 238
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 547,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "template",
+   "label": "One Heap, Many Problems",
+   "index": 5,
+   "from": 9079,
+   "durationInFrames": 1997,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 790,
+     "audio": "audio/ep11/template-a.wav",
+     "text": "Step six: the template. Python's heap Q module keeps a min-heap in a plain list. Heap push adds, heap pop takes the smallest, and index zero peeks at it. For a max-heap, push negated numbers. Last stone weight needs one: smash the two heaviest stones, again and again. Task scheduler too: run the task with the most copies left.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Python's heap Q module keeps a min-heap in a plain list.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 120,
+       "w": [66.5, 83.3, 92.9, 102.5, 121.7, 133.7, 138.5, 155.3, 160.1, 164.9, 176.9]
+      },
+      {
+       "text": "Heap push adds, heap pop takes the smallest, and index zero peeks at it.",
+       "c": 81,
+       "from": 198,
+       "durationInFrames": 166,
+       "w": [198.0, 211.3, 221.2, 242.6, 251.4, 260.3, 271.3, 275.7, 305.0, 312.4, 327.3, 342.1, 354.5, 359.4]
+      },
+      {
+       "text": "For a max-heap, push negated numbers.",
+       "c": 154,
+       "from": 376,
+       "durationInFrames": 86,
+       "w": [376.0, 385.3, 389.9, 418.0, 425.9, 446.7]
+      },
+      {
+       "text": "Last stone weight needs one: smash the two heaviest stones, again and again.",
+       "c": 192,
+       "from": 474,
+       "durationInFrames": 171,
+       "w": [474.0, 484.2, 496.9, 507.0, 519.8, 540.9, 552.0, 557.5, 565.9, 585.3, 611.2, 623.7, 633.0]
+      },
+      {
+       "text": "Task scheduler too: run the task with the most copies left.",
+       "c": 269,
+       "from": 657,
+       "durationInFrames": 132,
+       "w": [657.1, 668.2, 693.1, 712.9, 720.8, 726.0, 736.5, 744.3, 749.5, 762.6, 778.3]
+      }
+     ],
+     "key": {
+      "text": "push negated numbers",
+      "at": 418
+     }
+    },
+    {
+     "id": "b",
+     "from": 829,
+     "durationInFrames": 420,
+     "audio": "audio/ep11/template-b.wav",
+     "text": "For the k smallest, flip it. K closest points keeps a max-heap of the k nearest, and pops the farthest. Top K frequent counts first. Then it keeps the k biggest counts, in a min-heap.",
+     "segments": [
+      {
+       "text": "For the k smallest, flip it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 10.9, 16.0, 23.7, 44.3, 54.6]
+      },
+      {
+       "text": "K closest points keeps a max-heap of the k nearest, and pops the farthest.",
+       "c": 29,
+       "from": 71,
+       "durationInFrames": 166,
+       "w": [71.4, 78.8, 98.5, 113.2, 125.5, 130.4, 150.1, 155.0, 160.0, 167.3, 194.1, 201.3, 213.2, 218.0]
+      },
+      {
+       "text": "Top K frequent counts first.",
+       "c": 104,
+       "from": 249,
+       "durationInFrames": 62,
+       "w": [248.7, 257.8, 264.7, 285.2, 298.8]
+      },
+      {
+       "text": "Then it keeps the k biggest counts, in a min-heap.",
+       "c": 133,
+       "from": 322,
+       "durationInFrames": 96,
+       "w": [321.9, 329.0, 333.7, 345.5, 350.2, 357.3, 371.4, 393.9, 398.4, 402.8]
+      }
+     ],
+     "key": {
+      "text": "For the k smallest, flip it",
+      "at": 1
+     }
+    },
+    {
+     "id": "c",
+     "from": 1267,
+     "durationInFrames": 357,
+     "audio": "audio/ep11/template-c.wav",
+     "text": "A running median needs two heaps. A max-heap holds the lower half, and a min-heap holds the upper half, with sizes within one. The median sits at the tops.",
+     "segments": [
+      {
+       "text": "A running median needs two heaps.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 66,
+       "w": [0.6, 5.3, 17.2, 36.2, 48.1, 55.2]
+      },
+      {
+       "text": "A max-heap holds the lower half, and a min-heap holds the upper half, with sizes within one.",
+       "c": 34,
+       "from": 79,
+       "durationInFrames": 205,
+       "w": [78.5, 83.9, 105.6, 121.8, 127.2, 138.0, 157.1, 164.5, 169.4, 186.6, 201.3, 206.3, 213.6, 233.9, 242.7, 260.4, 275.2]
+      },
+      {
+       "text": "The median sits at the tops.",
+       "c": 127,
+       "from": 295,
+       "durationInFrames": 60,
+       "w": [295.3, 300.6, 321.4, 331.9, 337.1, 342.3]
+      }
+     ],
+     "key": {
+      "text": "The median sits at the tops",
+      "at": 295
+     }
+    },
+    {
+     "id": "d",
+     "from": 1642,
+     "durationInFrames": 316,
+     "audio": "audio/ep11/template-d.wav",
+     "text": "And to merge k sorted lists? Keep only the k heads in a heap, as value and list index pairs. The next smallest is always one of them.",
+     "segments": [
+      {
+       "text": "And to merge k sorted lists?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 62,
+       "w": [0.6, 7.8, 15.0, 26.9, 34.1, 50.9]
+      },
+      {
+       "text": "Keep only the k heads in a heap, as value and list index pairs.",
+       "c": 29,
+       "from": 78,
+       "durationInFrames": 150,
+       "w": [78.2, 87.8, 99.9, 104.7, 112.0, 121.7, 126.5, 131.3, 153.9, 159.8, 177.6, 186.4, 198.3, 216.0]
+      },
+      {
+       "text": "The next smallest is always one of them.",
+       "c": 93,
+       "from": 239,
+       "durationInFrames": 75,
+       "w": [238.9, 243.6, 255.3, 274.2, 278.9, 295.3, 302.4, 307.1]
+      }
+     ],
+     "key": {
+      "text": "Keep only the k heads",
+      "at": 78
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 6,
+   "from": 11076,
+   "durationInFrames": 2210,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 443,
+     "audio": "audio/ep11/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft for the array version, LeetCode two fifteen. Kth largest sounds like a max-heap. So it pushes negated numbers, and pops whenever there are more than k.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft for the array version, LeetCode two fifteen.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 130,
+       "w": [71.7, 80.8, 85.4, 96.8, 108.2, 117.4, 121.9, 131.1, 156.3, 176.6, 184.2]
+      },
+      {
+       "text": "Kth largest sounds like a max-heap.",
+       "c": 91,
+       "from": 214,
+       "durationInFrames": 74,
+       "w": [213.6, 222.6, 242.8, 256.3, 265.3, 269.8]
+      },
+      {
+       "text": "So it pushes negated numbers, and pops whenever there are more than k.",
+       "c": 127,
+       "from": 300,
+       "durationInFrames": 142,
+       "w": [299.5, 307.0, 311.9, 324.2, 344.0, 371.4, 378.4, 390.0, 404.0, 411.0, 418.0, 427.3, 434.3]
+      }
+     ],
+     "key": {
+      "text": "sounds like a max-heap",
+      "at": 243
+     }
+    },
+    {
+     "id": "b",
+     "from": 482,
+     "durationInFrames": 304,
+     "audio": "audio/ep11/stress-b.wav",
+     "text": "Test it against sorting, on tiny random arrays. One number, then two, up to six. A hundred tests per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against sorting, on tiny random arrays.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 109,
+       "w": [0.6, 10.4, 15.3, 30.1, 57.8, 63.5, 77.9, 95.2]
+      },
+      {
+       "text": "One number, then two, up to six.",
+       "c": 48,
+       "from": 121,
+       "durationInFrames": 76,
+       "w": [120.9, 130.1, 153.7, 162.4, 171.0, 176.7, 185.3]
+      },
+      {
+       "text": "A hundred tests per size, smallest first.",
+       "c": 81,
+       "from": 208,
+       "durationInFrames": 93,
+       "w": [208.5, 213.1, 229.4, 241.1, 248.1, 266.4, 288.3]
+      }
+     ],
+     "key": {
+      "text": "tiny random arrays",
+      "at": 64
+     }
+    },
+    {
+     "id": "c",
+     "from": 804,
+     "durationInFrames": 352,
+     "audio": "audio/ep11/stress-c.wav",
+     "text": "The first mismatch is test one hundred and one: three and seven, with k equal to one. The draft says three. Sorting says seven. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test one hundred and one: three and seven, with k equal to one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 197,
+       "w": [0.6, 5.6, 18.0, 35.5, 40.5, 50.4, 57.9, 75.4, 82.8, 105.3, 115.1, 122.4, 146.1, 154.7, 163.4, 180.6, 189.2]
+      },
+      {
+       "text": "The draft says three.",
+       "c": 86,
+       "from": 210,
+       "durationInFrames": 44,
+       "w": [209.6, 215.8, 231.5, 240.9]
+      },
+      {
+       "text": "Sorting says seven.",
+       "c": 108,
+       "from": 265,
+       "durationInFrames": 42,
+       "w": [265.2, 284.6, 292.9]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 128,
+       "from": 318,
+       "durationInFrames": 31,
+       "w": [318.5, 327.8, 340.2]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1399,
+     "durationInFrames": 480,
+     "audio": "audio/ep11/stress-d.wav",
+     "text": "Popping a max-heap removes the biggest. So the draft keeps the k smallest, and returns the kth smallest. The fix: drop both minus signs, and use a min-heap. Run it again: all six hundred tests pass.",
+     "segments": [
+      {
+       "text": "Popping a max-heap removes the biggest.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 80,
+       "w": [0.6, 16.0, 21.2, 41.7, 59.7, 64.8]
+      },
+      {
+       "text": "So the draft keeps the k smallest, and returns the kth smallest.",
+       "c": 40,
+       "from": 92,
+       "durationInFrames": 137,
+       "w": [92.0, 99.2, 104.1, 116.3, 128.4, 133.3, 140.6, 171.0, 178.2, 195.1, 199.9, 209.5]
+      },
+      {
+       "text": "The fix: drop both minus signs, and use a min-heap.",
+       "c": 105,
+       "from": 240,
+       "durationInFrames": 129,
+       "w": [240.5, 247.7, 270.6, 284.5, 295.6, 312.2, 336.6, 342.7, 350.9, 355.0]
+      },
+      {
+       "text": "Run it again: all six hundred tests pass.",
+       "c": 157,
+       "from": 381,
+       "durationInFrames": 98,
+       "w": [381.0, 390.6, 397.1, 422.7, 430.3, 440.5, 458.2, 470.9]
+      }
+     ],
+     "key": {
+      "text": "all six hundred tests pass",
+      "at": 423
+     }
+    },
+    {
+     "id": "e",
+     "from": 1897,
+     "durationInFrames": 274,
+     "audio": "audio/ep11/stress-e.wav",
+     "text": "Two numbers were enough. The size-k heap is in the Drills, under Template Sprint. Type it from memory, until it sticks.",
+     "segments": [
+      {
+       "text": "Two numbers were enough.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 43,
+       "w": [0.6, 8.6, 24.6, 32.6]
+      },
+      {
+       "text": "The size-k heap is in the Drills, under Template Sprint.",
+       "c": 25,
+       "from": 55,
+       "durationInFrames": 125,
+       "w": [54.9, 60.7, 81.0, 92.6, 98.4, 104.2, 110.0, 136.4, 146.7, 164.8]
+      },
+      {
+       "text": "Type it from memory, until it sticks.",
+       "c": 82,
+       "from": 192,
+       "durationInFrames": 80,
+       "w": [191.7, 200.5, 204.9, 213.7, 237.2, 251.6, 257.4]
+      }
+     ],
+     "key": {
+      "text": "Type it from memory",
+      "at": 192
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1174,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 7,
+   "from": 13286,
+   "durationInFrames": 1028,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep11/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 431,
+     "audio": "audio/ep11/outro-b.wav",
+     "text": "Constraints first. Keep only the top k, in a min-heap. The top is the doorkeeper: beat it, or stay out. Flip to a max-heap for the k smallest. And stress test, smallest first.",
+     "segments": [
+      {
+       "text": "Constraints first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 29.3]
+      },
+      {
+       "text": "Keep only the top k, in a min-heap.",
+       "c": 19,
+       "from": 54,
+       "durationInFrames": 81,
+       "w": [54.0, 64.1, 76.7, 81.7, 91.8, 108.3, 113.1, 117.8]
+      },
+      {
+       "text": "The top is the doorkeeper: beat it, or stay out.",
+       "c": 55,
+       "from": 146,
+       "durationInFrames": 107,
+       "w": [146.2, 151.3, 161.3, 166.3, 171.3, 206.2, 217.9, 223.7, 232.5, 244.2]
+      },
+      {
+       "text": "Flip to a max-heap for the k smallest.",
+       "c": 104,
+       "from": 265,
+       "durationInFrames": 80,
+       "w": [264.6, 274.0, 281.0, 285.7, 304.5, 313.9, 318.6, 325.6]
+      },
+      {
+       "text": "And stress test, smallest first.",
+       "c": 143,
+       "from": 356,
+       "durationInFrames": 73,
+       "w": [356.1, 364.7, 379.1, 394.2, 415.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 540,
+     "durationInFrames": 299,
+     "audio": "audio/ep11/outro-c.wav",
+     "text": "Eight matches are queued, from Last Stone Weight at about twelve hundred, up to Find Median from Data Stream at about eighteen fifty.",
+     "segments": [
+      {
+       "text": "Eight matches are queued, from Last Stone Weight at about twelve hundred, up to Find Median from Data Stream at about eighteen fifty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 296,
+       "w": [0.6, 9.0, 25.7, 34.1, 59.7, 70.1, 80.4, 93.4, 103.8, 108.9, 121.9, 134.9, 169.0, 174.1, 181.6, 194.0, 214.0, 224.0, 236.5, 251.5, 256.5, 269.1, 284.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 857,
+     "durationInFrames": 72,
+     "audio": "audio/ep11/outro-d.wav",
+     "text": "Next episode: flood the map.",
+     "segments": [
+      {
+       "text": "Next episode: flood the map.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 69,
+       "w": [0.6, 15.3, 43.5, 55.2, 61.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 2809
+  },
+  {
+   "id": "cp2",
+   "sceneId": "heap",
+   "frame": 5416
+  },
+  {
+   "id": "cp3",
+   "sceneId": "prove",
+   "frame": 7874
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 12250
+  }
+ ]
+}
