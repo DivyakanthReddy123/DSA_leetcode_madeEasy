@@ -328,6 +328,33 @@
       p.list.forEach((m) => today.appendChild(plan.missionRow(m)));
       const gate = plan.masteryGate();
       if (gate) today.appendChild(plan.gateNote(gate));
+      // the 4-week held-out check (roadmap #17), once you're calibrated: a nudge when it's due, never a mission
+      const pb = st.profile.calibrated && OPT.probes ? OPT.probes.status() : null;
+      if (pb && pb.due)
+        today.appendChild(
+          h(
+            "div",
+            { class: "gate-note" },
+            h("div", { class: "gate-top" }, h("span", { class: "label label--cyan" }, pb.last ? "4-WEEK CHECK · DUE" : "4-WEEK CHECK · NO BASELINE YET")),
+            h("div", { class: "gate-text" }, pb.last ? `Four weeks since ${pb.last.day}: retake the 12 held-out items and see what carried over.` : "Take the 12-item baseline: retaking it every 4 weeks shows whether your training carries over to problems you never practised."),
+            h(
+              "div",
+              { class: "row gate-act" },
+              h(
+                "button",
+                {
+                  class: "btn btn--sm btn--dark",
+                  onclick: () => {
+                    OPT.sfx.play("click");
+                    OPT.go("probe");
+                  },
+                },
+                "TAKE THE CHECK · ≈ 10 MIN",
+              ),
+              h("a", { href: "#/career", class: "label label--cyan link-tap" }, "SEE RESULTS →"),
+            ),
+          ),
+        );
       today.appendChild(h("p", { class: "muted mt", style: { fontSize: "14px", marginBottom: 0 } }, "⚑ ", R.minimumViableDay));
       root.appendChild(today);
       root.appendChild(plan.streakCard());

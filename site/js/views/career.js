@@ -142,6 +142,7 @@
     const daysLeft = Math.max(0, OPT.util.daysBetween(OPT.util.todayKey(), next));
     return { last, prev: runs[runs.length - 2] || null, runs, due: daysLeft === 0, next, daysLeft };
   }
+  OPT.probes = { status: probeStatus }; // Plan's missions card nudges when a check is due
   const signed = (d) => (d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "±0");
   function probePanel() {
     const P = PB();
