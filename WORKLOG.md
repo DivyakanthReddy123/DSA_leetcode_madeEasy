@@ -348,3 +348,11 @@ real-device phone testing.
   **S02 · E11 "Heaps & Top-K"** (7:57; 7 new heap problems + 347; a new heap family; 106 problems) — all verified and
   committed. Agents were cut off by the usage limit several times and resumed after each reset. Next: S02 · E12
   "Flood the Map", X-Ray Trust mode, comparison modes / faded Parsons (#13).
+
+## 2026-12-05 — E12, the season track; E13 and comparison modes started
+- **S02 · E12 "Flood the Map"** (8:02; 200, 695, 547, 133, 994, 130, 417, 127; a new "Graph DFS / BFS" family;
+  114 problems) — verified and committed. 547 left E14's planned list (E14 re-solves it with Union-Find).
+- **Lobby season track** fits a long season: rows of five with the next planned episodes dimmed on desktop, the 4 nodes
+  around the next briefing on phones; `OPT.SEASONS` lists E13–E19 as planned. CURRICULUM's E10 row is now marked built.
+- Started (agents): **S02 · E13 "Order of Operations"** (topological sort) and **research #13 — comparison modes +
+  faded / adaptive Parsons** in Drills.

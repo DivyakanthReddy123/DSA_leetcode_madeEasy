@@ -284,3 +284,11 @@ Both built by background agents (each cut off once by the usage limit and resume
 | E09 checker fix | ep09's compute_numbers asserted every tree-topic problem is E09's — scoped to its own 17; numbers.json byte-identical | ✅ fixed |
 | Mastery + calibration | `tools/check_mastery.js` ALL OK (90); `check_fsrs.js`, `check_rematch.js` still pass; Career shows MASTERY ("thresholds are conventions", 0/6 mastered, criteria) and CALIBRATION ("not enough data yet: 8 of 10"); no overflow; the one console error was a transient `ERR_NO_BUFFER_SPACE` on an earlier page load | ✅ |
 | E11 | `verify_media.py ep11`: sync worst 0 ms over 31 beats (477.14 s); agent's final motion audit 0 pops; compute_numbers ALL NUMBERS CHECKED; `check_hints_ep11.py` ALL OK; `check_patterns.js` 106 problems → 17 families; E06–E10 numbers.json unchanged | ✅ |
+
+## S02 · E12 "Flood the Map" + the lobby season track — 2026-12-05
+
+| Area | Test | Result |
+|---|---|---|
+| E12 | `verify_media.py ep12`: sync worst 0 ms over 33 beats (482.07 s); agent's final motion audit 0 pops; compute_numbers ALL NUMBERS CHECKED; `check_hints_ep12.py` ALL OK; `check_patterns.js` 114 problems → 18 families; `check_mastery.js` ALL OK (90); E06–E11 numbers.json unchanged. Site at 1280: Briefings card (08:02, level 12, 1350–1850, 4 checkpoints, 8 matches); the player pauses at the pre-question (94.5 s) and grades C = 5 islands (counted by hand on the 4 × 5 grid); 0 console errors | ✅ |
+| Season track | 1280: E06–E12 then dimmed E13–E15 in two rows of five; 375: the 4 nodes around the next briefing (E08–E11) + "SEE ALL 7 BRIEFINGS →" (44 px tap target), no horizontal scroll; 0 console errors from the current page | ✅ |
+| Record | Commit 8d7747d calls the new pattern family "Graph traversal"; its name in `problems.js` is "Graph DFS / BFS" (left as is rather than rewrite pushed history) | ℹ️ |

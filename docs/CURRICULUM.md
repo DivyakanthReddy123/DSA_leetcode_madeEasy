@@ -30,7 +30,7 @@ reduce → prove / break → template → stress test. Problem numbers are LeetC
 | E07 | **Binary Search the Answer** ✅ built | Sorted array → monotone predicate → "on the answer": Koko eating bananas, ship packages, split array | 74, 153, 875, 1011, 981, 410 (+704, 33) |
 | E08 | **Stacks & Monotonic Stacks** ✅ built | Stack for "most recent unmatched"; monotonic stack/deque: next greater element, largest rectangle, sliding-window maximum | 155, 150, 853, 84, 239, 496 (+20, 739) |
 | E09 | **Trees Think Recursively** ✅ built | What each subtree must report back: heights, sentinels, LCA, max path sum; BFS levels; BST | 102, 199, 572, 235, 230, 105, 1448, 297 (+ the 9 tree problems) |
-| E10 | Tries | Prefix trees for word search and autocomplete (short) | 208, 211, 212 |
+| E10 | **Tries** ✅ built | Prefix trees for word search and autocomplete (short) | 208, 211, 212 |
 | E11 | **Heaps & Top-K** ✅ built | k-th largest, merge k lists, two-heap median | 703, 1046, 973, 215, 621, 295, 23 (+347) |
 | E12 | **Flood the Map** ✅ built | Graphs as adjacency lists; DFS vs BFS on grids; multi-source BFS = shortest path in unweighted graphs | 200 · 695 · 547 · 133 · 994 · 130 · 417 · 127 (8 new) |
 | E13 | Order of Operations | Topological sort (Kahn's algorithm), cycle detection — Course Schedule I/II | 207, 210, 802, 1462 |
