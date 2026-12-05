@@ -52,6 +52,9 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
   pattern, the match asks you to name the family before hint 1 (`OPT.ranked.patternChoices`), and the result grades
   it. `OPT.ranked.patternStats(n)` → Career's PATTERN CALLS card. The matchmaker never serves 3 in a row from one family
   and favours families that are easy to confuse with the last one (×1.5).
+- Mastery & calibration (research B §2.3): `OPT.mastery(topic)` → M1 skill / M2 form / M3 durable + rusty + interview-ready
+  and what's missing (thresholds are conventions — revisit after 6 weeks); `OPT.calib` → predicted vs actual for Elo win
+  chances and FSRS recall; `OPT.plan.masteryGate()` → a gentle note in Plan/lobby, never a lock. `node tools/check_mastery.js`.
 - Episodes: `OPT.episodeIds()` (every season in order, never the raid videos), `OPT.SEASONS` (code, name, lead text,
   `upcoming` planned episodes), `OPT.seasonOf(id)` (an episode's `series`, default `season01`), `OPT.seasonEpisodeIds(season)`,
   `OPT.episodeNum(id)`. Briefings shows one group per season; the lobby track shows the season of your next briefing.

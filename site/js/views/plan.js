@@ -149,6 +149,106 @@
     );
   };
 
+  /* ------------------------------------------------------------------ *
+   * Mastery gate (roadmap #12, research B §2.3.2; rules in core.js next *
+   * to OPT.mastery). When the topic you're about to lean on builds on   *
+   * one that isn't mastered yet, say so gently and say what's missing.  *
+   * Never a lock: the next topic stays playable (mastery gates help,    *
+   * stalls don't; Kulik et al. 1990). Shared with the lobby.            *
+   * ------------------------------------------------------------------ */
+  const BUILDS_ON = { dp: "recursion", backtracking: "recursion", trees: "recursion", greedy: "dp" }; // [ours], from the season order
+  plan.BUILDS_ON = BUILDS_ON;
+  const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const gateName = (id) => (id === "dp" ? "DP" : OPT.topic(id).name);
+  const dueWord = (k) => {
+    const today = OPT.util.todayKey();
+    if (k <= today) return "today";
+    if (k === OPT.util.addDays(today, 1)) return "tomorrow";
+    const d = OPT.util.keyToDate(k);
+    return `${WD[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
+  };
+  /** topics you're about to lean on: the next briefing's, then the one you're working in (the last briefing watched) */
+  function leaningOn() {
+    const eps = OPT_DATA.episodes || {};
+    const out = [];
+    const add = (id) => id && eps[id] && eps[id].topic && !out.includes(eps[id].topic) && out.push(eps[id].topic);
+    add(plan.nextEpisode());
+    add(EP_ORDER_FN().filter((id) => S().episodes[id] && S().episodes[id].watched).pop());
+    return out;
+  }
+  /** the gate's sentence, led by the most useful missing piece: durability first (it can't be rushed, only kept up),
+   *  then form, then skill → {k: "m1"|"m2"|"m3", part (the missing phrase it covers), text, go: {label, view, params} | null} */
+  function gateLine(topic, pre, m) {
+    const R = OPT.mastery.RULES;
+    const P = OPT.topic(pre).name;
+    const lean = `before leaning on it in ${gateName(topic)}`;
+    const pc = OPT.util.pct;
+    const s = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    const queue = { label: `QUEUE ${OPT.topic(pre).short}`, view: "ranked", params: { topic: pre } };
+    const review = m.m3.due ? { label: `${OPT.topic(pre).short} REMATCHES · ${m.m3.due} DUE`, view: "review", params: { tab: "matches" } } : null; // this topic's, of all due
+    const next = !m.m3.due && m.m3.nextDue ? ` The next ${P.toLowerCase()} rematch comes due ${dueWord(m.m3.nextDue)}.` : "";
+    if (m.status === "rusty") return { k: "m3", part: "recall", text: `${P} is getting rusty — recall ${pc(m.m3.recall)} (${pc(R.RECALL)} keeps it mastered). Clear its due rematches ${lean}.${next}`, go: review };
+    if (!m.m3.ok && m.m3.need > 0) return { k: "m3", part: "passes", text: `${P} isn't durable yet — ${m.m3.need} ${m.m3.passes ? "more " : ""}clean ${m.m3.need === 1 ? "rematch" : "rematches"} after ${R.DELAY}+ days ${lean}.${next}`, go: review };
+    if (!m.m3.ok && m.m3.recall != null) return { k: "m3", part: "recall", text: `${P}'s recall has dipped to ${pc(m.m3.recall)} (needs ${pc(R.RECALL)}) — clear its due rematches ${lean}.${next}`, go: review };
+    if (!m.m2.ok)
+      return {
+        k: "m2",
+        part: m.m2.need > 0 ? "first" : "form",
+        text: m.m2.need > 0 ? `${P} needs more evidence — ${s(m.m2.need, "more first attempt", "more first attempts")} ${lean}.` : `${P}'s recent form is ${m.m2.ema.toFixed(2)} (${R.FORM.toFixed(2)} marks mastery) — steady it ${lean}.`,
+        go: queue,
+      };
+    if (!m.m1.ok)
+      return {
+        k: "m1",
+        part: m.m1.short > 0 ? "short" : "settle",
+        text: m.m1.short > 0 ? `${P} isn't solid yet — rating ${m.m1.rating} of the ${m.m1.bar} that marks mastery ${lean}.` : `${P}'s rating isn't settled yet — ${s(m.m1.need, "more rated match", "more rated matches")} ${lean}.`,
+        go: queue,
+      };
+    return { k: "", part: "", text: `${P} isn't mastered yet ${lean}.`, go: null };
+  }
+  /** {topic, pre, m, k, part, text, go} for the first topic you're leaning on whose foundation is started but not mastered, or null.
+   *  A foundation you never played (e.g. placement skipped it) stays quiet. */
+  plan.masteryGate = function () {
+    for (const topic of leaningOn()) {
+      const pre = BUILDS_ON[topic];
+      if (!pre) continue;
+      const m = OPT.mastery(pre);
+      if (m.status === "mastered" || m.status === "new") continue;
+      return Object.assign({ topic, pre, m }, gateLine(topic, pre, m));
+    }
+    return null;
+  };
+  /** the gate as a note (Plan's missions card; the lobby's in `compact` form, without the "also" line) */
+  plan.gateNote = function (g, opts) {
+    const also = opts && opts.compact ? [] : OPT.mastery.missing(g.m).filter((x) => x.part !== g.part).map((x) => x.text);
+    return h(
+      "div",
+      { class: "gate-note" },
+      h("div", { class: "gate-top" }, h("span", { class: "label label--cyan" }, "MASTERY GATE · A NUDGE, NOT A LOCK"), OPT.ui.masteryPips(g.m)),
+      h("div", { class: "gate-text" }, g.text),
+      also.length ? h("div", { class: "muted gate-also" }, `Also: ${also.join(" · ")}.`) : null,
+      h(
+        "div",
+        { class: "row gate-act" },
+        g.go
+          ? h(
+              "button",
+              {
+                class: "btn btn--sm btn--dark",
+                onclick: () => {
+                  OPT.sfx.play("click");
+                  OPT.go(g.go.view, g.go.params);
+                },
+              },
+              g.go.label,
+            )
+          : null,
+        h("a", { href: "#/career?focus=mastery", class: "label label--cyan link-tap" }, "SEE MASTERY →"),
+      ),
+    );
+  };
+
   /** A mission row (used by the lobby and the plan page). */
   plan.missionRow = function (m) {
     return h(
@@ -226,6 +326,8 @@
         ),
       );
       p.list.forEach((m) => today.appendChild(plan.missionRow(m)));
+      const gate = plan.masteryGate();
+      if (gate) today.appendChild(plan.gateNote(gate));
       today.appendChild(h("p", { class: "muted mt", style: { fontSize: "14px", marginBottom: 0 } }, "⚑ ", R.minimumViableDay));
       root.appendChild(today);
       root.appendChild(plan.streakCard());

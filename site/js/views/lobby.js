@@ -82,6 +82,7 @@
       /* ---------------- missions + season ---------------- */
       const p = OPT.plan.progress();
       const risk = OPT.player.streakInfo().risk;
+      const gate = OPT.plan.masteryGate(); // roadmap #12: a nudge when today's topic builds on one that isn't mastered yet
       const missions = h(
         "div",
         { class: "card card--accent" },
@@ -89,6 +90,7 @@
         h("div", { class: "row row--between" }, h("div", { class: "h3" }, "DAILY MISSIONS"), h("span", { class: "label" }, `${p.done}/${p.total}`)),
         h("div", { class: "bar mt-s" }, h("i", { style: { width: `${(p.done / Math.max(1, p.total)) * 100}%`, "--c": "var(--mint)" } })),
         p.list.map((m) => OPT.plan.missionRow(m)),
+        gate ? OPT.plan.gateNote(gate, { compact: true }) : null,
         h("div", { class: "row mt" }, h("a", { href: "#/plan", class: "label label--cyan link-tap" }, "SEE THE FULL ROUTINE →")),
       );
 

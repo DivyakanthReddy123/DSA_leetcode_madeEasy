@@ -1066,6 +1066,268 @@
   };
 
   /* ------------------------------------------------------------------ *
+   * Mastery gate + calibration panel (roadmap #12; research B §2.3.2,   *
+   * §2.2.5, §2.1.6). Pure rules over plain data (no state, no DOM) so   *
+   * tools/check_mastery.js can test them in Node; OPT.mastery(topic)    *
+   * and OPT.calib run them on the live save. Nothing new is stored.     *
+   * Every threshold is a CONVENTION [ours], not a finding: the research *
+   * says revisit them after 6 weeks of real data (the calibration panel *
+   * is how we'll check).                                                *
+   * · M1 SKILL: expected score ≥ 0.80 against the topic's reference     *
+   *   problem (the median rating of its Medium problems), on a SETTLED  *
+   *   rating: Elo v2's per-game uncertainty 1 − results/40 ≤ 0.85, i.e. *
+   *   ≥ 6 results (rated first attempts; a placement's 2 answers per    *
+   *   topic count, as in Elo v2). Not the live u: that also re-opens by *
+   *   1/30 a day and only falls with 4+ rated games in ONE topic every  *
+   *   3 days, so at 1–3 matches a day it sits near 1 for good. Its      *
+   *   per-game part is the evidence; time away is M3's job.             *
+   * · M2 FORM: EMA (m ← 0.7·m + 0.3·S) of first-attempt scores ≥ 0.75   *
+   *   over ≥ 6 first attempts. A first attempt = a problem's first play *
+   *   (rated, or a sibling standing in for a rematch: unseen either way)*
+   * · M3 DURABLE: ≥ 3 rematches graded Good/Easy after ≥ 7 days, and    *
+   *   mean recall today ≥ 0.85 over the topic's problems in rotation    *
+   *   (retired ones have already proven themselves). 3 delayed passes   *
+   *   but recall has slipped → RUSTY, never a demotion.                 *
+   * · INTERVIEW-READY: M1 against reference + 150, and a median of      *
+   *   ≤ 35 min over the last 5 clean first-attempt solves.              *
+   * ------------------------------------------------------------------ */
+  const MASTERY = {
+    SKILL_E: 0.8, // M1: expected score against the topic's reference problem
+    U_MAX: 0.85, // M1: per-game uncertainty ceiling (→ SETTLE results)
+    PLACED: 2, // M1: placement answers per topic (calibration view), counted as results
+    ALPHA: 0.3, // M2: EMA weight of the newest first attempt
+    FORM: 0.75, // M2: EMA bar …
+    MIN_FIRST: 6, // … over at least this many first attempts
+    DELAY: 7, // M3: days since the previous review for a pass to count as delayed
+    PASSES: 3, // M3: delayed Good/Easy rematches needed
+    RECALL: 0.85, // M3: mean recall today
+    READY_PLUS: 150, // interview-ready: M1 against reference + 150 …
+    READY_N: 5, // … and the last 5 clean first-attempt solves …
+    READY_SEC: 35 * 60, // … with a median of at most 35 minutes
+    CLEAN: 0.95, // a clean solve scores 1 (≤ 2 wrong submissions, no hints); a "win" after 3+ wrong is 0.85
+    REVISIT_WEEKS: 6, // revisit every threshold after this much real data
+  };
+  MASTERY.SETTLE = Math.round((1 - MASTERY.U_MAX) / ELO.V2.PER_GAME); // 6 results
+  const EPS = 1e-9;
+  const median = (xs) => {
+    const s = xs.slice().sort((a, b) => a - b);
+    const n = s.length;
+    return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null;
+  };
+  /** the rating whose expected score against `ref` is exactly SKILL_E (ref + 240.8 at 0.80) */
+  const skillBar = (ref) => ref + 400 * Math.log10(MASTERY.SKILL_E / (1 - MASTERY.SKILL_E));
+  /** a topic's reference problem rating: the median of its Medium problems (else of all its problems, else 1500) */
+  function masteryRef(topic, problems) {
+    const mine = (problems || []).filter((p) => p && p.topic === topic && typeof p.rating === "number");
+    const mid = mine.filter((p) => p.difficulty === "Medium");
+    return median((mid.length ? mid : mine).map((p) => p.rating)) ?? 1500;
+  }
+  /** a rated result: flagged rated, or (older saves, from before the flag) any match that wasn't a rematch */
+  const isRated = (m) => m.rated === true || (m.rated == null && !m.rematch);
+  /** The mastery evidence for `topic` in save `st` (pure: `today` and the problem bank are passed in):
+   *  {rating, ref, results, first: [{score, seconds}] oldest first, delayed, recall (null = nothing in rotation), live, retired, due, nextDue} */
+  function masteryInput(topic, st, today, problems) {
+    const topicOf = {};
+    (problems || []).forEach((p) => p && p.id != null && (topicOf[p.id] = p.topic));
+    const ms = (Array.isArray(st.matches) ? st.matches : []).filter((m) => m && m.pid != null && typeof m.score === "number");
+    ms.forEach((m) => m.topic && topicOf[m.pid] == null && (topicOf[m.pid] = m.topic)); // a problem that left the bank
+    const seen = new Set();
+    const first = [];
+    let rated = 0;
+    ms.slice()
+      .sort((a, b) => (a.t || 0) - (b.t || 0))
+      .forEach((m) => {
+        const isFirst = !seen.has(m.pid);
+        seen.add(m.pid);
+        if ((m.topic || topicOf[m.pid]) !== topic) return;
+        if (isRated(m)) rated++;
+        if (isFirst) first.push({ score: m.score, seconds: m.seconds });
+      });
+    const ofCard = (id) => topicOf[id.slice(2)];
+    let delayed = 0;
+    for (const e of Array.isArray(st.revlog) ? st.revlog : []) {
+      if (e && typeof e.id === "string" && e.id.startsWith("p:") && e.grade >= 3 && e.elapsed >= MASTERY.DELAY && ofCard(e.id) === topic) delayed++;
+    }
+    let sum = 0;
+    let live = 0;
+    let retired = 0;
+    let due = 0;
+    let nextDue = null;
+    for (const [id, it] of Object.entries(st.srs || {})) {
+      if (!id.startsWith("p:") || !it || !(it.S > 0) || ofCard(id) !== topic) continue;
+      if (it.retired) {
+        retired++;
+        continue;
+      }
+      live++;
+      sum += SRS.recall(it, today);
+      if (it.due && it.due <= today) due++;
+      if (it.due && (!nextDue || it.due < nextDue)) nextDue = it.due;
+    }
+    const placed = st.profile && st.profile.calibrated ? MASTERY.PLACED : 0;
+    return { rating: (st.ratings || {})[topic] ?? 1200, ref: masteryRef(topic, problems), results: rated + placed, first, delayed, recall: live ? sum / live : null, live, retired, due, nextDue };
+  }
+  /** Pure: evidence (masteryInput's shape) → {rating, ref, bar, readyBar, m1, m2, m3, ready, met, status}.
+   *  status: "new" (nothing played yet) · "building" · "rusty" (skill and form hold and M3's delayed passes are in, but
+   *  recall has slipped) · "mastered" (all three). */
+  function masteryOf(x) {
+    const M = MASTERY;
+    const rating = Math.round(x.rating);
+    const bar = Math.ceil(skillBar(x.ref) - EPS);
+    const readyBar = Math.ceil(skillBar(x.ref + M.READY_PLUS) - EPS);
+    const results = Math.max(0, Math.floor(x.results || 0));
+    const settled = results >= M.SETTLE;
+    const m1 = { ok: settled && rating >= bar, rating, bar, short: Math.max(0, bar - rating), results, settled, need: Math.max(0, M.SETTLE - results), u: U.clamp(1 - results * ELO.V2.PER_GAME, 0, 1) };
+    const first = (Array.isArray(x.first) ? x.first : []).filter((f) => f && typeof f.score === "number");
+    let ema = null;
+    for (const f of first) ema = ema == null ? f.score : (1 - M.ALPHA) * ema + M.ALPHA * f.score;
+    const m2 = { ok: first.length >= M.MIN_FIRST && ema >= M.FORM - EPS, ema, n: first.length, need: Math.max(0, M.MIN_FIRST - first.length) };
+    const passes = Math.max(0, x.delayed || 0);
+    const recall = typeof x.recall === "number" ? x.recall : null;
+    const recallOk = recall == null ? (x.retired || 0) > 0 : recall >= M.RECALL - EPS;
+    const m3 = { ok: passes >= M.PASSES && recallOk, passes, need: Math.max(0, M.PASSES - passes), recall, recallOk, live: x.live || 0, retired: x.retired || 0, due: x.due || 0, nextDue: x.nextDue || null };
+    const solves = first.filter((f) => f.score >= M.CLEAN && f.seconds > 0).slice(-M.READY_N).map((f) => f.seconds);
+    const med = median(solves);
+    const ready = { ok: settled && rating >= readyBar && solves.length >= M.READY_N && med <= M.READY_SEC, bar: readyBar, short: Math.max(0, readyBar - rating), solves: solves.length, need: Math.max(0, M.READY_N - solves.length), median: med };
+    const met = [m1.ok, m2.ok, m3.ok].filter(Boolean).length;
+    const started = first.length > 0 || m3.live + m3.retired > 0 || passes > 0;
+    const status = met === 3 ? "mastered" : m1.ok && m2.ok && passes >= M.PASSES && !recallOk ? "rusty" : started ? "building" : "new";
+    return { rating, ref: x.ref, bar, readyBar, m1, m2, m3, ready, met, status };
+  }
+  /** what a topic still lacks, as short phrases [{k: "m1"|"m2"|"m3", part: short|settle|first|form|passes|recall, text}]
+   *  (Career joins them; the Plan gate leads with one and lists the rest) */
+  function masteryMissing(m) {
+    const out = [];
+    const more = (have) => (have ? "more " : "");
+    if (!m.m1.ok) {
+      if (m.m1.short > 0) out.push({ k: "m1", part: "short", text: `+${m.m1.short} rating (to ${m.m1.bar})` });
+      if (!m.m1.settled) out.push({ k: "m1", part: "settle", text: `${m.m1.need} ${more(m.m1.results)}rated match${m.m1.need === 1 ? "" : "es"} to settle the rating` });
+    }
+    if (!m.m2.ok) {
+      if (m.m2.need > 0) out.push({ k: "m2", part: "first", text: `${m.m2.need} ${more(m.m2.n)}first attempt${m.m2.need === 1 ? "" : "s"}` });
+      if (m.m2.ema != null && m.m2.ema < MASTERY.FORM - EPS) out.push({ k: "m2", part: "form", text: `recent form ${m.m2.ema.toFixed(2)} (needs ${MASTERY.FORM.toFixed(2)})` });
+    }
+    if (!m.m3.ok) {
+      if (m.m3.need > 0) out.push({ k: "m3", part: "passes", text: `${m.m3.need} ${more(m.m3.passes)}clean rematch${m.m3.need === 1 ? "" : "es"} after ${MASTERY.DELAY}+ days` });
+      if (!m.m3.recallOk && m.m3.recall != null) out.push({ k: "m3", part: "recall", text: `recall ${U.pct(m.m3.recall)} (needs ${U.pct(MASTERY.RECALL)})` });
+    }
+    return out;
+  }
+  /** what the interview-ready flag still lacks, as short phrases */
+  function readyMissing(m) {
+    const r = m.ready;
+    const out = [];
+    if (r.short > 0) out.push(`+${r.short} rating (to ${r.bar})`);
+    if (!m.m1.settled) out.push(`${m.m1.need} more rated match${m.m1.need === 1 ? "" : "es"}`);
+    if (r.need > 0) out.push(`${r.need} ${r.solves ? "more " : ""}clean first-attempt solve${r.need === 1 ? "" : "s"}`);
+    else if (r.median > MASTERY.READY_SEC) out.push(`median clean solve ${U.fmtClock(r.median)} (needs ≤ ${U.fmtClock(MASTERY.READY_SEC)})`);
+    return out;
+  }
+  /** live mastery of a topic (see masteryOf) */
+  OPT.mastery = (topic) => masteryOf(masteryInput(topic, state, U.todayKey(), DATA.problems));
+  Object.assign(OPT.mastery, { RULES: MASTERY, of: masteryOf, input: masteryInput, refOf: masteryRef, ref: (topic) => masteryRef(topic, DATA.problems), skillBar, missing: masteryMissing, readyMissing, isRated });
+
+  /* ---- calibration: predicted vs actual, bucketed (research B §2.2.5 for Elo, §2.1.6 for FSRS) ----
+     Ranked: Elo's win chance at match start (E) vs the score you got (partial credit, as Elo itself scores it), last 50
+     rated matches; the band to watch is where the queue aims (60–80 %). Memory: FSRS's predicted recall at review time vs
+     the pass rate (Hard or better) of rematch reviews; other cards (flashcards, insights, templates) get one summary.
+     A bucket needs 5 results and a verdict 10 before a gap means anything [ours]. */
+  const CAL = { MIN_TOTAL: 10, MIN_BUCKET: 5, BAND: 0.1, LAST: 50, RANKED: [0, 0.5, 0.6, 0.7, 0.8, 1], MEMORY: [0, 0.8, 0.85, 0.9, 0.95, 1], AIM: [0.6, 0.8] };
+  const r6 = (x) => Math.round(x * 1e6) / 1e6;
+  /** n results with predicted sum sp and actual sum sa → {n, predicted, actual, gap, pts, enough, verdict: few|ok|high|low}.
+   *  pts = the gap in the whole percentages the panel shows (actual% − predicted%), and the verdict is judged on it, so the
+   *  numbers, the sentence and the amber always agree. "high": predictions ran more than BAND above what happened. */
+  function calStats(n, sp, sa, min) {
+    const predicted = n ? sp / n : null;
+    const actual = n ? sa / n : null;
+    const gap = n ? r6(actual - predicted) : null;
+    const pts = n ? Math.round(actual * 100) - Math.round(predicted * 100) : null;
+    const band = Math.round(CAL.BAND * 100);
+    const enough = n >= min;
+    return { n, predicted, actual, gap, pts, enough, verdict: !enough ? "few" : pts < -band ? "high" : pts > band ? "low" : "ok" };
+  }
+  const okRow = (r) => !!r && Number.isFinite(r.p) && Number.isFinite(r.a);
+  /** Pure: rows [{p: predicted, a: actual}] → [{lo, hi, …calStats}] for each [lo, hi) of `edges`; the last bucket also takes
+   *  its top edge, and values outside the edges land in the end buckets */
+  function calBuckets(rows, edges, min) {
+    const b = [];
+    for (let i = 0; i + 1 < edges.length; i++) b.push({ lo: edges[i], hi: edges[i + 1], n: 0, sp: 0, sa: 0 });
+    for (const r of rows || []) {
+      if (!okRow(r)) continue;
+      let i = 0;
+      while (i < b.length - 1 && r.p >= b[i].hi) i++;
+      b[i].n++;
+      b[i].sp += r.p;
+      b[i].sa += r.a;
+    }
+    return b.map((x) => Object.assign({ lo: x.lo, hi: x.hi }, calStats(x.n, x.sp, x.sa, min ?? CAL.MIN_BUCKET)));
+  }
+  /** Pure: rows → one calStats over all of them */
+  function calSummary(rows, min) {
+    const ok = (rows || []).filter(okRow);
+    return calStats(ok.length, ok.reduce((s, r) => s + r.p, 0), ok.reduce((s, r) => s + r.a, 0), min ?? CAL.MIN_TOTAL);
+  }
+  /** Pure: ranked calibration of a save → {buckets, total, aim (the 60–80 % band), last} */
+  function calRanked(st) {
+    const rows = (Array.isArray(st.matches) ? st.matches : [])
+      .filter((m) => m && isRated(m) && Number.isFinite(m.expected) && Number.isFinite(m.score))
+      .slice(-CAL.LAST)
+      .map((m) => ({ p: m.expected, a: m.score }));
+    const aim = rows.filter((r) => r.p >= CAL.AIM[0] && r.p < CAL.AIM[1]); // the same [lo, hi) rule as the bands
+    return { buckets: calBuckets(rows, CAL.RANKED), total: calSummary(rows), aim: calSummary(aim, CAL.MIN_BUCKET), last: CAL.LAST };
+  }
+  /** Pure: memory calibration of a save → {buckets, total (rematch reviews), cards (every other card)} */
+  function calMemory(st) {
+    const log = Array.isArray(st.revlog) ? st.revlog : [];
+    const pass = (e) => ({ p: e.R, a: e.grade >= 2 ? 1 : 0 });
+    const rows = log.filter(calRow).map(pass);
+    const cards = log.filter((e) => e && typeof e.id === "string" && !e.id.startsWith("p:") && e.grade >= 1 && Number.isFinite(e.R)).map(pass);
+    return { buckets: calBuckets(rows, CAL.MEMORY), total: calSummary(rows), cards: calSummary(cards) };
+  }
+  const band = () => Math.round(CAL.BAND * 100);
+  /** the one honest sentence about Elo */
+  function rankedNote(c) {
+    const t = c.total;
+    if (!t.enough) return `Not enough data yet: ${t.n} of ${CAL.MIN_TOTAL} rated matches. A gap on a handful of results means nothing, so this fills in as you play.`;
+    const s = c.aim.enough ? c.aim : t;
+    const head = `${c.aim.enough ? `Where the queue aims (60–80% win chance), over ${s.n} matches,` : `Over your last ${s.n} rated matches`} Elo predicted ${U.pct(s.predicted)} and you averaged ${U.pct(s.actual)}`;
+    if (s.verdict === "high") return `${head}: ${-s.pts} points short, so ratings run high. Something is off: the seed ratings, K or the hint caps.`;
+    if (s.verdict === "low") return `${head}: ${s.pts} points better, so ratings run low and should keep climbing.`;
+    return `${head}: within ${band()} points, so your ratings look honest.`;
+  }
+  /** the one honest sentence about FSRS */
+  function memoryNote(c) {
+    const t = c.total;
+    if (!t.enough) return `Not enough data yet: ${t.n} of ${CAL.MIN_TOTAL} rematch reviews. First attempts don't count: FSRS has nothing to predict until a problem comes back.`;
+    const head = `Over ${t.n} rematches FSRS predicted ${U.pct(t.predicted)} recall and you passed ${U.pct(t.actual)}`;
+    if (t.verdict === "high") return `${head}: ${-t.pts} points short. Re-solves fade faster than FSRS's flashcard-fitted defaults expect.`;
+    if (t.verdict === "low") return `${head}: ${t.pts} points better. Re-solves stick longer than the defaults expect.`;
+    return `${head}: within ${band()} points, so the memory model looks honest.`;
+  }
+  OPT.calib = {
+    RULES: CAL,
+    buckets: calBuckets,
+    summary: calSummary,
+    rankedOf: calRanked,
+    memoryOf: calMemory,
+    rankedNote,
+    memoryNote,
+    /** live: {buckets, total, aim, last, note} */
+    ranked() {
+      const c = calRanked(state);
+      c.note = rankedNote(c);
+      return c;
+    },
+    /** live: {buckets, total, cards, note, cal: the rematch interval multiplier (OPT.srs.calibration())} */
+    memory() {
+      const c = calMemory(state);
+      c.note = memoryNote(c);
+      c.cal = SRS.calibration();
+      return c;
+    },
+  };
+
+  /* ------------------------------------------------------------------ *
    * Synthesized sound (WebAudio, no assets)                             *
    * ------------------------------------------------------------------ */
   let actx = null;
@@ -1387,6 +1649,17 @@
       ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${OPT.GLYPHS[glyph]}</svg>`
       : glyph;
     return h("span", { class: `gem${size ? " gem--" + size : ""}${cls ? " " + cls : ""}`, style: { "--gc": color }, html: inner, "aria-hidden": "true" });
+  };
+
+  /** ◆◆◇ pips for a topic's mastery (OPT.mastery): skill · form · durable. Reuses .calib-pips (lit by depth.css);
+   *  a rusty topic's durable pip is amber (.warn). */
+  UI.masteryPips = function (m) {
+    const names = ["Skill", "Form", "Durable"];
+    const met = [m.m1.ok, m.m2.ok, m.m3.ok];
+    const rusty = m.status === "rusty";
+    const word = (i) => (met[i] ? "met" : i === 2 && rusty ? "rusty" : "not yet");
+    const label = names.map((n, i) => `${n} ${word(i)}`).join(", ");
+    return h("span", { class: "calib-pips ms-pips", role: "img", "aria-label": label, title: label }, met.map((ok, i) => h("span", { class: ok ? "ok" : i === 2 && rusty ? "warn" : null })));
   };
 
   /** Rating change readout: "+18  1432 → 1450  O(n²) · II". */
