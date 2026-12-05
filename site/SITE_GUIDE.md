@@ -76,7 +76,8 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
 - Users: Range lab 04 **Stress Test Lab** (`js/views/stress.js`, content + driver in `data/stress.js`, checked by
   `tools/check_stress.py`) and Drills' **Template Sprint** (`data/templates.js`, idioms card `data/idioms.js`, both checked by
   `tools/check_templates.py`). Trace Shot's trace tables come from `tools/trace_tables.py --write`. The Range labs have their own checkers too:
-  `tools/check_xray.py` (Recursion X-Ray v2), `tools/check_dp_lab.py` (DP Lab v2) and `tools/check_greedy_lab.py` (Greedy Lab v2). Drills' faded
+  `tools/check_xray.py` (Recursion X-Ray v2), `tools/check_trust.py` (the X-Ray's Trust mode: options, oracles, failure messages;
+  progress in `state.range.xray.trust`), `tools/check_dp_lab.py` (DP Lab v2) and `tools/check_greedy_lab.py` (Greedy Lab v2). Drills' faded
   Code Assembly (`OPT_DATA.drills.faded`: per-pattern levels L1 order → L2 fill the key token → L3 type the key line, in
   `state.drills.assembly`) is checked by `tools/check_parsons.py`; COMPARE (`OPT_DATA.drills.twins` / `.solpairs`) by
   `tools/check_compare.py`, which re-runs every displayed output and step count. Re-run the checkers after

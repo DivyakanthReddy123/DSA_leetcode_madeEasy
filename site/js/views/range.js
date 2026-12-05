@@ -172,6 +172,9 @@
       runs: 0, python: 0, completed: 0, predOk: 0, predTotal: 0, bestCombo: 0, speed: 1, predict: true, leaves: false, repeats: false, custom: null, seen: {},
       // X-Ray v2: unfold panel, output-order questions, misconception tally (research A §F4/F5), base-case drill
       unfold: true, orderOk: 0, orderTotal: 0, models: { loop: 0, active: 0, retval: 0, order: 0, base: 0 }, recent: [], drill: { runs: 0, best: 0, clears: 0 },
+      // Trust mode, per function (by preset id): tp = last trace predictions on it ("1" right / "0" wrong), traced /
+      // trusted / wrote = the day each stage was first done, typed = Trust passed with both parts typed, check counts
+      trust: {},
     },
     // DP Lab v2: misconception tally (research A §F6), recipe tests, probes
     dp: { tables: 0, cells: 0, probs: {}, mis: { state: 0, cases: 0, base: 0, order: 0, greedy: 0, alldp: 0, minmax: 0, shape: 0 }, recent: [], tests: 0, probe: { runs: 0, best: 0, clears: 0 } },
@@ -209,7 +212,7 @@
       name: "RECURSION X-RAY",
       kicker: "RECURSION · MEMO · BACKTRACKING",
       eps: ["E1", "E2", "E3"],
-      pitch: "Run real recursive Python and watch the call tree grow, then unwind. Predict what prints and what each call sends back, and drill the base cases.",
+      pitch: "Run real recursive Python and watch the call tree grow, then unwind. Predict what prints and what each call sends back, drill the base cases, then trust the smaller call and write it yourself.",
     },
     {
       id: "dp",
@@ -1355,6 +1358,58 @@ def _opt_run(src, entry, cfg_json):
       },
     },
     {
+      id: "largest",
+      title: "LARGEST IN A LIST",
+      tag: "E1",
+      fn: "largest",
+      entry: "largest([3, 5, 2, 4])",
+      code: [
+        "def largest(nums):",
+        "    if len(nums) == 1:",
+        "        return nums[0]                # BASE: one number is the largest",
+        "    rest = largest(nums[1:])          # TRUST: the largest after nums[0]",
+        "    return max(nums[0], rest)         # COMBINE on the way back up",
+      ].join("\n"),
+      note: "total's twin: the combine keeps the bigger number instead of adding. Here the smallest list has ONE number, because an empty list has no largest. Predict what each call sends back up.",
+      check: (a) => (a.length === 1 && Array.isArray(a[0]) && a[0].length >= 1 && intList(a[0], 12, -1e6, 1e6) ? null : "The simulator runs largest(list) for 1 to 12 whole numbers."),
+      sim(T, nums) {
+        const largest = (nums) =>
+          T.call("largest", ["nums"], [nums], () => {
+            if (nums.length === 1) return nums[0];
+            const rest = largest(nums.slice(1));
+            return Math.max(nums[0], rest);
+          });
+        return largest(nums);
+      },
+      tests: ["largest([7])", "largest([-3, -8])", "largest([2, 9, 4, 1])"],
+    },
+    {
+      id: "rev",
+      title: "REVERSE A STRING",
+      tag: "E1",
+      fn: "rev",
+      entry: "rev('top')",
+      code: [
+        "def rev(s):",
+        "    if not s:",
+        "        return ''                     # BASE: nothing left to reverse",
+        "    rest = rev(s[1:])                 # TRUST: the rest of s, reversed",
+        "    return rest + s[0]                # COMBINE: the first letter goes LAST",
+      ].join("\n"),
+      note: "The call hands back the rest of the string already reversed, so each frame only puts its own first letter at the END. The letters come back in reverse as the calls unwind.",
+      check: (a) => (a.length === 1 && typeof a[0] === "string" && a[0].length <= 12 && /^[A-Za-z0-9 ]*$/.test(a[0]) ? null : "The simulator runs rev(text) for up to 12 letters, digits or spaces."),
+      sim(T, s) {
+        const rev = (s) =>
+          T.call("rev", ["s"], [s], () => {
+            if (!s.length) return "";
+            const rest = rev(s.slice(1));
+            return rest + s[0];
+          });
+        return rev(s);
+      },
+      tests: ["rev('abc')", "rev('stop')", "rev('level')"],
+    },
+    {
       id: "subsets",
       title: "SUBSETS",
       tag: "E3",
@@ -1532,6 +1587,11 @@ def _opt_run(src, entry, cfg_json):
         if (n.kids.length !== 1 || !/^-?\d+$/.test(n.args[1] || "")) return null;
         return Number(n.args[1]) % 2 === 0 ? [{ k: 0, sq: true }] : [{ k: 0, sq: true }, " * ", n.args[0]];
       };
+    if (p.id === "largest")
+      p.unfold = (n) => {
+        const a = parseIntList(n.args[0]);
+        return a && a.length > 1 && n.kids.length === 1 ? [`max(${a[0]}, `, { k: 0, bare: true }, ")"] : null;
+      };
   });
   const CUSTOM = {
     id: "custom",
@@ -1591,6 +1651,21 @@ def _opt_run(src, entry, cfg_json):
           fail("expected , or ]");
         }
       }
+      if (S[i] === "'" || S[i] === '"') {
+        const q = S[i++];
+        const esc = { n: "\n", t: "\t", "\\": "\\", "'": "'", '"': '"' };
+        let str = "";
+        while (i < S.length && S[i] !== q) {
+          if (S[i] === "\\") {
+            if (!Object.prototype.hasOwnProperty.call(esc, S[i + 1])) fail("only simple escapes are simulated");
+            str += esc[S[i + 1]];
+            i += 2;
+          } else str += S[i++];
+        }
+        if (S[i] !== q) fail("a string is missing its closing quote");
+        i++;
+        return str;
+      }
       const m = /^-?\d+/.exec(S.slice(i));
       if (m) {
         i += m[0].length;
@@ -1607,7 +1682,7 @@ def _opt_run(src, entry, cfg_json):
         if (nm[0] === "True" || nm[0] === "False") return nm[0] === "True";
         return { ref: nm[0] }; // a module-level name, e.g. depth(root); the preset's check decides
       }
-      fail("only whole numbers, lists and names are simulated");
+      fail("only whole numbers, strings, lists and names are simulated");
     };
     ws();
     const nm = /^[A-Za-z_]\w*/.exec(S.slice(i));
@@ -1833,6 +1908,8 @@ def _opt_run(src, entry, cfg_json):
       }
     }
     if (/^(true|false|none)$/i.test(a)) return a.toLowerCase() === b.toLowerCase();
+    const q = /^'([^'\\]*)'$/.exec(b); // a string answer typed without its quotes: rev('p') returns p
+    if (q && !/['"]/.test(a)) return a === q[1];
     const norm = (x) => x.replace(/\s+/g, "").replace(/"/g, "'");
     return norm(a) === norm(b);
   }
@@ -2254,6 +2331,601 @@ def _opt_run(src, entry, cfg_json):
     IndentationError: "Indentation is off. Python uses 4 spaces per block.",
   };
 
+  /* TRUST MODE (research A §F5: "the recursive call becomes a sealed box that returns the right answer; the learner
+     writes only the base case and the combine step" — then each pattern runs Trace → Trust → Write). One item per
+     pure preset (same id). The judge is TRUST_PY, run in Pyodide through OPT.pyrun; tools/check_trust.py runs the
+     very same source in CPython. It checks (a) the base case on every input — right answer where it fires, and
+     everywhere else the recursive call must shrink toward it and stay inside the function's domain — then (b) the
+     combine ONE level deep, every sealed call answered by the oracle, then the learner's whole function for real.
+     `inputs` are Python literals, smallest first (closed under the recursion: check_trust.py proves it). Every
+     wrong option declares where it fails (`fail.at`) and how (`fail.kind`), and the checker runs it to prove that;
+     `why` is the lesson shown with the verdict (on its own when an option is judged without Python). */
+  const TRUST_NODE = [
+    "class Node:",
+    "    def __init__(self, val, left=None, right=None):",
+    "        self.val, self.left, self.right = val, left, right",
+    "    def __repr__(self):",
+    "        if self.right is not None:",
+    '            return f"Node({self.val}, {self.left!r}, {self.right!r})"',
+    "        if self.left is not None:",
+    '            return f"Node({self.val}, {self.left!r})"',
+    '        return f"Node({self.val})"',
+    "",
+    "def _nodes(t):",
+    "    return 0 if t is None else 1 + _nodes(t.left) + _nodes(t.right)",
+  ].join("\n");
+  const TRUST = [
+    {
+      id: "sum",
+      fn: "total",
+      params: ["nums"],
+      kicker: "SUM OF A LIST",
+      what: "the sum of the numbers in nums",
+      oracle: "def _want(nums):\n    return sum(nums)",
+      size: "len(nums)",
+      small: "len(nums) <= 2",
+      boxes: [{ v: "rest", call: "total(nums[1:])", says: "the sum of everything after nums[0]" }],
+      inputs: ["[]", "[7]", "[-3]", "[4]", "[1]", "[2, 4]", "[4, 1]", "[-2, 7]", "[5, 2, 4]", "[-1, 4, 1]", "[3, -1, 4, 1]"],
+      say: { "[]": "the empty list" },
+      base: ["not nums", "0"],
+      comb: "nums[0] + rest",
+      by: "adding nums[0] to it",
+      baseOpts: [
+        { c: "not nums", r: "0" },
+        { c: "len(nums) == 1", r: "nums[0]", m: "base", fail: { at: "[]", kind: "stuck" }, why: "Fine for every list with something in it, but [] is a list too, and the smallest one. total([]) gets past this base case and calls total([]) again, forever." },
+        { c: "not nums", r: "1", m: "base", fail: { at: "[]", kind: "value" }, why: "Right input, wrong answer: total([]), the sum of nothing, is 0. That 1 rides the whole way back up, so every total comes out 1 too big." },
+        { c: "not nums", r: "None", m: "base", fail: { at: "[]", kind: "value" }, why: "A base case hands its caller a real answer. total([]) returning None means the caller works out nums[0] + None, which crashes." },
+      ],
+      combOpts: [
+        { v: "nums[0] + rest" },
+        { v: "rest", m: "active", fail: { at: "[7]", kind: "wrong" }, why: "The box already holds the sum of the rest; this frame only has to add its own number, and it skipped that. total([7]) comes out 0." },
+        { v: "rest + 1", fail: { at: "[7]", kind: "wrong" }, why: "That counts the numbers instead of adding them up: total([7]) comes out 1." },
+        { v: "nums[0] + nums[1]", fail: { kind: "nobox" }, why: "This doesn't trust the box: it ignores rest and reaches for the next number by hand, and a one-number list has no nums[1]." },
+      ],
+      accept: { base: [["len(nums) == 0", "0"], ["nums == []", "0"]], comb: ["rest + nums[0]", "sum([nums[0], rest])"] },
+      reject: { base: [{ c: "nums is None", r: "0", at: "[]", kind: "stuck" }], comb: [{ v: "sum(nums)", kind: "nobox" }, { v: "nums[0] + total(nums[1:])", kind: "selfcall" }] },
+    },
+    {
+      id: "largest",
+      fn: "largest",
+      params: ["nums"],
+      kicker: "LARGEST IN A LIST",
+      what: "the largest number in nums (it's never empty)",
+      oracle: "def _want(nums):\n    return max(nums)",
+      size: "len(nums)",
+      small: "len(nums) <= 2",
+      domain: "len(nums) >= 1",
+      nodomain: "The largest of an empty list doesn't exist.",
+      boxes: [{ v: "rest", call: "largest(nums[1:])", says: "the largest number after nums[0]" }],
+      inputs: ["[7]", "[-3]", "[4]", "[2]", "[-1]", "[5, 2]", "[2, 4]", "[-4, -1]", "[5, 2, 4]", "[-5, -4, -1]", "[3, 5, 2, 4]"],
+      say: { "[7]": "one number" },
+      base: ["len(nums) == 1", "nums[0]"],
+      comb: "max(nums[0], rest)",
+      by: "keeping the bigger of nums[0] and it",
+      baseOpts: [
+        { c: "len(nums) == 1", r: "nums[0]" },
+        { c: "not nums", r: "0", m: "base", fail: { at: "[7]", kind: "domain" }, why: "Stopping at [] means inventing an answer for a list that has no largest number. 0 looks harmless, but it beats every negative: largest([-3]) comes out 0. The smallest list with an answer is one number, like [7]." },
+        { c: "len(nums) == 1", r: "0", m: "base", fail: { at: "[7]", kind: "value" }, why: "Right input, wrong answer: the largest number in [7] is 7, not 0." },
+        { c: "len(nums) == 1", r: "nums", m: "base", fail: { at: "[7]", kind: "value" }, why: "That returns the list [7] itself. The caller needs a number it can compare with max(), not a list." },
+      ],
+      combOpts: [
+        { v: "max(nums[0], rest)" },
+        { v: "nums[0] + rest", fail: { at: "[5, 2]", kind: "wrong" }, why: "That's total's combine. Here the box holds the largest of the rest, so adding nums[0] to it gives 7 for [5, 2]." },
+        { v: "rest", m: "active", fail: { at: "[5, 2]", kind: "wrong" }, why: "This frame never looks at its own number. For [5, 2] the 5 is lost and the answer comes out 2." },
+        { v: "max(nums[0], nums[1])", fail: { kind: "nobox" }, why: "That compares two neighbours and ignores rest, so it never trusts the box: [-5, -4, -1] would come out -4." },
+      ],
+      accept: { base: [["len(nums) < 2", "nums[0]"], ["len(nums) == 1", "nums[-1]"]], comb: ["nums[0] if nums[0] > rest else rest", "max(rest, nums[0])"] },
+      reject: { base: [{ c: "len(nums) == 2", r: "max(nums)", at: "[7]", kind: "domain" }], comb: [{ v: "max(nums)", kind: "nobox" }] },
+    },
+    {
+      id: "rev",
+      fn: "rev",
+      params: ["s"],
+      kicker: "REVERSE A STRING",
+      what: "the string s, backwards",
+      oracle: "def _want(s):\n    return s[::-1]",
+      size: "len(s)",
+      small: "len(s) <= 2",
+      boxes: [{ v: "rest", call: "rev(s[1:])", says: "s without its first letter, reversed" }],
+      inputs: ["''", "'b'", "'c'", "'p'", "'ab'", "'bc'", "'op'", "'abc'", "'top'", "'stop'"],
+      say: { "''": "the empty string" },
+      base: ["not s", "''"],
+      comb: "rest + s[0]",
+      by: "putting s[0] at the end of it",
+      baseOpts: [
+        { c: "not s", r: "''" },
+        { c: "len(s) == 1", r: "s", m: "base", fail: { at: "''", kind: "stuck" }, why: "Every one-letter string stops here, but '' is a string too. rev('') gets past this base case and calls rev('') again: ''[1:] is still ''." },
+        { c: "not s", r: "s[0]", m: "base", fail: { at: "''", kind: "ret" }, why: "Right input, but '' has no first letter, so s[0] raises IndexError. The empty string reversed is just ''." },
+        { c: "len(s) <= 1", r: "''", m: "base", fail: { at: "'b'", kind: "value" }, why: "Catching one-letter strings is fine, but rev('b') is 'b', not ''. This base case deletes the last letter of every answer." },
+      ],
+      combOpts: [
+        { v: "rest + s[0]" },
+        { v: "s[0] + rest", fail: { at: "'ab'", kind: "wrong" }, why: "That puts the first letter back at the front, which rebuilds s instead of reversing it: rev('ab') comes out 'ab'. Reversed, the first letter goes last." },
+        { v: "rest", m: "active", fail: { at: "'b'", kind: "wrong" }, why: "This frame drops its own letter, so rev('b') comes out ''. Every frame has to put s[0] somewhere." },
+        { v: "rest[::-1] + s[0]", fail: { at: "'abc'", kind: "wrong" }, why: "The box is already reversed. Flipping it again undoes the work: for 'abc' the box says 'cb', you turn it back into 'bc' and get 'bca'. Trust the box as it is." },
+      ],
+      accept: { base: [["s == ''", "''"], ["len(s) <= 1", "s"], ["len(s) == 0", "s"]], comb: ["rest + s[:1]", "''.join([rest, s[0]])"] },
+      reject: { base: [], comb: [{ v: "s[::-1]", kind: "nobox" }, { v: "rev(s[1:]) + s[0]", kind: "selfcall" }] },
+    },
+    {
+      id: "depth",
+      fn: "depth",
+      params: ["node"],
+      kicker: "DEPTH OF A TREE",
+      what: "how many nodes are on the longest path from node down to a leaf (0 for no tree)",
+      hint: "node.left / node.right: the subtrees (None when missing)",
+      setup: TRUST_NODE,
+      oracle: "def _want(node):\n    level, d = ([node] if node else []), 0\n    while level:\n        d += 1\n        level = [k for n in level for k in (n.left, n.right) if k]\n    return d",
+      size: "_nodes(node)",
+      small: "_nodes(node) <= 2",
+      boxes: [
+        { v: "left", call: "depth(node.left)", says: "the depth of the left subtree" },
+        { v: "right", call: "depth(node.right)", says: "the depth of the right subtree" },
+      ],
+      inputs: ["None", "Node(1)", "Node(1, Node(2))", "Node(1, None, Node(2))", "Node(1, Node(2), Node(3))", "Node(1, Node(2, Node(3)))", "Node(1, Node(2), Node(3, Node(4)))", "Node(1, Node(2, Node(4), Node(5)), Node(3))"],
+      say: { None: "the empty tree", "Node(1)": "a single node", "Node(1, Node(2))": "a node with one child", "Node(1, None, Node(2))": "a node with only a right child", "Node(1, Node(2), Node(3))": "a node with two leaves" },
+      base: ["node is None", "0"],
+      comb: "1 + max(left, right)",
+      by: "taking the deeper side and adding 1 for this node",
+      baseOpts: [
+        { c: "node is None", r: "0" },
+        { c: "node.left is None and node.right is None", r: "1", m: "base", fail: { at: "None", kind: "cond" }, why: "A leaf check reads node.left, and the empty tree (None) has no .left. Every missing child turns into a depth(None) call, so None is the input to catch; if node is None: return 0 covers the leaves too." },
+        { c: "node is None", r: "1", m: "base", fail: { at: "None", kind: "value" }, why: "An empty tree (None) has no nodes, so its depth is 0. With 1, every missing child counts as one more level and every answer comes out 1 too deep." },
+        { c: "node is None", r: "None", m: "base", fail: { at: "None", kind: "value" }, why: "The caller takes max(left, right) and adds 1. depth(None) returning None isn't a number: max can't compare it with an int, and 1 + None crashes. The empty tree's depth is 0." },
+      ],
+      combOpts: [
+        { v: "1 + max(left, right)" },
+        { v: "max(left, right)", m: "active", fail: { at: "Node(1)", kind: "wrong" }, why: "That's the deeper subtree without this node, so a single node like Node(1) comes out 0. Each frame adds 1 for itself." },
+        { v: "1 + left + right", fail: { at: "Node(1, Node(2), Node(3))", kind: "wrong" }, why: "That counts every node, not the levels on the longest path: Node(1, Node(2), Node(3)) has 3 nodes but depth 2. Keep the deeper side; don't add both." },
+        { v: "1 + left", fail: { at: "Node(1, None, Node(2))", kind: "wrong" }, why: "This only trusts the left box. Node(1, None, Node(2)) is deep on the right: depth 2, not 1. Use both boxes and keep the deeper one." },
+      ],
+      accept: { base: [["not node", "0"], ["node == None", "0"]], comb: ["max(left, right) + 1", "1 + (left if left > right else right)", "max(left + 1, right + 1)"] },
+      reject: { base: [{ c: "node.left is None", r: "1", at: "None", kind: "cond" }], comb: [{ v: "1 + max(depth(node.left), depth(node.right))", kind: "selfcall" }] },
+    },
+    {
+      id: "fib",
+      fn: "fib",
+      params: ["n"],
+      kicker: "FIBONACCI",
+      what: "the nth Fibonacci number: 0, 1, 1, 2, 3, 5, 8, …",
+      oracle: "def _want(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+      size: "n",
+      small: "n <= 2",
+      domain: "n >= 0",
+      nodomain: "Fibonacci numbers start at fib(0): there's no fib(-1).",
+      boxes: [
+        { v: "a", call: "fib(n - 1)", says: "the Fibonacci number just before" },
+        { v: "b", call: "fib(n - 2)", says: "the one before that" },
+      ],
+      inputs: ["0", "1", "2", "3", "4", "5", "6", "7"],
+      say: {},
+      base: ["n < 2", "n"],
+      comb: "a + b",
+      by: "adding the two together",
+      baseOpts: [
+        { c: "n < 2", r: "n" },
+        { c: "n == 0", r: "0", m: "base", fail: { at: "1", kind: "domain" }, why: "Two boxes need two base cases. fib(1) gets past this one and asks for fib(0) and fib(-1), and there's no fib(-1). Stop at both 0 and 1." },
+        { c: "n == 1", r: "1", m: "base", fail: { at: "0", kind: "domain" }, why: "fib(0) is a real input (it's 0), but it gets past this base case and asks for fib(-1). Catch 0 as well." },
+        { c: "n < 2", r: "1", m: "base", fail: { at: "0", kind: "value" }, why: "Right inputs, wrong answer for one of them: fib(0) is 0, not 1. That extra 1 spreads up to every answer: fib(2) comes out 2." },
+      ],
+      combOpts: [
+        { v: "a + b" },
+        { v: "a", fail: { at: "3", kind: "wrong" }, why: "That's only the number just before. Each Fibonacci number is the sum of the two before it: fib(3) = fib(2) + fib(1) = 2." },
+        { v: "a + b + 1", fail: { at: "2", kind: "wrong" }, why: "The + 1 counts calls, not values. fib(2) = fib(1) + fib(0) = 1 + 0 = 1, nothing extra." },
+        { v: "fib(n - 1) + fib(n - 2)", fail: { kind: "selfcall" }, why: "Right sum, but it calls fib twice more instead of using the boxes: a and b already hold those two answers." },
+      ],
+      accept: { base: [["n <= 1", "n"], ["n in (0, 1)", "n"]], comb: ["b + a", "sum((a, b))"] },
+      reject: { base: [{ c: "n < 0", r: "0", at: "0", kind: "domain" }], comb: [{ v: "a * b", at: "2", kind: "wrong" }] },
+    },
+    {
+      id: "power",
+      fn: "power",
+      params: ["x", "n"],
+      kicker: "FAST POWER",
+      what: "x to the power n, for n ≥ 0",
+      hint: "n // 2 halves n, rounding down: 5 // 2 is 2",
+      oracle: "def _want(x, n):\n    return x ** n",
+      size: "n",
+      small: "n <= 2",
+      domain: "n >= 0",
+      boxes: [{ v: "half", call: "power(x, n // 2)", says: "x to the power n // 2" }],
+      inputs: ["2, 0", "3, 0", "-2, 0", "2, 1", "3, 1", "-2, 1", "2, 2", "3, 2", "2, 3", "-2, 3", "2, 5", "2, 10"],
+      say: {},
+      base: ["n == 0", "1"],
+      comb: "half * half if n % 2 == 0 else half * half * x",
+      by: "squaring it, times one more x when n is odd",
+      baseOpts: [
+        { c: "n == 0", r: "1" },
+        { c: "n == 1", r: "x", m: "base", fail: { at: "2, 0", kind: "stuck" }, why: "power(2, 0) gets past this base case, and halving 0 gives 0 again: it calls power(2, 0) forever. Catch n == 0 (x⁰ is 1) and every n reaches it." },
+        { c: "n == 0", r: "0", m: "base", fail: { at: "2, 0", kind: "value" }, why: "x⁰ is 1, so power(2, 0) is 1, not 0. A 0 here multiplies through every answer: power(2, 10) comes out 0." },
+        { c: "n == 0", r: "x", m: "base", fail: { at: "2, 0", kind: "value" }, why: "x⁰ is 1 for every x, so power(2, 0) must be 1. Returning x throws every bigger answer off too." },
+      ],
+      combOpts: [
+        { v: "half * half if n % 2 == 0 else half * half * x" },
+        { v: "half * half", fail: { at: "2, 1", kind: "wrong" }, why: "Right for even n, but an odd n loses its leftover x (n // 2 rounds down): power(2, 1) comes out 1." },
+        { v: "half * half * x", fail: { at: "2, 2", kind: "wrong" }, why: "Right for odd n, but an even n gets one x too many: power(2, 2) comes out 8. Only an odd n has a leftover x." },
+        { v: "power(x, n - 1) * x", fail: { kind: "selfcall" }, why: "Correct maths, but it ignores the box and makes n calls instead of about log₂ n. half already holds x to the n // 2: square it." },
+      ],
+      accept: { base: [["not n", "1"]], comb: ["half * half * (x if n % 2 else 1)", "half ** 2 * x ** (n % 2)", "half * half * x if n % 2 else half * half", "(half * half) * (x if n % 2 == 1 else 1)"] },
+      reject: { base: [], comb: [{ v: "half * 2", at: "3, 1", kind: "wrong" }, { v: "x ** n", kind: "nobox" }] },
+    },
+  ];
+  const TRUST_BY = {};
+  TRUST.forEach((T) => (TRUST_BY[T.id] = T));
+  const TRUST_STEPS = 200000;
+  const TRUST_DEEP = 100;
+  /* The judge (stdin: the config JSON from trustCfg; stdout: one JSON line). sys.settrace guards only the learner's
+     code: TRUST_STEPS lines (an infinite loop), TRUST_DEEP frames at once (a recursion that never bottoms out), and
+     the most copies of one function open at once (Write must really recurse). check_trust.py runs this same text. */
+  const TRUST_PY = String.raw`
+import sys, json, ast, io, contextlib, traceback
+
+LIMIT = 200000
+DEEP = 100
+MINE = ("<base>", "<return>", "<combine>", "<function>")
+
+
+class _Budget(BaseException):
+    pass
+
+
+class _Deep(BaseException):
+    pass
+
+
+class _Self(Exception):
+    pass
+
+
+class _Guard:
+    def __init__(self):
+        self.steps = 0
+        self.depth = 0
+        self.live = {}
+        self.rec = 0
+
+    def tr(self, frame, event, arg):
+        code = frame.f_code
+        if code.co_filename not in MINE:
+            return None
+        if event == "call":
+            self.depth += 1
+            k = self.live.get(code, 0) + 1
+            self.live[code] = k
+            if k > self.rec:
+                self.rec = k
+            if self.depth > DEEP:
+                raise _Deep()
+        elif event == "line":
+            self.steps += 1
+            if self.steps > LIMIT:
+                raise _Budget()
+        elif event == "return":
+            self.depth -= 1
+            self.live[code] = self.live.get(code, 1) - 1
+        return self.tr
+
+    def run(self, f):
+        sys.settrace(self.tr)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return f()
+        finally:
+            sys.settrace(None)
+
+
+def _err(e):
+    line = None
+    if isinstance(e, SyntaxError) and e.filename in MINE:
+        line = e.lineno
+    rows = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == "<function>"]
+    if rows:
+        # the depth guard fires as a new call starts, while that frame still sits on its def line: blame the caller's line
+        line = rows[-2] if isinstance(e, _Deep) and len(rows) >= 2 else rows[-1]
+    if isinstance(e, _Budget):
+        return {"type": "StepLimit", "msg": "over %d steps" % LIMIT, "line": line}
+    if isinstance(e, (_Deep, RecursionError)):
+        return {"type": "RecursionError", "msg": "over %d calls deep" % DEEP, "line": line}
+    if isinstance(e, _Self):
+        return {"type": "SelfCall", "msg": str(e), "line": line}
+    msg = e.msg if isinstance(e, SyntaxError) else str(e)
+    return {"type": type(e).__name__, "msg": str(msg)[:200], "line": line}
+
+
+def _r(v):
+    try:
+        s = repr(v)
+    except Exception:
+        s = "<" + type(v).__name__ + ">"
+    return s if len(s) <= 60 else s[:59] + "\u2026"
+
+
+def _same(a, b):
+    return type(a) is type(b) and a == b
+
+
+def _names(tree):
+    return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+
+
+def _calls(tree, fn):
+    return any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == fn for n in ast.walk(tree))
+
+
+def _no_self(*a, **k):
+    raise _Self("a base case answers without calling the function")
+
+
+def _prep(it):
+    ns = {"__name__": "trust"}
+    exec(it.get("setup") or "", ns)
+    exec(it["oracle"], ns)
+    pl = ", ".join(it["params"])
+    lam = lambda src: eval("lambda %s: (%s)" % (pl, src), ns)
+    P = {"ns": ns, "fn": it["fn"], "params": it["params"], "pl": pl, "want": ns["_want"], "inputs": it["inputs"],
+         "size": lam(it["size"]), "small": lam(it["small"]), "dom": lam(it.get("domain") or "True")}
+    P["boxes"] = []
+    for b in it["boxes"]:
+        call = ast.parse(b["call"], mode="eval").body
+        src = "(" + ", ".join(ast.unparse(a) for a in call.args) + ",)"
+        P["boxes"].append({"v": b["v"], "call": b["call"], "args": compile(src, "<box>", "eval")})
+    P["canon"] = compile(it["base"][0], "<canon>", "eval")
+    return P
+
+
+def _args(P, lit):
+    return eval("(" + lit + ",)", P["ns"])
+
+
+def _env(P, args):
+    env = dict(P["ns"])
+    env.update(zip(P["params"], args))
+    return env
+
+
+def _fmt(P, args):
+    return "%s(%s)" % (P["fn"], ", ".join(_r(a) for a in args))
+
+
+def _mismatch(out, got, want):
+    out["got"], out["want"] = _r(got), _r(want)
+    if type(got) is not type(want):
+        out["types"] = [type(got).__name__, type(want).__name__]
+    return out
+
+
+def _base(P, cond, ret):
+    fn = P["fn"]
+    if _calls(cond[2], fn) or _calls(ret[2], fn):
+        return {"ok": False, "kind": "selfcall"}
+    fired = []
+    for lit in P["inputs"]:
+        args = _args(P, lit)
+        env = _env(P, args)
+        env[fn] = _no_self
+        try:
+            hit = _Guard().run(lambda: bool(eval(cond[1], env)))
+        except BaseException as e:
+            return {"ok": False, "kind": "cond", "at": lit, "err": _err(e)}
+        if hit:
+            try:
+                v = _Guard().run(lambda: eval(ret[1], env))
+            except BaseException as e:
+                return {"ok": False, "kind": "ret", "at": lit, "err": _err(e)}
+            w = P["want"](*_args(P, lit))
+            if not _same(v, w):
+                return _mismatch({"ok": False, "kind": "value", "at": lit}, v, w)
+            if not P["small"](*_args(P, lit)):
+                return {"ok": False, "kind": "big", "at": lit}
+            fired.append(lit)
+            continue
+        for b in P["boxes"]:
+            try:
+                sub = eval(b["args"], env)
+            except Exception as e:
+                return {"ok": False, "kind": "crash", "at": lit, "call": b["call"], "err": _err(e)}
+            if not P["dom"](*sub):
+                return {"ok": False, "kind": "domain", "at": lit, "sub": _fmt(P, sub)}
+            if not P["size"](*sub) < P["size"](*_args(P, lit)):
+                return {"ok": False, "kind": "stuck", "at": lit, "sub": _fmt(P, sub)}
+    return {"ok": True, "n": len(P["inputs"]), "fired": fired}
+
+
+def _comb(P, comb):
+    fn = P["fn"]
+    if _calls(comb[2], fn):
+        return {"ok": False, "kind": "selfcall"}
+    used = _names(comb[2])
+    if not any(b["v"] in used for b in P["boxes"]):
+        return {"ok": False, "kind": "nobox"}
+    n = 0
+    for lit in P["inputs"]:
+        env = _env(P, _args(P, lit))
+        if eval(P["canon"], env):
+            continue
+        env[fn] = P["want"]
+        boxes = []
+        for b in P["boxes"]:
+            sub = eval(b["args"], env)
+            v = P["want"](*sub)
+            env[b["v"]] = v
+            boxes.append([_fmt(P, sub), _r(v)])
+        try:
+            got = _Guard().run(lambda: eval(comb[1], env))
+        except BaseException as e:
+            return {"ok": False, "kind": "crash", "at": lit, "boxes": boxes, "err": _err(e)}
+        w = P["want"](*_args(P, lit))
+        if not _same(got, w):
+            return _mismatch({"ok": False, "kind": "wrong", "at": lit, "boxes": boxes}, got, w)
+        n += 1
+    return {"ok": True, "n": n}
+
+
+def _tests(P, f):
+    n, first, rec, res = 0, None, 0, []
+    for lit in P["inputs"]:
+        g = _Guard()
+        try:
+            got = g.run(lambda: f(*_args(P, lit)))
+        except BaseException as e:
+            res.append(0)
+            if first is None:
+                first = {"kind": "crash", "at": lit, "err": _err(e)}
+            continue
+        rec = max(rec, g.rec)
+        w = P["want"](*_args(P, lit))
+        res.append(1 if _same(got, w) else 0)
+        if res[-1]:
+            n += 1
+        elif first is None:
+            first = _mismatch({"kind": "wrong", "at": lit}, got, w)
+    out = {"ok": first is None, "n": n, "total": len(P["inputs"]), "rec": rec >= 2, "res": res}
+    if first:
+        out.update(first)
+    return out
+
+
+def _full(P, cond, ret, comb):
+    src = "def %s(%s):\n    if %s:\n        return %s\n" % (P["fn"], P["pl"], cond[0], ret[0])
+    for b in P["boxes"]:
+        src += "    %s = %s\n" % (b["v"], b["call"])
+    src += "    return %s\n" % comb[0]
+    env = dict(P["ns"])
+    exec(compile(src, "<function>", "exec"), env)
+    return _tests(P, env[P["fn"]])
+
+
+def _write(P, code):
+    try:
+        compiled = compile(code, "<function>", "exec")
+    except SyntaxError as e:
+        return {"ok": False, "stage": "load", "err": _err(e)}
+    env = dict(P["ns"])
+    try:
+        _Guard().run(lambda: exec(compiled, env))
+    except BaseException as e:
+        return {"ok": False, "stage": "load", "err": _err(e)}
+    f = env.get(P["fn"])
+    if not callable(f):
+        return {"ok": False, "stage": "load", "err": {"type": "NameError", "msg": "define %s(%s)" % (P["fn"], P["pl"]), "line": None}}
+    out = _tests(P, f)
+    if out["ok"] and not out["rec"]:
+        out["ok"] = False
+        out["kind"] = "notrec"
+    return out
+
+
+def _trust_main(cfg):
+    try:
+        P = _prep(cfg["item"])
+    except Exception as e:
+        return {"fatal": "item: %r" % (e,)}
+    if cfg.get("mode") == "write":
+        return _write(P, str(cfg.get("code") or ""))
+    parts = {}
+    for key, name in (("cond", "<base>"), ("ret", "<return>"), ("comb", "<combine>")):
+        src = str(cfg.get(key) or "").strip()
+        if not src:
+            parts[key] = None
+            continue
+        try:
+            tree = ast.parse(src, filename=name, mode="eval")
+            parts[key] = (ast.unparse(tree), compile(tree, name, "eval"), tree)
+        except SyntaxError as e:
+            return {"syntax": {"part": key, "msg": e.msg, "col": e.offset}}
+    out = {}
+    if parts["cond"] and parts["ret"]:
+        out["base"] = _base(P, parts["cond"], parts["ret"])
+    if parts["comb"]:
+        out["comb"] = _comb(P, parts["comb"])
+    if parts["cond"] and parts["ret"] and parts["comb"]:
+        try:
+            out["full"] = _full(P, parts["cond"], parts["ret"], parts["comb"])
+        except BaseException as e:
+            out["full"] = {"ok": False, "kind": "crash", "at": None, "err": _err(e), "n": 0, "total": len(P["inputs"]), "rec": False}
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(_trust_main(json.loads(sys.stdin.read()))))
+`;
+  /** The judge's config for one item: exactly what TRUST_PY reads (check_trust.py builds it through this function). */
+  function trustCfg(T, mode, parts) {
+    const item = { fn: T.fn, params: T.params, setup: T.setup || "", oracle: T.oracle, size: T.size, small: T.small, domain: T.domain || null, boxes: T.boxes.map((b) => ({ v: b.v, call: b.call })), inputs: T.inputs, base: T.base };
+    return Object.assign({ mode, item }, parts || {});
+  }
+  /* ---- the verdict in plain words (the same text for the live judge and for tools/check_trust.py) ---- */
+  const tCall = (T, lit) => `${T.fn}(${lit})`;
+  /** the call, plus what it is when it's one of the degenerate inputs: "total([]) (the empty list)" */
+  const tWho = (T, lit) => (T.say && T.say[lit] ? `${tCall(T, lit)} (${T.say[lit]})` : tCall(T, lit));
+  const tVars = (T) => T.boxes.map((b) => b.v).join(" and ");
+  const tBox = (T) => (T.boxes.length > 1 ? "boxes" : "box");
+  const tType = (t) => ({ NoneType: "None", int: "an int", str: "a string", list: "a list", float: "a float", bool: "a bool", tuple: "a tuple" })[t] || "a " + t;
+  /** "(a list, not an int)" when the answer has the right value-ish but the wrong kind of thing; nothing for None */
+  const tTypes = (v) => (v.types && v.types[0] !== "NoneType" ? ` (${tType(v.types[0])}, not ${tType(v.types[1])})` : "");
+  function tErr(T, e) {
+    if (!e) return "it crashed";
+    let s = `${e.type}: ${e.msg}`;
+    const nm = /NameError|UnboundLocalError/.test(e.type) ? /'(\w+)'/.exec(e.msg || "") : null;
+    if (nm && T.boxes.some((b) => b.v === nm[1])) s += `. ${nm[1]} is the box, and it only opens after the base case`;
+    else if (nm && e.type === "NameError" && !T.params.includes(nm[1])) s += `. The parameter${T.params.length > 1 ? "s are" : " is"} called ${T.params.join(" and ")}`;
+    else if (e.type === "AttributeError" && /NoneType/.test(e.msg || "")) s += ". None has no attributes: check for None first";
+    return s;
+  }
+  /** a short tag for a failed part */
+  const T_HEAD = { selfcall: "CALLS ITSELF", cond: "CRASHES", ret: "CRASHES", value: "WRONG ANSWER", big: "FIRES TOO SOON", crash: "CRASHES", domain: "NO SUCH INPUT", stuck: "NEVER STOPS", nobox: "IGNORES THE BOX", wrong: "WRONG ANSWER", notrec: "NOT RECURSIVE" };
+  /** One part's verdict ("base" | "comb" | "full" | "write") as a plain-words sentence. Fields the option path
+     doesn't have (got, want, boxes…) are optional. */
+  function trustMsg(T, part, v) {
+    if (!v) return "";
+    const at = v.at != null ? tCall(T, v.at) : "";
+    const who = v.at != null ? tWho(T, v.at) : "";
+    if (part === "base") {
+      if (v.ok) {
+        const f = v.fired || [];
+        const where = !f.length ? "" : f.length <= 2 ? ` It answers ${f.map((l) => tCall(T, l)).join(" and ")} directly.` : ` It answers ${f.length} small inputs directly, like ${tCall(T, f[0])}.`;
+        return `It stops at the right inputs with the right answers, and every other input shrinks toward it.${where}`;
+      }
+      if (v.kind === "selfcall") return `A base case answers straight away, with no recursion. Yours calls ${T.fn}(): take that out.`;
+      if (v.kind === "cond") return `For ${who}, your base condition crashes: ${tErr(T, v.err)}.`;
+      if (v.kind === "ret") return `For ${who}, your base case fires, but working out its answer crashes: ${tErr(T, v.err)}.`;
+      if (v.kind === "value") return `For ${who}, your base case fires and returns ${v.got}${tTypes(v)}, but ${at} is ${v.want}.`;
+      if (v.kind === "big") return `Your base case also answers ${at} directly. Base cases are only for the smallest inputs: leave ${at} to the recursion.`;
+      if (v.kind === "crash") return `For ${who}, your base case doesn't fire, so the recursive case runs ${v.call}, which crashes: ${tErr(T, v.err)}. That input has to be a base case.`;
+      if (v.kind === "domain") return `For ${who}, your base case doesn't fire, so the box would have to answer ${v.sub}. ${T.nodomain || ""} Stop the recursion one step earlier.`;
+      if (v.kind === "stuck") return `For ${who}, your base case never fires: ${at} calls ${v.sub}, an input just as big, so it never stops (RecursionError).`;
+    }
+    if (part === "comb") {
+      if (v.ok) return `Trusting the ${tBox(T)}, your combine builds the right answer on ${v.n != null ? "all " + v.n + " inputs that recurse" : "every input that recurses"}.`;
+      const box = (v.boxes || []).map((b) => `${b[0]} = ${b[1]}`).join(" and ");
+      if (v.kind === "selfcall") return `Your combine calls ${T.fn}() again. ${T.boxes.length > 1 ? "The boxes already hold those answers" : "The box already holds that answer"}: use ${tVars(T)}.`;
+      if (v.kind === "nobox") return `Your combine never uses ${tVars(T)}. Trust the ${tBox(T)}: ${T.boxes.map((b) => `${b.v} is ${b.says}`).join("; ")}. Build your answer from it.`;
+      if (v.kind === "crash") return `For ${who}, the ${tBox(T)} say${T.boxes.length > 1 ? "" : "s"} ${box}. Your combine crashes: ${tErr(T, v.err)}.`;
+      if (v.kind === "wrong") return `For ${who}, trust the ${tBox(T)}: ${box}. Your combine turns that into ${v.got}${tTypes(v)}, but ${at} is ${v.want}.`;
+    }
+    if (part === "full" || part === "write") {
+      if (v.ok) return part === "write" ? `All ${v.total} tests pass, and ${T.fn}() really calls itself.` : `All ${v.total} inputs right with real recursion: your base case plus your combine, and you never traced it.`;
+      if (v.kind === "notrec") return `Every answer is right, but ${T.fn}() never calls itself. This round is about recursion: a base case, then trust ${T.fn}() on a smaller input.`;
+      const line = part === "write" && v.err && v.err.line ? ` on line ${v.err.line}` : "";
+      if (v.kind === "wrong") return `${at} returned ${v.got}${tTypes(v)}, not ${v.want}.`;
+      if (v.kind === "crash" && at) {
+        const e = v.err || {};
+        if (e.type === "RecursionError") return `${at} never reaches a base case: ${line ? `the call${line} goes` : "it goes"} over ${TRUST_DEEP} calls deep (RecursionError).`;
+        if (e.type === "StepLimit") return `${at} ran over ${fmt(TRUST_STEPS)} steps${line}: a loop that never ends?`;
+        return `${at} crashed${line}: ${tErr(T, e)}.`;
+      }
+      if (v.kind === "crash") return `It didn't run: ${tErr(T, v.err)}.`;
+    }
+    return "";
+  }
+  /** Write mode: the code didn't load (syntax error, a crash at the top level, no function of that name). */
+  function trustLoadMsg(T, e) {
+    e = e || {};
+    if (e.type === "NameError" && /^define /.test(e.msg || "")) return { head: `NO ${T.fn.toUpperCase()}()`, text: `Define ${T.fn}(${T.params.join(", ")}), with that exact name.` };
+    const syn = /SyntaxError|IndentationError|TabError/.test(e.type || "");
+    return { head: syn ? "DOESN'T COMPILE" : "CRASHES ON LOAD", text: `${e.line ? `Line ${e.line}: ` : ""}${e.type}: ${e.msg}.` };
+  }
+
   /* ================================================================== *
    * 01 · RECURSION X-RAY                                                *
    * ================================================================== */
@@ -2465,9 +3137,16 @@ def _opt_run(src, entry, cfg_json):
         },
         label,
       );
-    const modeSeg = h("div", { class: "seg xr-modeseg", role: "tablist", "aria-label": "X-Ray mode" }, modeBtn("trace", "TRACE", "The call tree (T)"), modeBtn("drill", "BASE-CASE DRILL", "Predict what the smallest inputs do (B)"));
+    const modeSeg = h(
+      "div",
+      { class: "seg xr-modeseg", role: "tablist", "aria-label": "X-Ray mode" },
+      modeBtn("trace", "TRACE", "The call tree (T)"),
+      modeBtn("drill", [h("span", { class: "xr-mlong" }, "BASE-CASE "), "DRILL"], "Predict what the smallest inputs do (B)"),
+      modeBtn("trust", "TRUST", "Seal the recursive call in a box: write only the base case and the combine, then the whole function (Y)"),
+    );
     const misreadsBox = h("div", { class: "xr-misreads" });
     const drillBox = h("div", { class: "xr-drill hidden" });
+    const trustBox = h("div", { class: "xr-trust hidden" });
 
     root.appendChild(labHeader("xray"));
     root.appendChild(
@@ -2479,6 +3158,7 @@ def _opt_run(src, entry, cfg_json):
     );
     root.appendChild(h("div", { class: "xr-modebar" }, modeSeg, misreadsBox));
     root.appendChild(drillBox);
+    root.appendChild(trustBox);
     const grid = root.appendChild(
       h(
         "div",
@@ -3538,7 +4218,7 @@ def _opt_run(src, entry, cfg_json):
       return null;
     }
 
-    /* ---------- sub-modes: TRACE · BASE-CASE DRILL ---------- */
+    /* ---------- sub-modes: TRACE · BASE-CASE DRILL · TRUST ---------- */
     function setMode(id, user) {
       if (user && SESSION.xray.mode === id) return;
       SESSION.xray.mode = id;
@@ -3549,11 +4229,18 @@ def _opt_run(src, entry, cfg_json):
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
       const drill = id === "drill";
-      grid.classList.toggle("hidden", drill);
+      const trust = id === "trust";
+      grid.classList.toggle("hidden", drill || trust);
       drillBox.classList.toggle("hidden", !drill);
-      if (drill) {
-        stop();
-        renderDrill();
+      trustBox.classList.toggle("hidden", !trust);
+      if (drill || trust) stop();
+      else if (HTTP_OK && PY.state === "idle" && !PY.worker) PY.load(); // opened straight into Trust: the tracer's Python loads now
+      if (drill) renderDrill();
+      if (trust) {
+        // coming from the call tree of a Trust function: open that function
+        if (user && S.preset && TRUST_BY[S.preset.id] && TS.id !== S.preset.id) trustOpen(S.preset.id);
+        trustWarm();
+        renderTrust();
       }
     }
 
@@ -3754,6 +4441,7 @@ def _opt_run(src, entry, cfg_json):
         if (ok) x.predOk++;
         if (combo > x.bestCombo) x.bestCombo = combo;
       });
+      if (S.trace.pristine && TRUST_BY[S.preset.id]) trustNoteTrace(S.preset.id, ok); // Trust mode's TRACE mark for this function
       if (ok) {
         sfx("correct");
         gainXP(gain, "range: prediction", n.el);
@@ -3961,11 +4649,12 @@ def _opt_run(src, entry, cfg_json):
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isTyping(e.target)) return;
       const onBtn = e.target && e.target.tagName === "BUTTON";
-      if (e.key === "b" || e.key === "B" || e.key === "t" || e.key === "T") {
-        setMode(e.key === "b" || e.key === "B" ? "drill" : "trace", true);
+      if (/^[bBtTyY]$/.test(e.key)) {
+        setMode(/[bB]/.test(e.key) ? "drill" : /[yY]/.test(e.key) ? "trust" : "trace", true);
         return;
       }
       if (SESSION.xray.mode === "drill") return drillKey(e, onBtn);
+      if (SESSION.xray.mode === "trust") return trustKey(e, onBtn);
       if (S.oq && !S.oq.done) {
         if (!S.oq.answered && /^[1-4]$/.test(e.key)) {
           e.preventDefault();
@@ -4280,17 +4969,1025 @@ def _opt_run(src, entry, cfg_json):
       }
     }
 
+    /* ---------- TRUST MODE: Trace → Trust → Write, per function (research A §F5; data + judge: TRUST, TRUST_PY) ---------- */
+    // the screen in progress lives in SESSION (survives switching modes or labs during this visit)
+    const TS = SESSION.xray.trust || (SESSION.xray.trust = { id: null, stage: "trust", drafts: {}, anyway: {}, ver: {}, wver: {}, order: {}, opts: {}, noted: {}, busy: false });
+    const PYR = OPT.pyrun || null;
+    let tToken = 0; // bumped when the item or stage changes: a check still in flight then answers nobody
+    let tUI = null; // handles into the trust screen on show (stage, item, inputs, status line, verdict box)
+    const T_REC0 = { tp: "", traced: "", trusted: "", typed: false, wrote: "", checks: 0, wchecks: 0 };
+    function tRec(id) {
+      const all = RS("xray").trust;
+      const r = all && typeof all === "object" && !Array.isArray(all) ? all[id] : null;
+      return Object.assign({}, T_REC0, r && typeof r === "object" ? r : {});
+    }
+    function tStore(id, fn) {
+      RSet("xray", (x) => {
+        if (!x.trust || typeof x.trust !== "object" || Array.isArray(x.trust)) x.trust = {};
+        const r = (x.trust[id] = Object.assign({}, T_REC0, x.trust[id] && typeof x.trust[id] === "object" ? x.trust[id] : {}));
+        fn(r, x);
+      });
+    }
+    const tDraft = (id) => TS.drafts[id] || (TS.drafts[id] = { cond: "", ret: "", comb: "", pick: { base: -1, comb: -1 }, code: "" });
+    /** TRACE counts as done once your predictions on this preset are mostly right (4 of your last 5, or all of the
+       first 3–4), or you trace at 80% overall over 10+ predictions. The per-preset mark is kept once earned. */
+    function tTrace(id) {
+      const x = RS("xray");
+      const r = tRec(id);
+      const last = String(r.tp || "").slice(-5);
+      const ok = last.split("").filter((c) => c === "1").length;
+      const n = last.length;
+      const gN = x.predTotal || 0;
+      const gOk = x.predOk || 0;
+      const global = gN >= 10 && gOk / gN >= 0.8;
+      const local = !!r.traced || (n >= 3 && ok / n >= 0.8);
+      return { done: local || global, local, global, ok, n, gOk, gN };
+    }
+    function tStages(id) {
+      const tr = tTrace(id);
+      const r = tRec(id);
+      return { trace: tr.done, trust: !!r.trusted, write: !!r.wrote, tr, r };
+    }
+    /** the trace's predict mode calls this for every return prediction on a Trust preset's own (unedited) code */
+    function trustNoteTrace(pid, ok) {
+      const T = TRUST_BY[pid];
+      if (!T) return;
+      const was = tTrace(pid).done;
+      tStore(pid, (r) => {
+        r.tp = (String(r.tp || "") + (ok ? "1" : "0")).slice(-8);
+        const last = r.tp.slice(-5);
+        const k = last.split("").filter((c) => c === "1").length;
+        if (!r.traced && last.length >= 3 && k / last.length >= 0.8) r.traced = U.todayKey();
+      });
+      paintPresetPips();
+      if (!was && tTrace(pid).done) OPT.ui.toast(`TRACE ✓ · ${T.fn}()`, "cyan", 3600, "Your predictions on it are mostly right. TRUST mode is ready for it (Y).");
+    }
+    /** the 3 pips on each Trust preset's loadout button: traced · trusted · written */
+    function paintPresetPips() {
+      presetGrid.querySelectorAll(".xr-ppips").forEach((el) => {
+        const st = tStages(el.getAttribute("data-pips"));
+        ["trace", "trust", "write"].forEach((k, i) => el.children[i] && el.children[i].classList.toggle("on", st[k]));
+      });
+    }
+    presetGrid.querySelectorAll(".xr-preset").forEach((b) => {
+      const id = b.getAttribute("data-id");
+      if (TRUST_BY[id]) b.appendChild(h("span", { class: "xr-ppips", "data-pips": id, title: "TRACE · TRUST · WRITE (Trust mode)" }, h("i"), h("i"), h("i")));
+    });
+    paintPresetPips();
+
+    if (!TS.id) {
+      // first visit this session: the first function that isn't traced, trusted and written yet
+      const T0 = TRUST.find((X) => !(tRec(X.id).trusted && tRec(X.id).wrote)) || TRUST[0];
+      trustOpen(T0.id);
+    }
+    const curT = () => TRUST_BY[TS.id] || TRUST[0];
+    const tSig = (T) => `${T.fn}(${T.params.join(", ")})`;
+    const tStat = (v, l) => h("div", { class: "stat" }, h("div", { class: "stat-v" }, v), h("div", { class: "stat-l" }, l));
+    /** a row of pips, one per input: mint = right, red = wrong or crashed */
+    const tPips = (res) => h("div", { class: "xr-trespips", "aria-hidden": "true" }, res.map((x) => h("i", { class: x ? "is-ok" : "is-bad" })));
+    const tNorm = (s) => String(s || "").replace(/\s+/g, "").replace(/"/g, "'");
+    function trustWarm() {
+      if (PYR && HTTP_OK && PYR.state === "idle" && !PYR.restarts) PYR.load(); // warm Python up while the code is read
+    }
+    function renderTrust() {
+      const T = curT();
+      TS.id = T.id;
+      if (TS.stage !== "write") TS.stage = "trust";
+      const st = tStages(T.id);
+      const gated = !st.trace && !TS.anyway[T.id] && !st.trust;
+      const card = h("div", { class: "card card--flat xr-tcard" }, trustTop(T, st, gated));
+      card.appendChild(gated ? trustGate(T, st) : TS.stage === "write" ? trustWrite(T, st) : trustForm(T));
+      trustBox.replaceChildren(trustHead(), trustPicker(T), card);
+      pyTrustStatus();
+    }
+    function trustHead() {
+      const trusted = TRUST.filter((T) => tRec(T.id).trusted).length;
+      const wrote = TRUST.filter((T) => tRec(T.id).wrote).length;
+      return h(
+        "div",
+        { class: "card card--flat xr-thead" },
+        h(
+          "div",
+          { class: "xr-theadtxt" },
+          h("div", { class: "label label--cyan" }, `TRUST MODE · TRACE → TRUST → WRITE · ${TRUST.length} FUNCTIONS`),
+          h("div", { class: "h2 xr-th2" }, "TRUST THE SMALLER CALL"),
+          h(
+            "p",
+            { class: "xr-tlead" },
+            "Stop tracing. The recursive call is sealed in a box that hands back the right answer for the smaller input. You write two things: the base case, and one line that builds your answer from the box. Then the whole function, from a blank editor.",
+          ),
+        ),
+        h("div", { class: "xr-tscore" }, tStat(`${trusted}/${TRUST.length}`, "TRUSTED"), tStat(`${wrote}/${TRUST.length}`, "WRITTEN")),
+      );
+    }
+    function trustPicker(T) {
+      return h(
+        "div",
+        { class: "xr-tpicks", role: "tablist", "aria-label": "Function to trust" },
+        TRUST.map((X, i) => {
+          const st = tStages(X.id);
+          const say = `${st.trace ? "traced" : "not traced yet"}, ${st.trust ? "trusted" : "not trusted yet"}, ${st.write ? "written" : "not written yet"}`;
+          return h(
+            "button",
+            {
+              class: "xr-tpick" + (X === T ? " on" : "") + (st.write && st.trust ? " is-done" : ""),
+              role: "tab",
+              "aria-selected": X === T ? "true" : "false",
+              title: `${X.fn}() returns ${X.what} · ${say} (${i + 1})`,
+              onclick: () => {
+                if (X === T) return;
+                sfx("select");
+                tSelect(X.id);
+              },
+              onmouseenter: () => sfx("hover"),
+            },
+            h("span", { class: "xr-tpn" }, String(i + 1).padStart(2, "0")),
+            h("span", { class: "xr-tpt" }, h("code", null, X.fn + "()"), h("span", null, X.kicker)),
+            h("span", { class: "xr-tpips", role: "img", "aria-label": say }, ["trace", "trust", "write"].map((k) => h("i", { class: st[k] ? "on" : "" }))),
+          );
+        }),
+      );
+    }
+    /** make id the current function, on the next stage that isn't done */
+    function trustOpen(id) {
+      if (!TRUST_BY[id]) return;
+      TS.id = id;
+      const r = tRec(id);
+      TS.stage = r.trusted && !r.wrote ? "write" : "trust";
+      tToken++;
+    }
+    function tSelect(id) {
+      if (TS.id === id || !TRUST_BY[id]) return;
+      trustOpen(id);
+      renderTrust();
+      trustBox.querySelector(".xr-tcard").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    function tStage(stage) {
+      const T = curT();
+      if (TS.stage === stage && (TS.anyway[T.id] || tStages(T.id).trace)) return;
+      sfx("click");
+      TS.stage = stage;
+      tToken++;
+      renderTrust();
+    }
+    function trustTop(T, st, gated) {
+      const tr = st.tr;
+      const traceSub = tr.local && tr.n ? `${tr.ok}/${tr.n} RIGHT` : tr.local ? "DONE" : tr.global ? `${Math.round((100 * tr.gOk) / tr.gN)}% OVERALL` : tr.n ? `${tr.ok}/${tr.n} RIGHT` : "PREDICT IT";
+      const seg = (num, label, sub, on, done, title, onclick) =>
+        h(
+          "button",
+          { class: "xr-tseg" + (on ? " on" : "") + (done ? " is-done" : ""), title, onclick },
+          h("span", { class: "xr-tsegn" }, num),
+          h("span", { class: "xr-tsegt" }, h("b", null, label), h("span", null, sub)),
+          h("span", { class: "xr-tsegk", "aria-hidden": "true" }, done ? "✓" : ""),
+        );
+      return h(
+        "div",
+        { class: "xr-ttop" },
+        h("div", { class: "xr-tsig" }, h("code", { class: "xr-tsigc" }, tSig(T)), h("span", { class: "xr-tsigw" }, "returns " + T.what)),
+        h(
+          "div",
+          { class: "xr-tstrip" },
+          seg("01", "TRACE", traceSub, false, st.trace, `Trace ${T.fn}() with PREDICT on (opens the call tree)`, () => trustGoTrace(T)),
+          h("i", { class: "xr-tarrow", "aria-hidden": "true" }),
+          seg("02", "TRUST", st.trust ? (st.r.typed ? "TYPED ✓" : "PASSED") : "BASE + COMBINE", !gated && TS.stage === "trust", st.trust, "Write only the base case and the combine; the call is sealed", () => tStage("trust")),
+          h("i", { class: "xr-tarrow", "aria-hidden": "true" }),
+          seg("03", "WRITE", st.write ? "WRITTEN" : "BLANK EDITOR", !gated && TS.stage === "write", st.write, "Type the whole function from a blank editor", () => tStage("write")),
+        ),
+      );
+    }
+    /** TRACE IT FIRST: the call tree for this function's preset, its own code, predictions on */
+    function trustGoTrace(T) {
+      const P = PRESETS.find((p) => p.id === T.id);
+      if (!P) return;
+      sfx("select");
+      const ed = SESSION.xray.edits[P.id];
+      if (ed && normCode(ed.code) !== normCode(P.code)) {
+        SESSION.xray.edits[P.id] = { code: P.code, entry: ed.entry || P.entry };
+        OPT.ui.toast("ORIGINAL CODE RESTORED", "cyan", 3000, `TRACE counts predictions on ${T.fn}()'s own code.`);
+      }
+      setMode("trace", false);
+      if (!S.predict) tPredict.click();
+      S.preset = null;
+      selectPreset(P, true);
+      modeSeg.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    function trustGate(T, st) {
+      const tr = st.tr;
+      tUI = { stage: "gate", T };
+      const pct = tr.n ? Math.round((100 * tr.ok) / tr.n) : 0;
+      const gpct = tr.gN ? Math.round((100 * tr.gOk) / tr.gN) : 0;
+      // the headline names what is actually missing: accuracy on this function, more predictions on it, or overall
+      let line;
+      let sub;
+      if (tr.n >= 3) {
+        line = `YOU TRACE ${T.fn}() AT ${pct}%`;
+        sub = `${tr.ok} of your last ${tr.n} predictions on ${T.fn}() were right.`;
+      } else if (tr.n) {
+        line = `${tr.ok} OF ${tr.n} RIGHT ON ${T.fn}() SO FAR`;
+        sub = `${3 - tr.n} more prediction${3 - tr.n > 1 ? "s" : ""} on ${T.fn}() and it counts.`;
+      } else if (tr.gN >= 10) {
+        line = `YOU TRACE AT ${gpct}% OVERALL`;
+        sub = `${tr.gOk} of your ${tr.gN} predictions were right, none of them on ${T.fn}() yet.`;
+      } else {
+        line = `NO PREDICTIONS ON ${T.fn}() YET`;
+        sub = tr.gN ? `${tr.gOk} of your ${tr.gN} predictions so far were right, none of them on ${T.fn}().` : `Predict a few of ${T.fn}()'s return values in TRACE first.`;
+      }
+      return h(
+        "div",
+        { class: "xr-tgate" },
+        h("div", { class: "label label--amber" }, "RECOMMENDED FIRST · 01 TRACE"),
+        h("div", { class: "xr-tgline" }, line, h("span", null, " — TRUST USUALLY CLICKS AFTER 80%")),
+        h("p", { class: "xr-tgsub" }, `${sub} Trace it with PREDICT on until 4 of 5 calls come out right, or reach 80% overall over 10 predictions. Nothing is locked.`),
+        h(
+          "div",
+          { class: "row xr-tgbtns" },
+          h("div", { class: "cta-aura" }, h("button", { class: "btn btn--cyan", onclick: () => trustGoTrace(T) }, "TRACE IT FIRST ↵")),
+          h(
+            "button",
+            {
+              class: "btn btn--ghost",
+              onclick: () => {
+                sfx("click");
+                TS.anyway[T.id] = true;
+                renderTrust();
+              },
+            },
+            "TRY ANYWAY",
+          ),
+        ),
+      );
+    }
+    const LOCK = '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.5 10H7V7.5a5 5 0 0 1 10 0V10h1.5v11h-13zM9.6 10h4.8V7.5a2.4 2.4 0 0 0-4.8 0zM11 14v4h2v-4z"/></svg>';
+    const tHl = (code) => h("span", { class: "xr-thl", html: U.highlightPy(code) });
+    /** the sealed call: don't trace inside — it returns the right answer for the smaller input */
+    const tSeal = (b) =>
+      h(
+        "div",
+        { class: "xr-tseal", title: "Sealed: don't trace inside. It returns the right answer for the smaller input." },
+        h("span", { class: "xr-tlock", html: LOCK, "aria-hidden": "true" }),
+        h("span", { class: "xr-tsealt" }, h("code", null, b.call), h("span", { class: "xr-tsays" }, "→ " + b.says)),
+      );
+    const STEPS_TRUST = (T) => [
+      ["BASE CASE FIRST.", "Which input is too small to split, and what must it return? Check the degenerate ones: empty, 0, one item, None."],
+      [T.boxes.length > 1 ? "TRUST THE BOXES." : "TRUST THE BOX.", `Don't trace inside. ${T.boxes.length > 1 ? "They already return" : "It already returns"} the right answer for the smaller input.`],
+      ["COMBINE.", `One expression: your answer, built from ${tVars(T)}.`],
+    ];
+    function trustForm(T) {
+      const d = tDraft(T.id);
+      const order = TS.order[T.id] || (TS.order[T.id] = { base: U.shuffle(T.baseOpts.map((_, i) => i)), comb: U.shuffle(T.combOpts.map((_, i) => i)) });
+      const inp = (key, label, ph, part) => {
+        const el = h("input", {
+          class: "xr-tin xr-tin--" + key,
+          value: d[key],
+          placeholder: ph,
+          spellcheck: "false",
+          autocomplete: "off",
+          autocapitalize: "off",
+          autocorrect: "off",
+          enterkeyhint: "go",
+          maxlength: "160",
+          "aria-label": label,
+          oninput: () => {
+            d[key] = el.value;
+            d.pick[part] = -1; // edited: it's your own answer now (judged live)
+            el.classList.remove("is-ok", "is-bad");
+            paintPicked();
+            live();
+          },
+          onkeydown: (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              trustCheck();
+            }
+          },
+        });
+        return el;
+      };
+      const iCond = inp("cond", "Base case: the condition that stops the recursion", "which input?", "base");
+      const iRet = inp("ret", "Base case: what it returns", "its answer", "base");
+      const iComb = inp("comb", `Combine: your answer, built from ${tVars(T)}`, `build it from ${tVars(T)}`, "comb");
+      const mCond = h("code", { class: "xr-tsv" });
+      const mRet = h("code", { class: "xr-tsv" });
+      const mComb = h("code", { class: "xr-tsv" });
+      const live = () => {
+        [
+          [mCond, d.cond],
+          [mRet, d.ret],
+          [mComb, d.comb],
+        ].forEach(([m, v]) => {
+          m.textContent = String(v || "").trim() || "…";
+          m.classList.toggle("is-empty", !String(v || "").trim());
+        });
+      };
+      live();
+      const codeCard = h(
+        "div",
+        { class: "card card--flat xr-tcode" },
+        h(
+          "div",
+          { class: "row xr-tcodeh" },
+          h("span", { class: "label label--red" }, "02 · TRUST · THE CALL IS SEALED"),
+          h("span", { class: "rg-grow" }),
+          h(
+            "button",
+            {
+              class: "rg-link",
+              onclick: () => {
+                sfx("whoosh");
+                Object.assign(d, { cond: "", ret: "", comb: "", pick: { base: -1, comb: -1 } });
+                [iCond, iRet, iComb].forEach((x) => {
+                  x.value = "";
+                  x.classList.remove("is-ok", "is-bad");
+                });
+                paintPicked();
+                live();
+              },
+            },
+            "CLEAR",
+          ),
+        ),
+        h(
+          "div",
+          { class: "xr-tfn" },
+          h("div", { class: "xr-tl" }, tHl(`def ${tSig(T)}:`)),
+          T.hint ? h("div", { class: "xr-tl xr-tl--1 xr-tl--hint" }, tHl("# " + T.hint)) : null,
+          h("div", { class: "xr-tl xr-tl--1 xr-tl--slot" }, h("span", { class: "xr-ttag" }, "(a) BASE"), tHl("if"), iCond, tHl(":")),
+          h("div", { class: "xr-tl xr-tl--2 xr-tl--slot" }, tHl("return"), iRet),
+          T.boxes.map((b) => h("div", { class: "xr-tl xr-tl--1 xr-tl--box" }, tHl(b.v + " ="), tSeal(b))),
+          h("div", { class: "xr-tl xr-tl--1 xr-tl--slot" }, h("span", { class: "xr-ttag" }, "(b) COMBINE"), tHl("return"), iComb),
+        ),
+        h(
+          "div",
+          { class: "xr-tsent", "aria-label": "Your trust sentence" },
+          h("div", { class: "xr-tsrow" }, h("span", { class: "xr-tsk" }, "BASE CASE"), h("span", null, "stop when ", mCond, " and return ", mRet)),
+          h(
+            "div",
+            { class: "xr-tsrow" },
+            h("span", { class: "xr-tsk" }, "ASSUME"),
+            h("span", null, T.boxes.map((b, i) => [i ? "; " : "", h("code", null, b.call), " is ", b.says])),
+          ),
+          h("div", { class: "xr-tsrow" }, h("span", { class: "xr-tsk" }, "THEN"), h("span", null, h("code", null, tSig(T)), " = ", mComb)),
+        ),
+      );
+      /* options: a fallback (touch screens, or no Python yet); typing your own is the main path */
+      const optBtn = (part, j, text) =>
+        h(
+          "button",
+          { class: "xr-topt", "data-part": part, "data-j": String(j), onclick: () => pickOpt(part, j) },
+          h("span", { class: "key" }, part === "base" ? "A" + (order.base.indexOf(j) + 1) : "B" + (order.comb.indexOf(j) + 1)),
+          h("code", null, text),
+        );
+      const showOpts = TS.opts[T.id] !== undefined ? TS.opts[T.id] : isCoarse() || !PYR || PYR.state === "failed" || !HTTP_OK;
+      const optsBody = h(
+        "div",
+        { class: "xr-topts" + (showOpts ? "" : " hidden") },
+        h("div", { class: "label xr-toptl" }, "(a) PICK A BASE CASE"),
+        h("div", { class: "xr-tobtns" }, order.base.map((j) => optBtn("base", j, `if ${T.baseOpts[j].c}: return ${T.baseOpts[j].r}`))),
+        h("div", { class: "label xr-toptl" }, "(b) PICK A COMBINE"),
+        h("div", { class: "xr-tobtns" }, order.comb.map((j) => optBtn("comb", j, `return ${T.combOpts[j].v}`))),
+        h("p", { class: "xr-tonote" }, "Picked answers are judged instantly from the answer key (each one was checked by running it). Typing your own earns full XP."),
+      );
+      const optsTog = h("button", { class: "rg-link xr-totog", onclick: () => toggleOpts() });
+      const setTog = (on) => (optsTog.textContent = on ? "HIDE THE OPTIONS" : "STUCK? PICK FROM OPTIONS · LESS XP");
+      setTog(showOpts);
+      function toggleOpts(force) {
+        const on = force !== undefined ? force : optsBody.classList.contains("hidden");
+        TS.opts[T.id] = on;
+        optsBody.classList.toggle("hidden", !on);
+        setTog(on);
+        if (force === undefined) sfx("click");
+      }
+      function paintPicked() {
+        optsBody.querySelectorAll(".xr-topt").forEach((b) => b.classList.toggle("on", d.pick[b.getAttribute("data-part")] === +b.getAttribute("data-j")));
+      }
+      function pickOpt(part, j) {
+        sfx("select");
+        if (part === "base") {
+          const o = T.baseOpts[j];
+          Object.assign(d, { cond: o.c, ret: o.r });
+          iCond.value = o.c;
+          iRet.value = o.r;
+        } else {
+          d.comb = T.combOpts[j].v;
+          iComb.value = d.comb;
+        }
+        d.pick[part] = j;
+        [iCond, iRet, iComb].forEach((x) => x.classList.remove("is-ok", "is-bad"));
+        paintPicked();
+        live();
+      }
+      paintPicked();
+      const optsCard = h("div", { class: "card card--flat xr-toptcard" }, h("div", { class: "row xr-toptcardh" }, h("span", { class: "label" }, "OPTIONS · A FALLBACK"), h("span", { class: "rg-grow" }), optsTog), optsBody);
+      const how = h(
+        "div",
+        { class: "card card--flat xr-thow" },
+        h("div", { class: "label" }, "HOW TO THINK IT"),
+        h(
+          "ol",
+          { class: "xr-tsteps" },
+          STEPS_TRUST(T).map(([b, t]) => h("li", null, h("b", null, b + " "), t)),
+        ),
+      );
+      const checkBtn = h("button", { class: "btn xr-tcheckbtn", onclick: () => trustCheck() }, "CHECK ↵");
+      const pyLineEl = h("div", { class: "xr-tpy" });
+      const verBox = h("div", { class: "xr-tverwrap", "aria-live": "polite" });
+      const act = h("div", { class: "xr-tact" }, h("div", { class: "cta-aura" }, checkBtn), pyLineEl);
+      tUI = { stage: "trust", T, d, iCond, iRet, iComb, checkBtn, pyLineEl, verBox, toggleOpts };
+      const prev = TS.ver[T.id];
+      if (prev) {
+        verBox.appendChild(trustVerdict(T, prev));
+        paintFields(prev.v);
+      }
+      if (!isCoarse() && !d.cond) setTimeout(() => !ctx.dead && iCond.isConnected && iCond.focus({ preventScroll: true }), 40);
+      return h(
+        "div",
+        { class: "xr-tgrid" },
+        h("div", { class: "xr-tcol xr-tcol--main" }, codeCard, act, verBox),
+        h("div", { class: "xr-tcol xr-tcol--side" }, optsCard, how),
+      );
+    }
+    function paintFields(v) {
+      const u = tUI;
+      if (!u || u.stage !== "trust" || !v) return;
+      const mark = (els, pv) =>
+        els.forEach((el) => {
+          el.classList.toggle("is-ok", !!(pv && pv.ok));
+          el.classList.toggle("is-bad", !!(pv && !pv.ok));
+        });
+      mark([u.iCond, u.iRet], v.base);
+      mark([u.iComb], v.comb);
+    }
+    /** a short line in the verdict box (empty fields, no Python, the runner failed) */
+    function tNote(kind, head, text) {
+      const u = tUI;
+      if (!u || !u.verBox) return;
+      u.verBox.replaceChildren(h("div", { class: "xr-tnote xr-tnote--" + kind }, h("div", { class: "label label--" + (kind === "bad" ? "red" : "amber") }, head), text ? h("div", null, text) : null));
+    }
+    function runnerNote(r, secs) {
+      if (r.kind === "timeout") return tNote("bad", `TIME LIMIT · ${secs} S`, "Python ran too long and was restarted: an endless loop? Check again.");
+      if (r.kind === "crash") return tNote("bad", "PYTHON CRASHED", PYR.crashText(r.msg));
+      if (r.kind === "unavailable") return tNote("bad", "PYTHON DIDN'T LOAD", "Pick from the options instead: they're judged from the answer key.");
+      if (r.kind === "error") return tNote("bad", "THE JUDGE FAILED", (r.res && r.res.error && r.res.error.last) || "No verdict came back. Check again.");
+      if (r.kind === "json" && r.data && r.data.fatal) return tNote("bad", "THE JUDGE FAILED", r.data.fatal);
+      return tNote("warn", "THE RUN DIDN'T FINISH", "Python was restarted. Check again.");
+    }
+    async function trustCheck() {
+      const u = tUI;
+      if (!u || u.stage !== "trust" || TS.busy) return;
+      const T = u.T;
+      const d = u.d;
+      d.cond = u.iCond.value;
+      d.ret = u.iRet.value;
+      d.comb = u.iComb.value;
+      const empty = !d.cond.trim() ? u.iCond : !d.ret.trim() ? u.iRet : !d.comb.trim() ? u.iComb : null;
+      if (empty) {
+        sfx("lock");
+        restartAnim(empty, "is-shake");
+        if (empty === u.iComb) tNote("warn", "(b) COMBINE IS EMPTY", `One expression that builds ${tSig(T)} from ${tVars(T)}.`);
+        else tNote("warn", "(a) BASE CASE FIRST", "Which input stops the recursion, and what does it return? Fill in both halves of the base case.");
+        if (!isCoarse()) empty.focus({ preventScroll: true });
+        return;
+      }
+      const meta = { src: "key", typedBase: d.pick.base < 0, typedComb: d.pick.comb < 0 };
+      tStore(T.id, (r) => r.checks++);
+      if (!meta.typedBase && !meta.typedComb) return trustShow(T, trustFromKey(T, d), meta);
+      if (!PYR || PYR.state === "failed" || !HTTP_OK) {
+        sfx("lock");
+        tNote("warn", "TYPED ANSWERS RUN IN PYTHON", HTTP_OK ? "Python isn't available right now (offline, or the CDN is blocked). Pick from the options instead: they're judged from the answer key." : "This page was opened as a file, where Python can't load. Open OPTIMAL// with PLAY.bat, or pick from the options: they're judged from the answer key.");
+        u.toggleOpts(true);
+        return;
+      }
+      meta.src = "py";
+      TS.busy = true;
+      const tok = tToken;
+      u.checkBtn.disabled = true;
+      u.checkBtn.textContent = PYR.state === "ready" ? "RUNNING…" : "LOADING PYTHON…";
+      if (PYR.state !== "ready") tNote("warn", "LOADING PYTHON", "The first check downloads about 12 MB (cached after). Picked options are judged instantly meanwhile.");
+      let r;
+      try {
+        r = await PYR.runJSON(TRUST_PY, JSON.stringify(trustCfg(T, "trust", { cond: d.cond, ret: d.ret, comb: d.comb })), 9000);
+      } catch (e) {
+        r = { kind: "crash", msg: String((e && e.message) || e) };
+      } finally {
+        TS.busy = false;
+        if (u.checkBtn.isConnected) {
+          u.checkBtn.disabled = false;
+          u.checkBtn.textContent = "CHECK ↵";
+        }
+      }
+      if (ctx.dead || tok !== tToken || !tUI || tUI.T !== T || tUI.stage !== "trust") return;
+      if (r.kind !== "json" || !r.data || r.data.fatal) {
+        sfx("wrong");
+        return runnerNote(r, 9);
+      }
+      if (r.data.syntax) {
+        const sx = r.data.syntax;
+        const el = sx.part === "cond" ? tUI.iCond : sx.part === "ret" ? tUI.iRet : tUI.iComb;
+        const name = sx.part === "cond" ? "(a) THE BASE CONDITION" : sx.part === "ret" ? "(a) THE BASE RETURN" : "(b) THE COMBINE";
+        sfx("wrong");
+        el.classList.add("is-bad");
+        restartAnim(el, "is-shake");
+        return tNote("bad", `${name} DOESN'T PARSE`, `${sx.msg}${sx.col ? ` (character ${sx.col})` : ""}. Type one Python expression, like the ones in the options.`);
+      }
+      trustShow(T, r.data, meta);
+    }
+    /** a verdict built from the answer key, for two picked options (check_trust.py proves each claim by running it) */
+    function trustFromKey(T, d) {
+      const part = (o) => (o.fail ? { ok: false, kind: o.fail.kind, at: o.fail.at != null ? o.fail.at : null } : { ok: true });
+      const base = part(T.baseOpts[d.pick.base]);
+      const comb = part(T.combOpts[d.pick.comb]);
+      const full = base.ok && comb.ok ? { ok: true, n: T.inputs.length, total: T.inputs.length, res: T.inputs.map(() => 1) } : null;
+      return { base, comb, full };
+    }
+    /** the option a part's answer is (picked, or typed to the letter): its lesson and misread travel with the verdict */
+    function tMatch(T, d, part) {
+      if (part === "base") {
+        const j = d.pick.base >= 0 ? d.pick.base : T.baseOpts.findIndex((o) => tNorm(o.c) === tNorm(d.cond) && tNorm(o.r) === tNorm(d.ret));
+        return j >= 0 ? { j, o: T.baseOpts[j] } : null;
+      }
+      const j = d.pick.comb >= 0 ? d.pick.comb : T.combOpts.findIndex((o) => tNorm(o.v) === tNorm(d.comb));
+      return j >= 0 ? { j, o: T.combOpts[j] } : null;
+    }
+    function trustShow(T, v, meta) {
+      const d = tDraft(T.id);
+      ["base", "comb"].forEach((part) => {
+        const pv = v[part];
+        const hit = pv && !pv.ok ? tMatch(T, d, part) : null;
+        if (hit && hit.o.fail && hit.o.fail.kind === pv.kind) {
+          pv.why = hit.o.why;
+          pv.m = hit.o.m || null;
+          const key = `${T.id}:${part}:${hit.j}`;
+          if (pv.m && !TS.noted[key]) {
+            TS.noted[key] = 1;
+            pv.pattern = noteMisread(pv.m, false).pattern;
+          }
+        }
+      });
+      const all = !!(v.base && v.base.ok && v.comb && v.comb.ok && v.full && v.full.ok);
+      meta.xp = all ? trustPassed(T, meta) : null;
+      const prev = TS.ver[T.id];
+      const ver = (TS.ver[T.id] = { v, meta, n: (prev ? prev.n : 0) + 1 });
+      const u = tUI;
+      if (!u || u.stage !== "trust" || u.T !== T) return;
+      const view = trustVerdict(T, ver);
+      u.verBox.replaceChildren(view);
+      paintFields(v);
+      if (all) {
+        sfx(meta.xp.first ? "rankup" : "correct");
+        restartAnim(view, "is-good");
+        if (meta.xp.xp) gainXP(meta.xp.xp, "range: trust", view.querySelector(".xr-twinbig") || view);
+        if (meta.xp.first) burstAt(view.querySelector(".xr-twinbig") || view, ["#3ef0b8", "#4fd1ff", "#ffc24b"]);
+        renderTrustChrome();
+      } else {
+        sfx("wrong");
+        restartAnim(view, "is-shake");
+      }
+      setTimeout(() => !ctx.dead && view.isConnected && view.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+    }
+    /** XP and progress for a passed Trust round: typing earns more than picking; a repeat earns nothing */
+    function trustPassed(T, meta) {
+      const r0 = tRec(T.id);
+      const both = meta.typedBase && meta.typedComb;
+      let xp = 0;
+      if (!r0.trusted) xp = 10 + (meta.typedBase ? 7 : 0) + (meta.typedComb ? 8 : 0);
+      else if (both && !r0.typed) xp = 15;
+      tStore(T.id, (r) => {
+        if (!r.trusted) r.trusted = U.todayKey();
+        if (both) r.typed = true;
+      });
+      if (!r0.trusted) {
+        OPT.player.log("range");
+        award("range_trust", "LEAP OF FAITH", "Passed a Trust round: the base case and the combine, with the recursive call sealed in a box.");
+      }
+      paintPresetPips();
+      return { xp, first: !r0.trusted, upgraded: !!r0.trusted && xp > 0, typed: both };
+    }
+    /** the head, picker and strip after progress changes, without rebuilding the screen you're on */
+    function renderTrustChrome() {
+      const T = curT();
+      const st = tStages(T.id);
+      const head = trustBox.querySelector(".xr-thead");
+      if (head) head.replaceWith(trustHead());
+      const picks = trustBox.querySelector(".xr-tpicks");
+      if (picks) picks.replaceWith(trustPicker(T));
+      const top = trustBox.querySelector(".xr-ttop");
+      if (top) top.replaceWith(trustTop(T, st, false));
+    }
+    function trustVerdict(T, ver) {
+      const v = ver.v;
+      const meta = ver.meta;
+      const all = !!(v.base && v.base.ok && v.comb && v.comb.ok && v.full && v.full.ok);
+      const row = (tag, label, pv, part) => {
+        const state = !pv ? "skip" : pv.ok ? "ok" : "bad";
+        const head = !pv ? "NOT RUN" : pv.ok ? (part === "full" ? `${pv.n}/${pv.total}` : "PASS") : T_HEAD[pv.kind] || "FAILS";
+        const at = pv && !pv.ok && pv.at != null ? tCall(T, pv.at) : "";
+        let text = "";
+        if (!pv) text = "It runs once (a) and (b) both pass.";
+        else if (pv.ok || meta.src !== "key" || !pv.why) text = trustMsg(T, part, pv);
+        else text = pv.why; // a picked option: its lesson IS the explanation
+        if (part === "full" && pv && !pv.ok && pv.n != null) text = `${pv.n} of ${pv.total} inputs right. ${text}`;
+        return h(
+          "div",
+          { class: "xr-trow is-" + state },
+          h("span", { class: "xr-tmark", "aria-hidden": "true" }, state === "ok" ? "✓" : state === "bad" ? "✕" : "—"),
+          h(
+            "div",
+            { class: "xr-trowb" },
+            h("div", { class: "xr-trowh" }, h("span", { class: "xr-trowt" }, tag ? h("b", null, tag + " ") : null, label), h("span", { class: "xr-trowk" }, head), at ? h("code", { class: "xr-trowat" }, at) : null),
+            text ? h("div", { class: "xr-trowm" }, text) : null,
+            meta.src !== "key" && pv && !pv.ok && pv.why ? misreadNoteWhy(pv) : null,
+            part === "full" && pv && Array.isArray(pv.res) ? tPips(pv.res) : null,
+          ),
+        );
+      };
+      let win = null;
+      if (all) {
+        const x = meta.xp || { xp: 0 };
+        const xpTxt = x.xp ? `+${x.xp} XP${x.upgraded ? " · TYPED IT THIS TIME" : !x.typed ? " · TYPE BOTH PARTS YOURSELF FOR +15 MORE" : ""}` : "ALREADY TRUSTED · NO XP";
+        win = h(
+          "div",
+          { class: "xr-twin" },
+          h("div", { class: "xr-twinrow" }, h("div", { class: "xr-twinbig" }, "TRUSTED"), h("span", { class: "chip " + (x.xp ? "chip--mint" : "") }, xpTxt)),
+          h("p", { class: "xr-twinsub" }, `You never traced ${T.fn}(), and it's right on all ${T.inputs.length} inputs. That's the declarative view: get the base case right, trust the smaller call, combine.`),
+          h(
+            "div",
+            { class: "xr-twinsent" },
+            h("span", { class: "label label--cyan" }, "THE TRUST SENTENCE"),
+            h("div", null, "Assume ", T.boxes.map((b, i) => [i ? " and " : "", h("code", null, b.call)]), ` ${T.boxes.length > 1 ? "are" : "is"} right; then I combine by ${T.by}.`),
+          ),
+          h("div", { class: "row xr-twinbtns" }, h("button", { class: "btn btn--mint", onclick: () => tStage("write") }, "NEXT · WRITE IT FROM SCRATCH ↵")),
+        );
+      }
+      return h(
+        "div",
+        { class: "xr-tver" + (all ? " is-pass" : "") },
+        h(
+          "div",
+          { class: "xr-tverh" },
+          h("span", { class: "label" }, `VERDICT · CHECK ${ver.n}`),
+          h("span", { class: "chip " + (meta.src === "key" ? "chip--cyan" : "chip--mint") }, meta.src === "key" ? "ANSWER KEY" : "LIVE PYTHON"),
+        ),
+        row("(a)", "BASE CASE", v.base, "base"),
+        row("(b)", "COMBINE · ONE LEVEL DEEP", v.comb, "comb"),
+        row("", "FULL RUN · REAL RECURSION", v.full, "full"),
+        win,
+      );
+    }
+    /** a typed answer that is exactly a known wrong option: name the misread behind it */
+    function misreadNoteWhy(pv) {
+      const M = pv.m && MODELS[pv.m];
+      return h(
+        "div",
+        { class: "xr-mnote" + (pv.pattern ? " is-pattern" : "") },
+        h("div", { class: "label " + (pv.pattern ? "label--amber" : "label--cyan") }, M ? (pv.pattern ? "PATTERN · " : "A KNOWN MISREAD · ") + M.name : "A KNOWN MISREAD"),
+        h("div", { class: "xr-msay" }, pv.why),
+        pv.pattern && M ? h("div", { class: "xr-mfix" }, M.fix) : null,
+      );
+    }
+
+    /* ---- 03 WRITE: the whole function from a blank editor, the same tests, and it has to recurse ---- */
+    function tEditor(onRun, onInput) {
+      const gut = h("div", { class: "xr-gutter", "aria-hidden": "true" });
+      const pre = h("pre", { class: "xr-hl", "aria-hidden": "true" });
+      const area = h("textarea", { class: "xr-ta xr-tta", spellcheck: "false", autocomplete: "off", autocapitalize: "off", autocorrect: "off", wrap: "off", "aria-label": "Your whole function, in Python" });
+      const el = h("div", { class: "xr-editor xr-teditor" }, gut, h("div", { class: "xr-codebox" }, pre, area));
+      let err = null;
+      const sync = () => {
+        const code = area.value;
+        const lines = code.split("\n");
+        pre.innerHTML = U.highlightPy(code)
+          .split("\n")
+          .map((l, i) => `<span class="xr-ln${err === i + 1 ? " is-err" : ""}">${l || " "}</span>`)
+          .join("");
+        gut.innerHTML = lines.map((_, i) => `<span${err === i + 1 ? ' class="is-err"' : ""}>${i + 1}</span>`).join("");
+        area.style.height = Math.max(8, lines.length + 1) * 21 + 30 + "px";
+        pre.scrollLeft = area.scrollLeft;
+      };
+      const ins = (str) => {
+        let ok = false;
+        try {
+          ok = document.execCommand("insertText", false, str);
+        } catch (e) {}
+        if (!ok) area.setRangeText(str, area.selectionStart, area.selectionEnd, "end");
+        sync();
+        onInput();
+      };
+      let escArm = false;
+      area.addEventListener("input", () => {
+        err = null;
+        sync();
+        onInput();
+      });
+      area.addEventListener("scroll", () => (pre.scrollLeft = area.scrollLeft));
+      area.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          escArm = true;
+          return;
+        }
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          onRun();
+          return;
+        }
+        if (e.key === "Tab" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          if (escArm) {
+            escArm = false;
+            return; // Esc then Tab: let focus leave the editor
+          }
+          e.preventDefault();
+          if (e.shiftKey) {
+            const v = area.value;
+            const ls = v.lastIndexOf("\n", area.selectionStart - 1) + 1;
+            const m = /^ {1,4}/.exec(v.slice(ls));
+            if (m) {
+              const keep = Math.max(ls, area.selectionStart - m[0].length);
+              area.setSelectionRange(ls, ls + m[0].length);
+              ins("");
+              area.setSelectionRange(keep, keep);
+            }
+          } else ins("    ");
+          return;
+        }
+        escArm = false;
+        if (e.key === "Enter" && !e.shiftKey && !e.altKey) {
+          const v = area.value;
+          const ls = v.lastIndexOf("\n", area.selectionStart - 1) + 1;
+          const line = v.slice(ls, area.selectionStart);
+          let ind = /^ */.exec(line)[0];
+          if (/:\s*(#.*)?$/.test(line)) ind += "    ";
+          e.preventDefault();
+          ins("\n" + ind);
+        }
+      });
+      return {
+        el,
+        area,
+        sync,
+        setErr(line) {
+          err = line || null;
+          sync();
+        },
+      };
+    }
+    function trustWrite(T, st) {
+      const d = tDraft(T.id);
+      const ed = tEditor(
+        () => writeCheck(),
+        () => (d.code = ed.area.value),
+      );
+      ed.area.value = d.code || "";
+      ed.area.placeholder = `def ${tSig(T)}:`;
+      ed.sync();
+      const checkBtn = h("button", { class: "btn xr-tcheckbtn", onclick: () => writeCheck() }, "CHECK ↵");
+      const pyLineEl = h("div", { class: "xr-tpy" });
+      const verBox = h("div", { class: "xr-tverwrap", "aria-live": "polite" });
+      tUI = { stage: "write", T, d, ed, checkBtn, pyLineEl, verBox };
+      const prev = TS.wver[T.id];
+      if (prev) {
+        verBox.appendChild(writeVerdict(T, prev));
+        if (prev.v.err && prev.v.err.line && prev.code === d.code) ed.setErr(prev.v.err.line);
+      }
+      if (!isCoarse()) setTimeout(() => !ctx.dead && ed.area.isConnected && ed.area.focus({ preventScroll: true }), 40);
+      const main = h(
+        "div",
+        { class: "xr-tcol xr-tcol--main" },
+        h(
+          "div",
+          { class: "card card--flat xr-tcode xr-twcard" },
+          h(
+            "div",
+            { class: "row xr-tcodeh" },
+            h("span", { class: "label label--red" }, "03 · WRITE · FROM A BLANK EDITOR"),
+            h("span", { class: "rg-grow" }),
+            h(
+              "button",
+              {
+                class: "rg-link",
+                onclick: () => {
+                  sfx("whoosh");
+                  d.code = "";
+                  ed.area.value = "";
+                  ed.setErr(null);
+                },
+              },
+              "CLEAR",
+            ),
+          ),
+          h("p", { class: "xr-twtask" }, "Write ", h("code", null, tSig(T)), `: it returns ${T.what}. The whole function, base case and all.`),
+          T.setup ? h("p", { class: "xr-twnote" }, "Node(val, left=None, right=None) is already defined for you: node.val, node.left, node.right.") : null,
+          ed.el,
+        ),
+        h("div", { class: "xr-tact" }, h("div", { class: "cta-aura" }, checkBtn), pyLineEl),
+        verBox,
+      );
+      const side = h(
+        "div",
+        { class: "xr-tcol xr-tcol--side" },
+        h(
+          "div",
+          { class: "card card--flat xr-thow" },
+          h("div", { class: "label" }, "THE SAME THREE MOVES"),
+          h(
+            "ol",
+            { class: "xr-tsteps" },
+            h("li", null, h("b", null, "BASE CASE FIRST. "), "The smallest inputs, and what each must return."),
+            h("li", null, h("b", null, "TRUST A SMALLER CALL. "), `Call ${T.fn}() on a smaller input and assume it's right. Make sure it really is smaller.`),
+            h("li", null, h("b", null, "COMBINE. "), "Build your answer from what it returns."),
+          ),
+        ),
+        h("div", { class: "card card--flat xr-ttests" }, h("div", { class: "label" }, `THE TESTS · ${T.inputs.length} INPUTS · SMALLEST FIRST`), h("div", { class: "xr-ttestl" }, T.inputs.map((l) => h("code", null, tCall(T, l))))),
+        !st.trust ? h("div", { class: "xr-ttip" }, h("b", null, "TIP · "), "Trust usually comes first: once the box makes sense, the whole function is a few lines.") : null,
+      );
+      return h("div", { class: "xr-tgrid xr-tgrid--write" }, main, side);
+    }
+    async function writeCheck() {
+      const u = tUI;
+      if (!u || u.stage !== "write" || TS.busy) return;
+      const T = u.T;
+      const code = u.ed.area.value;
+      u.d.code = code;
+      if (!code.trim()) {
+        sfx("lock");
+        restartAnim(u.ed.el, "is-shake");
+        tNote("warn", "THE EDITOR IS EMPTY", `Start with def ${tSig(T)}: and the base case.`);
+        if (!isCoarse()) u.ed.area.focus({ preventScroll: true });
+        return;
+      }
+      if (!PYR || PYR.state === "failed" || !HTTP_OK) {
+        sfx("lock");
+        return tNote("warn", "WRITE RUNS YOUR CODE IN PYTHON", HTTP_OK ? "Python isn't available right now (offline, or the CDN is blocked). Try again once it loads." : "This page was opened as a file, where Python can't load. Open OPTIMAL// with PLAY.bat.");
+      }
+      tStore(T.id, (r) => r.wchecks++);
+      TS.busy = true;
+      const tok = tToken;
+      u.checkBtn.disabled = true;
+      u.checkBtn.textContent = PYR.state === "ready" ? "RUNNING…" : "LOADING PYTHON…";
+      if (PYR.state !== "ready") tNote("warn", "LOADING PYTHON", "The first check downloads about 12 MB (cached after).");
+      let r;
+      try {
+        r = await PYR.runJSON(TRUST_PY, JSON.stringify(trustCfg(T, "write", { code })), 9000);
+      } catch (e) {
+        r = { kind: "crash", msg: String((e && e.message) || e) };
+      } finally {
+        TS.busy = false;
+        if (u.checkBtn.isConnected) {
+          u.checkBtn.disabled = false;
+          u.checkBtn.textContent = "CHECK ↵";
+        }
+      }
+      if (ctx.dead || tok !== tToken || !tUI || tUI.T !== T || tUI.stage !== "write") return;
+      if (r.kind !== "json" || !r.data || r.data.fatal) {
+        sfx("wrong");
+        return runnerNote(r, 9);
+      }
+      const v = r.data;
+      const first = v.ok && !tRec(T.id).wrote;
+      let xp = 0;
+      if (first) {
+        xp = 35;
+        tStore(T.id, (rec) => (rec.wrote = U.todayKey()));
+        OPT.player.log("range");
+        award("range_write", "FROM A BLANK PAGE", "Wrote a whole recursive function from an empty editor and passed every test.");
+        if (TRUST.every((X) => tRec(X.id).trusted && tRec(X.id).wrote)) award("range_copies", "THE COPIES MODEL", "Trace, Trust and Write done on every Trust function.");
+        paintPresetPips();
+      }
+      const prev = TS.wver[T.id];
+      const ver = (TS.wver[T.id] = { v, n: (prev ? prev.n : 0) + 1, xp, first, code });
+      const view = writeVerdict(T, ver);
+      tUI.verBox.replaceChildren(view);
+      tUI.ed.setErr(v.err && v.err.line ? v.err.line : null);
+      if (v.ok) {
+        sfx(first ? "rankup" : "correct");
+        restartAnim(view, "is-good");
+        if (xp) gainXP(xp, "range: write", view.querySelector(".xr-twinbig") || view);
+        if (first) burstAt(view.querySelector(".xr-twinbig") || view, ["#3ef0b8", "#4fd1ff", "#ffc24b"]);
+        renderTrustChrome();
+      } else {
+        sfx("wrong");
+        restartAnim(view, "is-shake");
+      }
+      setTimeout(() => !ctx.dead && view.isConnected && view.scrollIntoView({ block: "nearest", behavior: "smooth" }), 60);
+    }
+    function writeVerdict(T, ver) {
+      const v = ver.v;
+      let head;
+      let text;
+      let at = "";
+      if (v.stage === "load") {
+        const m = trustLoadMsg(T, v.err);
+        head = m.head;
+        text = m.text;
+      } else {
+        head = v.ok ? `${v.n}/${v.total}` : T_HEAD[v.kind] || "FAILS";
+        at = !v.ok && v.at != null ? tCall(T, v.at) : "";
+        text = trustMsg(T, "write", v);
+        if (!v.ok && v.kind !== "notrec") text = `${v.n} of ${v.total} tests pass. ${text}`;
+        // the smallest input crashing usually means a missing base case
+        if (!v.ok && v.kind === "crash" && v.at === T.inputs[0]) text += ` Base case first: what should ${tCall(T, v.at)} return?`;
+      }
+      const state = v.ok ? "ok" : "bad";
+      let win = null;
+      if (v.ok) {
+        const next = TRUST.find((X) => X !== T && !(tRec(X.id).trusted && tRec(X.id).wrote));
+        win = h(
+          "div",
+          { class: "xr-twin" },
+          h("div", { class: "xr-twinrow" }, h("div", { class: "xr-twinbig" }, "WRITTEN"), h("span", { class: "chip " + (ver.xp ? "chip--mint" : "") }, ver.xp ? `+${ver.xp} XP` : "WRITTEN BEFORE · NO XP")),
+          h("p", { class: "xr-twinsub" }, `Trace, Trust, Write: done for ${T.fn}(). From a blank editor, it passes all ${v.total} tests and really recurses.`),
+          next
+            ? h(
+                "div",
+                { class: "row xr-twinbtns" },
+                h(
+                  "button",
+                  {
+                    class: "btn btn--mint",
+                    onclick: () => {
+                      sfx("select");
+                      tSelect(next.id);
+                    },
+                  },
+                  `NEXT · ${next.kicker} ↵`,
+                ),
+              )
+            : h("p", { class: "xr-twinsub" }, "That was the last one: every Trust function traced, trusted and written."),
+        );
+      }
+      return h(
+        "div",
+        { class: "xr-tver" + (v.ok ? " is-pass" : "") },
+        h("div", { class: "xr-tverh" }, h("span", { class: "label" }, `VERDICT · CHECK ${ver.n}`), h("span", { class: "chip chip--mint" }, "LIVE PYTHON")),
+        h(
+          "div",
+          { class: "xr-trow is-" + state },
+          h("span", { class: "xr-tmark", "aria-hidden": "true" }, v.ok ? "✓" : "✕"),
+          h(
+            "div",
+            { class: "xr-trowb" },
+            h("div", { class: "xr-trowh" }, h("span", { class: "xr-trowt" }, "YOUR FUNCTION · REAL RECURSION"), h("span", { class: "xr-trowk" }, head), at ? h("code", { class: "xr-trowat" }, at) : null),
+            h("div", { class: "xr-trowm" }, text),
+            Array.isArray(v.res) ? tPips(v.res) : null,
+          ),
+        ),
+        win,
+      );
+    }
+    function pyTrustStatus() {
+      const u = tUI;
+      if (!u || !u.pyLineEl) return;
+      const n = u.T.inputs.length;
+      const what = u.stage === "write" ? `${n} TESTS` : `${n} INPUTS`;
+      let c = "dim";
+      let txt;
+      if (!HTTP_OK) {
+        c = "amber";
+        txt = u.stage === "write" ? "FILE MODE · WRITE NEEDS PYTHON: OPEN VIA PLAY.BAT" : "FILE MODE · TYPED ANSWERS NEED PYTHON (PLAY.BAT) · OPTIONS STILL WORK";
+      } else if (!PYR || PYR.state === "failed") {
+        c = "red";
+        txt = u.stage === "write" ? "PYTHON UNAVAILABLE · OFFLINE OR THE CDN IS BLOCKED" : "PYTHON UNAVAILABLE · PICK FROM THE OPTIONS (ANSWER KEY)";
+      } else if (PYR.state === "ready") {
+        c = "mint";
+        txt = `PYTHON ${PYR.python} READY · CHECK RUNS ${what}`;
+      } else if (PYR.state === "loading") {
+        c = "cyan pulse";
+        txt = `LOADING PYTHON${PYR.bytes ? ` · ${(PYR.bytes / 1e6).toFixed(1)} / ~${PYR.MB} MB` : ""}${u.stage === "write" ? "" : " · OPTIONS ARE JUDGED INSTANTLY"}`;
+      } else txt = PYR.restarts ? "PYTHON WAS RESTARTED · IT LOADS AGAIN ON YOUR NEXT CHECK" : `PYTHON LOADS ON YOUR FIRST CHECK · ~${PYR.MB} MB, CACHED AFTER`;
+      u.pyLineEl.replaceChildren(h("i", { class: "xr-dot xr-dot--" + c }), h("span", null, txt));
+    }
+    if (PYR) ctx.add(PYR.on(() => !ctx.dead && pyTrustStatus()));
+    function trustKey(e, onBtn) {
+      if (/^[1-9]$/.test(e.key) && TRUST[+e.key - 1]) {
+        e.preventDefault();
+        sfx("select");
+        tSelect(TRUST[+e.key - 1].id);
+        return;
+      }
+      if (e.key === "Enter" && !onBtn) {
+        const u = tUI;
+        if (!u) return;
+        e.preventDefault();
+        if (u.stage === "gate") trustGoTrace(u.T);
+        else if (u.stage === "trust") trustCheck();
+        else if (u.stage === "write") writeCheck();
+      }
+    }
+
     /* ---------- boot ---------- */
     ctx.add(() => {
       if (S.preset) saveEdits();
     });
     renderMisreads(null);
     if (params.mode === "drill") SESSION.xray.mode = "drill";
+    if (params.mode === "trust") {
+      SESSION.xray.mode = "trust";
+      if (TRUST_BY[params.preset]) trustOpen(params.preset);
+    }
     setMode(SESSION.xray.mode, false);
     selectPreset(want, false);
     renderStack(null, null, false);
     updateTransport();
-    if (HTTP_OK) PY.load(); // lazy: only now that the X-Ray lab is open
+    if (HTTP_OK && SESSION.xray.mode !== "trust") PY.load(); // lazy: only now that the X-Ray lab is open (Trust uses OPT.pyrun)
     run();
   }
 
@@ -9880,6 +11577,9 @@ def _opt_run(src, entry, cfg_json):
           if (!top.length) kids.push(h("span", { class: "rg-mrnone" }, "none yet"));
           top.slice(0, 3).forEach((id, i) => kids.push(h("span", { class: "rg-mr" + (i === 0 && ms[id] >= 2 ? " is-top" : "") }, `${MODELS[id].short} ×${ms[id]}`)));
           if (xs.drill && xs.drill.best) kids.push(h("span", { class: "rg-mr rg-mr--drill" }, `BASE-CASE DRILL ${xs.drill.best}/${DRILL_TOTAL}`));
+          const tr = xs.trust && typeof xs.trust === "object" ? xs.trust : {};
+          const got = (k) => TRUST.filter((T) => tr[T.id] && typeof tr[T.id] === "object" && tr[T.id][k]).length;
+          if (got("trusted") || got("wrote")) kids.push(h("span", { class: "rg-mr rg-mr--drill" }, `TRUST ${got("trusted")}/${TRUST.length} · WRITE ${got("wrote")}/${TRUST.length}`));
           return kids;
         })(),
       },
@@ -10037,6 +11737,8 @@ def _opt_run(src, entry, cfg_json):
       pyR, pyRR, TRACER_PY, PRESETS, CUSTOM, parseEntry, runSim, buildTrace, layoutTrace, fibCalls, sameValue, predictChoices, DP, GR, STRATS, CHALLENGES, parseField, parseCellVal, PYO_BASE, PY,
       // X-Ray v2 (checked by tools/check_xray.py)
       RETURN_PRESETS, MODELS, popModels, popChoices, popModelOf, orderOptions, printLines, loopLines, activeLines, fifoLines, ssNoUndo, ssOuterFirst, combineText, unfoldTrace, baseValue, pyPrint, DRILL, DRILL_TOTAL,
+      // X-Ray Trust mode (checked by tools/check_trust.py)
+      TRUST, TRUST_PY, TRUST_STEPS, TRUST_DEEP, trustCfg, trustMsg, trustLoadMsg,
       // DP Lab v2 (checked by tools/check_dp_lab.py)
       DP2, DPB, DPMIS, DP_SLOTS, DPPROBES, dpPretty, dpRun, dpTest, dpSuite, dpFirstWrong,
       // Greedy Lab v2 (checked by tools/check_greedy_lab.py)
