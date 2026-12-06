@@ -17,7 +17,7 @@ The ranked pool also contains tree-recursion problems (104, 226, 100, 112, 110, 
 (22, 90, 40, 131, 51), more DP (300, 53, 152, 62, 64, 1143, 72, 5, 416, 518, 494, 309), more greedy (45, 56, 122, 1029,
 846, 678, 135) and foundations for interleaving (1, 704, 33, 20, 739, 238, 347).
 
-## Season 02 — Patterns, Trees & Graphs  (in production: E06–E13 built)
+## Season 02 — Patterns, Trees & Graphs  (in production: E06–E14 built)
 
 Reordered on 2026-11-22 to follow [research C(b)](research/C_practitioner_methods.md): every major roadmap teaches
 the linear patterns (two pointers, sliding window, binary search, stacks) before trees and graphs. Every episode is
@@ -34,7 +34,7 @@ reduce → prove / break → template → stress test. Problem numbers are LeetC
 | E11 | **Heaps & Top-K** ✅ built | k-th largest, merge k lists, two-heap median | 703, 1046, 973, 215, 621, 295, 23 (+347) |
 | E12 | **Flood the Map** ✅ built | Graphs as adjacency lists; DFS vs BFS on grids; multi-source BFS = shortest path in unweighted graphs | 200 · 695 · 547 · 133 · 994 · 130 · 417 · 127 (8 new) |
 | E13 | **Order of Operations** ✅ built | Topological sort (Kahn's algorithm), cycle detection (three colours) — Course Schedule I/II | 207 · 210 · 2115 · 1462 · 802 · 2050 (6 new) |
-| E14 | Who's Connected? | Union-Find with path compression + union by rank | 684, 1584 (+547 from E12, re-solved with Union-Find) |
+| E14 | **Who's Connected?** ✅ built | Union-Find with path halving + union by size; Kruskal | 684 · 1319 · 990 · 721 · 1584 · 947 (6 new; +547 from E12, re-solved with Union-Find) |
 | E15 | The Weighted Road | Dijkstra with a heap; when BFS stops working | 743, 1631, 787, 778 |
 | E16 | Two Strings, One Table | 2D DP: LCS, edit distance, distinct subsequences | 97, 115, 221, 329 (+62, 64, 1143, 72) |
 | E17 | Knapsack & Interval DP | 0/1 vs unbounded knapsack, interval DP (burst balloons) | 474, 1049, 312 (+416, 518, 494, 322) |

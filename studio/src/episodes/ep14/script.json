@@ -1,0 +1,341 @@
+{
+  "id": "ep14",
+  "series": "season02",
+  "code": "S02 · E14",
+  "title": "Who's Connected?",
+  "tagline": "Groups that only ever merge: walk up to the root, link root to root, and the first edge inside one group is the extra one.",
+  "topic": "trees",
+  "level": 14,
+  "ratingBand": [
+    1400,
+    2050
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: n nodes, n edges and connected means exactly one cycle; the brute force (remove edges from the back and search what's left) costs at most 1,000 searches of about 4,000 steps, 4·10⁶ in all: it passes, so keep it as the oracle",
+    "Keep groups that only merge as a forest in one parent array: find walks up to the root, union hangs one root under the other, and the first edge whose two ends share a root is the redundant one",
+    "Prove it: that edge is the last cycle edge in the input; union by size keeps every node within log₂ n levels (a node only goes deeper when its group at least doubles: at most 9 levels in 1,000 nodes), and path compression makes each operation nearly constant on average",
+    "Reuse the template: count components with successful unions (LC 547, 1319), build a minimum spanning tree with Kruskal's algorithm (LC 1584), and stress test a draft that links nodes instead of roots"
+  ],
+  "matches": [
+    547,
+    684,
+    1319,
+    990,
+    721,
+    1584,
+    947
+  ],
+  "patternCard": {
+    "name": "UNION-FIND · DSU",
+    "rules": [
+      "CONSTRAINTS FIRST — count the questions asked",
+      "FIND — walk up to the root: the group's name",
+      "UNION — smaller root under the bigger one",
+      "SAME ROOT — already connected: an extra edge",
+      "STRESS TEST — tiny inputs, smallest first"
+    ],
+    "template": "def find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]  # halve the path\n        x = parent[x]\n    return x\ndef union(a, b):\n    a, b = find(a), find(b)\n    if a == b: return False            # already joined\n    if size[a] < size[b]:\n        a, b = b, a                    # a: bigger root\n    parent[b] = a\n    size[a] += size[b]\n    return True"
+  },
+  "flashcards": [
+    {
+      "q": "Redundant Connection (LC 684): n nodes, n edges, all connected. What do the constraints tell you, and what does the brute force cost?",
+      "a": "A tree needs only n − 1 edges, so there is exactly one cycle, and the answer is the cycle edge that comes last in the input. Brute force: remove edges from the back and search what's left: at most 1,000 searches of about 4,000 steps, 4·10⁶ in all. It passes, so keep it as the oracle."
+    },
+    {
+      "q": "Union-find: what do the parent array, find and union do?",
+      "a": "The parent array stores a forest: each group is a tree, and its root names the group. find(x) follows parents up to the root. union(a, b) finds both roots and hangs one under the other; it returns False when they are already the same root."
+    },
+    {
+      "q": "Why is the first edge whose two ends already share a root the answer to LC 684?",
+      "a": "Every edge before it joined two different groups, so none of them closed a loop. It closes the only cycle, so every other cycle edge came earlier: it is the last cycle edge in the input, exactly what the problem asks for."
+    },
+    {
+      "q": "Union by size: why is no node ever more than log₂ n levels below its root?",
+      "a": "A node goes one level deeper only when its root hangs under a group at least as big, so its group at least doubles. From one node that can happen at most 9 times within 1,000 nodes (2¹⁰ = 1,024 > 1,000). Path compression (halving) flattens the trees further: nearly constant time per operation on average."
+    },
+    {
+      "q": "Kruskal's algorithm in two sentences, and its cost on 1,000 points?",
+      "a": "Sort every edge by cost and keep an edge only if union joins two different groups; it keeps exactly n − 1 of them. 1,000 points make 499,500 edges: the sort (about 10⁷ steps) dominates, and each union is nearly free."
+    },
+    {
+      "q": "A draft hangs the second node under the first (parent[b] = a) instead of linking the roots. What does a stress test find?",
+      "a": "Test 2 of 600, three nodes: [[1, 3], [2, 3], [1, 2]]: draft None, brute force [1, 2]. Edge [2, 3] re-pointed node 3 and cut node 1 off from its group. Fix: link the roots; then all 600 pass. Both LeetCode examples only ever hung nodes that were still roots."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Remove one edge so the six nodes form a tree. If several edges work, take the one that comes last. Which edge?",
+      "code": "edges = [[1, 2], [3, 4], [2, 3], [1, 5], [4, 5], [5, 6]]",
+      "options": [
+        "[2, 3]",
+        "[1, 5]",
+        "[4, 5]",
+        "[5, 6]"
+      ],
+      "answer": 2,
+      "explain": "C. The edges form one cycle, 1-2-3-4-5: removing any of its five edges leaves a tree, and [4, 5] is the last of them in the input. [2, 3] and [1, 5] also leave trees but come earlier; removing [5, 6], the very last edge, cuts node 6 off."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · ONE LEVEL DEEPER",
+      "prompt": "Union by size just made node x one level deeper: its root went under another root. What is guaranteed?",
+      "code": "if size[a] < size[b]:\n    a, b = b, a      # a: the bigger root\nparent[b] = a        # b's whole tree moves down a level",
+      "options": [
+        "x's group at least doubled in size",
+        "x's group grew by exactly one node",
+        "x was the root of its group",
+        "x can never get deeper again"
+      ],
+      "answer": 0,
+      "explain": "A. x was in the smaller group (or one of equal size), and it joined a group at least as big, so its group at least doubled. B: the other group can be any size. C: every node of the smaller tree moves down, not only its root. D: it can happen again, up to 9 times within 1,000 nodes (2⁹ = 512 ≤ 1,000 < 1,024)."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · KRUSKAL",
+      "prompt": "Joining two points costs their Manhattan distance. What does Kruskal's algorithm pay to connect all five?",
+      "code": "points = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]",
+      "options": [
+        "18",
+        "20",
+        "23",
+        "25"
+      ],
+      "answer": 1,
+      "explain": "B, 20: it takes 3, 4 and 4, skips all three 7s (each would close a loop), then takes 9 to reach (3, 10). The four cheapest edges give 18 but leave (3, 10) out; joining every point to (2, 2) costs 23; walking from (0, 0) to the nearest unvisited point each time costs 25."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "find_redundant_connection([[1, 3], [2, 3], [1, 2]]): the draft returns None, the brute force [1, 2]. What went wrong?",
+      "code": "for a, b in edges:\n    if find(a) == find(b):\n        return [a, b]\n    parent[b] = a        # hang b under a",
+      "options": [
+        "There's no cycle, so the brute force is wrong",
+        "find stops one step short of the root",
+        "The edges must be sorted first",
+        "parent[b] = a re-pointed node 3 and cut node 1 off"
+      ],
+      "answer": 3,
+      "explain": "D. [1, 3] hung 3 under 1; then [2, 3] re-pointed 3 to 2, so node 1 lost its group and [1, 2] looked like a new link. Union must link the roots, parent[find(b)] = find(a): then all 600 tests pass. A: the three edges are a cycle. B: find does stop at a root. C: sorting gives [2, 3], but the answer is the last cycle edge in the input, [1, 2]."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode fourteen. Who's connected?",
+          "v": "Title slam S02 · E14 // WHO'S CONNECTED?"
+        },
+        {
+          "id": "b",
+          "say": "A network grows one cable at a time. Before each new cable, ask: are these two already connected? Usually not, and two groups become one. But if they are, the cable closes a loop: it's redundant.",
+          "key": "are these two already connected",
+          "v": "Seven computers in a loose wave; cables draw in one by one in a scrambled order; each merge flashes the joined group mint and the GROUPS counter ticks 7 → 1; the last cable joins the two far ends: both ring, ALREADY CONNECTED, the cable turns red and the loop it closes pulses red; REDUNDANT"
+        },
+        {
+          "id": "c",
+          "say": "That's LeetCode six eighty-four: Redundant Connection. A tree on n nodes got one extra edge. Return an edge whose removal leaves a tree; if several work, the one that comes last in the input.",
+          "v": "Card LC 684 · REDUNDANT CONNECTION (MEDIUM · ≈1500 EST.); TREE + 1 EDGE; example 1 [[1,2],[1,3],[2,3]] → [2,3]; example 2 [[1,2],[2,3],[3,4],[1,4],[1,5]]: the cycle 1-2-3-4 lights, its last edge in the input [1,4] ✓"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to a thousand nodes, with exactly as many edges, all connected. A tree needs only n minus one, so there's exactly one cycle. And one search of the whole graph costs about four thousand steps.",
+          "key": "exactly one cycle",
+          "v": "Loop 1 lit; constraints panel (n == edges.length, 3 ≤ n ≤ 1000, connected); TREE = n − 1 EDGES → n EDGES = EXACTLY ONE CYCLE; one search = n + n + 2(n − 1) ≈ 4,000 STEPS"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. Remove the last edge, and search what's left. If the search reaches every node, that edge is the answer; if not, try the one before. At most a thousand searches: four million steps. That passes, so keep it as your oracle. But it answers one question the slow way: are these two connected? Kruskal's algorithm asks that half a million times.",
+          "key": "keep it as your oracle",
+          "v": "Loop 2 lit; brute.py; example 2 graph: remove [1,5] → node 5 unreached ✗, put back; remove [1,4] → all 5 reached ✓ → [1,4]; ≤ 1,000 SEARCHES × ≈4,000 = 4·10⁶ STEPS ≈ 0.4 s ✓; ORACLE; ARE THESE TWO CONNECTED? · KRUSKAL: 499,500 TIMES"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Six nodes, six edges, in this order. Remove one edge to get a tree; if several work, take the last. Which one?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; nodes 1-6; the six edges draw in, in input order, each with its order badge; ? WHICH EDGE"
+        },
+        {
+          "id": "b",
+          "say": "C: four-five. The edges form one cycle, one through five. Removing any of its five edges leaves a tree, and four-five comes last. Removing five-six cuts node six off.",
+          "key": "four-five comes last",
+          "v": "The cycle 1-2-3-4-5 lights; the five cycle edges ✓ (each removal leaves a tree), badges 1 2 3 4 5: [4,5] is the last → C ✓; [5,6] removed → node 6 cut off ✗"
+        },
+        {
+          "id": "c",
+          "say": "Now find it without the picture. Give every node a parent: at first, itself. Each group is a tree, and its root names the group. To find a node's group, follow parents up to the root.",
+          "key": "its root names the group",
+          "v": "Forest view: six roots, each pointing at itself; the parent array 1 2 3 4 5 6 under them; ROOT = THE GROUP'S NAME"
+        },
+        {
+          "id": "d",
+          "say": "Edge one-two: different roots, so hang two under one. Three-four: four under three. Two-three: two's root is one, and three is a root, so link the roots: three under one. One-five: five joins. Four-five: four climbs to three, then to one. Five's root is one, too. Same root: that's the redundant edge.",
+          "key": "that's the redundant edge",
+          "v": "Edge by edge on the graph, the forest and the parent array: 2 → 1; 4 → 3; find(2) = 1, find(3) = 3 → 3 → 1; 5 → 1; find(4): 4 → 3 → 1, find(5): 5 → 1: SAME ROOT → [4, 5] REDUNDANT ✓ (= C)"
+        }
+      ]
+    },
+    {
+      "id": "uf",
+      "label": "Union-Find",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. Edges only ever join groups; nothing ever splits. That's exactly what union-find keeps: one parent array, a forest of trees, one root per group.",
+          "v": "Loop 4 lit; GROUPS ONLY MERGE; the forest with its parent array; UNION-FIND · ONE PARENT ARRAY · ONE ROOT PER GROUP"
+        },
+        {
+          "id": "b",
+          "say": "In code, find walks up until a node is its own parent. For each edge, find both roots. The same root means the edge is redundant. Otherwise, link one root under the other.",
+          "key": "link one root under the other",
+          "v": "redundant.py types in; each phrase lights its lines; the forest mirrors it (find(4) walks 4 → 3 → 1)"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. First, the answer is right. Every earlier edge joined two different groups, so none closed a loop. This one closes the only cycle, so the other cycle edges all came earlier: it's the last cycle edge in the input.",
+          "key": "last cycle edge in the input",
+          "v": "Loop 5 lit; CLAIM 1; the graph with the edges in input order: 1-4 mint (each joined two groups), 5 red (closes the only cycle), 6 dim (never reached); THE LAST CYCLE EDGE IN THE INPUT ✓"
+        },
+        {
+          "id": "b",
+          "say": "Second, speed. Find costs one step per level, and careless linking can build a chain almost a thousand levels deep. So link by size: the smaller group hangs under the bigger root. Now say a node just got one level deeper. What's guaranteed?",
+          "checkpoint": "cp2",
+          "v": "CLAIM 2 · SPEED; careless linking builds a chain 1 → 2 → … → 1000 (999 LEVELS); UNION BY SIZE: SMALLER UNDER BIGGER; node x one level deeper: ?"
+        },
+        {
+          "id": "c",
+          "say": "Its group at least doubled: it was in the smaller group, and joined one at least as big. A single node can double only nine times before passing a thousand, so no node is ever more than nine steps below its root.",
+          "key": "at least doubled",
+          "v": "x's group 1 → 2 → 4 → 8 as x goes one level deeper each time; 2⁹ = 512 ≤ 1,000 < 1,024 = 2¹⁰ → DEPTH ≤ 9"
+        },
+        {
+          "id": "d",
+          "say": "And path compression: as find walks up, every node it passes skips to its grandparent, halving the path. With both tricks, each operation is nearly constant on average: a thousand edges cost at most eighteen thousand steps, not four million.",
+          "v": "A path of six levels: find walks up, each node it passes skips to its grandparent: six levels → three; NEARLY CONSTANT · amortized O(α(n)), α(n) ≤ 4; bars UNION-FIND ≤ 18,000 vs BRUTE FORCE 4·10⁶"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Template & Kruskal",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Find walks up, halving the path. Union hangs the smaller root under the bigger, and returns False if they're already joined. Redundant Connection is then three lines: the first edge whose union fails.",
+          "key": "the first edge whose union fails",
+          "v": "Loop 6 lit; dsu.py (class DSU) types in, each phrase lights its lines; redundant.py: for a, b in edges: if not dsu.union(a, b): return [a, b]"
+        },
+        {
+          "id": "b",
+          "say": "Counting groups is the same loop: start at n, and subtract one for every union that succeeds. That's Number of Provinces, from episode twelve. And a network needs one moved cable per extra group.",
+          "key": "every union that succeeds",
+          "v": "GROUPS = n − SUCCESSFUL UNIONS; #547 (E12) re-solved; #1319 example 1: 4 computers, cables 0-1 ✓, 0-2 ✓, 1-2 ✗ (spare); GROUPS 4 → 3 → 2; MOVES = 2 − 1 = 1"
+        },
+        {
+          "id": "c",
+          "say": "The payoff: Min Cost to Connect All Points. Any two points can be joined, at their Manhattan distance. Kruskal's algorithm sorts every edge, cheapest first, and keeps an edge only if union joins two groups: exactly n minus one of them.",
+          "key": "cheapest first",
+          "v": "#1584; kruskal.py; the five points of example 1 on a grid with all ten candidate edges dashed; the sorted list of edges with their costs"
+        },
+        {
+          "id": "d",
+          "say": "Here are five points. What does Kruskal's algorithm pay to connect them?",
+          "checkpoint": "cp3",
+          "v": "The five points, ? TOTAL"
+        },
+        {
+          "id": "e",
+          "say": "Twenty. Three, four, and four. Then all three sevens would close a loop, so they're skipped, and nine reaches the last point. The four cheapest edges give eighteen, but leave that point out. A thousand points make half a million edges: the sort costs about ten million steps, and each union is nearly free.",
+          "key": "each union is nearly free",
+          "v": "Kruskal runs down the sorted list: 3 ✓, 4 ✓, 4 ✓, 7 ✗, 7 ✗, 7 ✗ (same root), 9 ✓; TOTAL 20 ✓; ghost: THE 4 CHEAPEST = 18 ✗ (3, 10) LEFT OUT; 1,000 POINTS → 499,500 EDGES · SORT ≈ 10⁷ STEPS"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft. For each new edge, it hangs the second node under the first: the node itself, not its root. It passes both LeetCode examples.",
+          "key": "the node itself, not its root",
+          "v": "Loop 7 lit; draft.py (parent[b] = a); the LC examples → [2, 3] ✓, [1, 4] ✓"
+        },
+        {
+          "id": "b",
+          "say": "Test it against the brute force on tiny random graphs, three to eight nodes: a hundred per size, smallest first.",
+          "key": "tiny random graphs",
+          "v": "stress.py (a random tree + one extra edge, shuffled; brute = step two's remove-and-search); the terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test two: three nodes. Edges one-three, two-three, then one-two. The draft finds no redundant edge at all. The brute force says one-two. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "Terminal: test 1 ✓ · test 2 · [[1, 3], [2, 3], [1, 2]] · draft None ≠ brute force [1, 2] ✗; the triangle with its edges in order"
+        },
+        {
+          "id": "d",
+          "say": "Edge two-three re-pointed node three from one to two, so node one was cut off from its group. Union must link roots, never nodes. Link the two roots instead, and all six hundred tests pass.",
+          "key": "link roots, never nodes",
+          "v": "Trace: [1,3]: 3 → 1; [2,3]: 3's arrow swings from 1 to 2: node 1 CUT OFF; [1,2]: roots 1 ≠ 2 → missed ✗; fixed.py: parent[find(b)] = find(a); rerun 600 / 600 ✓"
+        },
+        {
+          "id": "e",
+          "say": "Three nodes were enough. Both examples passed only because every node they hung was still a root.",
+          "key": "Three nodes were enough",
+          "v": "Mismatches per 100 tests by size; FIRST FAILURE: TEST 2, 3 NODES; the examples: every node the draft hung was a root"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card UNION-FIND · DSU"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first: count the questions you ask. Find walks up to the root. Union hangs the smaller root under the bigger. A shared root means already connected. And stress test, smallest first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Seven matches are queued, from Number of Provinces at about fourteen hundred, up to Most Stones Removed at about twenty fifty.",
+          "v": "Seven match cards: 547 (FROM E12) · 684 (IN THIS VIDEO) · 1319 · 990 · 721 · 1584 · 947 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: the weighted road.",
+          "v": "Teaser NEXT · S02 · E15 // THE WEIGHTED ROAD"
+        }
+      ]
+    }
+  ]
+}

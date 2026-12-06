@@ -95,6 +95,13 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   1462: { id: 1462, title: "Course Schedule IV", difficulty: "Medium", rating: 1700 },
   802: { id: 802, title: "Find Eventual Safe States", difficulty: "Medium", rating: 1950 },
   2050: { id: 2050, title: "Parallel Courses III", difficulty: "Hard", rating: 2100 },
+  // S02 · E14 Who's Connected?
+  684: { id: 684, title: "Redundant Connection", difficulty: "Medium", rating: 1500 },
+  1319: { id: 1319, title: "Number of Operations to Make Network Connected", difficulty: "Medium", rating: 1650 },
+  990: { id: 990, title: "Satisfiability of Equality Equations", difficulty: "Medium", rating: 1650 },
+  721: { id: 721, title: "Accounts Merge", difficulty: "Medium", rating: 1700 },
+  1584: { id: 1584, title: "Min Cost to Connect All Points", difficulty: "Medium", rating: 1850 },
+  947: { id: 947, title: "Most Stones Removed with Same Row or Column", difficulty: "Medium", rating: 2050 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

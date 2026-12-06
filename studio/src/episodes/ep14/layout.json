@@ -1,0 +1,1168 @@
+{
+ "id": "ep14",
+ "fps": 30,
+ "durationInFrames": 14253,
+ "seconds": 475.1,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2727,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 125,
+     "audio": "audio/ep14/open-a.wav",
+     "text": "Season two, episode fourteen. Who's connected?",
+     "segments": [
+      {
+       "text": "Season two, episode fourteen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 76,
+       "w": [0.6, 20.3, 39.0, 56.6]
+      },
+      {
+       "text": "Who's connected?",
+       "c": 30,
+       "from": 88,
+       "durationInFrames": 35,
+       "w": [88.3, 100.0]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 164,
+     "durationInFrames": 453,
+     "audio": "audio/ep14/open-b.wav",
+     "text": "A network grows one cable at a time. Before each new cable, ask: are these two already connected? Usually not, and two groups become one. But if they are, the cable closes a loop: it's redundant.",
+     "segments": [
+      {
+       "text": "A network grows one cable at a time.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 78,
+       "w": [0.6, 5.6, 23.2, 35.8, 43.3, 58.4, 63.4, 68.4]
+      },
+      {
+       "text": "Before each new cable, ask: are these two already connected?",
+       "c": 37,
+       "from": 90,
+       "durationInFrames": 126,
+       "w": [90.1, 103.7, 112.8, 119.6, 136.6, 163.2, 169.6, 178.1, 184.5, 199.4]
+      },
+      {
+       "text": "Usually not, and two groups become one.",
+       "c": 98,
+       "from": 232,
+       "durationInFrames": 86,
+       "w": [231.8, 254.3, 273.8, 280.4, 287.0, 300.3, 311.4]
+      },
+      {
+       "text": "But if they are, the cable closes a loop: it's redundant.",
+       "c": 138,
+       "from": 330,
+       "durationInFrames": 121,
+       "w": [329.7, 337.1, 342.0, 349.4, 356.7, 361.6, 376.4, 393.6, 398.5, 419.4, 427.2]
+      }
+     ],
+     "key": {
+      "text": "are these two already connected",
+      "at": 163
+     }
+    },
+    {
+     "id": "c",
+     "from": 635,
+     "durationInFrames": 447,
+     "audio": "audio/ep14/open-c.wav",
+     "text": "That's LeetCode six eighty-four: Redundant Connection. A tree on n nodes got one extra edge. Return an edge whose removal leaves a tree; if several work, the one that comes last in the input.",
+     "segments": [
+      {
+       "text": "That's LeetCode six eighty-four: Redundant Connection.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 116,
+       "w": [0.6, 11.1, 32.0, 42.4, 74.7, 97.1]
+      },
+      {
+       "text": "A tree on n nodes got one extra edge.",
+       "c": 55,
+       "from": 129,
+       "durationInFrames": 87,
+       "w": [128.7, 134.3, 145.6, 151.2, 156.8, 170.9, 182.1, 190.6, 207.4]
+      },
+      {
+       "text": "Return an edge whose removal leaves a tree; if several work, the one that comes last in the input.",
+       "c": 93,
+       "from": 228,
+       "durationInFrames": 217,
+       "w": [227.6, 243.3, 248.5, 256.3, 266.8, 287.7, 300.8, 306.0, 334.5, 340.3, 357.5, 380.1, 385.3, 393.1, 400.9, 411.3, 421.7, 426.9, 432.1]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1100,
+     "durationInFrames": 155,
+     "audio": "audio/ep14/open-d.wav",
+     "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 152,
+       "w": [0.6, 9.8, 16.7, 21.3, 37.3, 58.5, 71.3, 84.0, 94.3, 122.4, 130.0, 142.8]
+      }
+     ],
+     "key": {
+      "text": "from constraints to stress test",
+      "at": 84
+     }
+    },
+    {
+     "id": "e",
+     "from": 1273,
+     "durationInFrames": 524,
+     "audio": "audio/ep14/open-e.wav",
+     "text": "Step one: constraints. Up to a thousand nodes, with exactly as many edges, all connected. A tree needs only n minus one, so there's exactly one cycle. And one search of the whole graph costs about four thousand steps.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to a thousand nodes, with exactly as many edges, all connected.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 158,
+       "w": [62.5, 67.8, 75.7, 81.0, 99.5, 123.3, 131.5, 153.2, 158.7, 169.5, 191.0, 199.0]
+      },
+      {
+       "text": "A tree needs only n minus one, so there's exactly one cycle.",
+       "c": 90,
+       "from": 232,
+       "durationInFrames": 146,
+       "w": [232.3, 237.8, 248.6, 262.2, 275.7, 281.1, 297.4, 316.5, 324.2, 334.4, 354.8, 362.5]
+      },
+      {
+       "text": "And one search of the whole graph costs about four thousand steps.",
+       "c": 151,
+       "from": 389,
+       "durationInFrames": 133,
+       "w": [389.2, 397.4, 405.5, 419.1, 424.6, 430.0, 440.9, 451.8, 465.4, 479.0, 489.9, 508.9]
+      }
+     ],
+     "key": {
+      "text": "exactly one cycle",
+      "at": 334
+     }
+    },
+    {
+     "id": "f",
+     "from": 1815,
+     "durationInFrames": 873,
+     "audio": "audio/ep14/open-f.wav",
+     "text": "Step two: brute force, anyway. Remove the last edge, and search what's left. If the search reaches every node, that edge is the answer; if not, try the one before. At most a thousand searches: four million steps. That passes, so keep it as your oracle. But it answers one question the slow way: are these two connected? Kruskal's algorithm asks that half a million times.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "Remove the last edge, and search what's left.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 93,
+       "w": [85.8, 103.6, 109.5, 121.3, 140.7, 147.8, 159.5, 168.9]
+      },
+      {
+       "text": "If the search reaches every node, that edge is the answer; if not, try the one before.",
+       "c": 77,
+       "from": 190,
+       "durationInFrames": 191,
+       "w": [190.0, 195.3, 200.6, 213.8, 232.3, 242.9, 257.4, 267.4, 277.3, 284.0, 290.6, 320.4, 326.2, 337.8, 349.3, 355.1, 363.8]
+      },
+      {
+       "text": "At most a thousand searches: four million steps.",
+       "c": 164,
+       "from": 393,
+       "durationInFrames": 109,
+       "w": [392.8, 397.4, 408.8, 413.3, 429.3, 458.1, 469.8, 487.3]
+      },
+      {
+       "text": "That passes, so keep it as your oracle.",
+       "c": 213,
+       "from": 513,
+       "durationInFrames": 85,
+       "w": [513.4, 524.9, 552.4, 559.0, 567.8, 572.2, 576.6, 583.2]
+      },
+      {
+       "text": "But it answers one question the slow way: are these two connected?",
+       "c": 253,
+       "from": 610,
+       "durationInFrames": 133,
+       "w": [610.3, 618.3, 623.6, 636.8, 644.8, 666.0, 671.4, 682.0, 702.4, 709.3, 718.4, 725.3]
+      },
+      {
+       "text": "Kruskal's algorithm asks that half a million times.",
+       "c": 320,
+       "from": 759,
+       "durationInFrames": 112,
+       "w": [758.9, 781.3, 806.5, 817.7, 826.1, 834.5, 840.1, 856.9]
+      }
+     ],
+     "key": {
+      "text": "keep it as your oracle",
+      "at": 559
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2727,
+   "durationInFrames": 2212,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 340,
+     "audio": "audio/ep14/small-a.wav",
+     "text": "Step three: small cases. Six nodes, six edges, in this order. Remove one edge to get a tree; if several work, take the last. Which one?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Six nodes, six edges, in this order.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 86,
+       "w": [72.5, 84.4, 108.5, 119.0, 132.3, 137.5, 145.5]
+      },
+      {
+       "text": "Remove one edge to get a tree; if several work, take the last.",
+       "c": 62,
+       "from": 170,
+       "durationInFrames": 130,
+       "w": [170.4, 184.9, 192.1, 199.4, 206.6, 213.8, 218.7, 241.1, 246.5, 262.8, 273.6, 284.5, 289.9]
+      },
+      {
+       "text": "Which one?",
+       "c": 125,
+       "from": 312,
+       "durationInFrames": 26,
+       "w": [312.2, 326.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 604,
+     "durationInFrames": 420,
+     "audio": "audio/ep14/small-b.wav",
+     "text": "C: four-five. The edges form one cycle, one through five. Removing any of its five edges leaves a tree, and four-five comes last. Removing five-six cuts node six off.",
+     "segments": [
+      {
+       "text": "C: four-five.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 42,
+       "w": [0.6, 12.1]
+      },
+      {
+       "text": "The edges form one cycle, one through five.",
+       "c": 14,
+       "from": 54,
+       "durationInFrames": 101,
+       "w": [54.3, 59.5, 72.5, 85.4, 93.2, 120.3, 129.9, 142.7]
+      },
+      {
+       "text": "Removing any of its five edges leaves a tree, and four-five comes last.",
+       "c": 58,
+       "from": 167,
+       "durationInFrames": 156,
+       "w": [166.8, 186.3, 193.6, 198.5, 205.8, 215.5, 227.7, 239.9, 244.8, 266.5, 275.4, 299.0, 310.8]
+      },
+      {
+       "text": "Removing five-six cuts node six off.",
+       "c": 130,
+       "from": 334,
+       "durationInFrames": 84,
+       "w": [333.8, 356.3, 378.8, 390.0, 401.3, 412.5]
+      }
+     ],
+     "key": {
+      "text": "four-five comes last",
+      "at": 275
+     }
+    },
+    {
+     "id": "c",
+     "from": 1042,
+     "durationInFrames": 413,
+     "audio": "audio/ep14/small-c.wav",
+     "text": "Now find it without the picture. Give every node a parent: at first, itself. Each group is a tree, and its root names the group. To find a node's group, follow parents up to the root.",
+     "segments": [
+      {
+       "text": "Now find it without the picture.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 63,
+       "w": [0.6, 8.5, 21.8, 27.0, 42.9, 48.2]
+      },
+      {
+       "text": "Give every node a parent: at first, itself.",
+       "c": 33,
+       "from": 76,
+       "durationInFrames": 95,
+       "w": [75.8, 82.8, 92.2, 101.6, 106.3, 131.8, 137.8, 152.7]
+      },
+      {
+       "text": "Each group is a tree, and its root names the group.",
+       "c": 77,
+       "from": 182,
+       "durationInFrames": 108,
+       "w": [182.2, 193.0, 206.4, 211.8, 217.1, 240.9, 247.7, 254.4, 263.5, 274.8, 279.3]
+      },
+      {
+       "text": "To find a node's group, follow parents up to the root.",
+       "c": 129,
+       "from": 302,
+       "durationInFrames": 109,
+       "w": [302.2, 308.6, 319.2, 323.4, 334.0, 355.9, 369.7, 385.8, 390.4, 397.2, 401.8]
+      }
+     ],
+     "key": {
+      "text": "its root names the group",
+      "at": 248
+     }
+    },
+    {
+     "id": "d",
+     "from": 1473,
+     "durationInFrames": 700,
+     "audio": "audio/ep14/small-d.wav",
+     "text": "Edge one-two: different roots, so hang two under one. Three-four: four under three. Two-three: two's root is one, and three is a root, so link the roots: three under one. One-five: five joins. Four-five: four climbs to three, then to one. Five's root is one, too. Same root: that's the redundant edge.",
+     "segments": [
+      {
+       "text": "Edge one-two: different roots, so hang two under one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 105,
+       "w": [0.6, 10.5, 41.9, 57.8, 69.2, 76.0, 82.8, 89.7, 98.8]
+      },
+      {
+       "text": "Three-four: four under three.",
+       "c": 54,
+       "from": 117,
+       "durationInFrames": 61,
+       "w": [117.3, 141.7, 153.9, 166.1]
+      },
+      {
+       "text": "Two-three: two's root is one, and three is a root, so link the roots: three under one.",
+       "c": 84,
+       "from": 190,
+       "durationInFrames": 177,
+       "w": [190.1, 215.0, 225.6, 236.3, 241.6, 256.8, 263.5, 272.4, 276.9, 281.3, 290.2, 296.9, 305.8, 310.3, 334.7, 346.6, 358.5]
+      },
+      {
+       "text": "One-five: five joins.",
+       "c": 171,
+       "from": 379,
+       "durationInFrames": 60,
+       "w": [379.2, 403.7, 417.7]
+      },
+      {
+       "text": "Four-five: four climbs to three, then to one.",
+       "c": 193,
+       "from": 450,
+       "durationInFrames": 92,
+       "w": [449.9, 482.4, 491.5, 505.2, 512.0, 521.1, 527.9, 534.7]
+      },
+      {
+       "text": "Five's root is one, too.",
+       "c": 239,
+       "from": 553,
+       "durationInFrames": 52,
+       "w": [553.2, 568.7, 581.0, 587.2, 596.5]
+      },
+      {
+       "text": "Same root: that's the redundant edge.",
+       "c": 264,
+       "from": 617,
+       "durationInFrames": 80,
+       "w": [617.4, 630.0, 651.6, 661.9, 667.0, 690.0]
+      }
+     ],
+     "key": {
+      "text": "that's the redundant edge",
+      "at": 652
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 379,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "uf",
+   "label": "Union-Find",
+   "index": 2,
+   "from": 4939,
+   "durationInFrames": 901,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 418,
+     "audio": "audio/ep14/uf-a.wav",
+     "text": "Step four: reduce. Edges only ever join groups; nothing ever splits. That's exactly what union-find keeps: one parent array, a forest of trees, one root per group.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "Edges only ever join groups; nothing ever splits.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 118,
+       "w": [60.6, 73.9, 87.3, 95.3, 108.6, 136.2, 151.4, 160.5]
+      },
+      {
+       "text": "That's exactly what union-find keeps: one parent array, a forest of trees, one root per group.",
+       "c": 69,
+       "from": 190,
+       "durationInFrames": 226,
+       "w": [189.8, 199.9, 220.0, 227.5, 257.6, 286.1, 294.0, 309.8, 331.2, 336.5, 354.9, 360.1, 376.9, 384.7, 395.3, 403.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 457,
+     "durationInFrames": 405,
+     "audio": "audio/ep14/uf-b.wav",
+     "text": "In code, find walks up until a node is its own parent. For each edge, find both roots. The same root means the edge is redundant. Otherwise, link one root under the other.",
+     "segments": [
+      {
+       "text": "In code, find walks up until a node is its own parent.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 124,
+       "w": [0.6, 8.0, 33.6, 46.0, 58.3, 63.3, 75.6, 80.6, 90.5, 95.4, 102.8, 110.3]
+      },
+      {
+       "text": "For each edge, find both roots.",
+       "c": 55,
+       "from": 136,
+       "durationInFrames": 67,
+       "w": [136.1, 146.3, 156.5, 168.3, 180.7, 190.5]
+      },
+      {
+       "text": "The same root means the edge is redundant.",
+       "c": 87,
+       "from": 215,
+       "durationInFrames": 94,
+       "w": [214.5, 220.6, 232.7, 244.9, 260.0, 266.1, 275.2, 281.3]
+      },
+      {
+       "text": "Otherwise, link one root under the other.",
+       "c": 130,
+       "from": 320,
+       "durationInFrames": 83,
+       "w": [320.2, 351.7, 362.0, 369.7, 380.1, 390.4, 395.5]
+      }
+     ],
+     "key": {
+      "text": "link one root under the other",
+      "at": 352
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "prove",
+   "label": "Prove It",
+   "index": 3,
+   "from": 5840,
+   "durationInFrames": 2539,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 556,
+     "audio": "audio/ep14/prove-a.wav",
+     "text": "Step five: prove it. First, the answer is right. Every earlier edge joined two different groups, so none closed a loop. This one closes the only cycle, so the other cycle edges all came earlier: it's the last cycle edge in the input.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "First, the answer is right.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 55,
+       "w": [62.6, 78.8, 85.3, 98.3, 104.8]
+      },
+      {
+       "text": "Every earlier edge joined two different groups, so none closed a loop.",
+       "c": 49,
+       "from": 129,
+       "durationInFrames": 141,
+       "w": [129.5, 139.5, 152.1, 159.7, 174.8, 182.4, 200.0, 226.1, 233.5, 240.9, 255.8, 260.7]
+      },
+      {
+       "text": "This one closes the only cycle, so the other cycle edges all came earlier: it's the last cycle edge in the input.",
+       "c": 120,
+       "from": 282,
+       "durationInFrames": 272,
+       "w": [282.0, 290.7, 299.4, 319.8, 325.6, 340.2, 367.7, 376.4, 382.2, 391.0, 408.4, 423.0, 431.7, 443.4, 476.9, 485.4, 491.1, 502.5, 519.5, 528.1, 533.7, 539.4]
+      }
+     ],
+     "key": {
+      "text": "last cycle edge in the input",
+      "at": 491
+     }
+    },
+    {
+     "id": "b",
+     "from": 595,
+     "durationInFrames": 566,
+     "audio": "audio/ep14/prove-b.wav",
+     "text": "Second, speed. Find costs one step per level, and careless linking can build a chain almost a thousand levels deep. So link by size: the smaller group hangs under the bigger root. Now say a node just got one level deeper. What's guaranteed?",
+     "segments": [
+      {
+       "text": "Second, speed.",
+       "c": 0,
+       "from": 0,
+       "durationInFrames": 37,
+       "w": [0.4, 20.8]
+      },
+      {
+       "text": "Find costs one step per level, and careless linking can build a chain almost a thousand levels deep.",
+       "c": 15,
+       "from": 50,
+       "durationInFrames": 224,
+       "w": [49.5, 63.4, 77.3, 85.7, 96.8, 105.2, 134.3, 141.7, 156.6, 171.5, 178.9, 188.9, 193.8, 206.3, 226.1, 231.1, 248.5, 263.4]
+      },
+      {
+       "text": "So link by size: the smaller group hangs under the bigger root.",
+       "c": 116,
+       "from": 285,
+       "durationInFrames": 133,
+       "w": [284.7, 294.4, 307.2, 316.9, 341.3, 346.2, 361.1, 373.4, 383.3, 393.2, 398.1, 408.0]
+      },
+      {
+       "text": "Now say a node just got one level deeper.",
+       "c": 180,
+       "from": 430,
+       "durationInFrames": 85,
+       "w": [429.6, 437.1, 444.6, 449.6, 459.6, 472.1, 482.2, 489.7, 502.2]
+      },
+      {
+       "text": "What's guaranteed?",
+       "c": 222,
+       "from": 526,
+       "durationInFrames": 37,
+       "w": [526.4, 537.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 1404,
+     "durationInFrames": 477,
+     "audio": "audio/ep14/prove-c.wav",
+     "text": "Its group at least doubled: it was in the smaller group, and joined one at least as big. A single node can double only nine times before passing a thousand, so no node is ever more than nine steps below its root.",
+     "segments": [
+      {
+       "text": "Its group at least doubled: it was in the smaller group, and joined one at least as big.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 176,
+       "w": [0.6, 7.5, 19.1, 23.7, 35.2, 64.1, 68.8, 75.8, 80.5, 85.2, 99.4, 114.6, 122.4, 137.9, 145.7, 150.8, 163.8, 168.9]
+      },
+      {
+       "text": "A single node can double only nine times before passing a thousand, so no node is ever more than nine steps below its root.",
+       "c": 89,
+       "from": 188,
+       "durationInFrames": 287,
+       "w": [188.4, 194.0, 210.8, 222.0, 230.4, 244.3, 258.3, 269.5, 283.5, 300.3, 314.3, 319.9, 355.5, 363.9, 372.2, 383.4, 389.0, 397.4, 408.5, 416.9, 428.1, 442.0, 456.0, 464.3]
+      }
+     ],
+     "key": {
+      "text": "at least doubled",
+      "at": 19
+     }
+    },
+    {
+     "id": "d",
+     "from": 1899,
+     "durationInFrames": 601,
+     "audio": "audio/ep14/prove-d.wav",
+     "text": "And path compression: as find walks up, every node it passes skips to its grandparent, halving the path. With both tricks, each operation is nearly constant on average: a thousand edges cost at most eighteen thousand steps, not four million.",
+     "segments": [
+      {
+       "text": "And path compression: as find walks up, every node it passes skips to its grandparent, halving the path.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 243,
+       "w": [0.6, 8.9, 17.2, 58.4, 64.3, 79.3, 94.3, 111.2, 120.7, 130.3, 135.2, 147.1, 159.1, 166.3, 173.6, 211.1, 227.3, 233.7]
+      },
+      {
+       "text": "With both tricks, each operation is nearly constant on average: a thousand edges cost at most eighteen thousand steps, not four million.",
+       "c": 105,
+       "from": 255,
+       "durationInFrames": 344,
+       "w": [255.2, 263.5, 274.7, 300.2, 310.9, 337.6, 343.0, 356.4, 380.4, 385.8, 422.9, 428.9, 449.9, 465.0, 477.0, 483.1, 498.1, 516.2, 537.2, 561.5, 572.1, 582.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1179,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "template",
+   "label": "Template & Kruskal",
+   "index": 4,
+   "from": 8379,
+   "durationInFrames": 2770,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 507,
+     "audio": "audio/ep14/template-a.wav",
+     "text": "Step six: the template. Find walks up, halving the path. Union hangs the smaller root under the bigger, and returns False if they're already joined. Redundant Connection is then three lines: the first edge whose union fails.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Find walks up, halving the path.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 66,
+       "w": [66.5, 81.3, 96.2, 102.2, 117.1, 123.1]
+      },
+      {
+       "text": "Union hangs the smaller root under the bigger, and returns False if they're already joined.",
+       "c": 57,
+       "from": 143,
+       "durationInFrames": 187,
+       "w": [143.3, 162.3, 173.1, 178.5, 194.8, 205.6, 216.4, 221.9, 247.1, 254.6, 272.3, 282.3, 287.4, 297.5, 315.1]
+      },
+      {
+       "text": "Redundant Connection is then three lines: the first edge whose union fails.",
+       "c": 149,
+       "from": 341,
+       "durationInFrames": 164,
+       "w": [341.2, 364.8, 385.8, 391.1, 398.9, 409.4, 436.0, 441.4, 454.7, 462.8, 473.4, 492.1]
+      }
+     ],
+     "key": {
+      "text": "the first edge whose union fails",
+      "at": 436
+     }
+    },
+    {
+     "id": "b",
+     "from": 546,
+     "durationInFrames": 455,
+     "audio": "audio/ep14/template-b.wav",
+     "text": "Counting groups is the same loop: start at n, and subtract one for every union that succeeds. That's Number of Provinces, from episode twelve. And a network needs one moved cable per extra group.",
+     "segments": [
+      {
+       "text": "Counting groups is the same loop: start at n, and subtract one for every union that succeeds.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 222,
+       "w": [0.6, 18.1, 33.0, 38.0, 43.0, 53.0, 78.9, 99.5, 106.4, 121.8, 129.3, 149.4, 156.9, 167.0, 177.0, 194.6, 202.1]
+      },
+      {
+       "text": "That's Number of Provinces, from episode twelve.",
+       "c": 94,
+       "from": 234,
+       "durationInFrames": 99,
+       "w": [233.9, 243.3, 255.2, 259.9, 292.8, 302.8, 320.3]
+      },
+      {
+       "text": "And a network needs one moved cable per extra group.",
+       "c": 143,
+       "from": 345,
+       "durationInFrames": 108,
+       "w": [344.6, 351.8, 356.6, 373.4, 385.5, 392.7, 404.7, 419.2, 426.4, 440.8]
+      }
+     ],
+     "key": {
+      "text": "every union that succeeds",
+      "at": 167
+     }
+    },
+    {
+     "id": "c",
+     "from": 1019,
+     "durationInFrames": 576,
+     "audio": "audio/ep14/template-c.wav",
+     "text": "The payoff: Min Cost to Connect All Points. Any two points can be joined, at their Manhattan distance. Kruskal's algorithm sorts every edge, cheapest first, and keeps an edge only if union joins two groups: exactly n minus one of them.",
+     "segments": [
+      {
+       "text": "The payoff: Min Cost to Connect All Points.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 100,
+       "w": [0.6, 7.4, 36.3, 44.1, 54.4, 62.2, 77.8, 85.5]
+      },
+      {
+       "text": "Any two points can be joined, at their Manhattan distance.",
+       "c": 44,
+       "from": 113,
+       "durationInFrames": 117,
+       "w": [112.7, 119.9, 127.0, 141.2, 148.4, 155.5, 180.2, 185.4, 193.2, 211.3]
+      },
+      {
+       "text": "Kruskal's algorithm sorts every edge, cheapest first, and keeps an edge only if union joins two groups: exactly n minus one of them.",
+       "c": 103,
+       "from": 240,
+       "durationInFrames": 334,
+       "w": [240.3, 263.1, 288.8, 305.9, 317.3, 338.1, 362.3, 389.6, 396.7, 408.5, 413.3, 420.4, 432.2, 436.9, 453.5, 467.7, 474.8, 507.3, 529.6, 535.2, 551.9, 560.3, 565.9]
+      }
+     ],
+     "key": {
+      "text": "cheapest first",
+      "at": 338
+     }
+    },
+    {
+     "id": "d",
+     "from": 1613,
+     "durationInFrames": 153,
+     "audio": "audio/ep14/template-d.wav",
+     "text": "Here are five points. What does Kruskal's algorithm pay to connect them?",
+     "segments": [
+      {
+       "text": "Here are five points.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 45,
+       "w": [0.6, 9.1, 17.6, 29.0]
+      },
+      {
+       "text": "What does Kruskal's algorithm pay to connect them?",
+       "c": 22,
+       "from": 58,
+       "durationInFrames": 93,
+       "w": [57.8, 65.1, 72.5, 92.1, 114.1, 121.5, 128.8, 143.5]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 2009,
+     "durationInFrames": 722,
+     "audio": "audio/ep14/template-e.wav",
+     "text": "Twenty. Three, four, and four. Then all three sevens would close a loop, so they're skipped, and nine reaches the last point. The four cheapest edges give eighteen, but leave that point out. A thousand points make half a million edges: the sort costs about ten million steps, and each union is nearly free.",
+     "segments": [
+      {
+       "text": "Twenty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 25,
+       "w": [0.6]
+      },
+      {
+       "text": "Three, four, and four.",
+       "c": 8,
+       "from": 37,
+       "durationInFrames": 44,
+       "w": [37.2, 49.0, 60.8, 69.7]
+      },
+      {
+       "text": "Then all three sevens would close a loop, so they're skipped, and nine reaches the last point.",
+       "c": 31,
+       "from": 93,
+       "durationInFrames": 196,
+       "w": [93.1, 101.1, 109.0, 119.5, 135.4, 143.3, 156.5, 161.8, 184.8, 192.0, 201.5, 226.6, 234.1, 244.1, 261.6, 266.6, 276.6]
+      },
+      {
+       "text": "The four cheapest edges give eighteen, but leave that point out.",
+       "c": 126,
+       "from": 301,
+       "durationInFrames": 128,
+       "w": [300.7, 306.0, 316.6, 337.8, 351.1, 359.0, 385.9, 393.1, 402.6, 409.8, 421.8]
+      },
+      {
+       "text": "A thousand points make half a million edges: the sort costs about ten million steps, and each union is nearly free.",
+       "c": 191,
+       "from": 440,
+       "durationInFrames": 280,
+       "w": [440.4, 446.0, 465.2, 481.8, 492.8, 501.1, 506.6, 523.1, 555.2, 561.0, 575.6, 590.3, 604.9, 613.6, 631.2, 655.8, 663.6, 673.9, 692.0, 697.1, 710.0]
+      }
+     ],
+     "key": {
+      "text": "each union is nearly free",
+      "at": 664
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1784,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 5,
+   "from": 11149,
+   "durationInFrames": 2081,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 417,
+     "audio": "audio/ep14/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft. For each new edge, it hangs the second node under the first: the node itself, not its root. It passes both LeetCode examples.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 46,
+       "w": [71.7, 83.1, 88.9, 103.2]
+      },
+      {
+       "text": "For each new edge, it hangs the second node under the first: the node itself, not its root.",
+       "c": 47,
+       "from": 129,
+       "durationInFrames": 200,
+       "w": [129.1, 139.6, 150.1, 157.9, 175.9, 181.0, 191.2, 196.3, 211.6, 221.8, 231.9, 237.0, 267.7, 273.1, 283.8, 299.9, 310.6, 318.7]
+      },
+      {
+       "text": "It passes both LeetCode examples.",
+       "c": 139,
+       "from": 341,
+       "durationInFrames": 74,
+       "w": [341.1, 346.4, 359.6, 370.2, 391.4]
+      }
+     ],
+     "key": {
+      "text": "the node itself, not its root",
+      "at": 268
+     }
+    },
+    {
+     "id": "b",
+     "from": 456,
+     "durationInFrames": 257,
+     "audio": "audio/ep14/stress-b.wav",
+     "text": "Test it against the brute force on tiny random graphs, three to eight nodes: a hundred per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against the brute force on tiny random graphs, three to eight nodes: a hundred per size, smallest first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 254,
+       "w": [0.6, 10.8, 15.8, 31.1, 36.2, 48.8, 61.5, 66.6, 79.3, 94.6, 115.7, 125.2, 132.4, 139.5, 168.4, 173.6, 191.5, 199.2, 217.5, 240.6]
+      }
+     ],
+     "key": {
+      "text": "tiny random graphs",
+      "at": 67
+     }
+    },
+    {
+     "id": "c",
+     "from": 731,
+     "durationInFrames": 406,
+     "audio": "audio/ep14/stress-c.wav",
+     "text": "The first mismatch is test two: three nodes. Edges one-three, two-three, then one-two. The draft finds no redundant edge at all. The brute force says one-two. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test two: three nodes.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 100,
+       "w": [0.6, 5.8, 18.7, 36.8, 42.0, 52.4, 73.0, 85.2]
+      },
+      {
+       "text": "Edges one-three, two-three, then one-two.",
+       "c": 45,
+       "from": 112,
+       "durationInFrames": 89,
+       "w": [112.0, 126.2, 154.2, 176.0, 184.2]
+      },
+      {
+       "text": "The draft finds no redundant edge at all.",
+       "c": 87,
+       "from": 212,
+       "durationInFrames": 84,
+       "w": [212.4, 217.5, 230.2, 245.4, 253.1, 275.9, 283.5, 288.6]
+      },
+      {
+       "text": "The brute force says one-two.",
+       "c": 129,
+       "from": 308,
+       "durationInFrames": 54,
+       "w": [308.0, 313.1, 325.8, 338.6, 346.2]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 159,
+       "from": 373,
+       "durationInFrames": 31,
+       "w": [373.2, 382.5, 394.9]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1380,
+     "durationInFrames": 429,
+     "audio": "audio/ep14/stress-d.wav",
+     "text": "Edge two-three re-pointed node three from one to two, so node one was cut off from its group. Union must link roots, never nodes. Link the two roots instead, and all six hundred tests pass.",
+     "segments": [
+      {
+       "text": "Edge two-three re-pointed node three from one to two, so node one was cut off from its group.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 199,
+       "w": [0.6, 8.8, 28.1, 55.6, 66.5, 77.5, 88.5, 96.8, 105.0, 127.2, 134.4, 144.1, 151.3, 158.5, 165.8, 170.6, 180.2, 187.4]
+      },
+      {
+       "text": "Union must link roots, never nodes.",
+       "c": 94,
+       "from": 211,
+       "durationInFrames": 82,
+       "w": [210.7, 226.5, 235.5, 244.5, 264.4, 277.1]
+      },
+      {
+       "text": "Link the two roots instead, and all six hundred tests pass.",
+       "c": 130,
+       "from": 305,
+       "durationInFrames": 123,
+       "w": [304.8, 314.9, 319.9, 327.5, 340.1, 368.2, 375.4, 382.5, 392.0, 408.7, 420.6]
+      }
+     ],
+     "key": {
+      "text": "link roots, never nodes",
+      "at": 236
+     }
+    },
+    {
+     "id": "e",
+     "from": 1827,
+     "durationInFrames": 215,
+     "audio": "audio/ep14/stress-e.wav",
+     "text": "Three nodes were enough. Both examples passed only because every node they hung was still a root.",
+     "segments": [
+      {
+       "text": "Three nodes were enough.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 11.5, 25.2, 33.3]
+      },
+      {
+       "text": "Both examples passed only because every node they hung was still a root.",
+       "c": 25,
+       "from": 56,
+       "durationInFrames": 157,
+       "w": [56.0, 67.6, 93.8, 105.5, 120.1, 134.6, 146.3, 157.9, 166.7, 175.4, 184.2, 195.8, 201.6]
+      }
+     ],
+     "key": {
+      "text": "Three nodes were enough",
+      "at": 1
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1155,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 6,
+   "from": 13230,
+   "durationInFrames": 1023,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep14/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 436,
+     "audio": "audio/ep14/outro-b.wav",
+     "text": "Constraints first: count the questions you ask. Find walks up to the root. Union hangs the smaller root under the bigger. A shared root means already connected. And stress test, smallest first.",
+     "segments": [
+      {
+       "text": "Constraints first: count the questions you ask.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 101,
+       "w": [0.6, 27.1, 49.6, 61.4, 66.1, 87.2, 94.2]
+      },
+      {
+       "text": "Find walks up to the root.",
+       "c": 48,
+       "from": 113,
+       "durationInFrames": 53,
+       "w": [112.9, 125.7, 138.4, 143.5, 151.1, 156.2]
+      },
+      {
+       "text": "Union hangs the smaller root under the bigger.",
+       "c": 75,
+       "from": 178,
+       "durationInFrames": 86,
+       "w": [178.0, 196.3, 206.7, 212.0, 227.6, 238.1, 248.5, 253.7]
+      },
+      {
+       "text": "A shared root means already connected.",
+       "c": 122,
+       "from": 276,
+       "durationInFrames": 73,
+       "w": [275.8, 280.7, 290.5, 300.3, 312.5, 329.6]
+      },
+      {
+       "text": "And stress test, smallest first.",
+       "c": 161,
+       "from": 361,
+       "durationInFrames": 73,
+       "w": [360.9, 369.5, 383.9, 399.0, 420.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 545,
+     "durationInFrames": 281,
+     "audio": "audio/ep14/outro-c.wav",
+     "text": "Seven matches are queued, from Number of Provinces at about fourteen hundred, up to Most Stones Removed at about twenty fifty.",
+     "segments": [
+      {
+       "text": "Seven matches are queued, from Number of Provinces at about fourteen hundred, up to Most Stones Removed at about twenty fifty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 278,
+       "w": [0.6, 14.3, 30.7, 39.0, 65.3, 74.0, 85.0, 89.4, 111.4, 115.8, 126.8, 144.4, 174.9, 180.0, 187.5, 200.2, 215.3, 233.0, 238.1, 250.7, 265.9]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 844,
+     "durationInFrames": 80,
+     "audio": "audio/ep14/outro-d.wav",
+     "text": "Next episode: the weighted road.",
+     "segments": [
+      {
+       "text": "Next episode: the weighted road.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 77,
+       "w": [0.6, 15.5, 46.8, 52.0, 67.6]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 3106
+  },
+  {
+   "id": "cp2",
+   "sceneId": "prove",
+   "frame": 7019
+  },
+  {
+   "id": "cp3",
+   "sceneId": "template",
+   "frame": 10163
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 12304
+  }
+ ]
+}
