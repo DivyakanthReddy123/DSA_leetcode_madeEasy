@@ -366,3 +366,9 @@ real-device phone testing.
   COMPARE drill (17 twin pairs, 14 solution pairs) — verified and committed. **S02 · E13 "Order of Operations"**
   (8:21; 207, 210, 2115, 1462, 802, 2050; a new topo family; 120 problems) — verified and committed.
 - Started (agents): **X-Ray Trust mode** (the last piece of #9) and **S02 · E14 "Who's Connected?"** (Union-Find).
+- **X-Ray Trust mode** (research #9 done): sealed recursive calls, typed base case + combine judged one level deep then
+  with real recursion, Trace → Trust → Write for 6 functions. **S02 · E14 "Who's Connected?"** (7:55; 684, 1319, 990,
+  721, 1584, 947; a union-find family; 126 problems). Both verified and committed.
+- Usage: the user capped each 5-hour window (80% here, 60% in another session's note — the stricter 60% applies); a
+  5-minute monitor pauses agents (research #14's contest + upsolve agent is paused mid-test with its edits on disk)
+  and a one-shot job resumes them after each reset.

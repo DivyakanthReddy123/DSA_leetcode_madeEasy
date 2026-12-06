@@ -313,3 +313,14 @@ Both built by background agents (each cut off once by the usage limit and resume
 | E13 | `verify_media.py ep13`: sync worst 0 ms over 34 beats (501.48 s); compute_numbers ep06–ep13 ALL NUMBERS CHECKED; `check_hints_ep13.py` ALL OK; check_patterns (120 problems, 19 families), check_mastery (90), check_rematch (81) pass; diff + new files scanned (no network or file-system calls); contact sheet reviewed | ✅ |
 | E13 motion | agent's final audit: 0 pops, 9 mild flickers (one the intended NO ORDER stamp), 2 static holds (~6 s, content on screen) kept rather than a third render; 8:21 — slightly over the 7–8 min target | ⚠️ accepted |
 | E13 in the app | 1280: the player pauses at the pre-question (107.0 s); only option B is a valid order for the 7 arrows shown (checked independently); the lobby track reads E06–E13 + dimmed E14, E15. 375: the Briefings card (08:21, level 13, 1500–2100, 4 checkpoints, 6 matches) fits; clean console | ✅ |
+
+## X-Ray Trust mode (#9) and S02 · E14 "Who's Connected?" — 2026-12-05
+
+| Area | Test | Result |
+|---|---|---|
+| Trust mode | `tools/check_trust.py` ALL OK (1,347), `check_xray.py` ALL OK (1,280, with the new largest/rev presets), check_patterns OK; diff scanned; depth.css untouched | ✅ |
+| Trust in the app | 1280: the gate ("no predictions on total() yet — trust usually clicks after 80%", TRY ANYWAY); combine `rest` fails one level deep on total([7]) with the NO UNWIND lesson, full run 1/11; `nums[0] + rest` → TRUSTED 11/11 (+25 XP) with the trust sentence; WRITE from a blank editor 11/11, recursion confirmed. 375: no overflow, no target under 44 px, clean console | ✅ |
+| E14 | `verify_media.py ep14`: sync worst 0 ms over 30 beats (475.12 s); compute_numbers ep06–ep14 ALL NUMBERS CHECKED; `check_hints_ep14.py` ALL OK; check_patterns (126 problems, 20 families), check_mastery (90), check_rematch (81); files scanned | ✅ |
+| E14 motion | agent's final audit: 1 mild pop (a cross-fade), 1 flicker (the intended REDUNDANT stamp), 0 static holds (six fixed with meaningful motion after render 1) | ✅ |
+| E14 in the app | 1280: the player pauses at the pre-question (104.4 s); [4, 5] is the last edge on the 1-2-3-4-5 cycle (checked by hand) = the answer key; 375: the Briefings card (07:55, level 14, 1400–2050) fits; clean console | ✅ |
+| Usage cap | the window was capped below 60% (the stricter of the user's evening messages): the contest agent paused at 39%, nothing new started from 35% | ✅ |
