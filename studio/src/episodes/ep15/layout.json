@@ -1,0 +1,1206 @@
+{
+ "id": "ep15",
+ "fps": 30,
+ "durationInFrames": 14341,
+ "seconds": 478.033,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2859,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 126,
+     "audio": "audio/ep15/open-a.wav",
+     "text": "Season two, episode fifteen. The weighted road.",
+     "segments": [
+      {
+       "text": "Season two, episode fifteen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 76,
+       "w": [0.6, 20.1, 38.9, 57.5]
+      },
+      {
+       "text": "The weighted road.",
+       "c": 29,
+       "from": 88,
+       "durationInFrames": 36,
+       "w": [87.8, 93.8, 112.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 165,
+     "durationInFrames": 477,
+     "audio": "audio/ep15/open-b.wav",
+     "text": "Episode twelve counted steps. But on a real network, every link takes its own time. Send a signal from node one: it races down every link at once, and each node hears it first along its fastest route.",
+     "segments": [
+      {
+       "text": "Episode twelve counted steps.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 19.5, 32.9, 51.8]
+      },
+      {
+       "text": "But on a real network, every link takes its own time.",
+       "c": 30,
+       "from": 77,
+       "durationInFrames": 115,
+       "w": [76.9, 83.6, 88.0, 92.4, 103.4, 131.7, 142.2, 152.7, 165.8, 173.6, 181.5]
+      },
+      {
+       "text": "Send a signal from node one: it races down every link at once, and each node hears it first along its fastest route.",
+       "c": 84,
+       "from": 204,
+       "durationInFrames": 271,
+       "w": [203.7, 213.3, 218.1, 232.6, 242.2, 251.8, 275.5, 281.5, 299.5, 311.4, 323.4, 335.3, 341.3, 363.3, 371.6, 382.8, 393.9, 405.0, 410.6, 424.5, 435.6, 444.0, 463.5]
+      }
+     ],
+     "key": {
+      "text": "every link takes its own time",
+      "at": 132
+     }
+    },
+    {
+     "id": "c",
+     "from": 660,
+     "durationInFrames": 462,
+     "audio": "audio/ep15/open-c.wav",
+     "text": "That's LeetCode seven forty-three: Network Delay Time. Each directed edge has a travel time; the signal starts at node k. Return when the last node gets it, or minus one if some node never does.",
+     "segments": [
+      {
+       "text": "That's LeetCode seven forty-three: Network Delay Time.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 121,
+       "w": [0.6, 10.2, 29.3, 41.2, 76.7, 96.3, 110.4]
+      },
+      {
+       "text": "Each directed edge has a travel time; the signal starts at node k.",
+       "c": 55,
+       "from": 133,
+       "durationInFrames": 155,
+       "w": [133.4, 144.6, 167.1, 175.6, 184.0, 189.7, 206.5, 231.0, 235.8, 250.2, 266.9, 271.7, 281.3]
+      },
+      {
+       "text": "Return when the last node gets it, or minus one if some node never does.",
+       "c": 122,
+       "from": 300,
+       "durationInFrames": 161,
+       "w": [299.8, 316.0, 324.0, 329.4, 340.2, 350.9, 361.7, 380.8, 389.4, 406.5, 415.0, 420.7, 429.3, 440.7, 452.1]
+      }
+     ],
+     "key": {
+      "text": "when the last node gets it",
+      "at": 316
+     }
+    },
+    {
+     "id": "d",
+     "from": 1140,
+     "durationInFrames": 155,
+     "audio": "audio/ep15/open-d.wav",
+     "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 152,
+       "w": [0.6, 9.8, 16.7, 21.3, 37.3, 58.5, 71.3, 84.0, 94.3, 122.4, 130.0, 142.8]
+      }
+     ],
+     "key": {
+      "text": "from constraints to stress test",
+      "at": 84
+     }
+    },
+    {
+     "id": "e",
+     "from": 1313,
+     "durationInFrames": 545,
+     "audio": "audio/ep15/open-e.wav",
+     "text": "Step one: constraints. Up to a hundred nodes, six thousand edges, and times from zero to a hundred. No time is negative: hold on to that. Trying every route is hopeless: there can be more routes than atoms in the universe.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to a hundred nodes, six thousand edges, and times from zero to a hundred.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 183,
+       "w": [62.5, 67.3, 74.4, 79.1, 95.7, 119.7, 131.5, 152.3, 177.8, 184.5, 195.9, 204.9, 218.5, 225.3, 229.8]
+      },
+      {
+       "text": "No time is negative: hold on to that.",
+       "c": 100,
+       "from": 257,
+       "durationInFrames": 98,
+       "w": [257.4, 266.8, 279.3, 285.6, 319.3, 333.2, 338.7, 347.0]
+      },
+      {
+       "text": "Trying every route is hopeless: there can be more routes than atoms in the universe.",
+       "c": 138,
+       "from": 367,
+       "durationInFrames": 177,
+       "w": [366.5, 384.6, 396.7, 408.8, 414.8, 451.4, 458.5, 465.6, 472.7, 482.1, 493.9, 501.0, 512.8, 517.6, 522.3]
+      }
+     ],
+     "key": {
+      "text": "No time is negative",
+      "at": 257
+     }
+    },
+    {
+     "id": "f",
+     "from": 1876,
+     "durationInFrames": 944,
+     "audio": "audio/ep15/open-f.wav",
+     "text": "Step two: brute force, anyway. Start node k at zero, every other node at infinity. Sweep every edge: if it's a faster way in, lower that node's time. After i sweeps, every best route of up to i edges is found, so n minus one sweeps are enough. That's Bellman-Ford: six hundred thousand steps. It passes: keep it as your oracle. But a hundred-by-hundred grid would take four hundred million.",
+     "segments": [
+      {
+       "text": "Step two: brute force, anyway.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 14.3, 31.9, 45.1, 58.3]
+      },
+      {
+       "text": "Start node k at zero, every other node at infinity.",
+       "c": 31,
+       "from": 86,
+       "durationInFrames": 115,
+       "w": [85.8, 100.5, 110.3, 117.7, 122.6, 149.2, 159.2, 166.6, 176.5, 181.5]
+      },
+      {
+       "text": "Sweep every edge: if it's a faster way in, lower that node's time.",
+       "c": 83,
+       "from": 213,
+       "durationInFrames": 143,
+       "w": [213.0, 228.0, 240.0, 261.9, 267.6, 276.2, 281.9, 296.2, 304.7, 310.4, 321.8, 330.4, 344.7]
+      },
+      {
+       "text": "After i sweeps, every best route of up to i edges is found, so n minus one sweeps are enough.",
+       "c": 150,
+       "from": 368,
+       "durationInFrames": 231,
+       "w": [367.7, 380.7, 387.2, 417.6, 428.8, 440.0, 451.1, 456.7, 462.3, 470.7, 476.3, 490.3, 495.9, 523.7, 532.0, 537.5, 554.1, 562.5, 579.1, 587.4]
+      },
+      {
+       "text": "That's Bellman-Ford: six hundred thousand steps.",
+       "c": 244,
+       "from": 610,
+       "durationInFrames": 108,
+       "w": [609.7, 620.4, 661.2, 671.0, 688.2, 705.4]
+      },
+      {
+       "text": "It passes: keep it as your oracle.",
+       "c": 293,
+       "from": 729,
+       "durationInFrames": 80,
+       "w": [729.4, 736.9, 766.3, 775.8, 780.5, 785.3, 792.4]
+      },
+      {
+       "text": "But a hundred-by-hundred grid would take four hundred million.",
+       "c": 328,
+       "from": 821,
+       "durationInFrames": 121,
+       "w": [820.6, 827.9, 832.7, 873.8, 883.5, 890.7, 900.4, 910.1, 927.0]
+      }
+     ],
+     "key": {
+      "text": "keep it as your oracle",
+      "at": 766
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2859,
+   "durationInFrames": 2343,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 250,
+     "audio": "audio/ep15/small-a.wav",
+     "text": "Step three: small cases. Five nodes, and the signal starts at node one. How long until all five have it?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Five nodes, and the signal starts at node one.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 97,
+       "w": [72.5, 86.3, 113.7, 119.9, 124.1, 136.5, 151.0, 155.1, 163.4]
+      },
+      {
+       "text": "How long until all five have it?",
+       "c": 72,
+       "from": 181,
+       "durationInFrames": 66,
+       "w": [181.4, 190.0, 198.6, 213.1, 221.7, 233.2, 241.9]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 514,
+     "durationInFrames": 587,
+     "audio": "audio/ep15/small-b.wav",
+     "text": "B: ten. Node five is last, the long way round. The direct road to node four is one link, but it takes nine, not six. Episode twelve's BFS trusts the first route that reaches a node, so it says thirteen. Three nodes are enough to fool it.",
+     "segments": [
+      {
+       "text": "B: ten.",
+       "c": 0,
+       "from": 0,
+       "durationInFrames": 40,
+       "w": [0.4, 24.8]
+      },
+      {
+       "text": "Node five is last, the long way round.",
+       "c": 8,
+       "from": 52,
+       "durationInFrames": 89,
+       "w": [51.9, 64.6, 77.4, 83.7, 104.6, 110.2, 118.6, 127.1]
+      },
+      {
+       "text": "The direct road to node four is one link, but it takes nine, not six.",
+       "c": 47,
+       "from": 152,
+       "durationInFrames": 160,
+       "w": [152.4, 157.3, 172.2, 182.2, 189.6, 199.6, 209.5, 214.5, 221.9, 244.6, 251.8, 256.6, 268.5, 285.6, 299.0]
+      },
+      {
+       "text": "Episode twelve's BFS trusts the first route that reaches a node, so it says thirteen.",
+       "c": 117,
+       "from": 324,
+       "durationInFrames": 189,
+       "w": [323.9, 341.9, 357.4, 375.4, 390.9, 396.1, 409.0, 419.3, 427.0, 445.1, 450.2, 473.7, 481.5, 486.6, 494.4]
+      },
+      {
+       "text": "Three nodes are enough to fool it.",
+       "c": 203,
+       "from": 524,
+       "durationInFrames": 61,
+       "w": [523.9, 533.6, 545.8, 553.1, 562.9, 570.2, 579.9]
+      }
+     ],
+     "key": {
+      "text": "trusts the first route",
+      "at": 375
+     }
+    },
+    {
+     "id": "c",
+     "from": 1119,
+     "durationInFrames": 593,
+     "audio": "audio/ep15/small-c.wav",
+     "text": "The fix: always expand the node with the smallest time so far, using a heap of time and node pairs. Pop node one: node two gets two, node four gets nine. Pop node two: node three gets five. Node four would get ten: not faster, so skip it.",
+     "segments": [
+      {
+       "text": "The fix: always expand the node with the smallest time so far, using a heap of time and node pairs.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 231,
+       "w": [0.6, 7.7, 33.5, 50.0, 66.6, 71.3, 80.8, 87.9, 92.6, 111.5, 121.0, 128.1, 152.1, 168.5, 173.9, 184.9, 190.3, 201.3, 209.5, 220.4]
+      },
+      {
+       "text": "Pop node one: node two gets two, node four gets nine.",
+       "c": 100,
+       "from": 242,
+       "durationInFrames": 126,
+       "w": [242.2, 254.1, 266.0, 286.8, 297.6, 305.8, 316.6, 324.8, 335.6, 346.5, 357.4]
+      },
+      {
+       "text": "Pop node two: node three gets five.",
+       "c": 154,
+       "from": 380,
+       "durationInFrames": 90,
+       "w": [379.9, 392.1, 404.4, 425.1, 436.3, 447.6, 458.8]
+      },
+      {
+       "text": "Node four would get ten: not faster, so skip it.",
+       "c": 190,
+       "from": 482,
+       "durationInFrames": 110,
+       "w": [481.8, 492.1, 502.5, 510.3, 518.1, 536.7, 548.8, 564.0, 573.2, 585.3]
+      }
+     ],
+     "key": {
+      "text": "the smallest time so far",
+      "at": 88
+     }
+    },
+    {
+     "id": "d",
+     "from": 1730,
+     "durationInFrames": 574,
+     "audio": "audio/ep15/small-d.wav",
+     "text": "Pop node three: node four drops to six, and it's pushed again. Now it's in the heap twice. The six comes off first, and node five gets ten. Then the old nine comes off: stale, so skip it. Pop node five: the heap is empty, and the answer is ten.",
+     "segments": [
+      {
+       "text": "Pop node three: node four drops to six, and it's pushed again.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 132,
+       "w": [0.6, 13.0, 25.3, 49.0, 58.6, 68.2, 82.6, 89.8, 99.4, 106.5, 113.7, 123.3]
+      },
+      {
+       "text": "Now it's in the heap twice.",
+       "c": 63,
+       "from": 145,
+       "durationInFrames": 55,
+       "w": [144.6, 153.2, 161.8, 167.6, 173.3, 184.8]
+      },
+      {
+       "text": "The six comes off first, and node five gets ten.",
+       "c": 91,
+       "from": 211,
+       "durationInFrames": 107,
+       "w": [210.9, 216.7, 228.2, 239.7, 245.4, 270.6, 278.5, 289.0, 299.5, 310.0]
+      },
+      {
+       "text": "Then the old nine comes off: stale, so skip it.",
+       "c": 140,
+       "from": 330,
+       "durationInFrames": 102,
+       "w": [329.5, 337.1, 342.1, 352.1, 362.1, 372.1, 388.8, 404.2, 413.5, 425.8]
+      },
+      {
+       "text": "Pop node five: the heap is empty, and the answer is ten.",
+       "c": 188,
+       "from": 444,
+       "durationInFrames": 129,
+       "w": [443.7, 455.8, 467.9, 490.5, 495.4, 505.3, 510.3, 529.8, 538.9, 545.0, 557.2, 563.3]
+      }
+     ],
+     "key": {
+      "text": "stale, so skip it",
+      "at": 389
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 289,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "dijkstra",
+   "label": "Dijkstra",
+   "index": 2,
+   "from": 5202,
+   "durationInFrames": 1026,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 569,
+     "audio": "audio/ep15/dijkstra-a.wav",
+     "text": "Step four: reduce. That's BFS with two changes. The queue becomes a heap, so the cheapest node comes out first. And plus one becomes plus the edge's time. When every time is one, it's exactly BFS. This is Dijkstra's algorithm.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "That's BFS with two changes.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 69,
+       "w": [60.6, 71.2, 89.7, 97.6, 105.5]
+      },
+      {
+       "text": "The queue becomes a heap, so the cheapest node comes out first.",
+       "c": 48,
+       "from": 141,
+       "durationInFrames": 126,
+       "w": [141.0, 145.6, 154.9, 168.8, 173.4, 195.6, 203.0, 207.9, 227.7, 237.5, 247.4, 254.8]
+      },
+      {
+       "text": "And plus one becomes plus the edge's time.",
+       "c": 112,
+       "from": 279,
+       "durationInFrames": 92,
+       "w": [278.9, 287.7, 299.6, 308.5, 326.2, 338.1, 344.0, 358.8]
+      },
+      {
+       "text": "When every time is one, it's exactly BFS.",
+       "c": 155,
+       "from": 382,
+       "durationInFrames": 108,
+       "w": [382.1, 390.4, 401.4, 412.4, 418.0, 437.2, 446.0, 469.5]
+      },
+      {
+       "text": "This is Dijkstra's algorithm.",
+       "c": 197,
+       "from": 502,
+       "durationInFrames": 65,
+       "w": [501.8, 510.3, 515.9, 541.4]
+      }
+     ],
+     "key": {
+      "text": "The queue becomes a heap",
+      "at": 141
+     }
+    },
+    {
+     "id": "b",
+     "from": 608,
+     "durationInFrames": 379,
+     "audio": "audio/ep15/dijkstra-b.wav",
+     "text": "In code: pop the smallest pair. If its time is bigger than the best we know, it's stale: skip it. Otherwise, a faster way in lowers a node's time, and pushes a new pair.",
+     "segments": [
+      {
+       "text": "In code: pop the smallest pair.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 71,
+       "w": [0.6, 7.7, 30.3, 40.0, 44.9, 64.3]
+      },
+      {
+       "text": "If its time is bigger than the best we know, it's stale: skip it.",
+       "c": 32,
+       "from": 83,
+       "durationInFrames": 124,
+       "w": [83.3, 88.2, 95.5, 105.3, 110.2, 120.0, 127.4, 132.3, 142.1, 149.4, 156.8, 164.1, 186.8, 200.4]
+      },
+      {
+       "text": "Otherwise, a faster way in lowers a node's time, and pushes a new pair.",
+       "c": 98,
+       "from": 219,
+       "durationInFrames": 158,
+       "w": [218.9, 240.0, 246.1, 261.2, 270.3, 276.3, 291.5, 297.5, 312.6, 336.6, 344.2, 356.9, 361.9, 369.5]
+      }
+     ],
+     "key": {
+      "text": "a faster way in",
+      "at": 240
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "prove",
+   "label": "Prove It",
+   "index": 3,
+   "from": 6228,
+   "durationInFrames": 2115,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 639,
+     "audio": "audio/ep15/prove-a.wav",
+     "text": "Step five: prove it. When a node comes off the heap, its time is final. Say node u comes off at time d. Any other route to u leaves the finished nodes through a node still in the heap. That node already costs at least d, and the rest of the route only adds. So nothing beats d.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "When a node comes off the heap, its time is final.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 105,
+       "w": [62.6, 70.0, 75.0, 84.9, 94.9, 99.8, 104.8, 125.3, 133.7, 145.0, 150.6]
+      },
+      {
+       "text": "Say node u comes off at time d.",
+       "c": 72,
+       "from": 179,
+       "durationInFrames": 68,
+       "w": [179.3, 187.4, 198.3, 206.4, 217.3, 222.7, 228.2, 239.0]
+      },
+      {
+       "text": "Any other route to u leaves the finished nodes through a node still in the heap.",
+       "c": 104,
+       "from": 259,
+       "durationInFrames": 159,
+       "w": [258.9, 267.4, 276.0, 287.3, 295.9, 304.4, 318.6, 324.3, 341.4, 355.6, 367.0, 372.7, 384.1, 395.4, 401.1, 406.8]
+      },
+      {
+       "text": "That node already costs at least d, and the rest of the route only adds.",
+       "c": 185,
+       "from": 429,
+       "durationInFrames": 147,
+       "w": [429.2, 436.2, 445.6, 461.9, 473.5, 478.2, 489.9, 509.6, 517.6, 522.9, 533.6, 538.9, 544.3, 554.9, 568.2]
+      },
+      {
+       "text": "So nothing beats d.",
+       "c": 258,
+       "from": 588,
+       "durationInFrames": 50,
+       "w": [587.6, 597.0, 612.5, 628.0]
+      }
+     ],
+     "key": {
+      "text": "its time is final",
+      "at": 125
+     }
+    },
+    {
+     "id": "b",
+     "from": 678,
+     "durationInFrames": 106,
+     "audio": "audio/ep15/prove-b.wav",
+     "text": "One fact carries that whole proof. Which one?",
+     "segments": [
+      {
+       "text": "One fact carries that whole proof.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 66,
+       "w": [0.6, 8.8, 19.8, 33.6, 41.8, 52.8]
+      },
+      {
+       "text": "Which one?",
+       "c": 35,
+       "from": 78,
+       "durationInFrames": 26,
+       "w": [78.3, 92.8]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 1027,
+     "durationInFrames": 514,
+     "audio": "audio/ep15/prove-c.wav",
+     "text": "D: no edge time is negative. Make one edge minus two, and it breaks. Node two comes off at two. Then node three's edge reaches it at one: the time we called final wasn't. With negative edges, use Bellman-Ford.",
+     "segments": [
+      {
+       "text": "D: no edge time is negative.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 75,
+       "w": [0.6, 22.4, 30.7, 39.0, 50.1, 55.7]
+      },
+      {
+       "text": "Make one edge minus two, and it breaks.",
+       "c": 29,
+       "from": 87,
+       "durationInFrames": 87,
+       "w": [86.7, 97.9, 106.4, 114.8, 131.7, 149.7, 156.2, 160.5]
+      },
+      {
+       "text": "Node two comes off at two.",
+       "c": 69,
+       "from": 185,
+       "durationInFrames": 56,
+       "w": [185.1, 197.5, 206.8, 219.3, 225.5, 231.7]
+      },
+      {
+       "text": "Then node three's edge reaches it at one: the time we called final wasn't.",
+       "c": 96,
+       "from": 253,
+       "durationInFrames": 158,
+       "w": [252.7, 261.3, 272.7, 286.9, 295.5, 315.4, 321.1, 326.8, 349.0, 354.0, 363.9, 371.3, 383.6, 398.5]
+      },
+      {
+       "text": "With negative edges, use Bellman-Ford.",
+       "c": 171,
+       "from": 422,
+       "durationInFrames": 90,
+       "w": [422.0, 430.5, 450.2, 473.9, 484.1]
+      }
+     ],
+     "key": {
+      "text": "no edge time is negative",
+      "at": 22
+     }
+    },
+    {
+     "id": "d",
+     "from": 1559,
+     "durationInFrames": 517,
+     "audio": "audio/ep15/prove-d.wav",
+     "text": "Now the cost. Each edge is checked once, and pushes at most one pair. Each push and pop costs about log V. So the run is about V plus E, times log V. On a hundred-by-hundred grid, that's under a million steps.",
+     "segments": [
+      {
+       "text": "Now the cost.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 33,
+       "w": [0.6, 11.6, 18.8]
+      },
+      {
+       "text": "Each edge is checked once, and pushes at most one pair.",
+       "c": 14,
+       "from": 45,
+       "durationInFrames": 117,
+       "w": [45.2, 56.7, 65.3, 71.0, 85.4, 109.8, 117.3, 129.8, 134.8, 147.3, 154.8]
+      },
+      {
+       "text": "Each push and pop costs about log V.",
+       "c": 70,
+       "from": 174,
+       "durationInFrames": 82,
+       "w": [174.0, 185.0, 193.3, 201.5, 212.5, 226.2, 240.0, 248.2]
+      },
+      {
+       "text": "So the run is about V plus E, times log V.",
+       "c": 107,
+       "from": 268,
+       "durationInFrames": 110,
+       "w": [268.2, 275.4, 280.3, 287.5, 292.3, 304.4, 311.6, 321.3, 338.9, 356.8, 367.6]
+      },
+      {
+       "text": "On a hundred-by-hundred grid, that's under a million steps.",
+       "c": 150,
+       "from": 390,
+       "durationInFrames": 125,
+       "w": [390.2, 394.9, 399.7, 440.2, 460.3, 470.8, 481.2, 486.4, 502.0]
+      }
+     ],
+     "key": {
+      "text": "V plus E, times log V",
+      "at": 304
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 802,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "template",
+   "label": "Template & Variants",
+   "index": 4,
+   "from": 8343,
+   "durationInFrames": 2491,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 517,
+     "audio": "audio/ep15/template-a.wav",
+     "text": "Step six: the template. Pop the smallest, skip stale pairs, push every improvement. Network Delay Time returns the largest time, or minus one if a node was never reached. It's in the Drills, under Template Sprint.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Pop the smallest, skip stale pairs, push every improvement.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 137,
+       "w": [66.5, 77.4, 82.8, 114.0, 125.9, 140.7, 160.2, 167.5, 177.1]
+      },
+      {
+       "text": "Network Delay Time returns the largest time, or minus one if a node was never reached.",
+       "c": 84,
+       "from": 215,
+       "durationInFrames": 210,
+       "w": [215.4, 233.8, 247.1, 257.6, 276.1, 281.4, 305.1, 330.0, 338.6, 356.0, 364.7, 370.4, 376.2, 387.8, 396.5, 408.0]
+      },
+      {
+       "text": "It's in the Drills, under Template Sprint.",
+       "c": 171,
+       "from": 437,
+       "durationInFrames": 78,
+       "w": [436.7, 444.8, 450.2, 455.6, 469.1, 479.9, 498.8]
+      }
+     ],
+     "key": {
+      "text": "push every improvement",
+      "at": 160
+     }
+    },
+    {
+     "id": "b",
+     "from": 556,
+     "durationInFrames": 594,
+     "audio": "audio/ep15/template-b.wav",
+     "text": "Path With Minimum Effort changes the cost. A route is as hard as its worst step: its biggest height change. So plus becomes max. The loop still works: a route never gets cheaper as it grows, and that's all the proof needed. What's the least effort across this grid?",
+     "segments": [
+      {
+       "text": "Path With Minimum Effort changes the cost.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 87,
+       "w": [0.6, 8.7, 16.9, 35.9, 46.7, 71.2, 76.6]
+      },
+      {
+       "text": "A route is as hard as its worst step: its biggest height change.",
+       "c": 43,
+       "from": 99,
+       "durationInFrames": 137,
+       "w": [99.2, 104.3, 114.7, 119.9, 125.1, 138.1, 143.3, 151.1, 164.1, 187.2, 194.5, 209.1, 218.9]
+      },
+      {
+       "text": "So plus becomes max.",
+       "c": 108,
+       "from": 248,
+       "durationInFrames": 52,
+       "w": [247.7, 256.9, 269.3, 287.8]
+      },
+      {
+       "text": "The loop still works: a route never gets cheaper as it grows, and that's all the proof needed.",
+       "c": 129,
+       "from": 312,
+       "durationInFrames": 195,
+       "w": [311.9, 317.3, 328.2, 339.2, 367.8, 373.5, 385.0, 396.4, 407.8, 425.0, 430.7, 436.4, 454.4, 461.2, 470.3, 477.1, 481.7, 493.0]
+      },
+      {
+       "text": "What's the least effort across this grid?",
+       "c": 224,
+       "from": 518,
+       "durationInFrames": 73,
+       "w": [518.4, 528.9, 534.2, 547.3, 557.8, 573.5, 581.4]
+      }
+     ],
+     "key": {
+      "text": "So plus becomes max",
+      "at": 248
+     }
+    },
+    {
+     "id": "c",
+     "from": 1393,
+     "durationInFrames": 417,
+     "audio": "audio/ep15/template-c.wav",
+     "text": "A: three, and it needs a step up. Moving only right and down, the best is four. The route with the least total climbing has a worst step of five. Swim in Rising Water works the same way.",
+     "segments": [
+      {
+       "text": "A: three, and it needs a step up.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 70,
+       "w": [0.6, 6.4, 18.1, 26.8, 32.6, 47.2, 53.0, 64.7]
+      },
+      {
+       "text": "Moving only right and down, the best is four.",
+       "c": 34,
+       "from": 82,
+       "durationInFrames": 95,
+       "w": [82.2, 96.0, 107.5, 116.8, 123.7, 144.0, 149.5, 160.5, 166.0]
+      },
+      {
+       "text": "The route with the least total climbing has a worst step of five.",
+       "c": 80,
+       "from": 189,
+       "durationInFrames": 127,
+       "w": [188.6, 193.8, 204.1, 211.9, 217.1, 230.1, 245.6, 263.8, 271.6, 276.7, 289.7, 300.1, 305.3]
+      },
+      {
+       "text": "Swim in Rising Water works the same way.",
+       "c": 146,
+       "from": 327,
+       "durationInFrames": 88,
+       "w": [327.0, 338.4, 344.0, 361.0, 375.2, 389.4, 395.1, 406.4]
+      }
+     ],
+     "key": {
+      "text": "it needs a step up",
+      "at": 27
+     }
+    },
+    {
+     "id": "d",
+     "from": 1828,
+     "durationInFrames": 624,
+     "audio": "audio/ep15/template-d.wav",
+     "text": "Cheapest Flights Within K Stops adds a limit: at most k stops. A cheaper arrival with too many stops is useless, so a price isn't final when popped. Use step two's sweeps: k plus one of them, each from a copy of the last round. Round i uses at most i flights.",
+     "segments": [
+      {
+       "text": "Cheapest Flights Within K Stops adds a limit: at most k stops.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 148,
+       "w": [0.6, 20.4, 35.3, 47.7, 55.1, 70.0, 77.4, 82.4, 108.8, 113.8, 126.3, 133.8]
+      },
+      {
+       "text": "A cheaper arrival with too many stops is useless, so a price isn't final when popped.",
+       "c": 63,
+       "from": 160,
+       "durationInFrames": 184,
+       "w": [160.0, 164.8, 179.3, 196.1, 203.3, 210.6, 220.2, 234.6, 239.4, 270.1, 277.8, 282.9, 295.7, 308.4, 323.8, 331.4]
+      },
+      {
+       "text": "Use step two's sweeps: k plus one of them, each from a copy of the last round.",
+       "c": 149,
+       "from": 356,
+       "durationInFrames": 177,
+       "w": [355.7, 366.6, 377.4, 388.3, 419.0, 426.5, 436.5, 444.0, 449.0, 465.3, 475.0, 484.7, 489.5, 501.6, 506.4, 511.2, 520.9]
+      },
+      {
+       "text": "Round i uses at most i flights.",
+       "c": 228,
+       "from": 545,
+       "durationInFrames": 77,
+       "w": [544.7, 558.5, 564.0, 580.6, 586.1, 599.9, 605.4]
+      }
+     ],
+     "key": {
+      "text": "each from a copy",
+      "at": 465
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1168,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 5,
+   "from": 10834,
+   "durationInFrames": 2394,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 450,
+     "audio": "audio/ep15/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft with episode twelve's habit: a node gets its time when it's first pushed, and keeps it. It uses a heap, and passes all three LeetCode examples.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft with episode twelve's habit: a node gets its time when it's first pushed, and keeps it.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 236,
+       "w": [71.7, 82.2, 87.5, 100.6, 113.7, 121.6, 140.0, 155.8, 187.9, 193.1, 203.5, 213.9, 221.7, 232.1, 239.9, 247.7, 260.7, 282.1, 289.7, 302.3]
+      },
+      {
+       "text": "It uses a heap, and passes all three LeetCode examples.",
+       "c": 134,
+       "from": 319,
+       "durationInFrames": 130,
+       "w": [319.0, 323.7, 337.6, 342.2, 362.7, 370.8, 384.2, 392.2, 403.0, 424.5]
+      }
+     ],
+     "key": {
+      "text": "when it's first pushed",
+      "at": 232
+     }
+    },
+    {
+     "id": "b",
+     "from": 489,
+     "durationInFrames": 308,
+     "audio": "audio/ep15/stress-b.wav",
+     "text": "Test it against Bellman-Ford on tiny random networks: two nodes, then three, up to six. A hundred per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against Bellman-Ford on tiny random networks: two nodes, then three, up to six.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 216,
+       "w": [0.6, 10.6, 15.6, 30.7, 58.2, 63.2, 75.8, 90.8, 127.9, 136.6, 161.8, 172.2, 185.9, 192.8, 203.1]
+      },
+      {
+       "text": "A hundred per size, smallest first.",
+       "c": 88,
+       "from": 228,
+       "durationInFrames": 78,
+       "w": [228.3, 233.0, 249.4, 256.4, 269.4, 291.9]
+      }
+     ],
+     "key": {
+      "text": "tiny random networks",
+      "at": 63
+     }
+    },
+    {
+     "id": "c",
+     "from": 815,
+     "durationInFrames": 462,
+     "audio": "audio/ep15/stress-c.wav",
+     "text": "The first mismatch is test one hundred thirty-seven: three nodes. One to three costs three, three to two costs one, and one to two costs seven. The draft says seven. Bellman-Ford says four. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test one hundred thirty-seven: three nodes.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 138,
+       "w": [0.6, 5.5, 17.7, 34.7, 39.6, 49.4, 56.7, 73.7, 109.7, 122.4]
+      },
+      {
+       "text": "One to three costs three, three to two costs one, and one to two costs seven.",
+       "c": 66,
+       "from": 149,
+       "durationInFrames": 154,
+       "w": [149.4, 157.1, 164.7, 174.9, 187.7, 210.8, 220.1, 227.0, 234.0, 245.6, 252.6, 259.5, 266.5, 273.4, 280.4, 292.0]
+      },
+      {
+       "text": "The draft says seven.",
+       "c": 144,
+       "from": 315,
+       "durationInFrames": 42,
+       "w": [314.8, 320.5, 334.6, 343.0]
+      },
+      {
+       "text": "Bellman-Ford says four.",
+       "c": 166,
+       "from": 369,
+       "durationInFrames": 48,
+       "w": [368.8, 398.4, 406.5]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 190,
+       "from": 429,
+       "durationInFrames": 31,
+       "w": [429.0, 438.3, 450.7]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1520,
+     "durationInFrames": 523,
+     "audio": "audio/ep15/stress-d.wav",
+     "text": "Node two kept the time from the edge that pushed it first: seven. The cheaper route through node three came too late. A time is final when it's popped, not when it's pushed. Lower it whenever you find a faster way, and all five hundred tests pass.",
+     "segments": [
+      {
+       "text": "Node two kept the time from the edge that pushed it first: seven.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 139,
+       "w": [0.6, 11.0, 18.8, 29.1, 34.3, 44.7, 55.1, 60.3, 68.1, 75.9, 86.2, 91.4, 119.0]
+      },
+      {
+       "text": "The cheaper route through node three came too late.",
+       "c": 66,
+       "from": 151,
+       "durationInFrames": 89,
+       "w": [151.1, 156.2, 171.5, 181.7, 191.9, 202.1, 212.3, 222.5, 230.1]
+      },
+      {
+       "text": "A time is final when it's popped, not when it's pushed.",
+       "c": 118,
+       "from": 252,
+       "durationInFrames": 104,
+       "w": [252.0, 256.9, 266.6, 271.4, 286.0, 293.3, 300.6, 323.6, 332.9, 340.0, 347.0]
+      },
+      {
+       "text": "Lower it whenever you find a faster way, and all five hundred tests pass.",
+       "c": 174,
+       "from": 368,
+       "durationInFrames": 153,
+       "w": [368.1, 378.4, 383.6, 399.1, 406.9, 419.8, 425.0, 437.9, 458.3, 465.8, 473.4, 483.5, 501.1, 513.7]
+      }
+     ],
+     "key": {
+      "text": "final when it's popped",
+      "at": 271
+     }
+    },
+    {
+     "id": "e",
+     "from": 2061,
+     "durationInFrames": 294,
+     "audio": "audio/ep15/stress-e.wav",
+     "text": "Three nodes were enough: step three's trap, again. The examples passed only because every node's first route was also its fastest.",
+     "segments": [
+      {
+       "text": "Three nodes were enough: step three's trap, again.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 105,
+       "w": [0.6, 10.4, 22.7, 30.1, 51.8, 64.4, 80.2, 92.8]
+      },
+      {
+       "text": "The examples passed only because every node's first route was also its fastest.",
+       "c": 51,
+       "from": 117,
+       "durationInFrames": 175,
+       "w": [117.2, 122.8, 148.2, 159.5, 173.6, 187.7, 199.0, 213.1, 227.2, 238.5, 246.9, 263.8, 272.3]
+      }
+     ],
+     "key": {
+      "text": "Three nodes were enough",
+      "at": 1
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1295,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 6,
+   "from": 13228,
+   "durationInFrames": 1113,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep15/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 467,
+     "audio": "audio/ep15/outro-b.wav",
+     "text": "Constraints first: no negative edges. Keep a heap of time and node pairs. Pop the smallest, and skip stale pairs. A time is final when popped, never when pushed. And stress test, smallest first.",
+     "segments": [
+      {
+       "text": "Constraints first: no negative edges.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 94,
+       "w": [0.6, 26.6, 50.4, 59.2, 79.8]
+      },
+      {
+       "text": "Keep a heap of time and node pairs.",
+       "c": 38,
+       "from": 106,
+       "durationInFrames": 69,
+       "w": [106.2, 116.5, 121.6, 131.9, 137.1, 147.4, 155.1, 165.4]
+      },
+      {
+       "text": "Pop the smallest, and skip stale pairs.",
+       "c": 74,
+       "from": 187,
+       "durationInFrames": 83,
+       "w": [187.4, 197.4, 202.4, 226.5, 234.7, 245.6, 259.2]
+      },
+      {
+       "text": "A time is final when popped, never when pushed.",
+       "c": 114,
+       "from": 282,
+       "durationInFrames": 99,
+       "w": [281.9, 286.6, 296.2, 301.0, 315.4, 322.5, 345.5, 358.2, 367.7]
+      },
+      {
+       "text": "And stress test, smallest first.",
+       "c": 162,
+       "from": 392,
+       "durationInFrames": 73,
+       "w": [392.1, 400.7, 415.1, 430.2, 451.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 576,
+     "durationInFrames": 321,
+     "audio": "audio/ep15/outro-c.wav",
+     "text": "Seven matches are queued, from Network Delay Time at about sixteen fifty, up to Minimum Obstacle Removal at about twenty-one fifty.",
+     "segments": [
+      {
+       "text": "Seven matches are queued, from Network Delay Time at about sixteen fifty, up to Minimum Obstacle Removal at about twenty-one fifty.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 319,
+       "w": [0.6, 14.5, 31.2, 39.5, 65.0, 75.3, 93.5, 106.5, 116.9, 122.1, 135.1, 155.9, 187.3, 192.6, 200.5, 219.0, 242.7, 263.8, 269.1, 282.3, 306.0]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 915,
+     "durationInFrames": 99,
+     "audio": "audio/ep15/outro-d.wav",
+     "text": "Next episode: two strings, one table.",
+     "segments": [
+      {
+       "text": "Next episode: two strings, one table.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 96,
+       "w": [0.6, 15.0, 47.3, 55.5, 71.9, 80.2]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 3148
+  },
+  {
+   "id": "cp2",
+   "sceneId": "prove",
+   "frame": 7030
+  },
+  {
+   "id": "cp3",
+   "sceneId": "template",
+   "frame": 9511
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 12129
+  }
+ ]
+}

@@ -1,0 +1,1202 @@
+{
+ "open": {
+  "hook": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    3,
+    1
+   ],
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    2,
+    4,
+    2
+   ],
+   [
+    3,
+    5,
+    6
+   ],
+   [
+    4,
+    5,
+    2
+   ],
+   [
+    4,
+    6,
+    5
+   ],
+   [
+    5,
+    6,
+    1
+   ]
+  ],
+  "hookDist": [
+   0,
+   2,
+   1,
+   4,
+   6,
+   7
+  ],
+  "hookLinks": [
+   {
+    "u": 1,
+    "v": 2,
+    "w": 3,
+    "leave": 0,
+    "land": 3,
+    "first": false
+   },
+   {
+    "u": 1,
+    "v": 3,
+    "w": 1,
+    "leave": 0,
+    "land": 1,
+    "first": true
+   },
+   {
+    "u": 3,
+    "v": 2,
+    "w": 1,
+    "leave": 1,
+    "land": 2,
+    "first": true
+   },
+   {
+    "u": 2,
+    "v": 4,
+    "w": 2,
+    "leave": 2,
+    "land": 4,
+    "first": true
+   },
+   {
+    "u": 3,
+    "v": 5,
+    "w": 6,
+    "leave": 1,
+    "land": 7,
+    "first": false
+   },
+   {
+    "u": 4,
+    "v": 5,
+    "w": 2,
+    "leave": 4,
+    "land": 6,
+    "first": true
+   },
+   {
+    "u": 4,
+    "v": 6,
+    "w": 5,
+    "leave": 4,
+    "land": 9,
+    "first": false
+   },
+   {
+    "u": 5,
+    "v": 6,
+    "w": 1,
+    "leave": 6,
+    "land": 7,
+    "first": true
+   }
+  ],
+  "hookSteps": [
+   0,
+   1,
+   1,
+   2,
+   2,
+   3
+  ],
+  "ex1": {
+   "times": [
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     3,
+     1
+    ],
+    [
+     3,
+     4,
+     1
+    ]
+   ],
+   "n": 4,
+   "k": 2,
+   "dist": [
+    1,
+    0,
+    1,
+    2
+   ]
+  },
+  "fullN": 77,
+  "fullE": 5852,
+  "routesExp": 109,
+  "routesBy": [
+   {
+    "m": 9,
+    "edges": 72,
+    "exact": 13700,
+    "mant": 1.4,
+    "exp": 4
+   },
+   {
+    "m": 20,
+    "edges": 380,
+    "exact": null,
+    "mant": 1.7,
+    "exp": 16
+   },
+   {
+    "m": 77,
+    "edges": 5852,
+    "exact": null,
+    "mant": 6.7,
+    "exp": 109
+   }
+  ],
+  "bfSteps": 594000,
+  "bfSec": 0.06,
+  "gridV": 10000,
+  "gridE": 39600,
+  "gridBF": 395960400,
+  "gridBFSec": 40,
+  "bfDemo": {
+   "times": [
+    [
+     3,
+     4,
+     2
+    ],
+    [
+     2,
+     3,
+     1
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     1,
+     2,
+     1
+    ]
+   ],
+   "n": 4,
+   "k": 1,
+   "sweeps": [
+    {
+     "rows": [
+      {
+       "u": 3,
+       "v": 4,
+       "w": 2,
+       "before": null,
+       "after": null,
+       "ok": false
+      },
+      {
+       "u": 2,
+       "v": 3,
+       "w": 1,
+       "before": null,
+       "after": null,
+       "ok": false
+      },
+      {
+       "u": 1,
+       "v": 3,
+       "w": 5,
+       "before": null,
+       "after": 5,
+       "ok": true
+      },
+      {
+       "u": 1,
+       "v": 2,
+       "w": 1,
+       "before": null,
+       "after": 1,
+       "ok": true
+      }
+     ],
+     "dist": [
+      0,
+      1,
+      5,
+      null
+     ]
+    },
+    {
+     "rows": [
+      {
+       "u": 3,
+       "v": 4,
+       "w": 2,
+       "before": null,
+       "after": 7,
+       "ok": true
+      },
+      {
+       "u": 2,
+       "v": 3,
+       "w": 1,
+       "before": 5,
+       "after": 2,
+       "ok": true
+      },
+      {
+       "u": 1,
+       "v": 3,
+       "w": 5,
+       "before": 2,
+       "after": 2,
+       "ok": false
+      },
+      {
+       "u": 1,
+       "v": 2,
+       "w": 1,
+       "before": 1,
+       "after": 1,
+       "ok": false
+      }
+     ],
+     "dist": [
+      0,
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "rows": [
+      {
+       "u": 3,
+       "v": 4,
+       "w": 2,
+       "before": 7,
+       "after": 4,
+       "ok": true
+      },
+      {
+       "u": 2,
+       "v": 3,
+       "w": 1,
+       "before": 2,
+       "after": 2,
+       "ok": false
+      },
+      {
+       "u": 1,
+       "v": 3,
+       "w": 5,
+       "before": 2,
+       "after": 2,
+       "ok": false
+      },
+      {
+       "u": 1,
+       "v": 2,
+       "w": 1,
+       "before": 1,
+       "after": 1,
+       "ok": false
+      }
+     ],
+     "dist": [
+      0,
+      1,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  "brute": "def network_delay_brute(times, n, k):\n    dist = [float('inf')] * (n + 1)\n    dist[k] = 0\n    for _ in range(n - 1):              # n - 1 sweeps\n        for u, v, w in times:           # every edge\n            if dist[u] + w < dist[v]:   # a faster way in\n                dist[v] = dist[u] + w\n    best = max(dist[1:])\n    return best if best < float('inf') else -1",
+  "bruteLines": {
+   "init": 3,
+   "sweeps": 4,
+   "edges": 5,
+   "relax": [
+    6,
+    7
+   ],
+   "answer": [
+    8,
+    9
+   ]
+  }
+ },
+ "small": {
+  "times": [
+   [
+    1,
+    2,
+    2
+   ],
+   [
+    1,
+    4,
+    9
+   ],
+   [
+    2,
+    3,
+    3
+   ],
+   [
+    2,
+    4,
+    8
+   ],
+   [
+    3,
+    4,
+    1
+   ],
+   [
+    4,
+    5,
+    4
+   ]
+  ],
+  "n": 5,
+  "dist": [
+   0,
+   2,
+   5,
+   6,
+   10
+  ],
+  "answer": 10,
+  "bfs": [
+   0,
+   2,
+   5,
+   9,
+   13
+  ],
+  "bfsOrder": [
+   1,
+   2,
+   4,
+   3,
+   5
+  ],
+  "bfsAnswer": 13,
+  "trap": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    3,
+    1
+   ],
+   [
+    1,
+    3,
+    3
+   ]
+  ],
+  "trapBfs": 3,
+  "trapTrue": 2,
+  "trace": [
+   {
+    "k": "start",
+    "heap": [
+     [
+      0,
+      1
+     ]
+    ],
+    "dist": [
+     0,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 0,
+    "node": 1,
+    "heap": [],
+    "dist": [
+     0,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 1,
+    "v": 2,
+    "w": 2,
+    "cand": 2,
+    "old": null,
+    "ok": true,
+    "heap": [
+     [
+      2,
+      2
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 1,
+    "v": 4,
+    "w": 9,
+    "cand": 9,
+    "old": null,
+    "ok": true,
+    "heap": [
+     [
+      2,
+      2
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     null,
+     9,
+     null
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 2,
+    "node": 2,
+    "heap": [
+     [
+      9,
+      4
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     null,
+     9,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 2,
+    "v": 3,
+    "w": 3,
+    "cand": 5,
+    "old": null,
+    "ok": true,
+    "heap": [
+     [
+      5,
+      3
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     5,
+     9,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 2,
+    "v": 4,
+    "w": 8,
+    "cand": 10,
+    "old": 9,
+    "ok": false,
+    "heap": [
+     [
+      5,
+      3
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     5,
+     9,
+     null
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 5,
+    "node": 3,
+    "heap": [
+     [
+      9,
+      4
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     5,
+     9,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 3,
+    "v": 4,
+    "w": 1,
+    "cand": 6,
+    "old": 9,
+    "ok": true,
+    "heap": [
+     [
+      6,
+      4
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     5,
+     6,
+     null
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 6,
+    "node": 4,
+    "heap": [
+     [
+      9,
+      4
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     5,
+     6,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 4,
+    "v": 5,
+    "w": 4,
+    "cand": 10,
+    "old": null,
+    "ok": true,
+    "heap": [
+     [
+      9,
+      4
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     5,
+     6,
+     10
+    ]
+   },
+   {
+    "k": "stale",
+    "t": 9,
+    "node": 4,
+    "best": 6,
+    "heap": [
+     [
+      10,
+      5
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     5,
+     6,
+     10
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 10,
+    "node": 5,
+    "heap": [],
+    "dist": [
+     0,
+     2,
+     5,
+     6,
+     10
+    ]
+   }
+  ]
+ },
+ "dijkstra": {
+  "bfs": "def bfs(adj, k):\n    dist = {k: 0}\n    q = deque([k])\n    while q:\n        u = q.popleft()\n        for v, w in adj[u]:\n            if v not in dist:       # first visit\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return dist",
+  "dij": "def dijkstra(adj, n, k):\n    dist = [float('inf')] * (n + 1)\n    dist[k] = 0\n    h = [(0, k)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]:             # stale: skip\n            continue\n        for v, w in adj[u]:\n            if d + w < dist[v]:     # faster way in\n                dist[v] = d + w\n                heapq.heappush(h, (dist[v], v))\n    return dist",
+  "bfsLines": {
+   "queue": 3,
+   "pop": 5,
+   "first": 7,
+   "plus1": 8,
+   "push": 9
+  },
+  "dijLines": {
+   "init": [
+    2,
+    3
+   ],
+   "heap": 4,
+   "pop": 6,
+   "stale": [
+    7,
+    8
+   ],
+   "edges": 9,
+   "faster": 10,
+   "lower": 11,
+   "push": 12
+  }
+ },
+ "prove": {
+  "neg": [
+   [
+    1,
+    2,
+    2
+   ],
+   [
+    1,
+    3,
+    3
+   ],
+   [
+    3,
+    2,
+    -2
+   ]
+  ],
+  "negTrue": [
+   0,
+   1,
+   3
+  ],
+  "negTrace": [
+   {
+    "k": "start",
+    "heap": [
+     [
+      0,
+      1
+     ]
+    ],
+    "dist": [
+     0,
+     null,
+     null
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 0,
+    "node": 1,
+    "heap": [],
+    "dist": [
+     0,
+     null,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 1,
+    "v": 2,
+    "w": 2,
+    "cand": 2,
+    "old": null,
+    "ok": true,
+    "heap": [
+     [
+      2,
+      2
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     null
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 1,
+    "v": 3,
+    "w": 3,
+    "cand": 3,
+    "old": null,
+    "ok": true,
+    "heap": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 2,
+    "node": 2,
+    "heap": [
+     [
+      3,
+      3
+     ]
+    ],
+    "dist": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 3,
+    "node": 3,
+    "heap": [],
+    "dist": [
+     0,
+     2,
+     3
+    ]
+   },
+   {
+    "k": "relax",
+    "u": 3,
+    "v": 2,
+    "w": -2,
+    "cand": 1,
+    "old": 2,
+    "ok": true,
+    "heap": [
+     [
+      1,
+      2
+     ]
+    ],
+    "dist": [
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "k": "pop",
+    "t": 1,
+    "node": 2,
+    "heap": [],
+    "dist": [
+     0,
+     1,
+     3
+    ]
+   }
+  ],
+  "dij743": 40528,
+  "dijGrid": 659071,
+  "gridBF": 395960400
+ },
+ "template": {
+  "code": "def network_delay_time(times, n, k):\n    import heapq\n    adj = [[] for _ in range(n + 1)]\n    for u, v, w in times:\n        adj[u].append((v, w))\n    dist = [float('inf')] * (n + 1)\n    dist[k] = 0\n    h = [(0, k)]                        # (time, node)\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]:                 # a stale pair\n            continue\n        for v, w in adj[u]:\n            if d + w < dist[v]:         # a faster way in\n                dist[v] = d + w\n                heapq.heappush(h, (dist[v], v))\n    best = max(dist[1:])\n    return best if best < float('inf') else -1",
+  "lines": {
+   "adj": [
+    3,
+    5
+   ],
+   "init": [
+    6,
+    7
+   ],
+   "heap": 8,
+   "pop": 10,
+   "stale": [
+    11,
+    12
+   ],
+   "faster": 14,
+   "push": [
+    15,
+    16
+   ],
+   "answer": [
+    17,
+    18
+   ]
+  },
+  "grid": [
+   [
+    1,
+    6,
+    7
+   ],
+   [
+    1,
+    6,
+    6
+   ],
+   [
+    4,
+    3,
+    7
+   ]
+  ],
+  "eff": 3,
+  "effRD": 4,
+  "tot": 6,
+  "effTot": 5,
+  "effRoute": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "totRoute": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "rdRoute": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "flights": [
+   [
+    0,
+    1,
+    100
+   ],
+   [
+    1,
+    2,
+    100
+   ],
+   [
+    2,
+    0,
+    100
+   ],
+   [
+    1,
+    3,
+    600
+   ],
+   [
+    2,
+    3,
+    200
+   ]
+  ],
+  "rounds": [
+   [
+    0,
+    null,
+    null,
+    null
+   ],
+   [
+    0,
+    100,
+    null,
+    null
+   ],
+   [
+    0,
+    100,
+    200,
+    700
+   ]
+  ],
+  "plain": 400,
+  "flightsCode": "def find_cheapest_price(n, flights, src, dst, k):\n    prices = [float('inf')] * n\n    prices[src] = 0\n    for _ in range(k + 1):          # one round per flight\n        nxt = prices[:]             # last round's copy\n        for u, v, w in flights:\n            if prices[u] + w < nxt[v]:\n                nxt[v] = prices[u] + w\n        prices = nxt\n    return prices[dst] if prices[dst] < float('inf') else -1",
+  "flightsLines": {
+   "rounds": 4,
+   "copy": 5,
+   "relax": [
+    7,
+    8
+   ],
+   "swap": 9
+  }
+ },
+ "stress": {
+  "draft": "def network_delay_time(times, n, k):\n    import heapq\n    adj = [[] for _ in range(n + 1)]\n    for u, v, w in times:\n        adj[u].append((v, w))\n    dist = {k: 0}\n    h = [(0, k)]\n    while h:\n        d, u = heapq.heappop(h)\n        for v, w in adj[u]:\n            if v not in dist:       # first push = final\n                dist[v] = d + w\n                heapq.heappush(h, (d + w, v))\n    return max(dist.values()) if len(dist) == n else -1",
+  "fixLine": "            if d + w < dist.get(v, float('inf')):",
+  "stressCode": "def random_network(rng, n):        # times 0 to 9\n    k = rng.randint(1, n)\n    pairs = [(u, v) for u in range(1, n + 1)\n             for v in range(1, n + 1) if u != v]\n    edges = rng.sample(pairs, rng.randint(n - 1, 2 * n - 2))\n    return [[u, v, rng.randint(0, 9)] for u, v in edges], k\n\ndef stress(fast):\n    rng, test = random.Random(18), 0\n    for n in range(2, 7):           # small first\n        for _ in range(100):\n            test += 1\n            times, k = random_network(rng, n)\n            if fast(times, n, k) != brute(times, n, k):\n                return test, n, k, times\n    return f'all {test} tests pass'",
+  "first": {
+   "test": 137,
+   "n": 3,
+   "k": 1,
+   "times": [
+    [
+     1,
+     3,
+     3
+    ],
+    [
+     3,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     7
+    ]
+   ],
+   "draft": 7,
+   "brute": 4
+  },
+  "perSize": [
+   {
+    "n": 2,
+    "bad": 0
+   },
+   {
+    "n": 3,
+    "bad": 3
+   },
+   {
+    "n": 4,
+    "bad": 4
+   },
+   {
+    "n": 5,
+    "bad": 4
+   },
+   {
+    "n": 6,
+    "bad": 5
+   }
+  ],
+  "total": 500,
+  "trace": [
+   [
+    "pop",
+    1,
+    0
+   ],
+   [
+    "push",
+    3,
+    3
+   ],
+   [
+    "push",
+    2,
+    7
+   ],
+   [
+    "pop",
+    3,
+    3
+   ],
+   [
+    "ignored",
+    2,
+    4,
+    7
+   ],
+   [
+    "pop",
+    2,
+    7
+   ]
+  ],
+  "draftLines": {
+   "dict": 6,
+   "pop": 9,
+   "first": 11,
+   "set": 12,
+   "push": 13,
+   "answer": 14
+  },
+  "stressLines": {
+   "gen": [
+    1,
+    6
+   ],
+   "seed": 9,
+   "sizes": 10,
+   "hundred": 11,
+   "oracle": 14
+  }
+ },
+ "widths": {
+  "brute": {
+   "fs": 21,
+   "w": 860
+  },
+  "bfs": {
+   "fs": 22,
+   "w": 780
+  },
+  "dij": {
+   "fs": 22,
+   "w": 800
+  },
+  "template": {
+   "fs": 21,
+   "w": 850
+  },
+  "flights": {
+   "fs": 20,
+   "w": 850
+  },
+  "draft": {
+   "fs": 21,
+   "w": 860
+  },
+  "stress": {
+   "fs": 19,
+   "w": 820
+  }
+ },
+ "outro": {
+  "tWordPhrases": 114,
+  "tplFs": 25
+ }
+}

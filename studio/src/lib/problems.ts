@@ -102,6 +102,14 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   721: { id: 721, title: "Accounts Merge", difficulty: "Medium", rating: 1700 },
   1584: { id: 1584, title: "Min Cost to Connect All Points", difficulty: "Medium", rating: 1850 },
   947: { id: 947, title: "Most Stones Removed with Same Row or Column", difficulty: "Medium", rating: 2050 },
+  // S02 · E15 The Weighted Road
+  743: { id: 743, title: "Network Delay Time", difficulty: "Medium", rating: 1650 },
+  787: { id: 787, title: "Cheapest Flights Within K Stops", difficulty: "Medium", rating: 1800 },
+  1514: { id: 1514, title: "Path with Maximum Probability", difficulty: "Medium", rating: 1850 },
+  1631: { id: 1631, title: "Path With Minimum Effort", difficulty: "Medium", rating: 1950 },
+  1976: { id: 1976, title: "Number of Ways to Arrive at Destination", difficulty: "Medium", rating: 2100 },
+  778: { id: 778, title: "Swim in Rising Water", difficulty: "Hard", rating: 2100 },
+  2290: { id: 2290, title: "Minimum Obstacle Removal to Reach Corner", difficulty: "Hard", rating: 2150 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

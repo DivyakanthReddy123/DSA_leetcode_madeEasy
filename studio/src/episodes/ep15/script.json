@@ -1,0 +1,339 @@
+{
+  "id": "ep15",
+  "series": "season02",
+  "code": "S02 · E15",
+  "title": "The Weighted Road",
+  "tagline": "Weighted roads break BFS: pop the cheapest node from a heap, and trust a time only once it's popped.",
+  "topic": "trees",
+  "level": 15,
+  "ratingBand": [
+    1650,
+    2150
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 100 nodes, 6,000 edges and no negative times; Bellman-Ford's n − 1 sweeps cost 99 × 6,000 = 594,000 steps here (it passes, so keep it as the oracle) but about 4·10⁸ on a 100 × 100 grid",
+    "See why BFS breaks on weighted edges (the first route to reach a node isn't the cheapest: three nodes are enough) and run Dijkstra by hand: a heap of (time, node) pairs, pop the smallest, skip stale pairs, push every improvement",
+    "Prove it: a time is final when its node comes off the heap, because no edge is negative (one edge of −2 breaks it); each edge pushes at most one pair, so the run costs O((V + E) log V)",
+    "Reuse the loop: a route that costs its worst step (LC 1631, 778), a stop limit solved with k + 1 Bellman-Ford rounds (LC 787), and stress test a draft that finalises a node when it is pushed"
+  ],
+  "matches": [
+    743,
+    787,
+    1514,
+    1631,
+    1976,
+    778,
+    2290
+  ],
+  "patternCard": {
+    "name": "DIJKSTRA · SHORTEST PATHS",
+    "rules": [
+      "CONSTRAINTS FIRST — any negative edge?",
+      "HEAP — (time, node) pairs, smallest first",
+      "STALE — d > dist[u]: skip the pair",
+      "FINAL — when popped, never when pushed",
+      "STRESS TEST — tiny inputs, smallest first"
+    ],
+    "template": "dist = [float('inf')] * n\ndist[src] = 0\nh = [(0, src)]                      # (time, node)\nwhile h:\n    d, u = heapq.heappop(h)\n    if d > dist[u]:                 # a stale pair\n        continue\n    for v, w in adj[u]:\n        if d + w < dist[v]:         # a faster way in\n            dist[v] = d + w\n            heapq.heappush(h, (dist[v], v))"
+  },
+  "flashcards": [
+    {
+      "q": "Network Delay Time (LC 743): what do the constraints say, and what does the brute force cost?",
+      "a": "Up to 100 nodes, 6,000 edges and times from 0 to 100: none negative. Bellman-Ford sweeps every edge n − 1 times: 99 × 6,000 = 594,000 steps. It passes, so keep it as the oracle; on a 100 × 100 grid it would take about 4·10⁸."
+    },
+    {
+      "q": "Why does BFS (first arrival = shortest) fail when edges have times? Give the smallest counterexample.",
+      "a": "BFS trusts the first route that reaches a node, and that route has the fewest edges, not the least time. Three nodes: 1 → 3 takes 3, but 1 → 2 → 3 takes 1 + 1 = 2. BFS says 3."
+    },
+    {
+      "q": "Dijkstra's loop, in four moves?",
+      "a": "A heap of (time, node) pairs, starting with (0, start). Pop the smallest. If its time is bigger than the node's best time, the pair is stale: skip it. Otherwise, for each edge, if d + w beats the best time, lower it and push the new pair."
+    },
+    {
+      "q": "Why is a node's time final when it comes off the heap, and what breaks it?",
+      "a": "Any other route leaves the finished nodes through a node still in the heap, which already costs at least d, and the rest of the route only adds, because no edge is negative. One edge of −2 breaks it: node 2 comes off at 2, then a route reaches it at 1. With negative edges, use Bellman-Ford."
+    },
+    {
+      "q": "Path With Minimum Effort (LC 1631) and Cheapest Flights Within K Stops (LC 787): what changes in the loop?",
+      "a": "1631: a route costs its worst step, so d + w becomes max(d, w); the loop still works because a route never gets cheaper as it grows. 787: at most k stops, so a cheaper arrival with too many stops is useless; run k + 1 Bellman-Ford rounds, each from a copy of the last round's prices."
+    },
+    {
+      "q": "A draft gives a node its time when it is first pushed (episode twelve's habit). What does a stress test find?",
+      "a": "Test 137 of 500, three nodes: [[1, 3, 3], [3, 2, 1], [1, 2, 7]]: draft 7, Bellman-Ford 4. Node 2 kept the 7 from its first push; the route through node 3 came too late. A time is final when popped: lower it on every faster route, and all 500 pass."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "The signal starts at node 1. How long until all five nodes have it?",
+      "code": "times = [[1, 2, 2], [1, 4, 9], [2, 3, 3], [2, 4, 8], [3, 4, 1], [4, 5, 4]]",
+      "options": [
+        "9",
+        "10",
+        "13",
+        "23"
+      ],
+      "answer": 1,
+      "explain": "B. Node 5 hears it last, along 1 → 2 → 3 → 4 → 5: 2 + 3 + 1 + 4 = 10. 13 takes the fewest links (1 → 4 → 5), but the direct link to node 4 takes 9, not 6. 9 is only the slowest single link; 23 adds up all four other nodes' times."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHY IS IT FINAL?",
+      "prompt": "Node u comes off the heap at time d, and no other route can beat d. Which fact does that rely on?",
+      "code": "other route: finished … → x (still in the heap) → … → u\ntime at x ≥ d          # u came off before x\ntime at u ≥ time at x  # the rest of the route",
+      "options": [
+        "Every node is pushed onto the heap only once",
+        "The graph has no cycles",
+        "Nodes come off in order of how many edges away they are",
+        "No edge has a negative time"
+      ],
+      "answer": 3,
+      "explain": "D. The rest of the route can only add time because no edge is negative; a single edge of −2 breaks it. A: node 4 was pushed twice in our run. B: cycles are fine; the proof never needs a graph without them. C: that's BFS order; node 3, two edges away, came off before node 4, one edge away."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · MINIMUM EFFORT",
+      "prompt": "A route's effort is its biggest height change between neighbouring cells (up, down, left or right). What's the least effort from the top-left to the bottom-right?",
+      "code": "heights = [[1, 6, 7],\n           [1, 6, 6],\n           [4, 3, 7]]",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "explain": "A, 3: 1 → 1 → 4 → 3 → 6 → 6 → 7 never changes by more than 3, but it moves up once. Moving only right and down, the best is 4. Every route with the least total climbing (6 in all, like 1 → 6 → 6 → 6 → 7) has a worst step of 5."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "network_delay_time([[1, 3, 3], [3, 2, 1], [1, 2, 7]], 3, 1): the draft returns 7, Bellman-Ford 4. What went wrong?",
+      "code": "for v, w in adj[u]:\n    if v not in dist:       # first push = final\n        dist[v] = d + w\n        heapq.heappush(h, (d + w, v))",
+      "options": [
+        "The heap popped the nodes in the wrong order",
+        "Bellman-Ford needs more than n − 1 sweeps here",
+        "Node 2 kept the 7 from its first push; the route through node 3 came too late",
+        "The answer should add up the times, not take the largest"
+      ],
+      "answer": 2,
+      "explain": "C. Node 1 pushes node 3 at 3 and node 2 at 7; node 3 comes off next and finds 3 + 1 = 4, but 'v not in dist' throws it away. A time is final when popped: lower it on every faster route, and all 500 tests pass. A: the heap popped 1, 3, 2, in time order. B: two sweeps already give 4. D: the delay is the last node's time, the largest."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode fifteen. The weighted road.",
+          "v": "Title slam S02 · E15 // THE WEIGHTED ROAD"
+        },
+        {
+          "id": "b",
+          "say": "Episode twelve counted steps. But on a real network, every link takes its own time. Send a signal from node one: it races down every link at once, and each node hears it first along its fastest route.",
+          "key": "every link takes its own time",
+          "v": "E12 ghost: BFS rings counting steps 0 1 2 on a six-node network; the rings fade and each link gets its time; a clock T = 0; the signal leaves node 1 and dots race down every link at the speed of time; each node lights mint with its arrival time the first time a dot reaches it; late dots fizzle amber at already-lit nodes (the direct links lose); the clock stops at 7 on the last node"
+        },
+        {
+          "id": "c",
+          "say": "That's LeetCode seven forty-three: Network Delay Time. Each directed edge has a travel time; the signal starts at node k. Return when the last node gets it, or minus one if some node never does.",
+          "key": "when the last node gets it",
+          "v": "Card LC 743 · NETWORK DELAY TIME (MEDIUM · ≈1650 EST.); times[i] = (u, v, w): a directed edge u → v taking w; the signal starts at k; example 1: times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2 → 2 (the last node hears it at 2); an unreachable node → −1"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to a hundred nodes, six thousand edges, and times from zero to a hundred. No time is negative: hold on to that. Trying every route is hopeless: there can be more routes than atoms in the universe.",
+          "key": "No time is negative",
+          "v": "Loop 1 lit; constraints panel 1 ≤ k ≤ n ≤ 100 · 1 ≤ times.length ≤ 6000 · 0 ≤ wᵢ ≤ 100 (the 0 ≤ glows: NO NEGATIVE TIMES); EVERY ROUTE: a full 77-node network (5,852 edges) has more than 10¹⁰⁹ routes between two nodes > 10⁸⁰ ATOMS ✗"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. Start node k at zero, every other node at infinity. Sweep every edge: if it's a faster way in, lower that node's time. After i sweeps, every best route of up to i edges is found, so n minus one sweeps are enough. That's Bellman-Ford: six hundred thousand steps. It passes: keep it as your oracle. But a hundred-by-hundred grid would take four hundred million.",
+          "key": "keep it as your oracle",
+          "v": "Loop 2 lit; brute.py (Bellman-Ford); a four-node demo with its edges listed in a bad order: SWEEP 1 / 2 / 3, a cursor runs down the edge list, each successful edge pulses and lowers a time; 99 SWEEPS × 6,000 EDGES = 594,000 STEPS ≈ 0.06 s ✓ ORACLE; 100 × 100 GRID: 9,999 × 39,600 ≈ 4·10⁸ ≈ 40 s ✗"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Five nodes, and the signal starts at node one. How long until all five have it?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; the five-node network draws in edge by edge with its times; ? HOW LONG"
+        },
+        {
+          "id": "b",
+          "say": "B: ten. Node five is last, the long way round. The direct road to node four is one link, but it takes nine, not six. Episode twelve's BFS trusts the first route that reaches a node, so it says thirteen. Three nodes are enough to fool it.",
+          "key": "trusts the first route",
+          "v": "1-2-3-4-5 glows mint: 2 + 3 + 1 + 4 = 10 ✓ (= B); 1 → 4 direct amber: 9 vs 6; BFS replay: first arrivals in rings, node 4 takes 9 and node 5 takes 13 ✗; inset: the smallest trap found by a size-ordered search, three nodes 1 → 2 → 3 (1, 1) vs 1 → 3 (3): BFS 3 ✗, true 2"
+        },
+        {
+          "id": "c",
+          "say": "The fix: always expand the node with the smallest time so far, using a heap of time and node pairs. Pop node one: node two gets two, node four gets nine. Pop node two: node three gets five. Node four would get ten: not faster, so skip it.",
+          "key": "the smallest time so far",
+          "v": "Best-time table (1 2 3 4 5: 0 ∞ ∞ ∞ ∞) and HEAP · SMALLEST ON TOP; pop (0, 1): edges pulse, (2, 2) and (9, 4) slide in; pop (2, 2): (5, 3) slides in; 2 → 4 tries 10 ≥ 9 ✗ NOT FASTER"
+        },
+        {
+          "id": "d",
+          "say": "Pop node three: node four drops to six, and it's pushed again. Now it's in the heap twice. The six comes off first, and node five gets ten. Then the old nine comes off: stale, so skip it. Pop node five: the heap is empty, and the answer is ten.",
+          "key": "stale, so skip it",
+          "v": "Pop (5, 3): node 4 drops 9 → 6, (6, 4) slides in above (9, 4): node 4 TWICE; pop (6, 4): node 5 gets 10; pop (9, 4): STALE (9 > 6) · SKIP, the chip greys out; pop (10, 5); heap EMPTY; ANSWER = max = 10 ✓"
+        }
+      ]
+    },
+    {
+      "id": "dijkstra",
+      "label": "Dijkstra",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. That's BFS with two changes. The queue becomes a heap, so the cheapest node comes out first. And plus one becomes plus the edge's time. When every time is one, it's exactly BFS. This is Dijkstra's algorithm.",
+          "key": "The queue becomes a heap",
+          "v": "Loop 4 lit; bfs.py (E12) next to dijkstra.py; paired highlights: deque → heap, popleft → heappop (the smallest time), 'v not in dist' → 'd + w < dist[v]', + 1 → + w; ALL TIMES = 1 → EXACTLY BFS; DIJKSTRA'S ALGORITHM"
+        },
+        {
+          "id": "b",
+          "say": "In code: pop the smallest pair. If its time is bigger than the best we know, it's stale: skip it. Otherwise, a faster way in lowers a node's time, and pushes a new pair.",
+          "key": "a faster way in",
+          "v": "dijkstra.py lines light with each phrase; bfs.py dims; a mini heap replays the stale (9, 4) being skipped"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. When a node comes off the heap, its time is final. Say node u comes off at time d. Any other route to u leaves the finished nodes through a node still in the heap. That node already costs at least d, and the rest of the route only adds. So nothing beats d.",
+          "key": "its time is final",
+          "v": "Loop 5 lit; CLAIM; a FINISHED region (mint) around the start; u comes off at d (red); another route (amber, dashed) leaves the region at x, still in the heap: ≥ d; the rest of the route: + ≥ 0; NOTHING BEATS d ✓"
+        },
+        {
+          "id": "b",
+          "say": "One fact carries that whole proof. Which one?",
+          "checkpoint": "cp2",
+          "v": "The proof picture; ? WHICH FACT"
+        },
+        {
+          "id": "c",
+          "say": "D: no edge time is negative. Make one edge minus two, and it breaks. Node two comes off at two. Then node three's edge reaches it at one: the time we called final wasn't. With negative edges, use Bellman-Ford.",
+          "key": "no edge time is negative",
+          "v": "Three nodes: 1 → 2 (2), 1 → 3 (3), 3 → 2 (−2); node 2 comes off at 2: FINAL?; node 3 comes off at 3; the −2 edge pulses red: node 2 → 1 ✗ NOT FINAL; NEGATIVE EDGES → BELLMAN-FORD"
+        },
+        {
+          "id": "d",
+          "say": "Now the cost. Each edge is checked once, and pushes at most one pair. Each push and pop costs about log V. So the run is about V plus E, times log V. On a hundred-by-hundred grid, that's under a million steps.",
+          "key": "V plus E, times log V",
+          "v": "EACH EDGE: CHECKED ONCE, ≤ 1 PUSH; PUSH / POP ≈ log V; O((V + E) log V); bars on a log scale for a 100 × 100 grid: DIJKSTRA ≈ 6.6·10⁵ vs BELLMAN-FORD ≈ 4.0·10⁸"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Template & Variants",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Pop the smallest, skip stale pairs, push every improvement. Network Delay Time returns the largest time, or minus one if a node was never reached. It's in the Drills, under Template Sprint.",
+          "key": "push every improvement",
+          "v": "Loop 6 lit; network_delay_time.py types in, each phrase lights its lines; the answer line: max(dist[1:]), −1 if ∞; DRILLS · TEMPLATE SPRINT"
+        },
+        {
+          "id": "b",
+          "say": "Path With Minimum Effort changes the cost. A route is as hard as its worst step: its biggest height change. So plus becomes max. The loop still works: a route never gets cheaper as it grows, and that's all the proof needed. What's the least effort across this grid?",
+          "key": "So plus becomes max",
+          "checkpoint": "cp3",
+          "v": "#1631; d + w → max(d, |Δh|); the 3 × 3 heights grid; a route's cost only ever goes up as it grows; ? LEAST EFFORT"
+        },
+        {
+          "id": "c",
+          "say": "A: three, and it needs a step up. Moving only right and down, the best is four. The route with the least total climbing has a worst step of five. Swim in Rising Water works the same way.",
+          "key": "it needs a step up",
+          "v": "The route 1 → 1 → 4 → 3 → 6 → 6 → 7 lights with its steps 0 3 1 3 0 1: worst 3 ✓ (it moves up once); ghosts: RIGHT / DOWN ONLY → 4, LEAST TOTAL CLIMBING (6) → worst step 5; #778: the same max, over the cells' own heights"
+        },
+        {
+          "id": "d",
+          "say": "Cheapest Flights Within K Stops adds a limit: at most k stops. A cheaper arrival with too many stops is useless, so a price isn't final when popped. Use step two's sweeps: k plus one of them, each from a copy of the last round. Round i uses at most i flights.",
+          "key": "each from a copy",
+          "v": "#787 example 1 (k = 1): 0 → 1 → 2 → 3 costs 400 but uses 2 stops ✗; ROUND 1 (copy) → ROUND 2 → 700 ✓; prices = nxt each round"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft with episode twelve's habit: a node gets its time when it's first pushed, and keeps it. It uses a heap, and passes all three LeetCode examples.",
+          "key": "when it's first pushed",
+          "v": "Loop 7 lit; draft.py ('if v not in dist': FIRST PUSH = FINAL); the three LC examples → 2 ✓, 1 ✓, −1 ✓"
+        },
+        {
+          "id": "b",
+          "say": "Test it against Bellman-Ford on tiny random networks: two nodes, then three, up to six. A hundred per size, smallest first.",
+          "key": "tiny random networks",
+          "v": "stress.py (a random network, times 0 to 9; the oracle = step two's Bellman-Ford); the terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test one hundred thirty-seven: three nodes. One to three costs three, three to two costs one, and one to two costs seven. The draft says seven. Bellman-Ford says four. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "Terminal: test 137 · 3 nodes · [[1, 3, 3], [3, 2, 1], [1, 2, 7]] · draft 7 ≠ Bellman-Ford 4 ✗; the triangle draws in"
+        },
+        {
+          "id": "d",
+          "say": "Node two kept the time from the edge that pushed it first: seven. The cheaper route through node three came too late. A time is final when it's popped, not when it's pushed. Lower it whenever you find a faster way, and all five hundred tests pass.",
+          "key": "final when it's popped",
+          "v": "Trace: pop 1 → node 3 at 3, node 2 at 7 (LOCKED); pop 3 → 3 + 1 = 4 < 7 but 'in dist' → IGNORED ✗; fixed.py: if d + w < dist.get(v, inf); rerun 500 / 500 ✓"
+        },
+        {
+          "id": "e",
+          "say": "Three nodes were enough: step three's trap, again. The examples passed only because every node's first route was also its fastest.",
+          "key": "Three nodes were enough",
+          "v": "Mismatches per 100 tests by size; FIRST FAILURE: TEST 137, 3 NODES; the examples: every first route was the fastest"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card DIJKSTRA · SHORTEST PATHS"
+        },
+        {
+          "id": "b",
+          "say": "Constraints first: no negative edges. Keep a heap of time and node pairs. Pop the smallest, and skip stale pairs. A time is final when popped, never when pushed. And stress test, smallest first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Seven matches are queued, from Network Delay Time at about sixteen fifty, up to Minimum Obstacle Removal at about twenty-one fifty.",
+          "v": "Seven match cards: 743 (IN THIS VIDEO) · 787 · 1514 · 1631 · 1976 · 778 · 2290 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: two strings, one table.",
+          "v": "Teaser NEXT · S02 · E16 // TWO STRINGS, ONE TABLE"
+        }
+      ]
+    }
+  ]
+}

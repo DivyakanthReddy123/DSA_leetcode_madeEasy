@@ -96,6 +96,7 @@ CAPTION_MAX_CHARS = 90
 # Order matters: specific patterns before general ones.
 SAY_FIXES = [
     (r"\bLeetCode\b", "Leet Code"),
+    (r"\bDijkstra", "Dikestra"),  # Kokoro reads "Dijkstra" as DAYK-struh; this spelling comes out DIKE-struh
     (r"\bmemoization\b", "memo-ization"),
     (r"\bmemoize\b", "memo-ize"),
     (r"\bmemoized\b", "memo-ized"),
