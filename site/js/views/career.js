@@ -17,6 +17,54 @@
     ["ten-cards", "TOTAL RECALL", "Ten flashcards in one sitting."],
     ["season1", "SEASON 01 COMPLETE", "All five briefings cleared."],
   ];
+  /* every other achievement, listed once unlocked under its real name and where it was earned.
+     tools/check_achievements.py keeps ACH + MORE in step with every award() call on the site. */
+  const MORE = [
+    ["drills-loadout", "FULL LOADOUT", "Finished a round in every drill.", "DRILLS"],
+    ["drills-flick-combo5", "COMBO ×5", "Five patterns in a row in Pattern Flick.", "DRILLS"],
+    ["drills-flick-combo10", "TEN STRAIGHT", "A 10-combo in Pattern Flick — a flawless round.", "DRILLS"],
+    ["drills-trace-perfect", "DEAD EYE", "A perfect Trace Shot round — every output called.", "DRILLS"],
+    ["drills-constraint-perfect", "BIG-O RADAR", "A perfect Constraint Flick round.", "DRILLS"],
+    ["drills-sprint-clean", "MUSCLE MEMORY", "A Template Sprint with every template on time.", "DRILLS"],
+    ["drills-defuse-first", "FIRST DEFUSE", "Found the bug and cut the right wire.", "DRILLS"],
+    ["drills-defuse-clean", "SURGEON", "Defused a bomb without a single wrong line or wire.", "DRILLS"],
+    ["drills-defuse-sweep", "BOMB SQUAD", "Defused every bomb in a round.", "DRILLS"],
+    ["drills-asm-first", "ASSEMBLED", "Rebuilt your first solution from parts.", "DRILLS"],
+    ["drills-asm-firsttry", "FIRST TRY", "Solved a Code Assembly puzzle on the first check, no hints.", "DRILLS"],
+    ["drills-asm-all", "MASTER BUILDER", "Solved every Code Assembly puzzle.", "DRILLS"],
+    ["drills-asm-fadeout", "FADED OUT", "Typed a pattern's key line yourself and passed every hidden test on the first check.", "DRILLS"],
+    ["drills-compare-perfect", "SIDE BY SIDE", "A perfect COMPARE round: every pattern, every principle, every why.", "DRILLS"],
+    ["range_overflow", "STACK SMASHER", "Blew the call stack: every recursion needs a base case it actually reaches.", "RANGE"],
+    ["range_memo", "CACHE HIT", "Traced fib with and without @cache: same answer, far fewer calls.", "RANGE"],
+    ["range_custom", "OWN CODE", "X-rayed a recursive function you wrote yourself.", "RANGE"],
+    ["range_unwind", "UNWOUND", "Called the print order of a recursion's return trip before it ran.", "RANGE"],
+    ["range_xray", "X-RAY VISION", "Watched a recursion tree build, return and unwind to the end.", "RANGE"],
+    ["range_oracle", "ORACLE", "Ten return values predicted in a row.", "RANGE"],
+    ["range_basecase", "BOTTOMED OUT", "Finished the base-case drill: empty lists, 0, 1, None and single nodes.", "RANGE"],
+    ["range_trust", "LEAP OF FAITH", "Passed a Trust round: the base case and the combine, with the recursive call sealed in a box.", "RANGE"],
+    ["range_write", "FROM A BLANK PAGE", "Wrote a whole recursive function from an empty editor and passed every test.", "RANGE"],
+    ["range_copies", "THE COPIES MODEL", "Trace, Trust and Write done on every Trust function.", "RANGE"],
+    ["range_dp_first", "TABLE TURNER", "Filled your first DP table by hand.", "RANGE"],
+    ["range_dp_all", "FULL RECIPE", "Cleared all five DP tables.", "RANGE"],
+    ["range_dp_clean", "CLEAN SWEEP", "A 2D table with every cell right on the first try.", "RANGE"],
+    ["range_dp_recipe", "PROVEN", "Built a DP recurrence that matched a brute force on every small input.", "RANGE"],
+    ["range_dp_recipes", "RECIPE BOOK", "Proved all five DP recurrences against a brute force.", "RANGE"],
+    ["range_dp_probes", "MYTH BUSTER", "Finished the DP misconception probes.", "RANGE"],
+    ["range_greedy_tour", "TOURNAMENT DIRECTOR", "Ran your first greedy rule tournament against a brute-force judge.", "RANGE"],
+    ["range_greedy_oracle", "CALLED IT", "Called every contender in a greedy tournament right, and didn't trust the survivors blindly.", "RANGE"],
+    ["range_greedy_qed", "Q.E.D.", "Assembled your first exchange-argument proof.", "RANGE"],
+    ["range_greedy_qed_all", "PROOF ENGINEER", "Assembled every exchange-argument proof in the Greedy Lab.", "RANGE"],
+    ["range_greedy_first", "SABOTEUR", "Broke your first greedy algorithm with a counterexample.", "RANGE"],
+    ["range_greedy_all", "GREEDY GRAVEDIGGER", "Broke all six breakable greedy rules.", "RANGE"],
+    ["range_unbreakable", "EXCHANGE ARGUMENT", "Found the greedy rule nothing can break, and saw why.", "RANGE"],
+    ["range_stress_fix", "STRESS TESTED", "Fixed a bug your own stress test found.", "RANGE"],
+    ["range_stress_all", "FUZZER", "Fixed every Stress Test Lab target.", "RANGE"],
+    ["raid-first-rung", "FIRST HOLD", "Cleared your first Boss Raid rung.", "RAIDS"],
+    ["raid-first-kill", "FIRST KILL", "Defeated your first Boss Raid boss.", "RAIDS"],
+    ["raid-clean-kill", "UNASSISTED", "Defeated a raid boss with zero hints and zero reveals.", "RAIDS"],
+    ["raid-early-kill", "LADDER? WHAT LADDER", "Defeated a raid boss before finishing the climb.", "RAIDS"],
+  ];
+  const MORE_BY_ID = Object.fromEntries(MORE.map((a) => [a[0], a]));
 
   /* ------------------------------------------------------------------ *
    * Mastery gate per topic (roadmap #12; the rules live in core.js next *
@@ -423,14 +471,18 @@
       /* achievements */
       root.appendChild(OPT.ui.section("07", "ACHIEVEMENTS"));
       const known = new Set(ACH.map((a) => a[0]));
-      const extra = Object.keys(st.achievements).filter((k) => !known.has(k)).map((k) => [k, k.replace(/[-_]/g, " ").toUpperCase(), "Unlocked in Drills / Range"]);
+      // the core list always shows (locked ones as "?"); the rest appear once unlocked, oldest first
+      const extra = Object.keys(st.achievements)
+        .filter((k) => !known.has(k))
+        .sort((a, b) => st.achievements[a] - st.achievements[b])
+        .map((k) => MORE_BY_ID[k] || [k, k.replace(/[-_]/g, " ").toUpperCase(), "Unlocked elsewhere on the site.", ""]);
       root.appendChild(
         h(
           "div",
           { class: "grid grid-4" },
-          [...ACH, ...extra].map(([id, title, desc]) => {
+          [...ACH, ...extra].map(([id, title, desc, where]) => {
             const got = st.achievements[id];
-            return h("div", { class: `card card--flat ach ${got ? "got" : ""}` }, h("div", { class: "ach-icon" }, got ? "★" : "?"), h("div", { class: "h3", style: { fontSize: "18px" } }, title), h("div", { class: "muted", style: { fontSize: "13px" } }, desc), got ? h("div", { class: "label label--amber mt-s" }, new Date(got).toLocaleDateString()) : null);
+            return h("div", { class: `card card--flat ach ${got ? "got" : ""}` }, h("div", { class: "ach-icon" }, got ? "★" : "?"), h("div", { class: "h3", style: { fontSize: "18px" } }, title), h("div", { class: "muted", style: { fontSize: "13px" } }, desc), got ? h("div", { class: "label label--amber mt-s" }, `${where ? `${where} · ` : ""}${new Date(got).toLocaleDateString()}`) : null);
           }),
         ),
       );

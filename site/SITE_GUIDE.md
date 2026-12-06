@@ -29,7 +29,7 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
 - `OPT.store.state` — the persisted save object. Mutate ONLY via `OPT.store.update(s => { ... })` (auto-saves + emits `change`).
   Your module may own `state.drills.<yourKey>` / `state.range.<yourKey>` (create them lazily). Don't touch other keys.
 - `OPT.player`: `addXP(amount, reason)`, `log(kind, n)` (kinds: `drills`, `range`, `reviews`, `matches`, `episodes`, `minutes`),
-  `award(id, title, desc)` (one-time achievement toast), `rating(topic)`, `overall()`, `levelInfo()`, `streak()`, `today()`.
+  `award(id, title, desc)` (one-time achievement toast; add every new id + title to Career's ACH or MORE list — `python tools/check_achievements.py`), `rating(topic)`, `overall()`, `levelInfo()`, `streak()`, `today()`.
   `rate({topic, difficulty, score, k, source, topics})` changes Elo — **drills and labs must NOT call it** (interleaved practice is
   supposed to feel harder; research says don't punish it). They award XP only. Without `k` it is an Elo v2 update (K from the topic's
   uncertainty `state.unc[t].u`, which the game then settles) — only ranked FIRST attempts call it that way; rematches never move Elo.

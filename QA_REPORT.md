@@ -336,3 +336,11 @@ Both built by background agents (each cut off once by the usage limit and resume
 | Phone (375) | READY slot cards as compact rows, the board, the lobby's RESUME CONTEST, a contest timed out by moving its start back 91 min → lobby SEE RESULTS → TIME'S UP summary ("Nothing to upsolve: no problem was opened"); no page-level horizontal scroll; 0 console errors across the whole run | ✅ |
 | Fixed during QA | the mode cards' SELECTED tag nearly touched the MOCK CONTEST title (moved up 5 px); Career showed the contest awards as auto-named tiles (now listed); the lobby had no way back to a contest's board (RESUME CONTEST / SEE RESULTS); the timed-out sub-line promised upsolves even when none were made (reworded) | ✅ fixed |
 | Known limits | a contest that times out while you're away is closed (and its upsolves dated) on the day you come back; the 75/50/35 targets, the 200-point cut-off and 2 upsolves per contest are starting values; the bank has nothing below 1150, so a 1200 player's COMFORTABLE tops out near 57 % | ⚠️ noted |
+
+## Achievements panel — 2026-12-06
+
+| Area | Test | Result |
+|---|---|---|
+| Names | Career showed Drills / Range / Raids awards as auto-named tiles ("DRILLS ASM FIRSTTRY", "Unlocked in Drills / Range"); every award now has a row with its real title and where it was earned, shown once unlocked (the 9 core ones always show). Two titles were shared (GIANT SLAYER: a ranked upset and the first raid boss; ORACLE: X-Ray and the greedy tournament) — the raid one is now FIRST KILL, the greedy one CALLED IT | ✅ fixed |
+| Check | new `tools/check_achievements.py` ALL OK (52): every `award()` call has a Career row with the same title, every row can be unlocked, no shared titles | ✅ |
+| In the app | QA save at 1280 and 375: core 9 + STRESS TESTED (RANGE), ASSEMBLED, FIRST TRY (DRILLS), LEAP OF FAITH, FROM A BLANK PAGE (RANGE), oldest first; no horizontal scroll; 0 console errors | ✅ |

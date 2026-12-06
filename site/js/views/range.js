@@ -9839,7 +9839,7 @@ if __name__ == "__main__":
       s.score = { calls, honestOk, total, xp };
       OPT.player.log("range");
       award("range_greedy_tour", "TOURNAMENT DIRECTOR", "Ran your first greedy rule tournament against a brute-force judge.");
-      if (total === 5) award("range_greedy_oracle", "ORACLE", "Called every contender in a greedy tournament right, and didn't trust the survivors blindly.");
+      if (total === 5) award("range_greedy_oracle", "CALLED IT", "Called every contender in a greedy tournament right, and didn't trust the survivors blindly.");
       renderTabs();
     }
     function again() {

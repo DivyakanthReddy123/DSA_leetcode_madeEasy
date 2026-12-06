@@ -1576,7 +1576,7 @@
       ],
       onClose: () => after && after(),
     });
-    OPT.player.award("raid-first-kill", "GIANT SLAYER", "Defeated your first Boss Raid boss.");
+    OPT.player.award("raid-first-kill", "FIRST KILL", "Defeated your first Boss Raid boss.");
     if (clean) OPT.player.award("raid-clean-kill", "UNASSISTED", "Defeated a raid boss with zero hints and zero reveals.");
     if (!P.allClear) OPT.player.award("raid-early-kill", "LADDER? WHAT LADDER", "Defeated a raid boss before finishing the climb.");
     return true;
