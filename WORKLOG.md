@@ -372,3 +372,16 @@ real-device phone testing.
 - Usage: the user capped each 5-hour window (80% here, 60% in another session's note — the stricter 60% applies); a
   5-minute monitor pauses agents (research #14's contest + upsolve agent is paused mid-test with its edits on disk)
   and a one-shot job resumes them after each reset.
+
+## 2026-12-06 — research #14 (mock contest + upsolve queue); S02 · E15 started
+- After the 23:20 reset the 5-minute monitor came back on and the paused #14 agent was resumed (its uncommitted edits
+  were scanned first). **Research #14 — mock contest + upsolve queue** is done: Ranked's MOCK CONTEST mode (3 unplayed
+  problems at ≈ 75 / 50 / 35 % on one 90-minute clock, any order, no hints/editorial/coach until it ends; opened =
+  a rated first attempt, still unsolved at the end = a rated loss, unopened = back to the pool), a summary with an
+  UPSOLVE QUEUE (the 1–2 misses nearest your rating, never > 200 above, due on your next training day), Review's
+  UPSOLVE tab (straight into Editorial mode; first in the 2-rematch cap — each is the miss's own rematch card), a
+  Saturday nudge in Plan. One shared `recordMatch` now records every ranked result. `tools/check_contest.js` (113).
+- Lead fixes on top: Career lists the two contest awards (CONTEST DEBUT, FULL CLEAR) instead of auto-named tiles; the
+  lobby's main button resumes a running contest (RESUME CONTEST · minutes left) or opens a timed-out one (SEE RESULTS);
+  the mode cards' SELECTED tag moved up 5 px so it clears the longer MOCK CONTEST title.
+- Started (agent): **S02 · E15 "The Weighted Road"** (Dijkstra with a heap; when BFS stops working).

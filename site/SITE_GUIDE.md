@@ -64,6 +64,16 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
   days from Career's 4-WEEK CHECK (the `#/probe` view lives in `views/career.js`). Options are shuffled per run, nothing is
   marked and answers are never shown; runs go to `state.probes` (`{day, set, picks, score, seconds}`; bump `set` when items
   change). `python tools/check_probes.py` runs every item and checks it stays held out — keep these items out of other content.
+- Mock contests (roadmap #14, `views/ranked.js`): 3 unplayed problems (COMFORTABLE / EVEN / STRETCH ≈ 75 / 50 / 35 %,
+  `OPT.ranked.contestPick(seed)`) on one 90-minute clock; `startContest`, `openContestProblem`, `parkContestProblem`,
+  `reportContestProblem`, `endContest(reason)`, `settleContest()` (any page may call it: a clock that ran out ends the
+  contest). State: `state.contests = {active, log}` (normalize drops a malformed contest). Opened problems are rated first
+  attempts through the shared `OPT.ranked.recordMatch`; still unsolved at the end = UNSOLVED (a rated loss). The 1–2 misses
+  nearest your rating (never > 200 above, `upsolvePick`) become **upsolves**: `OPT.srs.markUpsolve(id, {cid, day, due})`
+  flags the miss's own rematch card and moves it to the next training day (`upsolveDue`, past your rest days);
+  `OPT.srs.upsolves()` lists them; they count toward the 2-rematch cap and go first in `queue()`; any review clears the
+  flag. Review's UPSOLVE tab opens them in Editorial mode (`#/ranked?pid=…&rematch=1&upsolve=1`).
+  `node tools/check_contest.js` tests all of it.
 - Episodes: `OPT.episodeIds()` (every season in order, never the raid videos), `OPT.SEASONS` (code, name, lead text,
   `upcoming` planned episodes), `OPT.seasonOf(id)` (an episode's `series`, default `season01`), `OPT.seasonEpisodeIds(season)`,
   `OPT.episodeNum(id)`. Briefings shows one group per season; the lobby track shows the season of your next briefing.
