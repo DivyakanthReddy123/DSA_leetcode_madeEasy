@@ -385,3 +385,28 @@ real-device phone testing.
   lobby's main button resumes a running contest (RESUME CONTEST · minutes left) or opens a timed-out one (SEE RESULTS);
   the mode cards' SELECTED tag moved up 5 px so it clears the longer MOCK CONTEST title.
 - Started (agent): **S02 · E15 "The Weighted Road"** (Dijkstra with a heap; when BFS stops working).
+
+## 2026-12-06 — S02 · E15 "The Weighted Road"; research #16 started
+- The 04:25 resume job fired at 14:51, when the app was next open (the window had long reset). The 5-minute monitor came
+  back on, and the paused E15 agent was resumed after its uncommitted edits were scanned.
+- **S02 · E15 "The Weighted Road"** is done: Dijkstra with a heap, worked on LC 743. The solver's loop, step by step:
+  - constraints
+  - a Bellman-Ford baseline
+  - the smallest graph that fools BFS, found by exhaustive search: 3 nodes, `[[1,2,1],[2,3,1],[1,3,3]]`; BFS says 3,
+    the true time is 2
+  - Dijkstra by hand on 5 nodes
+  - reduce: BFS is Dijkstra when every edge costs 1
+  - prove: a popped time is final because no edge is negative, and one negative edge breaks it
+  - template: skip stale entries; minimax and stop-limit variants
+  - stress test: the draft finalises a node on push, E12's habit. First mismatch at test 137 of 500,
+    `[[1,3,3],[3,2,1],[1,2,7]]`: the draft says 7, Bellman-Ford 4.
+  - 7:58 long, 142 wpm, 4 checkpoints, 6 flashcards.
+- 7 new problems (bank 126 → 133): 743 (1650, an estimate), 787, 1514, 1631, 1976, 778 and 2290 (STRETCH). Ratings
+  are zerotrac's, rounded to 50.
+  - New pattern family "Shortest path (Dijkstra)" (Dijkstra / Bellman-Ford). Its look-alikes: BFS, heaps, 2-D DP.
+  - `tools/check_hints_ep15.py` checks every hint-3 solution against oracles that never use a heap.
+- Lead fix: Kokoro reads "Dijkstra" as DAYK-struh, so a say-fix in `build_audio.py` respells it for the voice only.
+  The caption the agent had respelled ("Dikestra") reads Dijkstra again. The rebuild synthesised 0 sentences, so the
+  audio and timings are unchanged.
+- Started (agent): **research #16 Mock Room**, a 45-minute think-aloud interview on a hidden-pattern problem, with
+  Claude as the interviewer through copied prompts and a 4-axis rubric.

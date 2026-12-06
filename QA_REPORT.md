@@ -344,3 +344,12 @@ Both built by background agents (each cut off once by the usage limit and resume
 | Names | Career showed Drills / Range / Raids awards as auto-named tiles ("DRILLS ASM FIRSTTRY", "Unlocked in Drills / Range"); every award now has a row with its real title and where it was earned, shown once unlocked (the 9 core ones always show). Two titles were shared (GIANT SLAYER: a ranked upset and the first raid boss; ORACLE: X-Ray and the greedy tournament) — the raid one is now FIRST KILL, the greedy one CALLED IT | ✅ fixed |
 | Check | new `tools/check_achievements.py` ALL OK (52): every `award()` call has a Career row with the same title, every row can be unlocked, no shared titles | ✅ |
 | In the app | QA save at 1280 and 375: core 9 + STRESS TESTED (RANGE), ASSEMBLED, FIRST TRY (DRILLS), LEAP OF FAITH, FROM A BLANK PAGE (RANGE), oldest first; no horizontal scroll; 0 console errors | ✅ |
+
+## S02 · E15 "The Weighted Road" — 2026-12-06
+
+| Area | Test | Result |
+|---|---|---|
+| E15 | `verify_media.py ep15`: sync worst 0 ms over 29 beats (478.04 s). compute_numbers ep06–ep15 ALL NUMBERS CHECKED; the earlier numbers.json files are byte-identical. `check_hints_ep15.py` ALL OK: 18 LeetCode examples + 2,000–4,000 random inputs per problem vs Floyd–Warshall, every simple path, binary search + flood fill, Bellman-Ford. ep09–ep14 hint checks ALL OK. check_patterns (133 problems, 21 families), check_mastery (90), check_rematch (81); `tsc --noEmit` clean; files scanned | ✅ |
+| E15 narration | "Dijkstra" is respelled for the voice only (say-fix). The rebuild synthesised 0 sentences, the wavs are byte-identical, and only the caption text changed | ✅ |
+| E15 motion | the agent's final audit, render 2 of 2: 4 mild pops (3 where the route walker wraps a lap in template.c, 1 ripple starting at full opacity in small.a), 2 flickers (the intended NOT FINAL stamp; the race dot over a weight label for one frame), 1 static stretch of 5.6 s (template.b, while a small staircase animates). Down from 4 / 2 / 8; left as is because both renders are used | ⚠️ minor |
+| E15 in the app | tested on a clean copy of the site (HEAD + E15) while another agent edits site/js. 1280: the player pauses at the pre-question (105.8 s). The answer 10 (1→2→3→4→5 = 2+3+1+4) was checked by hand; 13 is the fewest-links route, 23 the sum of the other nodes' times. Enter resumes at 111.9 s and the answer is saved. 375: checkpoint 2 (WHY IS IT FINAL?) fits, the code block scrolls sideways, D is saved as correct. Clean console at both sizes | ✅ |
