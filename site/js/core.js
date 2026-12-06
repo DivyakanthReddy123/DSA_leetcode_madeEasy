@@ -420,6 +420,23 @@
   }
 
   /* ------------------------------------------------------------------ *
+   * Mock contests (roadmap #14, research C F9 — ranked.js runs them):  *
+   * state.contests = {active: the running contest or null, log: the    *
+   * finished summaries, newest last}. A malformed contest is dropped   *
+   * rather than patched (its problems' results already live in         *
+   * state.matches and their rematch cards).                            *
+   * ------------------------------------------------------------------ */
+  const CONTEST_KEEP = 20;
+  function normContests(c) {
+    c = c && typeof c === "object" && !Array.isArray(c) ? c : {};
+    const okProblems = (ps) => Array.isArray(ps) && ps.length > 0 && ps.every((p) => p && typeof p === "object" && Number.isFinite(p.pid));
+    const a = c.active;
+    const active = a && typeof a === "object" && typeof a.id === "string" && Number.isFinite(a.startedAt) && Number.isFinite(a.ms) && a.ms > 0 && okProblems(a.problems) ? a : null;
+    const log = (Array.isArray(c.log) ? c.log : []).filter((x) => x && typeof x === "object" && typeof x.id === "string" && okProblems(x.problems)).slice(-CONTEST_KEEP);
+    return { active, log };
+  }
+
+  /* ------------------------------------------------------------------ *
    * Persistent store (localStorage, with export/import)                *
    * ------------------------------------------------------------------ */
   const KEY = "optimal.v1";
@@ -436,6 +453,7 @@
     episodes: {},
     matches: [],
     activeMatch: null,
+    contests: { active: null, log: [] }, // mock contests (ranked.js, roadmap #14): the running one + finished summaries
     srs: {},
     revlog: [],
     srsCal: { mult: 1, done: 0, checks: [] }, // rematch interval calibration (see LADDER above)
@@ -462,6 +480,7 @@
       if (s.games[t.id] == null) s.games[t.id] = 0;
     });
     s.insights = Object.assign({}, obj.insights || {});
+    s.contests = normContests(obj.contests); // saves from before mock contests get {active: null, log: []}
     s.streak.repairs = Object.assign({}, s.streak.repairs || {});
     if (obj.unc && typeof obj.unc === "object") s.unc = Object.assign({}, obj.unc);
     else {
@@ -980,6 +999,7 @@
       if (grade === 0) it.lapses = (it.lapses || 0) + 1;
       if (meta) it.meta = Object.assign(it.meta || {}, meta);
       if (step) setLadder(it, step);
+      delete it.upsolve; // any review of an upsolve card is its upsolve: from here on it's a plain rematch (see markUpsolve)
       s.srs[id] = it;
       // append-only review log, kept for fitting personal weights later (capped so the save stays small)
       s.revlog = s.revlog || [];
@@ -1070,14 +1090,15 @@
     for (const r of state.revlog || []) if (r && r.day === today && !(isProblem(r.id) && r.elapsed == null)) out[capOf(r.id)]++;
     return out;
   };
-  /** today's queue: the due items (most at risk first) that fit in what's left of the daily caps.
-   *  {items, held: {rematches, cards} still due but left for tomorrow, done: doneToday(), caps} */
+  /** today's queue: the due items (most at risk first; due upsolves ahead of other rematches) that fit in what's left of
+   *  the daily caps. {items, held: {rematches, cards} still due but left for tomorrow, done: doneToday(), caps} */
   SRS.queue = function () {
     const done = SRS.doneToday();
     const left = { rematches: Math.max(0, CAPS.rematches - done.rematches), cards: Math.max(0, CAPS.cards - done.cards) };
     const held = { rematches: 0, cards: 0 };
     const items = [];
-    for (const it of SRS.due()) {
+    const due = SRS.due();
+    for (const it of due.filter((x) => x.upsolve).concat(due.filter((x) => !x.upsolve))) {
       const k = capOf(it.id);
       if (left[k] > 0) {
         left[k]--;
@@ -1087,6 +1108,29 @@
     return { items, held, done, caps: CAPS };
   };
   SRS.get = (id) => state.srs[id];
+
+  /* ---- upsolves (roadmap #14, research C F9; ranked.js picks them when a mock contest ends) ----
+     An upsolve is not a new item: it is the rematch card that a missed first attempt already has (graded Again, due
+     tomorrow), flagged {upsolve: {cid, day}} and moved to the upsolve's due day. So it counts toward the 2-rematch
+     daily cap like any rematch, goes first within it (queue above), and any review of the card clears the flag
+     (schedule above) — the problem then simply carries on along the rematch ladder. */
+  /** flag problem card `id` as an upsolve from contest `info.cid` (played on `info.day`), due on `info.due` or later
+   *  (never earlier than FSRS has it). Returns the card, or null (no such card, retired, or not a problem). */
+  SRS.markUpsolve = function (id, info) {
+    const it = state.srs[id];
+    if (!isProblem(id) || !it || it.retired || !info || !info.due) return null;
+    const due = it.due && it.due > info.due ? it.due : info.due;
+    OPT.store.update((s) => Object.assign(s.srs[id], { due, upsolve: { cid: info.cid || null, day: info.day || U.todayKey() } }));
+    return state.srs[id];
+  };
+  /** every pending upsolve card (due or not yet), soonest first: [{id, isDue, …card}] */
+  SRS.upsolves = function () {
+    const today = U.todayKey();
+    return Object.entries(state.srs)
+      .filter(([id, it]) => isProblem(id) && it && it.upsolve && !it.retired)
+      .map(([id, it]) => Object.assign({ id, isDue: !!it.due && it.due <= today }, it))
+      .sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.id < b.id ? -1 : 1));
+  };
 
   /* ---- the rematch ladder (pure rules above, next to LADDER) ---- */
   SRS.LADDER = LADDER;

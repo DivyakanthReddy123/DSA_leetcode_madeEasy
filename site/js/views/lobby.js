@@ -8,6 +8,15 @@
   function nextAction() {
     const st = S();
     if (!st.profile.calibrated) return { label: "CALIBRATE", sub: "12 quick rounds set your starting rank — skip the basics you already know", go: ["calibration"] };
+    // a mock contest (ranked.js, roadmap #14) comes before its open problem: Ranked brings back the problem or the board
+    const RK = OPT.ranked;
+    const cx = RK && RK.contest ? RK.contest() : null;
+    if (cx) {
+      const left = RK.contestLeft(cx);
+      return left > 0
+        ? { label: "RESUME CONTEST", sub: `Mock contest · ${Math.ceil(left / 60000)} min left on the clock`, go: ["ranked"] }
+        : { label: "SEE RESULTS", sub: "Time ran out on your mock contest — its summary is ready", go: ["ranked"] };
+    }
     if (st.activeMatch) return { label: "RESUME MATCH", sub: `#${st.activeMatch.pid} is still on the clock`, go: ["ranked"] };
     const today = OPT.player.today();
     const due = OPT.srs.queue().items.length; // within the daily caps

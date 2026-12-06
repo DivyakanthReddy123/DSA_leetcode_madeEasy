@@ -12,6 +12,8 @@
     ["giant-slayer", "GIANT SLAYER", "Won a match you had under 60% to win."],
     ["speedrun", "SPEEDRUN", "Clean win in under 15 minutes."],
     ["ten-wins", "DOUBLE DIGITS", "Ten ranked wins."],
+    ["contest-debut", "CONTEST DEBUT", "Your first 90-minute mock contest."],
+    ["full-clear", "FULL CLEAR", "Solved all three problems of a mock contest."],
     ["ten-cards", "TOTAL RECALL", "Ten flashcards in one sitting."],
     ["season1", "SEASON 01 COMPLETE", "All five briefings cleared."],
   ];

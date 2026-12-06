@@ -64,7 +64,7 @@
   content: "SELECTED";
   position: absolute;
   right: 16px;
-  top: 14px;
+  top: 9px; /* clear of the longest title's caps (MOCK CONTEST) */
   font-family: var(--f-head);
   font-weight: 800;
   font-size: 11px;
@@ -440,6 +440,53 @@
   .pb-area .bar { grid-column: 1 / -1; order: 3; }
   .pb-prompt { font-size: 18px; }
   .pb-keys { display: none; } /* phones answer by tapping */
+}
+/* ---- roadmap #14: mock contest (ranked) + upsolve queue (review). Plain .card / .chip / .btn / .stat / .label pieces, so
+        the soft cut and depth finish come for free; no new cuts, palette tokens only; one aura (the READY screen's START). ---- */
+.cx-ready .cx-lead { margin: 10px auto 0; }
+.cx-ready .cx-rules { text-align: left; }
+.cx-slot-card { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.cx-slot-card .cx-letter { color: var(--violet); }
+.cx-top { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.cx-letter { font-family: var(--f-display); font-size: 58px; line-height: 0.85; color: var(--text); flex: none; }
+.cx-slot { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cx-prob { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cx-prob.is-open .cx-letter { color: var(--amber); }
+.cx-prob.is-solved .cx-letter { color: var(--mint); }
+.cx-prob.is-lost .cx-letter { color: var(--red); }
+.cx-prob.is-new .cx-slot .label:last-child { color: var(--text); }
+.cx-chips { gap: 8px; }
+.cx-title { line-height: 1.15; overflow-wrap: anywhere; }
+.cx-hook { margin: 0; font-size: 15px; line-height: 1.45; }
+.cx-act { margin-top: auto; padding-top: 4px; }
+.cx-act .btn, .cx-end { min-height: 44px; white-space: normal; text-align: center; line-height: 1.15; }
+.cx-rules-top { gap: 10px; }
+.cx-list { font-size: 15px; line-height: 1.45; }
+.cx-keys { font-size: 13px; }
+.cx-side { display: flex; flex-direction: column; gap: 10px; }
+.cx-note { margin: 0; font-size: 14px; line-height: 1.45; }
+.cx-res { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-family: var(--f-head); font-weight: 700; font-size: 15px; letter-spacing: 0.14em; }
+.cx-res.solved { color: var(--mint); }
+.cx-res.lost { color: var(--red); }
+.cx-res.new { color: var(--muted); }
+.cx-held { align-self: flex-start; }
+.cx-after { align-items: start; }
+.cx-up { display: flex; flex-direction: column; gap: 10px; }
+.cx-up .rl-num { color: var(--amber); }
+.cx-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; }
+.up-card.is-later, .up-card.is-held { opacity: 0.72; }
+.plan-cx { margin-top: 6px; }
+@media (pointer: coarse) { .cx-keys { display: none; } } /* phones open problems by tapping */
+@media (max-width: 760px) {
+  .cx-letter { font-size: 48px; }
+  .cx-list, .cx-hook { font-size: 15px; }
+}
+@media (max-width: 700px) {
+  .mode-pick { min-height: 0; } /* phones stack Ranked's 4 mode cards: no empty bottoms to scroll past */
+  .cx-ready .grid-3 { gap: 10px; }
+  .cx-slot-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; text-align: left; padding: 14px 18px; }
+  .cx-slot-card .stat { text-align: right; }
+  .cx-slot-card .cx-note { grid-column: 1 / -1; }
 }
 .gate-note { margin-top: 14px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--cyan) 50%, transparent); background: color-mix(in srgb, var(--cyan) 7%, transparent); }
 .gate-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }

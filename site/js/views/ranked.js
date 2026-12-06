@@ -6,7 +6,9 @@
    · editorial mode: staged reveal → blank editor (paste off) → accepted → required "missing insight" note that
      becomes a flashcard and hint 1 of the rematch
    · rematch ladder (roadmap #8, C F6): 3 clean rematches on different days retire a problem (rules in core.js);
-     a due rematch can be played as a SIBLING (same pattern family, unplayed, ±150) that counts as its review */
+     a due rematch can be played as a SIBLING (same pattern family, unplayed, ±150) that counts as its review
+   · mock contest + upsolve queue (roadmap #14, C F9): 3 unplayed problems on one 90-minute clock; the 1–2 misses
+     nearest your rating become upsolves (Editorial mode, then the rematch ladder) — see "Mock contest" below */
 (function () {
   "use strict";
   const { h, fmtClock } = OPT.util;
@@ -25,7 +27,9 @@
     { id: "win", label: "WIN", desc: "Accepted after 3+ wrong submissions", score: 0.85, kind: "mint" },
     { id: "solution", label: "STUDIED", desc: "Editorial mode: read → re-typed → accepted", score: 0.15, kind: "amber" },
     { id: "forfeit", label: "FORFEIT", desc: "Couldn't crack it — that's data, not failure", score: 0, kind: "dark" },
+    { id: "unsolved", label: "UNSOLVED", desc: "Opened in a mock contest, still unsolved when it ended", score: 0, kind: "dark" }, // never a button: the contest's end records it
   ];
+  const UNSOLVED = OUTCOMES[4];
 
   const R = (OPT.ranked = {});
   R.problem = (id) => byId[id];
@@ -113,6 +117,328 @@
     if (!last || !(last.grade >= 2)) return null;
     return R.pickSibling(p);
   };
+
+  /* ------------------------------------------------------------------ *
+   * Mock contest + upsolve queue (roadmap #14; research C F9)           *
+   * Three unplayed problems around your rating — COMFORTABLE (~75% win  *
+   * chance), EVEN (~50%), STRETCH (~35%) — on ONE 90-minute clock, in   *
+   * any order. While it runs: no hints, no editorial, no coach prompts. *
+   * A problem you OPEN is a rated first attempt with the usual Elo and  *
+   * FSRS effects (still unsolved when the contest ends = a loss); one   *
+   * you never open goes back to the pool, unrated. When it ends, the    *
+   * 1–2 misses NEAREST your rating become UPSOLVES — never one more     *
+   * than 200 above you: the rematch card a miss already has (due        *
+   * tomorrow) moves to your next training day, opens straight into      *
+   * Editorial mode, then carries on along the rematch ladder (core.js:  *
+   * OPT.srs.markUpsolve / upsolves; they count toward the 2-rematch     *
+   * daily cap and go first in it). Everything here is DOM-free so       *
+   * tools/check_contest.js can drive it headless.                       *
+   * ------------------------------------------------------------------ */
+  const CONTEST = {
+    N: 3,
+    MIN: 90,
+    SLOTS: [
+      { id: "comfort", letter: "A", name: "COMFORTABLE", e: 0.75 },
+      { id: "even", letter: "B", name: "EVEN", e: 0.5 },
+      { id: "stretch", letter: "C", name: "STRETCH", e: 0.35 },
+    ],
+    TOP: 4, // each slot draws (seeded) from its 4 best fits
+    SPREAD: 0.08, // bell-curve width around a slot's win chance: tighter than the matchmaker's 0.13, so the stated chances hold
+    STEP: 0.05, // each slot's pick should be at least 5 points harder than the one before it …
+    OFF_STEP: 0.02, // … or it is very unlikely (a soft rule: a thin pool still fills the contest)
+    SAME_FAM: 0.15, // a pattern family already in the contest is unlikely (interleaving)
+    UPSOLVE: 2, // at most 2 upsolves per contest
+    FAR: 200, // a miss more than 200 above your topic rating (win chance under ~24%) is never an upsolve
+    XP: 30, // for finishing a contest, on top of each problem's own XP
+    KEEP: 20, // finished contests kept in state.contests.log (core.js normalize keeps the same)
+  };
+  R.CONTEST = CONTEST;
+  const slotOf = (id) => CONTEST.SLOTS.find((s) => s.id === id) || CONTEST.SLOTS[0];
+  R.slotOf = slotOf;
+  /** The contest's problems — pure and deterministic for a seed. o: {pool, ratingOf(topic), isPlayed(pid), weight(p), fam(p)}
+   *  (defaults: the live bank, ratings, history, 1, families). Slot by slot (comfortable → even → stretch), the unplayed
+   *  problems are ranked by a bell curve around the slot's win chance × weight, × SAME_FAM for a family already in the
+   *  contest and × OFF_STEP unless clearly harder (STEP) than the previous pick; the TOP best go into a seeded draw. The picks
+   *  are then labelled by their ACTUAL win chance (highest = COMFORTABLE), so a label never contradicts its number.
+   *  → [{p, e, slot}] (fewer than N when not enough unplayed problems are left) */
+  R.contestPick = function (seed, o) {
+    o = o || {};
+    const pool = o.pool || PROBLEMS;
+    const ratingOf = o.ratingOf || ((t) => OPT.player.rating(t));
+    const isPlayed = o.isPlayed || played;
+    const weight = o.weight || (() => 1);
+    const fam = o.fam || famOf;
+    const rnd = OPT.util.rng(seed >>> 0 || 1);
+    const out = [];
+    const fams = new Set();
+    for (const slot of CONTEST.SLOTS) {
+      const list = pool
+        .filter((p) => p && p.id != null && !isPlayed(p.id) && !out.some((c) => c.p.id === p.id))
+        .map((p) => {
+          const e = OPT.elo.expected(ratingOf(p.topic), p.rating);
+          const f = (fam(p) || {}).id || null;
+          const prev = out[out.length - 1];
+          const w = weight(p) * Math.exp(-Math.pow((e - slot.e) / CONTEST.SPREAD, 2)) * (f && fams.has(f) ? CONTEST.SAME_FAM : 1) * (prev && !(e <= prev.e - CONTEST.STEP) ? CONTEST.OFF_STEP : 1);
+          return { p, e, f, w };
+        })
+        .filter((c) => c.w > 0)
+        .sort((a, b) => b.w - a.w || a.p.id - b.p.id)
+        .slice(0, CONTEST.TOP);
+      if (!list.length) break;
+      let x = rnd() * list.reduce((s, c) => s + c.w, 0);
+      let pick = list[list.length - 1];
+      for (const c of list) {
+        x -= c.w;
+        if (x <= 0) {
+          pick = c;
+          break;
+        }
+      }
+      out.push(pick);
+      if (pick.f) fams.add(pick.f);
+    }
+    return out.sort((a, b) => b.e - a.e || a.p.id - b.p.id).map((c, i) => ({ p: c.p, e: c.e, slot: CONTEST.SLOTS[i] }));
+  };
+  /** the matchmaker's preferences for contest picks: watched briefings first, and a fresh briefing's labelled learn-mode
+   *  problems left for its blocked practice */
+  R.contestWeight = function () {
+    const st = S();
+    const watched = new Set(Object.keys(st.episodes).filter((k) => st.episodes[k] && st.episodes[k].watched));
+    return (p) => {
+      let w = 1;
+      if (p.episode) w *= watched.has(p.episode) ? 3 : 0.45;
+      if (!p.episode && (p.topic === "foundations" || p.topic === "trees")) w *= 0.9;
+      if (R.labelled(p)) w *= 0.05;
+      return w;
+    };
+  };
+  /** Which unsolved contest problems to upsolve — pure. misses: [{pid, gap}], gap = the problem's rating − your rating in its
+   *  topic when the contest began. Nearest first: a miss at or below your rating was within reach (distance 0; the one closer
+   *  to your rating first); above it, the smallest gap wins. More than `far` above you is skipped.
+   *  → {pick: ≤ n nearest misses, extra: near misses past n (plain rematches), far: the skipped ones} */
+  R.upsolvePick = function (misses, n, far) {
+    n = n == null ? CONTEST.UPSOLVE : n;
+    far = far == null ? CONTEST.FAR : far;
+    const ok = (misses || []).filter((m) => m && Number.isFinite(m.gap));
+    const dist = (m) => Math.max(0, m.gap);
+    const near = ok.filter((m) => m.gap <= far).sort((a, b) => dist(a) - dist(b) || Math.abs(a.gap) - Math.abs(b.gap) || a.pid - b.pid);
+    return { pick: near.slice(0, n), extra: near.slice(n), far: ok.filter((m) => m.gap > far).sort((a, b) => a.gap - b.gap || a.pid - b.pid) };
+  };
+  /** An upsolve's due day — pure: the day after `day`, moved past your rest days. The research's weekly plan: Saturday's
+   *  contest → upsolve "Sun/Mon" with Sunday a rest day; with OPTIMAL's default rest day (Sunday) that is Monday, and it
+   *  follows your own rest days if you moved them. */
+  R.upsolveDue = function (day, restDays) {
+    const rest = Array.isArray(restDays) ? restDays : [];
+    let d = OPT.util.addDays(day, 1);
+    for (let i = 0; i < 7 && rest.includes(OPT.util.keyToDate(d).getDay()); i++) d = OPT.util.addDays(d, 1);
+    return d;
+  };
+  const contestsOf = () => S().contests || { active: null, log: [] };
+  /** the running contest (or null) and the finished ones (oldest first) */
+  R.contest = () => contestsOf().active || null;
+  R.contestLog = () => contestsOf().log || [];
+  const contestEnd = (c) => c.startedAt + c.ms;
+  /** ms left on contest `c`'s clock */
+  R.contestLeft = (c, now) => Math.max(0, contestEnd(c) - (now == null ? Date.now() : now));
+  const isSolved = (cp) => !!(cp && cp.result && (cp.result.outcome === "clean" || cp.result.outcome === "win"));
+  const isMissed = (cp) => !!(cp && cp.result) && !isSolved(cp);
+  R.contestSolved = isSolved;
+  /** Start a contest with contestPick()'s picks. Returns it, or null (one is running, a match is live, or too few picks). */
+  R.startContest = function (picks, seed) {
+    if (R.contest() || S().activeMatch || !Array.isArray(picks) || picks.length < CONTEST.N) return null;
+    const now = Date.now();
+    const c = {
+      id: `cx-${now.toString(36)}`,
+      seed: seed >>> 0,
+      day: OPT.util.todayKey(),
+      startedAt: now,
+      ms: CONTEST.MIN * 60000,
+      overall0: OPT.player.overall(),
+      problems: picks.slice(0, CONTEST.N).map((x) => ({ pid: x.p.id, slot: x.slot.id, e0: Math.round(x.e * 1000) / 1000, r0: OPT.player.rating(x.p.topic), rating: x.p.rating, topic: x.p.topic, opened: null, secs: 0, work: null, result: null })),
+    };
+    OPT.store.update((s) => {
+      s.contests = s.contests && typeof s.contests === "object" ? s.contests : { active: null, log: [] };
+      s.contests.active = c;
+    });
+    return R.contest();
+  };
+  /** Put contest problem `pid` on the clock: it becomes the active match, its own time resuming where it was parked
+   *  (the contest clock never stops). Opening it makes it a rated first attempt. */
+  R.openContestProblem = function (pid) {
+    const c = R.contest();
+    const p = byId[pid];
+    const cp = c && c.problems.find((x) => x.pid === pid);
+    if (!c || !p || !cp || cp.result || S().activeMatch || R.contestLeft(c) <= 0) return false;
+    const now = Date.now();
+    const w = cp.work || {};
+    OPT.store.update((s) => {
+      const k = s.contests.active;
+      const x = k.problems.find((q) => q.pid === pid);
+      if (!x.opened) x.opened = now;
+      s.activeMatch = {
+        pid,
+        startedAt: now - (x.secs || 0) * 1000,
+        hints: 0,
+        mode: "contest",
+        expected: w.expected != null ? w.expected : OPT.elo.expected(OPT.player.rating(p.topic), p.rating),
+        budget: w.budget || "",
+        contract: w.contract || "",
+        notes: w.notes || "",
+        protocol: w.protocol || {},
+        rematch: false,
+        rated: !played(pid),
+        ownHint: null,
+        explain: [],
+        checks: { last: now, no: 0, early: -1, log: [] },
+        editorial: null,
+        labelled: false,
+        pick: w.pick || null,
+        pickAt: w.pickAt || undefined,
+        patSeed: w.patSeed || ((pid * 7919) ^ k.seed) >>> 0,
+        contest: k.id,
+        slot: x.slot,
+      };
+    });
+    return true;
+  };
+  /** what a contest problem keeps while it's off the clock */
+  const workOf = (m) => ({ budget: m.budget || "", contract: m.contract || "", notes: m.notes || "", protocol: m.protocol || {}, pick: m.pick || null, pickAt: m.pickAt || null, patSeed: m.patSeed, expected: m.expected });
+  /** Take the active contest problem off the clock (back to the board), no later than `end`: its notes and its time so far stay
+   *  with the contest. */
+  R.parkContestProblem = function (end) {
+    const c = R.contest();
+    const a = S().activeMatch;
+    if (!c || !a || a.contest !== c.id) return false;
+    const stop = Math.min(end || Date.now(), contestEnd(c));
+    OPT.store.update((s) => {
+      const m = s.activeMatch;
+      const x = s.contests.active.problems.find((q) => q.pid === m.pid);
+      if (x) Object.assign(x, { secs: Math.max(0, Math.round((stop - m.startedAt) / 1000)), work: workOf(m) });
+      s.activeMatch = null;
+    });
+    return true;
+  };
+  /** a contest problem's result, as its board card and the summary show it */
+  const contestResult = (o, r, seconds, a, p) => {
+    const f = famOf(p);
+    return { outcome: o.id, score: r.score, seconds, rated: !!r.res, delta: r.res ? r.res.delta : 0, before: r.res ? r.res.before : null, after: r.res ? r.res.after : null, fam: f ? f.id : null, pick: a.pick || null, due: r.srs ? r.srs.due : null };
+  };
+  /** Report outcome `o` (CLEAN WIN · WIN · FORFEIT) for the active contest problem: the usual rated first attempt (Elo, XP,
+   *  FSRS + ladder, match log), timed by its own clock. Returns {r, p} or null. */
+  R.reportContestProblem = function (o) {
+    const c = R.contest();
+    const a = S().activeMatch;
+    const p = a && byId[a.pid];
+    if (!c || !a || a.contest !== c.id || !p) return null;
+    const seconds = Math.max(0, Math.round((Math.min(Date.now(), contestEnd(c)) - a.startedAt) / 1000));
+    const work = workOf(a);
+    const r = recordMatch(p, a, o, seconds);
+    OPT.store.update((s) => Object.assign(s.contests.active.problems.find((q) => q.pid === p.id), { secs: seconds, work, result: contestResult(o, r, seconds, a, p) }));
+    return { r, p };
+  };
+  /** has every problem of contest `c` been reported (or left the bank)? */
+  R.contestDone = (c) => !!c && c.problems.every((cp) => cp.result || !byId[cp.pid]);
+  /** End the running contest — reason "done" (all reported), "ended" (END CONTEST) or "time" (the clock ran out). The open
+   *  problem comes off the clock; every OPENED problem still unsolved is a rated loss (UNSOLVED: Elo, and FSRS Again → a
+   *  rematch tomorrow); unopened ones go back to the pool, unrated; the 1–2 nearest misses become upsolves due on your next
+   *  training day. Logs and returns the summary (state.contests.log), or null when no contest is running. */
+  R.endContest = function (reason) {
+    const c = R.contest();
+    if (!c) return null;
+    const end = Math.min(Date.now(), contestEnd(c));
+    R.parkContestProblem(end);
+    for (const pid of c.problems.map((x) => x.pid)) {
+      const cp = R.contest().problems.find((x) => x.pid === pid);
+      const p = byId[pid];
+      if (!cp || !p || !cp.opened || cp.result) continue;
+      const w = cp.work || {};
+      const a = { hints: 0, rated: !played(pid), rematch: false, expected: w.expected != null ? w.expected : OPT.elo.expected(OPT.player.rating(p.topic), p.rating), budget: w.budget || "", contract: w.contract || "", mode: "contest", explain: [], checks: { log: [] }, editorial: null, pick: w.pick || null, labelled: false, contest: c.id };
+      const r = recordMatch(p, a, UNSOLVED, cp.secs || 0);
+      OPT.store.update((s) => (s.contests.active.problems.find((q) => q.pid === pid).result = contestResult(UNSOLVED, r, cp.secs || 0, a, p)));
+    }
+    const day = OPT.util.todayKey();
+    const done = R.contest().problems;
+    const up = R.upsolvePick(done.filter(isMissed).map((cp) => ({ pid: cp.pid, gap: cp.rating - cp.r0 })));
+    const due = R.upsolveDue(day, OPT.player.restDays());
+    const upsolve = up.pick
+      .map((m) => {
+        const card = OPT.srs.markUpsolve(`p:${m.pid}`, { cid: c.id, day, due });
+        return card ? { pid: m.pid, gap: m.gap, due: card.due, done: null } : null;
+      })
+      .filter(Boolean);
+    const opened = done.filter((cp) => cp.opened).length;
+    const entry = {
+      id: c.id,
+      day: c.day,
+      endDay: day,
+      startedAt: c.startedAt,
+      endedAt: end,
+      ms: c.ms,
+      reason: reason === "done" || reason === "time" ? reason : "ended",
+      overall0: c.overall0,
+      overall1: OPT.player.overall(),
+      problems: done.map((cp) => ({ pid: cp.pid, slot: cp.slot, e0: cp.e0, r0: cp.r0, rating: cp.rating, topic: cp.topic, opened: cp.opened || null, secs: cp.secs || 0, result: cp.result || null })),
+      upsolve,
+      extra: up.extra.map((m) => ({ pid: m.pid, gap: m.gap })),
+      far: up.far.map((m) => ({ pid: m.pid, gap: m.gap })),
+      xp: opened ? CONTEST.XP : 0,
+    };
+    OPT.store.update((s) => {
+      s.contests.log = (s.contests.log || []).concat([entry]).slice(-CONTEST.KEEP);
+      s.contests.active = null;
+    });
+    if (entry.xp) OPT.player.addXP(entry.xp, "contest");
+    if (opened) OPT.player.award("contest-debut", "CONTEST DEBUT", "Your first 90-minute mock contest.");
+    if (done.length && done.every(isSolved)) OPT.player.award("full-clear", "FULL CLEAR", "Solved all three problems of a mock contest.");
+    return entry;
+  };
+  /** end the running contest if its clock has run out (any page may call this, so upsolves never wait on a visit to Ranked).
+   *  Returns the summary it logged, or null. */
+  R.settleContest = function () {
+    const c = R.contest();
+    return c && R.contestLeft(c) <= 0 ? R.endContest("time") : null;
+  };
+  /** an upsolve played through: ticked off on its contest's summary */
+  function markUpsolveDone(cid, pid) {
+    if (!(R.contestLog() || []).some((x) => x.id === cid)) return;
+    OPT.store.update((s) => {
+      const u = ((s.contests.log.find((x) => x.id === cid) || {}).upsolve || []).find((q) => q.pid === pid);
+      if (u && !u.done) u.done = OPT.util.todayKey();
+    });
+  }
+  const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  /** "today" · "tomorrow" · "yesterday" · "Mon 7 Dec" */
+  R.dayWord = function (k) {
+    const today = OPT.util.todayKey();
+    if (k === today) return "today";
+    if (k === OPT.util.addDays(today, 1)) return "tomorrow";
+    if (k === OPT.util.addDays(today, -1)) return "yesterday";
+    const d = OPT.util.keyToDate(k);
+    return `${WD[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`;
+  };
+  /** why an upsolve is due on `due` when its contest ended on `endDay`, in one sentence */
+  R.upsolveWhy = function (endDay, due) {
+    if (due <= OPT.util.addDays(endDay, 1)) return `Due ${R.dayWord(due)}, the day after the contest: sleep on it first.`;
+    const rest = OPT.player.restDays();
+    const skipped = [];
+    for (let d = OPT.util.addDays(endDay, 1); d < due && skipped.length < 7; d = OPT.util.addDays(d, 1)) skipped.push(OPT.util.keyToDate(d).getDay());
+    if (!skipped.every((x) => rest.includes(x))) return `Due ${R.dayWord(due)}.`;
+    return `Due ${R.dayWord(due)}, your next training day: ${skipped.map((x) => WD[x]).join(" and ")} ${skipped.length === 1 ? "is a rest day" : "are rest days"}.`;
+  };
+  /* small text helpers for the contest screens (module level: the view may draw a summary before its own body has run) */
+  const pctOf = (e) => `${Math.round(e * 100)}%`;
+  const deltaTxt = (r) => (!r || !r.rated ? "UNRATED" : `${r.delta >= 0 ? "+" : "−"}${Math.abs(r.delta)}`);
+  /** "+40 above your rating" for a miss (the topic stays unnamed: it would give an upsolve away) */
+  const gapTxt = (gap) => (gap > 0 ? `+${gap} ABOVE YOUR RATING` : gap < 0 ? `${-gap} BELOW YOUR RATING` : "AT YOUR RATING");
+  const RULES = [
+    `One ${CONTEST.MIN}-minute clock for all three, in any order. Switch problems freely: each one's own time pauses on the board.`,
+    "No hints, no editorial, no coach prompts while it runs. Name the pattern if you like: it's graded when the contest ends.",
+    "Open a problem and it's a rated first attempt: report CLEAN WIN, WIN or FORFEIT. Still unsolved when the contest ends = a loss.",
+    "A problem you never open goes back to the pool, unrated.",
+    `When it ends, the 1–2 misses nearest your rating become upsolves for your next training day — never one more than ${CONTEST.FAR} above you.`,
+  ];
+  R.CONTEST_RULES = RULES;
 
   /* ------------------------------------------------------------------ *
    * Matchmaking                                                         *
@@ -230,6 +556,100 @@
   };
 
   /* ------------------------------------------------------------------ *
+   * Recording a result — ranked matches, rematches, siblings, upsolves, *
+   * contest problems and a contest's time-out all go through here.      *
+   * ------------------------------------------------------------------ */
+  /** Elo (rated first attempts only), XP, FSRS + the rematch ladder, the match log and achievements for match `a` on problem
+   *  `p` (the sibling, when one stood in), `seconds` on its clock. Returns what the result screen shows:
+   *  {score, res, xp, srs, grade, insight, recal, lad} */
+  function recordMatch(p, a, o, seconds) {
+    const hints = a.hints || 0;
+    let score = o.score;
+    if (o.id === "clean" || o.id === "win") score = Math.min(score, HINT_CAP[hints]);
+    const rated = a.rated != null ? !!a.rated && !a.rematch : !a.rematch && !played(p.id);
+    const r0 = OPT.player.rating(p.topic);
+    const res = rated ? OPT.player.rate({ topic: p.topic, difficulty: p.rating, score, source: a.contest ? "contest" : "match" }) : null;
+    const xp = Math.round((rated ? 40 : 20) + (rated ? 60 : 30) * score);
+    const grade = OPT.srs.gradeFromResult(score, seconds, p.difficulty); // a slow clean solve is Hard (research B §2.1.4)
+    // a sibling counts as the original's review: schedule (and climb) the original's card
+    const of = a.siblingOf && byId[a.siblingOf] ? byId[a.siblingOf] : null;
+    const sid = `p:${(of || p).id}`;
+    const checked0 = OPT.srs.calibration().done;
+    const lad = OPT.srs.ladderPreview(sid, grade, hints);
+    const srs = OPT.srs.schedule(sid, grade, { title: (of || p).title }, { hints, via: of ? p.id : undefined });
+    const cal = OPT.srs.calibration();
+    const recal = cal.done > checked0 ? cal : null; // this review completed a window of 20
+    const edi = a.editorial && a.editorial.stage > 0 ? a.editorial : null;
+    const insight = edi && edi.accepted ? cleanInsight(edi.insight) : "";
+    const family = famOf(p);
+    OPT.store.update((s) => {
+      s.matches.push({
+        id: OPT.util.uid(),
+        pid: p.id,
+        topic: p.topic,
+        rating: p.rating,
+        before: res ? res.before : r0,
+        after: res ? res.after : r0,
+        delta: res ? res.delta : 0,
+        rated: !!res,
+        expected: a.expected,
+        score,
+        outcome: o.id,
+        hints,
+        seconds,
+        t: Date.now(),
+        rematch: !!a.rematch,
+        contract: a.contract,
+        mode: a.mode,
+        explain: (a.explain || []).filter((x) => x && x.trim()).slice(0, 3),
+        checkins: a.checks && a.checks.log ? a.checks.log.length : 0,
+        editorial: edi ? { stage: edi.stage, lines: (edi.code || "").split("\n").filter((l) => l.trim()).length } : undefined,
+        fam: family ? family.id : undefined,
+        pick: a.pick || undefined,
+        labelled: a.labelled ? true : undefined,
+        siblingOf: of ? of.id : undefined, // played as this problem's rematch (it joins the pool as played)
+        contest: a.contest || undefined, // a mock contest's problem (state.contests)
+        upsolve: a.upsolve ? true : undefined, // a contest miss played as its upsolve
+      });
+      if (s.activeMatch && s.activeMatch.pid === p.id) s.activeMatch = null;
+    });
+    if (insight) R.saveInsight(p, insight);
+    OPT.player.addXP(xp, "match");
+    OPT.player.log("matches");
+    if (a.upsolve) markUpsolveDone(a.upsolve, (of || p).id);
+    // achievements
+    const wins = S().matches.filter((x) => x.score >= 0.85);
+    if (score >= 0.85) {
+      OPT.player.award("first-win", "FIRST BLOOD", "Your first ranked win.");
+      if (a.expected < 0.6 && rated) OPT.player.award("giant-slayer", "GIANT SLAYER", "Won a match you had under 60% to win.");
+      if (hints === 0 && seconds < 15 * 60) OPT.player.award("speedrun", "SPEEDRUN", "Clean win in under 15 minutes.");
+      const last3 = S().matches.slice(-3);
+      if (last3.length === 3 && last3.every((x) => x.score >= 0.85)) OPT.player.award("hat-trick", "HAT TRICK", "Three wins in a row.");
+    }
+    if (wins.length >= 10) OPT.player.award("ten-wins", "DOUBLE DIGITS", "Ten ranked wins.");
+    const slow = grade === 1 && OPT.srs.gradeFromScore(score) === 2; // clean, but over 1.5 × the target time
+    const easy = grade === 2 && OPT.srs.easyEligible(score, seconds, p.difficulty); // may be marked "felt easy"
+    return { score, res, xp, srs, grade, insight, recal, lad: { step: lad.step, of, id: sid, slow, easy, difficulty: p.difficulty, upsolve: !!a.upsolve } };
+  }
+  R.recordMatch = recordMatch;
+  /** the toast when a review completed a calibration window of 20 rematches */
+  function recalToast(recal) {
+    const f = recal.last.factor;
+    OPT.ui.toast(f < 1 ? `REMATCH INTERVALS SHORTENED · ×${recal.mult.toFixed(2)}` : f > 1 ? `REMATCH INTERVALS STRETCHED · ×${recal.mult.toFixed(2)}` : `REMATCH INTERVALS CHECKED · ×${recal.mult.toFixed(2)}`, "cyan", 6500, recal.note);
+  }
+  /** Start the upsolve of problem `p` (a due upsolve card): an unrated rematch that opens straight into Editorial mode.
+   *  Returns false when it isn't a due upsolve (any more). */
+  R.startUpsolve = function (p) {
+    const it = p && OPT.srs.get(`p:${p.id}`);
+    if (!it || !it.upsolve || it.retired || !it.due || it.due > OPT.util.todayKey() || S().activeMatch || R.contest()) return false;
+    const now = Date.now();
+    OPT.store.update((s) => {
+      s.activeMatch = { pid: p.id, startedAt: now, hints: 0, mode: "upsolve", expected: OPT.elo.expected(OPT.player.rating(p.topic), p.rating), contract: "", notes: "", protocol: {}, rematch: true, rated: false, ownHint: R.insightText(p.id), explain: [], checks: { last: now, no: 0, early: -1, log: [] }, editorial: { stage: 0, typing: false, code: "", keys: 0, accepted: false, insight: "" }, labelled: false, pick: null, patSeed: ((p.id * 7919) ^ now) >>> 0, upsolve: it.upsolve.cid || "upsolve" };
+    });
+    return true;
+  };
+
+  /* ------------------------------------------------------------------ *
    * Screens                                                             *
    * ------------------------------------------------------------------ */
   OPT.register("ranked", {
@@ -237,15 +657,47 @@
     render(root, params) {
       let timer = 0;
       let found = 0; // the "match found" timeout must die with the view, or it fires on another page
+      let onKey = null; // the contest board's A/B/C keys
+      const setKeys = (fn) => {
+        if (onKey) document.removeEventListener("keydown", onKey);
+        onKey = fn || null;
+        if (onKey) document.addEventListener("keydown", onKey);
+      };
       const cleanup = () => {
         clearInterval(timer);
         clearTimeout(found);
+        setKeys(null);
       };
-      const st = S();
+      /** a fresh screen: stop the previous screen's clock and keys */
+      const reset = () => {
+        clearInterval(timer);
+        setKeys(null);
+        root.innerHTML = "";
+      };
+      let cxPrev = null; // ms left at the last tick (the 15 / 5 / 1-minute warnings)
 
-      if (params.pid && !st.activeMatch) {
+      // a contest whose clock ran out while you were away ends now, with its summary
+      const settled = R.settleContest();
+      if (settled) {
+        showSummary(settled, true);
+        return cleanup;
+      }
+      const st = S();
+      if (params.contest && !st.activeMatch && !R.contest()) {
+        const x = R.contestLog().find((e) => e.id === params.contest); // a past contest's summary (the mode card's LAST link)
+        if (x) {
+          showSummary(x, false);
+          return cleanup;
+        }
+      }
+      if (params.pid && !st.activeMatch && !R.contest()) {
         const p = byId[Number(params.pid)];
         if (p) {
+          // Review's UPSOLVE: straight into Editorial mode (falls back to a plain rematch once it isn't a due upsolve)
+          if (params.upsolve && R.startUpsolve(p)) {
+            showMatch();
+            return cleanup;
+          }
           // the Review page's PLAY A SIBLING INSTEAD (falls back to the rematch itself if the offer has lapsed)
           const sib = params.rematch && params.sibling ? R.siblingOffer(p.id) : null;
           if (sib) showFound(entry(sib), "direct", true, p);
@@ -257,16 +709,22 @@
         showMatch();
         return cleanup;
       }
-      showQueue(params.topic);
+      if (R.contest()) {
+        if (params.pid) OPT.ui.toast("MOCK CONTEST IN PROGRESS", "amber", 3200, "Finish it (or end it) first — the contest clock is still running.");
+        showBoard();
+        return cleanup;
+      }
+      showQueue(params.topic, params.mode);
       return cleanup;
 
       /* ---------------- queue ---------------- */
-      function showQueue(preTopic) {
-        root.innerHTML = "";
+      function showQueue(preTopic, preMode) {
+        if (R.contest()) return showBoard();
+        reset();
         const overall = OPT.player.overall();
-        let mode = preTopic ? "focus" : "standard";
+        let mode = preMode === "contest" ? "contest" : preTopic ? "focus" : "standard";
         let topic = preTopic || "recursion";
-        const modeCards = h("div", { class: "grid grid-3" });
+        const modeCards = h("div", { class: "grid grid-4" });
         const topicSeg = h(
           "div",
           { class: "seg mt-s" },
@@ -291,9 +749,39 @@
           { id: "standard", t: "STANDARD", d: "~75% win chance. Mixes your current episode with earlier topics (interleaving).", c: "var(--red)" },
           { id: "stretch", t: "STRETCH", d: "~50% win chance. One per session — this is where the rating jumps happen.", c: "var(--amber)" },
           { id: "focus", t: "FOCUS", d: "Pick a topic. ~70% win chance inside it.", c: "var(--cyan)" },
+          { id: "contest", t: "MOCK CONTEST", d: `3 unplayed problems, one ${CONTEST.MIN}-minute clock, any order: ~75% / ~50% / ~35% win chances. No hints until it ends; the 1–2 nearest misses become upsolves.`, c: "var(--violet)" },
         ];
+        const goBtn = h(
+          "button",
+          {
+            class: "btn btn--xl",
+            onclick: () => {
+              if (mode === "contest") {
+                OPT.sfx.play("select");
+                return showContestReady();
+              }
+              OPT.sfx.play("match");
+              search(mode, mode === "focus" ? topic : null);
+            },
+          },
+          "FIND MATCH",
+        );
+        /** the contest card's extra line: Saturday is contest day (research weekly plan), and the last contest's summary */
+        function contestNote() {
+          const last = R.contestLog().slice(-1)[0];
+          const today = OPT.util.todayKey();
+          const sat = OPT.util.keyToDate(today).getDay() === 6 && !OPT.player.isRestDay(today);
+          if (!last && !sat) return null;
+          return h(
+            "div",
+            { class: "cx-extra" },
+            sat ? h("span", { class: "chip chip--violet" }, "SATURDAY · CONTEST DAY") : null,
+            last ? h("a", { class: "label label--cyan link-tap", href: `#/ranked?contest=${encodeURIComponent(last.id)}`, onclick: (e) => e.stopPropagation() }, `LAST · ${R.dayWord(last.day).toUpperCase()} · ${last.problems.filter(isSolved).length}/${last.problems.length} SOLVED →`) : null,
+          );
+        }
         function paintModes() {
           modeCards.innerHTML = "";
+          goBtn.textContent = mode === "contest" ? "ENTER CONTEST" : "FIND MATCH";
           MODES.forEach((m) =>
             modeCards.appendChild(
               h(
@@ -310,12 +798,15 @@
                 h("div", { class: "h2", style: { color: m.c } }, m.t),
                 h("p", { class: "muted", style: { marginBottom: 0 } }, m.d),
                 m.id === "focus" ? topicSeg : null,
+                m.id === "contest" ? contestNote() : null,
               ),
             ),
           );
         }
         paintModes();
-        const due = OPT.srs.queue().items.filter((x) => x.id.startsWith("p:")).length; // within the daily cap
+        const dueP = OPT.srs.queue().items.filter((x) => x.id.startsWith("p:")); // within the daily cap (upsolves go first)
+        const upDue = dueP.filter((x) => x.upsolve).length;
+        const due = dueP.length - upDue;
         root.appendChild(
           h(
             "div",
@@ -335,17 +826,8 @@
           h(
             "div",
             { class: "row mt-l", style: { justifyContent: "center", flexDirection: "column", gap: "10px" } },
-            h(
-              "button",
-              {
-                class: "btn btn--xl",
-                onclick: () => {
-                  OPT.sfx.play("match");
-                  search(mode, mode === "focus" ? topic : null);
-                },
-              },
-              "FIND MATCH",
-            ),
+            goBtn,
+            upDue ? h("a", { href: "#/review?tab=upsolve", class: "label label--amber link-tap" }, `${upDue} UPSOLVE${upDue > 1 ? "S" : ""} DUE → REVIEW`) : null,
             due ? h("a", { href: "#/review?tab=matches", class: "label label--amber link-tap" }, `${due} REMATCH${due > 1 ? "ES" : ""} DUE → REVIEW`) : null,
           ),
         );
@@ -533,15 +1015,284 @@
         );
       }
 
+      /* ---------------- mock contest: ready → board ⇄ problem → summary ---------------- */
+      function showContestReady() {
+        reset();
+        const seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
+        const picks = R.contestPick(seed, { weight: R.contestWeight() });
+        if (picks.length < CONTEST.N) {
+          root.appendChild(
+            h(
+              "div",
+              { class: "card card--flat empty" },
+              h("div", { class: "h2" }, "NOT ENOUGH UNPLAYED PROBLEMS"),
+              h("p", null, `A mock contest needs ${CONTEST.N} problems you've never played: only first attempts are rated. Play your rematches, or wait for the next episode's problems.`),
+              h("button", { class: "btn btn--sm", onclick: () => showQueue() }, "BACK"),
+            ),
+          );
+          return;
+        }
+        root.appendChild(
+          h(
+            "div",
+            { class: "found cx-ready fade-up" },
+            h("div", { class: "label label--red" }, "MOCK CONTEST · READY"),
+            h("div", { class: "h1 mt-s" }, `${CONTEST.N} PROBLEMS · ${CONTEST.MIN} MINUTES`),
+            h("p", { class: "lead cx-lead" }, "One clock for all three, any order — like a real contest. The problems stay hidden until you start."),
+            h(
+              "div",
+              { class: "grid grid-3 mt" },
+              picks.map((c) =>
+                h(
+                  "div",
+                  { class: "card card--flat cx-slot-card" },
+                  h("div", { class: "cx-top" }, h("span", { class: "cx-letter" }, c.slot.letter), h("div", { class: "label" }, c.slot.name)),
+                  h("div", { class: "stat" }, h("div", { class: "stat-v" }, pctOf(c.e)), h("div", { class: "stat-l" }, "Your win chance")),
+                  h("div", { class: "muted cx-note" }, "Hidden until the clock starts"),
+                ),
+              ),
+            ),
+            h("div", { class: "card card--flat mt cx-rules" }, h("div", { class: "label label--cyan" }, "CONTEST RULES"), h("ul", { class: "obj-list cx-list" }, RULES.map((t) => h("li", null, t)))),
+            h(
+              "div",
+              { class: "row mt-l", style: { justifyContent: "center" } },
+              h(
+                "span",
+                { class: "cta-aura" },
+                h(
+                  "button",
+                  {
+                    class: "btn btn--xl",
+                    onclick: () => {
+                      if (!R.startContest(picks, seed)) return showQueue();
+                      OPT.sfx.play("match");
+                      showBoard();
+                    },
+                  },
+                  `START · ${CONTEST.MIN}:00`,
+                ),
+              ),
+              h("button", { class: "btn btn--ghost btn--lg", onclick: () => showQueue() }, "BACK"),
+            ),
+          ),
+        );
+      }
+      /** the 15 / 5 / 1-minute warnings, once each as the clock crosses them on this screen */
+      function cxWarn(left) {
+        for (const m of [15, 5, 1]) {
+          if (cxPrev != null && cxPrev > m * 60000 && left <= m * 60000) {
+            OPT.sfx.play("tick");
+            OPT.ui.toast(`${m} MINUTE${m > 1 ? "S" : ""} LEFT`, "amber", 3200, m === 15 ? "Bank what you have: an accepted solve beats a perfect one." : null);
+          }
+        }
+        cxPrev = left;
+      }
+      /** the running contest's clock on a screen: `clock` counts down; time's up ends the contest. false once it ended. */
+      function cxTick(clock) {
+        const c = R.contest();
+        if (!c) {
+          showQueue();
+          return false;
+        }
+        const left = R.contestLeft(c);
+        if (left <= 0) {
+          endAndSummarize("time");
+          return false;
+        }
+        cxWarn(left);
+        clock.textContent = fmtClock(left / 1000);
+        clock.classList.toggle("late", left < 15 * 60000);
+        return true;
+      }
+      function endAndSummarize(reason) {
+        const x = R.endContest(reason);
+        if (x) showSummary(x, true);
+        else showQueue();
+      }
+      function confirmEnd() {
+        const c = R.contest();
+        if (!c) return;
+        const open = c.problems.filter((cp) => cp.opened && !cp.result).length;
+        const fresh = c.problems.filter((cp) => !cp.opened).length;
+        const say = [open ? `${open} opened problem${open > 1 ? "s" : ""} still unsolved will count as ${open > 1 ? "losses" : "a loss"} (rated).` : "", fresh ? `${fresh} unopened problem${fresh > 1 ? "s go" : " goes"} back to the pool, unrated.` : "", "Then the nearest misses become upsolves."].filter(Boolean).join(" ");
+        OPT.sfx.play("click");
+        OPT.ui.modal({
+          kicker: "END CONTEST",
+          title: `END IT WITH ${fmtClock(R.contestLeft(c) / 1000)} LEFT?`,
+          body: h("p", { class: "muted", style: { margin: 0 } }, say),
+          actions: [
+            { label: "KEEP PLAYING", kind: "ghost" },
+            { label: "END CONTEST", onClick: () => R.contest() && endAndSummarize("ended") },
+          ],
+        });
+      }
+      /** a contest problem's card on the board */
+      function boardCard(cp) {
+        const p = byId[cp.pid];
+        const slot = slotOf(cp.slot);
+        if (!p) return h("div", { class: "card card--flat cx-prob" }, h("div", { class: "cx-top" }, h("span", { class: "cx-letter" }, slot.letter), h("div", { class: "label" }, "PROBLEM NO LONGER IN THE BANK")));
+        const e = OPT.elo.expected(OPT.player.rating(p.topic), p.rating);
+        const r = cp.result;
+        const st = r ? (isSolved(cp) ? "solved" : "lost") : cp.opened ? "open" : "new";
+        const o = (r && OUTCOMES.find((x) => x.id === r.outcome)) || { label: r ? String(r.outcome).toUpperCase() : "" };
+        const status =
+          st === "solved"
+            ? h("div", { class: "label label--mint" }, `${o.label} · ${fmtClock(r.seconds || 0)} · ${deltaTxt(r)}`)
+            : st === "lost"
+              ? h("div", { class: "label label--red" }, `${o.label} · ${deltaTxt(r)}`)
+              : st === "open"
+                ? h("div", { class: "label label--amber" }, `ON IT · ${fmtClock(cp.secs || 0)} SO FAR`)
+                : h("div", { class: "label" }, "NOT OPENED · UNRATED UNTIL YOU OPEN IT");
+        const open = () => {
+          if (!R.openContestProblem(cp.pid)) return;
+          OPT.sfx.play("lock");
+          showMatch();
+        };
+        return h(
+          "div",
+          { class: `card card--flat cx-prob is-${st}${{ solved: " card--mint", lost: " card--accent", open: " card--amber", new: "" }[st]}` },
+          h("div", { class: "cx-top" }, h("span", { class: "cx-letter" }, slot.letter), h("div", { class: "cx-slot" }, h("div", { class: "label" }, slot.name), h("div", { class: "label" }, `${pctOf(e)} WIN CHANCE`))),
+          h("div", { class: "row cx-chips" }, h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty), h("span", { class: "chip" }, String(p.rating)), r ? null : h("span", { class: "chip chip--amber", title: "Topic and pattern come back when the contest ends" }, "PATTERN HIDDEN")),
+          h("div", { class: "h3 cx-title" }, `#${p.id} ${p.title}`),
+          h("p", { class: "muted cx-hook" }, p.hook),
+          status,
+          r ? null : h("div", { class: "cx-act" }, h("button", { class: `btn btn--block${cp.opened ? " btn--amber" : ""}`, onclick: open }, cp.opened ? `RESUME ${slot.letter} · ${fmtClock(cp.secs || 0)}` : `OPEN ${slot.letter} · RATED`)),
+        );
+      }
+      function showBoard() {
+        reset();
+        const c = R.contest();
+        if (!c) return showQueue();
+        const clock = h("div", { class: "match-clock" }, fmtClock(R.contestLeft(c) / 1000));
+        const solved = c.problems.filter(isSolved).length;
+        root.appendChild(
+          h(
+            "div",
+            { class: "match-top" },
+            h("div", null, h("div", { class: "label label--red" }, `MOCK CONTEST · SOLVED ${solved}/${c.problems.length} · ANY ORDER`), h("div", { class: "h2" }, "CONTEST BOARD")),
+            h("div", { style: { textAlign: "right" } }, clock, h("div", { class: "label" }, "LEFT ON THE CLOCK")),
+          ),
+        );
+        root.appendChild(h("div", { class: "grid grid-3 mt cx-board" }, c.problems.map(boardCard)));
+        root.appendChild(
+          h(
+            "div",
+            { class: "card card--flat mt cx-rules" },
+            h("div", { class: "row row--between cx-rules-top" }, h("div", { class: "label label--cyan" }, "CONTEST RULES"), h("button", { class: "btn btn--ghost btn--sm cx-end", onclick: confirmEnd }, "END CONTEST")),
+            h("ul", { class: "obj-list cx-list" }, RULES.map((t) => h("li", null, t))),
+            h("div", { class: "muted cx-keys" }, "Keys: A / B / C open a problem."),
+          ),
+        );
+        if (!cxTick(clock)) return;
+        timer = setInterval(() => cxTick(clock), 1000);
+        setKeys((ev) => {
+          if (ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|TEXTAREA|SELECT/.test((ev.target && ev.target.tagName) || "") || document.querySelector(".modal-wrap")) return;
+          const i = "abc".indexOf(String(ev.key).toLowerCase());
+          const cp = i >= 0 ? (R.contest() || { problems: [] }).problems.find((x) => slotOf(x.slot).letter === "ABC"[i]) : null;
+          if (!cp || cp.result || !R.openContestProblem(cp.pid)) return;
+          ev.preventDefault();
+          OPT.sfx.play("lock");
+          showMatch();
+        });
+      }
+      function summaryCard(x, cp) {
+        const p = byId[cp.pid];
+        const slot = slotOf(cp.slot);
+        const r = cp.result;
+        const st = r ? (isSolved(cp) ? "solved" : "lost") : "new";
+        const o = r ? OUTCOMES.find((q) => q.id === r.outcome) || {} : null;
+        const up = (x.upsolve || []).find((u) => u.pid === cp.pid);
+        const far = (x.far || []).find((u) => u.pid === cp.pid);
+        const fam = p ? famOf(p) : null;
+        const said = r && r.pick ? famById[r.pick] : null;
+        // an upsolve keeps its labels and pattern call back: they'd give away stage 1 of its staged reveal
+        const call = !r || !fam ? null : up ? null : said && said.id === fam.id ? h("div", { class: "pat-verdict is-ok" }, h("span", { class: "label label--mint" }, "✓ YOU NAMED IT"), h("span", null, ` ${fam.name}`)) : h("div", { class: "pat-verdict is-miss" }, h("span", { class: "label label--red" }, said ? "✗ PATTERN CALL" : "NO PATTERN CALL"), h("span", null, said ? ` You said ${said.name} — it's ${fam.name}.` : ` It's ${fam.name}.`));
+        const next = !r ? h("div", { class: "label" }, "BACK IN THE POOL · UNRATED") : up ? h("div", { class: "label label--amber" }, `UPSOLVE · DUE ${R.dayWord(up.due).toUpperCase()}${up.done ? " · DONE" : ""}`) : r.due ? h("div", { class: "label" }, `REMATCH · ${R.dayWord(r.due).toUpperCase()}${far ? ` · SKIPPED AS AN UPSOLVE (${gapTxt(far.gap)})` : ""}`) : null;
+        return h(
+          "div",
+          { class: `card card--flat cx-prob is-${st}${{ solved: " card--mint", lost: " card--accent", new: "" }[st]}` },
+          h("div", { class: "cx-top" }, h("span", { class: "cx-letter" }, slot.letter), h("div", { class: "cx-slot" }, h("div", { class: "label" }, slot.name), h("div", { class: "label" }, `${pctOf(cp.e0)} AT THE START`))),
+          h("div", { class: "h3 cx-title" }, `#${cp.pid} ${p ? p.title : ""}`),
+          h("div", { class: `cx-res ${st}` }, r ? `${o.label || r.outcome} · ${fmtClock(r.seconds || 0)}` : "NOT OPENED", r ? h("span", { class: r.rated ? (r.delta >= 0 ? "delta-up" : "delta-down") : "muted" }, deltaTxt(r)) : null),
+          // labels: held for an upsolve (its staged reveal), and still hidden for an unopened problem (back in the pool, it may
+          // yet be served as a hidden-label first attempt)
+          up ? h("span", { class: "chip chip--amber cx-held" }, "LABELS HELD FOR THE UPSOLVE") : p ? h("div", { class: "row cx-chips" }, r ? h("span", { class: "chip", style: { "--c": OPT.topic(p.topic).color } }, OPT.topic(p.topic).name) : null, h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty)) : null,
+          call,
+          next,
+        );
+      }
+      /** the summary's UPSOLVE QUEUE: what was picked and why, what was skipped and why */
+      function upsolvePanel(x) {
+        const ups = x.upsolve || [];
+        const title = (pid) => (byId[pid] ? byId[pid].title : "");
+        const missed = x.problems.filter(isMissed).length;
+        const box = h("div", { class: "card card--amber cx-up" }, h("div", { class: "row row--between" }, h("div", { class: "label label--amber" }, "UPSOLVE QUEUE"), h("span", { class: "label" }, ups.length ? `${ups.length} · DUE ${R.dayWord(ups[0].due).toUpperCase()}` : "EMPTY")));
+        if (ups.length) {
+          box.appendChild(h("div", { class: "rl-list" }, ups.map((u) => h("div", { class: "rl-row" }, h("span", { class: "rl-num" }, `#${u.pid}`), h("div", { class: "rl-name" }, h("div", { class: "rl-title" }, title(u.pid)), h("div", { class: "label" }, `${gapTxt(u.gap)}${u.done ? " · DONE" : ""}`))))));
+          box.appendChild(h("p", { class: "muted rl-note" }, `${R.upsolveWhy(x.endDay || x.day, ups[0].due)} Each opens straight into Editorial mode — staged reveal → re-type it → missing insight — then joins the rematch ladder.`));
+        } else box.appendChild(h("p", { class: "muted rl-note" }, !x.problems.some((cp) => cp.opened) ? "Nothing to upsolve: no problem was opened." : !missed ? "Nothing to upsolve: every problem you opened was solved." : "Nothing to upsolve this time."));
+        if ((x.far || []).length) box.appendChild(h("p", { class: "muted rl-note" }, `Skipped: ${x.far.map((m) => `#${m.pid} (${gapTxt(m.gap).toLowerCase()})`).join(", ")} — more than ${CONTEST.FAR} above you is too far to upsolve now. ${x.far.length === 1 ? "It keeps its" : "They keep their"} normal rematch schedule and won't show up as an upsolve.`));
+        if ((x.extra || []).length) box.appendChild(h("p", { class: "muted rl-note" }, `Also missed: ${x.extra.map((m) => `#${m.pid}`).join(", ")} — a normal rematch: at most ${CONTEST.UPSOLVE} upsolves per contest, nearest first.`));
+        if (ups.length || missed) box.appendChild(h("p", { class: "muted rl-note" }, `Nearest first: a miss at or below your rating was within reach; above it, the smallest gap wins. Upsolves count toward the daily ${OPT.srs.CAPS.rematches}-rematch cap and go first: each is the rematch a missed first attempt gets anyway.`));
+        return box;
+      }
+      function showSummary(x, live) {
+        reset();
+        const total = x.problems.length;
+        const solved = x.problems.filter(isSolved).length;
+        const rated = x.problems.filter((cp) => cp.result && cp.result.rated).length;
+        const used = Math.max(0, Math.round((x.endedAt - x.startedAt) / 1000));
+        const word = solved === total ? "FULL CLEAR" : x.reason === "time" ? "TIME'S UP" : "CONTEST OVER";
+        const cls = solved === total ? "win" : solved ? "mid" : "loss";
+        if (live) {
+          OPT.sfx.play(solved === total ? "rankup" : solved ? "correct" : "wrong");
+          if (solved) setTimeout(() => OPT.ui.burst(innerWidth / 2, 220), 300);
+        }
+        const pending = (x.upsolve || []).filter((u) => !u.done && (OPT.srs.get(`p:${u.pid}`) || {}).upsolve);
+        root.appendChild(
+          h(
+            "div",
+            { class: "result-banner fade-up" },
+            h("div", { class: `result-word ${cls}`, style: { fontSize: "clamp(56px, 10vw, 130px)" } }, word),
+            h("div", { class: "label" }, `MOCK CONTEST · ${R.dayWord(x.day).toUpperCase()} · SOLVED ${solved}/${total} · ${fmtClock(used)} OF ${fmtClock(x.ms / 1000)}${x.reason === "ended" ? " · ENDED EARLY" : ""}`),
+          ),
+        );
+        root.appendChild(h("div", { class: "grid grid-3 mt-l cx-board" }, x.problems.map((cp) => summaryCard(x, cp))));
+        root.appendChild(
+          h(
+            "div",
+            { class: "grid grid-2 mt cx-after" },
+            upsolvePanel(x),
+            OPT.ui.ratingDelta({ topic: "foundations", before: x.overall0, after: x.overall1, delta: Math.round(x.overall1) - Math.round(x.overall0) }, `OVERALL RATING · ${rated} RATED FIRST ATTEMPT${rated === 1 ? "" : "S"}${x.xp ? ` · +${x.xp} XP CONTEST BONUS` : ""}`),
+          ),
+        );
+        root.appendChild(
+          h(
+            "div",
+            { class: "row mt-l", style: { justifyContent: "center" } },
+            pending.length ? h("button", { class: "btn btn--lg btn--amber", onclick: () => OPT.go("review", { tab: "upsolve" }) }, "UPSOLVE QUEUE") : null,
+            h("button", { class: `btn btn--lg${pending.length ? " btn--ghost" : ""}`, onclick: () => showQueue() }, "RANKED"),
+            h("button", { class: "btn btn--ghost btn--lg", onclick: () => OPT.go("lobby") }, "LOBBY"),
+          ),
+        );
+      }
+
       /* ---------------- in match ---------------- */
       function showMatch() {
-        root.innerHTML = "";
+        reset();
         const m0 = S().activeMatch;
         const p = byId[m0.pid];
         if (!p) {
           OPT.store.update((s) => (s.activeMatch = null));
           return showQueue();
         }
+        // a contest problem whose contest is gone (ended on another device): its result was recorded when it ended
+        if (m0.contest && !(R.contest() && R.contest().id === m0.contest)) {
+          OPT.store.update((s) => (s.activeMatch = null));
+          return showQueue();
+        }
+        const isCx = !!m0.contest;
+        const isUp = !!m0.upsolve;
         // a match saved before hint ladder v2 / first-attempt rating: fill in the new fields
         if (!m0.checks || !Array.isArray(m0.explain) || m0.rated == null)
           OPT.store.update((s) => {
@@ -580,10 +1331,11 @@
           }
           const locked = a.hints > 0;
           const choices = R.patternChoices(p, a.patSeed || p.id);
-          const status = !a.pick ? "BEFORE YOUR FIRST HINT" : locked ? "LOCKED · GRADED WHEN YOU SUBMIT" : "PICKED · CHANGE IT UNTIL HINT 1";
+          // a contest has no hints, so the call is optional there and stays open until you report the result
+          const status = isCx ? (a.pick ? "PICKED · GRADED WHEN THE CONTEST ENDS" : "OPTIONAL · GRADED WHEN IT ENDS") : !a.pick ? "BEFORE YOUR FIRST HINT" : locked ? "LOCKED · GRADED WHEN YOU SUBMIT" : "PICKED · CHANGE IT UNTIL HINT 1";
           patCard.append(
             h("div", { class: "row row--between" }, h("div", { class: "label label--red" }, "2 · MATCH — NAME THE PATTERN"), h("span", { class: `label ${a.pick ? "label--cyan" : "label--amber"}` }, status)),
-            h("p", { class: "muted pat-signal" }, "Which pattern cracks it? Choosing it yourself is the skill interviews test — the labels stay hidden until you submit."),
+            h("p", { class: "muted pat-signal" }, isCx ? "Which pattern cracks it? Choosing it yourself is the skill contests and interviews test — the labels stay hidden until the contest ends." : "Which pattern cracks it? Choosing it yourself is the skill interviews test — the labels stay hidden until you submit."),
             h(
               "div",
               { class: "seg pat-seg", role: "radiogroup", "aria-label": "Name the pattern" },
@@ -836,8 +1588,8 @@
           edCard.innerHTML = "";
           edCard.classList.toggle("hidden", !e);
           if (!e) return;
-          edCard.appendChild(h("div", { class: "row row--between" }, h("div", { class: "label label--amber" }, "EDITORIAL MODE"), h("span", { class: "chip chip--amber" }, e.stage ? "RESULT: STUDIED" : "NOTHING REVEALED YET")));
-          edCard.appendChild(h("p", { class: "muted", style: { margin: "6px 0 0", fontSize: "14px" } }, "Read only until you're unstuck → close it → re-type the solution from a blank editor (paste is off) → get it accepted on LeetCode → write the one thing you didn't see."));
+          edCard.appendChild(h("div", { class: "row row--between" }, h("div", { class: "label label--amber" }, isUp ? "EDITORIAL MODE · UPSOLVE" : "EDITORIAL MODE"), h("span", { class: "chip chip--amber" }, e.stage ? "RESULT: STUDIED" : "NOTHING REVEALED YET")));
+          edCard.appendChild(h("p", { class: "muted", style: { margin: "6px 0 0", fontSize: "14px" } }, isUp ? "You missed this one in the mock contest. Read only until you're unstuck → close it → re-type the solution from a blank editor (paste is off) → get it accepted on LeetCode → write the one thing you didn't see. Then it joins the rematch ladder." : "Read only until you're unstuck → close it → re-type the solution from a blank editor (paste is off) → get it accepted on LeetCode → write the one thing you didn't see."));
           if (!e.typing) {
             const list = h("div", { class: "stack mt", style: { gap: "8px" } });
             STAGES.forEach((stg, i) => {
@@ -865,7 +1617,7 @@
                       "I'M UNSTUCK · CLOSE IT & RE-TYPE",
                     ),
                   )
-                : h("div", { class: "row mt" }, h("button", { class: "btn btn--ghost btn--sm", onclick: closeEditorial }, "CLOSE · KEEP TRYING")),
+                : h("div", { class: "row mt" }, h("button", { class: "btn btn--ghost btn--sm", onclick: closeEditorial }, isUp ? "CLOSE · TRY IT COLD FIRST" : "CLOSE · KEEP TRYING")),
             );
             return;
           }
@@ -968,6 +1720,12 @@
         /* ---- report result ---- */
         function paintOutcomes() {
           outBox.innerHTML = "";
+          if (isCx) {
+            // a contest problem: the usual result buttons, minus editorial mode (that's what the upsolve is for)
+            OUTCOMES.slice(0, 2).forEach((o) => outBox.appendChild(h("button", { class: `btn btn--${o.kind} btn--block outcome-btn`, onclick: () => finish(o) }, h("span", null, o.label), h("span", { class: "outcome-desc" }, o.desc))));
+            outBox.appendChild(h("button", { class: "btn btn--dark btn--block outcome-btn", onclick: confirmForfeit }, h("span", null, OUTCOMES[3].label), h("span", { class: "outcome-desc" }, "Give up on it: a rated loss now, and it can't be reopened")));
+            return;
+          }
           const locked = studied();
           OUTCOMES.slice(0, 2).forEach((o) =>
             outBox.appendChild(h("button", { class: `btn btn--${o.kind} btn--block outcome-btn`, disabled: locked, onclick: () => !locked && finish(o) }, h("span", null, o.label), h("span", { class: "outcome-desc" }, locked ? "Off — you opened the editorial" : o.desc))),
@@ -1029,10 +1787,50 @@
           h(
             "div",
             { class: "match-top" },
-            h("div", null, h("div", { class: "label label--red" }, a0.siblingOf ? `SIBLING OF #${a0.siblingOf} · UNRATED · ON THE CLOCK` : a0.rematch ? "REMATCH · UNRATED · ON THE CLOCK" : a0.rated ? "RANKED · RATED · ON THE CLOCK" : "PRACTICE · UNRATED · ON THE CLOCK"), h("div", { class: "h2" }, `#${p.id} ${p.title.toUpperCase()}`)),
+            h("div", null, h("div", { class: "label label--red" }, isCx ? `MOCK CONTEST · ${slotOf(a0.slot).letter} · ${slotOf(a0.slot).name} · ${a0.rated ? "RATED" : "UNRATED"}` : isUp ? "UPSOLVE · UNRATED · EDITORIAL MODE" : a0.siblingOf ? `SIBLING OF #${a0.siblingOf} · UNRATED · ON THE CLOCK` : a0.rematch ? "REMATCH · UNRATED · ON THE CLOCK" : a0.rated ? "RANKED · RATED · ON THE CLOCK" : "PRACTICE · UNRATED · ON THE CLOCK"), h("div", { class: "h2" }, `#${p.id} ${p.title.toUpperCase()}`)),
             h("div", { style: { textAlign: "right" } }, clock, phase),
           ),
         );
+        /* a contest problem's side: the rules, the A/B/C strip and the way back to the board (no hints, no coach) */
+        function backToBoard() {
+          OPT.sfx.play("click");
+          R.parkContestProblem();
+          showBoard();
+        }
+        function confirmForfeit() {
+          OPT.sfx.play("click");
+          OPT.ui.modal({
+            kicker: "FORFEIT",
+            title: `GIVE UP ON ${slotOf(am().slot).letter}?`,
+            body: h("p", { class: "muted", style: { margin: 0 } }, "It's a rated loss now and can't be reopened. Going back to the board keeps it open instead: an unsolved problem only counts as a loss when the contest ends."),
+            actions: [
+              { label: "BACK TO IT", kind: "ghost" },
+              { label: "FORFEIT", kind: "dark", onClick: () => am() && am().contest && finish(OUTCOMES[3]) },
+            ],
+          });
+        }
+        function contestSide() {
+          const c = R.contest();
+          const solved = c.problems.filter(isSolved).length;
+          return h(
+            "div",
+            { class: "card card--flat cx-side" },
+            h("div", { class: "row row--between" }, h("div", { class: "label label--red" }, "CONTEST RULES"), h("span", { class: "label" }, `SOLVED ${solved}/${c.problems.length}`)),
+            h("p", { class: "muted cx-note" }, "No hints, editorial or coach prompts while the clock runs: the misses nearest your rating get the full editorial treatment in their upsolve."),
+            h(
+              "div",
+              { class: "row cx-chips" },
+              c.problems.map((cp) => {
+                const L = slotOf(cp.slot).letter;
+                const here = cp.pid === p.id;
+                const kind = isSolved(cp) ? "chip--mint" : cp.result ? "chip--red" : here || cp.opened ? "chip--amber" : "";
+                return h("span", { class: `chip ${kind}` }, `${L} · ${isSolved(cp) ? "SOLVED" : cp.result ? "LOST" : here ? "ON IT" : cp.opened ? "OPENED" : "NOT OPENED"}`);
+              }),
+            ),
+            h("div", { class: "cx-act" }, h("button", { class: "btn btn--ghost btn--block", onclick: backToBoard }, "← BOARD · SWITCH PROBLEM")),
+            h("p", { class: "muted cx-note" }, "On the board this problem's own clock pauses. The contest clock never does."),
+          );
+        }
         root.appendChild(
           h(
             "div",
@@ -1051,24 +1849,34 @@
               patCard,
               h("div", { class: "card card--flat" }, h("div", { class: "label" }, "PROTOCOL — TICK AS YOU GO"), protocol),
             ),
-            h(
-              "div",
-              { class: "stack" },
-              h("div", { class: "card card--flat" }, h("div", { class: "row row--between" }, h("div", { class: "label" }, "HINT LADDER"), cap), h("div", { class: "mt-s" }, ideaBox, hintBox)),
-              h("div", { class: "card card--flat" }, h("div", { class: "label" }, "ASK YOUR COACH (CLAUDE) · TUTOR MODE"), h("p", { class: "muted", style: { fontSize: "14px" } }, "Copies a ready-made prompt: hints and questions only, never code — unguarded answers feel like progress but cost you the unaided solve. Code review unlocks after the match."), coachRow(p, a0, "live")),
-              h("div", { class: "card card--flat" }, h("div", { class: "label" }, "REPORT RESULT"), outBox),
-            ),
+            isCx
+              ? h("div", { class: "stack" }, contestSide(), h("div", { class: "card card--flat" }, h("div", { class: "label" }, "REPORT RESULT"), outBox))
+              : h(
+                  "div",
+                  { class: "stack" },
+                  h("div", { class: "card card--flat" }, h("div", { class: "row row--between" }, h("div", { class: "label" }, "HINT LADDER"), cap), h("div", { class: "mt-s" }, ideaBox, hintBox)),
+                  h("div", { class: "card card--flat" }, h("div", { class: "label" }, "ASK YOUR COACH (CLAUDE) · TUTOR MODE"), h("p", { class: "muted", style: { fontSize: "14px" } }, "Copies a ready-made prompt: hints and questions only, never code — unguarded answers feel like progress but cost you the unaided solve. Code review unlocks after the match."), coachRow(p, a0, "live")),
+                  h("div", { class: "card card--flat" }, h("div", { class: "label" }, "REPORT RESULT"), outBox),
+                ),
           ),
         );
-        paintHints();
-        paintCap();
+        if (!isCx) {
+          paintHints();
+          paintCap();
+          paintIdea(true);
+        }
         paintPattern();
-        paintIdea(true);
         paintEditorial();
         paintOutcomes();
         const tickClock = () => {
           const a = am();
           if (!a) return;
+          if (isCx) {
+            // the contest clock counts down; this problem's own time shows underneath
+            if (!cxTick(clock)) return;
+            phase.textContent = `LEFT ON THE CLOCK · ${fmtClock((Date.now() - a.startedAt) / 1000)} ON ${slotOf(a.slot).letter}`;
+            return;
+          }
           const sec = (Date.now() - a.startedAt) / 1000;
           clock.textContent = fmtClock(sec);
           const mins = sec / 60;
@@ -1082,75 +1890,26 @@
 
         function finish(o) {
           const a = am();
-          const seconds = Math.round((Date.now() - a.startedAt) / 1000);
-          let score = o.score;
-          if (o.id === "clean" || o.id === "win") score = Math.min(score, HINT_CAP[a.hints]);
-          OPT.sfx.play(score >= 0.5 ? "correct" : "wrong");
+          if (!a) return;
           clearInterval(timer);
-          const rated = a.rated != null ? !!a.rated && !a.rematch : !a.rematch && !played(p.id);
-          const r0 = OPT.player.rating(p.topic);
-          const res = rated ? OPT.player.rate({ topic: p.topic, difficulty: p.rating, score, source: "match" }) : null;
-          const xp = Math.round((rated ? 40 : 20) + (rated ? 60 : 30) * score);
-          const grade = OPT.srs.gradeFromResult(score, seconds, p.difficulty); // a slow clean solve is Hard (research B §2.1.4)
-          // a sibling counts as the original's review: schedule (and climb) the original's card
-          const of = a.siblingOf && byId[a.siblingOf] ? byId[a.siblingOf] : null;
-          const sid = `p:${(of || p).id}`;
-          const checked0 = OPT.srs.calibration().done;
-          const lad = OPT.srs.ladderPreview(sid, grade, a.hints);
-          const srs = OPT.srs.schedule(sid, grade, { title: (of || p).title }, { hints: a.hints, via: of ? p.id : undefined });
-          const cal = OPT.srs.calibration();
-          const recal = cal.done > checked0 ? cal : null; // this review completed a window of 20
-          const edi = a.editorial && a.editorial.stage > 0 ? a.editorial : null;
-          const insight = edi && edi.accepted ? cleanInsight(edi.insight) : "";
-          OPT.store.update((s) => {
-            s.matches.push({
-              id: OPT.util.uid(),
-              pid: p.id,
-              topic: p.topic,
-              rating: p.rating,
-              before: res ? res.before : r0,
-              after: res ? res.after : r0,
-              delta: res ? res.delta : 0,
-              rated: !!res,
-              expected: a.expected,
-              score,
-              outcome: o.id,
-              hints: a.hints,
-              seconds,
-              t: Date.now(),
-              rematch: !!a.rematch,
-              contract: a.contract,
-              mode: a.mode,
-              explain: (a.explain || []).filter((x) => x && x.trim()).slice(0, 3),
-              checkins: a.checks && a.checks.log ? a.checks.log.length : 0,
-              editorial: edi ? { stage: edi.stage, lines: (edi.code || "").split("\n").filter((l) => l.trim()).length } : undefined,
-              fam: family ? family.id : undefined,
-              pick: a.pick || undefined,
-              labelled: a.labelled ? true : undefined,
-              siblingOf: of ? of.id : undefined, // played as this problem's rematch (it joins the pool as played)
-            });
-            s.activeMatch = null;
-          });
-          if (insight) R.saveInsight(p, insight);
-          OPT.player.addXP(xp, "match");
-          OPT.player.log("matches");
-          // achievements
-          const wins = S().matches.filter((x) => x.score >= 0.85);
-          if (score >= 0.85) {
-            OPT.player.award("first-win", "FIRST BLOOD", "Your first ranked win.");
-            if (a.expected < 0.6 && rated) OPT.player.award("giant-slayer", "GIANT SLAYER", "Won a match you had under 60% to win.");
-            if (a.hints === 0 && seconds < 15 * 60) OPT.player.award("speedrun", "SPEEDRUN", "Clean win in under 15 minutes.");
-            const last3 = S().matches.slice(-3);
-            if (last3.length === 3 && last3.every((x) => x.score >= 0.85)) OPT.player.award("hat-trick", "HAT TRICK", "Three wins in a row.");
-          }
-          if (wins.length >= 10) OPT.player.award("ten-wins", "DOUBLE DIGITS", "Ten ranked wins.");
-          const slow = grade === 1 && OPT.srs.gradeFromScore(score) === 2; // clean, but over 1.5 × the target time
-          const easy = grade === 2 && OPT.srs.easyEligible(score, seconds, p.difficulty); // may be marked "felt easy"
-          showResult(p, o, score, res, xp, srs, a, seconds, insight, { step: lad.step, of, id: sid, slow, easy, difficulty: p.difficulty });
-          if (recal) {
-            const f = recal.last.factor;
-            OPT.ui.toast(f < 1 ? `REMATCH INTERVALS SHORTENED · ×${recal.mult.toFixed(2)}` : f > 1 ? `REMATCH INTERVALS STRETCHED · ×${recal.mult.toFixed(2)}` : `REMATCH INTERVALS CHECKED · ×${recal.mult.toFixed(2)}`, "cyan", 6500, recal.note);
-          }
+          if (isCx) return finishContest(o, a);
+          const seconds = Math.round((Date.now() - a.startedAt) / 1000);
+          const r = recordMatch(p, a, o, seconds);
+          OPT.sfx.play(r.score >= 0.5 ? "correct" : "wrong");
+          showResult(p, o, r.score, r.res, r.xp, r.srs, a, seconds, r.insight, r.lad);
+          if (r.recal) recalToast(r.recal);
+        }
+        /** a contest problem reported: back to the board (the details wait for the summary), or the summary if it was the last */
+        function finishContest(o, a) {
+          const out = R.reportContestProblem(o);
+          if (!out) return showBoard();
+          const won = o.id === "clean" || o.id === "win";
+          const L = slotOf(a.slot).letter;
+          OPT.sfx.play(won ? "correct" : "wrong");
+          OPT.ui.toast(won ? `${L} · ACCEPTED · ${deltaTxt({ rated: !!out.r.res, delta: out.r.res ? out.r.res.delta : 0 })}` : `${L} · FORFEIT · ${deltaTxt({ rated: !!out.r.res, delta: out.r.res ? out.r.res.delta : 0 })}`, won ? "mint" : "red", 2800, won ? "On to the next one — the clock is still running." : "Logged as a loss. Its rematch is scheduled.");
+          if (out.r.recal) recalToast(out.r.recal);
+          if (R.contestDone(R.contest())) return endAndSummarize("done");
+          showBoard();
         }
       }
 
@@ -1162,7 +1921,7 @@
           { class: "card card--flat", style: { borderTop: "3px solid var(--cyan)" } },
           h("div", { class: "label" }, `${OPT.topic(p.topic).name.toUpperCase()} RATING`),
           h("div", { class: "row", style: { gap: "18px", marginTop: "6px" } }, OPT.ui.emblem(r, 64), h("div", null, h("div", { class: "display cyan", style: { fontSize: "40px" } }, "UNRATED"), h("div", { class: "label" }, `${r} · UNCHANGED`))),
-          h("p", { class: "muted", style: { margin: "8px 0 0", fontSize: "14px" } }, am.rematch ? "Rematches test memory, not skill, so they don't move your rating — they set your next review." : "You've played this one before. Only first attempts are rated."),
+          h("p", { class: "muted", style: { margin: "8px 0 0", fontSize: "14px" } }, am.upsolve ? "Upsolves are unrated: the contest already rated your first attempt. This one sets your next rematch." : am.rematch ? "Rematches test memory, not skill, so they don't move your rating — they set your next review." : "You've played this one before. Only first attempts are rated."),
         );
       }
       /** what this review did to the ladder, in one line */
@@ -1190,6 +1949,7 @@
           box.innerHTML = "";
           box.style.borderTop = `3px solid ${L.retired ? "var(--mint)" : "var(--cyan)"}`;
           if (lad.of) box.appendChild(h("div", { class: "label label--cyan" }, `SIBLING · COUNTED AS #${lad.of.id}'S REMATCH`));
+          if (lad.upsolve) box.appendChild(h("div", { class: "label label--amber" }, "UPSOLVED · NOW ON THE REMATCH LADDER"));
           if (L.retired) {
             box.append(
               h("div", { class: "label label--mint" }, "RETIRED · OUT OF THE QUEUE"),
@@ -1281,7 +2041,7 @@
             "div",
             { class: "result-banner fade-up" },
             h("div", { class: `result-word ${wordCls}`, style: word.length > 8 ? { fontSize: "clamp(56px, 10vw, 130px)" } : null }, word),
-            h("div", { class: "label" }, `#${p.id} ${p.title.toUpperCase()} · ${o.label} · ${fmtClock(seconds)} · ${am.hints} HINT${am.hints === 1 ? "" : "S"} · ${res ? "RATED" : "UNRATED"}`),
+            h("div", { class: "label" }, `#${p.id} ${p.title.toUpperCase()} · ${o.label} · ${fmtClock(seconds)} · ${am.hints} HINT${am.hints === 1 ? "" : "S"} · ${res ? "RATED" : "UNRATED"}${am.upsolve ? " · UPSOLVE" : ""}`),
           ),
         );
         root.appendChild(
@@ -1391,7 +2151,20 @@
                   "tr",
                   null,
                   h("td", { class: "muted" }, OPT.util.timeAgo(m.t)),
-                  h("td", null, `#${m.pid} ${p ? p.title : ""}`, m.siblingOf ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" }, title: `Played as #${m.siblingOf}'s rematch` }, `SIBLING · #${m.siblingOf}`) : m.rematch ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" } }, "REMATCH") : null),
+                  h(
+                    "td",
+                    null,
+                    `#${m.pid} ${p ? p.title : ""}`,
+                    m.siblingOf
+                      ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" }, title: `Played as #${m.siblingOf}'s rematch` }, `SIBLING · #${m.siblingOf}`)
+                      : m.upsolve
+                        ? h("span", { class: "chip chip--amber", style: { marginLeft: "6px" }, title: "A mock-contest miss, upsolved" }, "UPSOLVE")
+                        : m.rematch
+                          ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" } }, "REMATCH")
+                          : m.contest
+                            ? h("span", { class: "chip chip--violet", style: { marginLeft: "6px" }, title: "A mock contest problem (rated first attempt)" }, "CONTEST")
+                            : null,
+                  ),
                   h("td", null, (OUTCOMES.find((o) => o.id === m.outcome) || {}).label || m.outcome),
                   h("td", null, String(m.hints)),
                   h("td", null, fmtClock(m.seconds)),

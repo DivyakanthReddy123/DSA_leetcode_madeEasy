@@ -27,15 +27,21 @@
     render(root, params) {
       let onKey = null;
       const isCard = (id) => id.startsWith("f:") || id.startsWith("i:");
+      // a mock contest whose clock ran out while you were away ends now, so its upsolves show up here
+      const settled = OPT.ranked && OPT.ranked.settleContest ? OPT.ranked.settleContest() : null;
+      if (settled) OPT.ui.toast("MOCK CONTEST OVER · TIME'S UP", "amber", 4200, `${(settled.upsolve || []).length} upsolve${(settled.upsolve || []).length === 1 ? "" : "s"} queued. The full summary is in Ranked (its LAST link).`);
       // today's queue keeps to the daily caps (2 rematches, 30 cards — research B §2.1.5); ?all=1 shows everything due
       const q = OPT.srs.queue();
       const showAll = params.all === "1";
       const dueList = showAll ? OPT.srs.due() : q.items;
       const held = showAll ? 0 : q.held.rematches + q.held.cards;
       const dueCards = dueList.filter((x) => isCard(x.id)).map((x) => cardFor(x.id)).filter(Boolean);
-      const dueMatches = dueList.filter((x) => x.id.startsWith("p:"));
+      // upsolves (roadmap #14) are rematch cards with a flag: they get their own tab, the other rematches keep theirs
+      const ups = OPT.srs.upsolves ? OPT.srs.upsolves() : []; // every pending upsolve, due or not yet
+      const dueUps = dueList.filter((x) => x.id.startsWith("p:") && x.upsolve); // due and inside today's rematch cap
+      const dueMatches = dueList.filter((x) => x.id.startsWith("p:") && !x.upsolve);
       const dueTpl = dueList.filter((x) => x.id.startsWith("t:")).map((x) => (OPT_DATA.templates || []).find((t) => `t:${t.id}` === x.id)).filter(Boolean);
-      let tab = params.tab || (dueCards.length || (!dueMatches.length && !dueTpl.length) ? "cards" : dueMatches.length ? "matches" : "templates");
+      let tab = params.tab || (dueCards.length || (!dueUps.length && !dueMatches.length && !dueTpl.length) ? "cards" : dueUps.length ? "upsolve" : dueMatches.length ? "matches" : "templates");
       const goTab = (t) => OPT.go("review", showAll ? { tab: t, all: "1" } : { tab: t });
 
       root.appendChild(
@@ -53,6 +59,7 @@
         h("button", { class: tab === "cards" ? "on" : "", onclick: () => goTab("cards") }, `FLASHCARDS · ${dueCards.length}`),
         h("button", { class: tab === "matches" ? "on" : "", onclick: () => goTab("matches") }, `REMATCHES · ${dueMatches.length}`),
         h("button", { class: tab === "templates" ? "on" : "", onclick: () => goTab("templates") }, `TEMPLATES · ${dueTpl.length}`),
+        ups.length || tab === "upsolve" ? h("button", { class: tab === "upsolve" ? "on" : "", onclick: () => goTab("upsolve") }, `UPSOLVE · ${dueUps.length}`) : null, // only while a contest's misses wait
       );
       root.appendChild(tabs);
       if (held) {
@@ -72,7 +79,63 @@
 
       if (tab === "matches") renderMatches();
       else if (tab === "templates") renderTemplates();
+      else if (tab === "upsolve") renderUpsolves();
       else renderCards(dueCards, false);
+
+      /* ---- upsolves (roadmap #14, research C F9): a mock contest's nearest misses, each straight into Editorial mode ---- */
+      function renderUpsolves() {
+        const cap = q.caps.rematches;
+        stage.appendChild(h("p", { class: "muted rl-intro" }, `Upsolve: when a mock contest ends, the 1–2 misses nearest your rating land here — never one far above you. Each opens straight into Editorial mode (staged reveal → re-type it → missing insight), then joins the rematch ladder. They count toward the ${cap}-rematch daily cap and go first: each one is the rematch a missed first attempt gets anyway, so a contest adds no extra load.`));
+        if (!ups.length) {
+          stage.appendChild(
+            h(
+              "div",
+              { class: "card card--flat empty" },
+              h("div", { class: "h2" }, "NO UPSOLVES"),
+              h("p", null, "Play a mock contest in Ranked: its nearest misses land here on your next training day."),
+              h("button", { class: "btn btn--sm", onclick: () => OPT.go("ranked", { mode: "contest" }) }, "MOCK CONTEST"),
+            ),
+          );
+          return;
+        }
+        const inQueue = new Set(dueUps.map((x) => x.id));
+        const order = { due: 0, held: 1, later: 2 };
+        const rows = ups.map((u) => ({ u, st: inQueue.has(u.id) ? "due" : u.isDue ? "held" : "later" })).sort((a, b) => order[a.st] - order[b.st]);
+        stage.appendChild(h("div", { class: "grid grid-auto stagger" }, rows.map(({ u, st }) => upsolveCard(u, st))));
+      }
+      /** a pending upsolve: due (play it), held (today's rematch slots are used) or later (not due yet) */
+      function upsolveCard(u, st) {
+        const R = OPT.ranked;
+        const pid = Number(u.id.slice(2));
+        const p = R.problem(pid);
+        if (!p) return null;
+        const cid = u.upsolve && u.upsolve.cid;
+        const x = (R.contestLog() || []).find((e) => e.id === cid);
+        const cp = x && x.problems.find((e) => e.pid === pid);
+        const res = cp && cp.result;
+        const how = res ? `${((R.OUTCOMES || []).find((o) => o.id === res.outcome) || {}).label || res.outcome}${res.seconds ? ` after ${OPT.util.fmtClock(res.seconds)}` : ""}` : "missed";
+        const when = (u.upsolve && u.upsolve.day) || (x && x.day);
+        return h(
+          "div",
+          { class: `card card--amber rl-due up-card is-${st}` },
+          h("div", { class: "row row--between" }, h("span", { class: "display", style: { fontSize: "34px" } }, `#${pid}`), h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty)),
+          h("div", { class: "h3" }, p.title),
+          h("div", { class: "muted", style: { fontSize: "14px" } }, `Mock contest${when ? ` · ${R.dayWord(when)}` : ""} · ${how}`),
+          R.ladderPips(u.id),
+          h(
+            "div",
+            { class: "rl-actions" },
+            st === "due"
+              ? [
+                  h("button", { class: "btn btn--amber btn--sm btn--block", onclick: () => OPT.go("ranked", { pid, rematch: 1, upsolve: 1 }) }, "UPSOLVE · EDITORIAL MODE"),
+                  h("div", { class: "muted rl-note" }, "Staged reveal → re-type it from a blank editor → the one thing you didn't see. Then it's a rematch like any other."),
+                ]
+              : st === "held"
+                ? h("div", { class: "label label--amber" }, `WAITS FOR TOMORROW · TODAY'S ${q.caps.rematches} REMATCH SLOTS ARE USED`)
+                : [h("div", { class: "label label--amber" }, `DUE ${R.dayWord(u.due).toUpperCase()}`), h("div", { class: "muted rl-note" }, x ? R.upsolveWhy(x.endDay || x.day, u.due) : "Due on your next training day after the contest.")],
+          ),
+        );
+      }
 
       function renderTemplates() {
         if (!dueTpl.length) {
@@ -101,7 +164,11 @@
       function renderMatches() {
         const L = OPT.srs.LADDER;
         stage.appendChild(h("p", { class: "muted rl-intro" }, `The rematch ladder: ${L.RUNGS} clean rematches (no hints), each on a different day, retire a problem. A miss restarts its ladder; a pass that needed help holds it.`));
-        if (!dueMatches.length && !showAll && q.held.rematches) stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "TODAY'S REMATCHES ARE DONE"), h("p", null, `${q.done.rematches} rematch${q.done.rematches === 1 ? "" : "es"} today. The rest wait for tomorrow.`)));
+        const heldUps = ups.filter((u) => u.isDue && !dueUps.some((x) => x.id === u.id)).length;
+        const heldMatches = q.held.rematches - heldUps; // plain rematches the cap left for tomorrow
+        if (!dueMatches.length && !showAll && heldMatches > 0 && dueUps.length)
+          stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "UPSOLVES GO FIRST"), h("p", null, `${dueUps.length === 1 ? "Your upsolve takes today's last rematch slot" : `Your upsolves take today's ${dueUps.length} rematch slots`}. ${heldMatches} due rematch${heldMatches === 1 ? " waits" : "es wait"} for tomorrow — FSRS counts the real gap, so a late review costs nothing.`), h("button", { class: "btn btn--sm btn--amber", onclick: () => goTab("upsolve") }, "UPSOLVE")));
+        else if (!dueMatches.length && !showAll && heldMatches > 0) stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "TODAY'S REMATCHES ARE DONE"), h("p", null, `${q.done.rematches} rematch${q.done.rematches === 1 ? "" : "es"} today. The rest wait for tomorrow.`)));
         else if (!dueMatches.length) stage.appendChild(h("div", { class: "card card--flat empty" }, h("div", { class: "h2" }, "NO REMATCHES DUE"), h("p", null, "Every ranked match schedules its own rematch. Keep playing.")));
         else stage.appendChild(h("div", { class: "grid grid-auto stagger" }, dueMatches.map(dueCard)));
         stage.appendChild(h("div", { class: "grid grid-2 mt-l rl-panels" }, retiredCard(), calibrationCard()));
@@ -252,6 +319,7 @@
           card.appendChild(h("div", { class: "row mt", style: { justifyContent: "center" } }, ["AGAIN", "HARD", "GOOD", "EASY"].map((l, g) => h("span", { class: "chip" }, `${l} ${tally[g]}`))));
           controls.innerHTML = "";
           controls.appendChild(h("button", { class: "btn", onclick: () => OPT.go("lobby") }, "LOBBY"));
+          if (dueUps.length) controls.appendChild(h("button", { class: "btn btn--amber", onclick: () => OPT.go("review", { tab: "upsolve" }) }, `${dueUps.length} UPSOLVE${dueUps.length === 1 ? "" : "S"}`));
           if (dueMatches.length) controls.appendChild(h("button", { class: "btn btn--cyan", onclick: () => OPT.go("review", { tab: "matches" }) }, `${dueMatches.length} REMATCHES`));
           if (reviewed >= 10) OPT.player.award("ten-cards", "TOTAL RECALL", "Ten flashcards in one sitting.");
         }

@@ -249,6 +249,50 @@
     );
   };
 
+  /* ------------------------------------------------------------------ *
+   * Mock contest day (roadmap #14, research C F9 weekly plan: "Sat: a   *
+   * mock contest … then send the 1–2 nearest misses to the Upsolve      *
+   * queue"). A nudge on Saturdays (unless it's one of your rest days or *
+   * you've played one today), and a pointer while one is running. Never *
+   * a mission.                                                          *
+   * ------------------------------------------------------------------ */
+  plan.contestNote = function () {
+    const RK = OPT.ranked;
+    if (!RK || !RK.contest) return null;
+    const live = RK.contest();
+    const today = OPT.util.todayKey();
+    const note = (label, text, btn, params) =>
+      h(
+        "div",
+        { class: "gate-note" },
+        h("div", { class: "gate-top" }, h("span", { class: "label label--cyan" }, label)),
+        h("div", { class: "gate-text" }, text),
+        h(
+          "div",
+          { class: "gate-act" }, // not a .row: a lone filled button in a .row gets the main-action aura (depth.css), and this is a nudge
+          h(
+            "button",
+            {
+              class: "btn btn--sm btn--dark",
+              onclick: () => {
+                OPT.sfx.play("click");
+                OPT.go("ranked", params);
+              },
+            },
+            btn,
+          ),
+        ),
+      );
+    if (live) {
+      const left = RK.contestLeft(live);
+      return left > 0 ? note("MOCK CONTEST · IN PROGRESS", `${Math.ceil(left / 60000)} minutes left on the clock.`, "BACK TO THE BOARD", null) : null;
+    }
+    const sat = OPT.util.keyToDate(today).getDay() === 6;
+    const playedToday = RK.contestLog().some((x) => x.day === today || x.endDay === today);
+    if (!sat || OPT.player.isRestDay(today) || playedToday) return null;
+    return note("SATURDAY · MOCK CONTEST DAY", `3 unplayed problems on one ${RK.CONTEST.MIN}-minute clock, in any order. The 1–2 misses nearest your rating become upsolves for your next training day.`, "MOCK CONTEST", { mode: "contest" });
+  };
+
   /** A mission row (used by the lobby and the plan page). */
   plan.missionRow = function (m) {
     return h(
@@ -355,6 +399,8 @@
             ),
           ),
         );
+      const cx = plan.contestNote();
+      if (cx) today.appendChild(cx);
       today.appendChild(h("p", { class: "muted mt", style: { fontSize: "14px", marginBottom: 0 } }, "⚑ ", R.minimumViableDay));
       root.appendChild(today);
       root.appendChild(plan.streakCard());
@@ -425,7 +471,16 @@
         h(
           "div",
           { class: "grid grid-3" },
-          R.weekly.map((w) => h("div", { class: "card card--flat" }, h("div", { class: "h3" }, w.day), h("p", { class: "muted", style: { marginBottom: 0 } }, w.plan))),
+          R.weekly.map((w) =>
+            h(
+              "div",
+              { class: "card card--flat" },
+              h("div", { class: "h3" }, w.day),
+              h("p", { class: "muted", style: { marginBottom: 0 } }, w.plan),
+              // Saturday: the in-app version of that contest (roadmap #14)
+              /^sat/i.test(w.day) && OPT.ranked && OPT.ranked.CONTEST ? h("a", { class: "label label--cyan link-tap plan-cx", href: "#/ranked?mode=contest" }, `SATURDAY: MOCK CONTEST IN RANKED · ${OPT.ranked.CONTEST.N} PROBLEMS · ${OPT.ranked.CONTEST.MIN} MIN →`) : null,
+            ),
+          ),
         ),
       );
 
