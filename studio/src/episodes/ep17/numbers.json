@@ -1,0 +1,2030 @@
+{
+ "open": {
+  "jobs": [
+   6,
+   2,
+   5,
+   3,
+   4,
+   4
+  ],
+  "total": 24,
+  "half": 12,
+  "laneA": [
+   0,
+   1,
+   4
+  ],
+  "laneB": [
+   2,
+   3,
+   5
+  ],
+  "ex1": {
+   "nums": [
+    1,
+    5,
+    11,
+    5
+   ],
+   "total": 22,
+   "half": 11,
+   "group": [
+    2
+   ],
+   "rest": [
+    0,
+    1,
+    3
+   ]
+  },
+  "nmax": 200,
+  "vmax": 100,
+  "sumMax": 20000,
+  "halfMax": 10000,
+  "cells": 2000000,
+  "cellSec": 0.2,
+  "brute": "def can_partition_brute(nums):\n    n, total = len(nums), sum(nums)\n    for mask in range(1 << n):          # every subset\n        s = sum(nums[i] for i in range(n) if mask >> i & 1)\n        if 2 * s == total:              # exactly half\n            return True\n    return False",
+  "bruteLines": {
+   "mask": 3,
+   "sum": 4,
+   "half": 5,
+   "found": 6
+  },
+  "br": {
+   "20": {
+    "subs": 1048576,
+    "steps": 20971520,
+    "sec": 2.097152
+   },
+   "25": {
+    "subs": 33554432,
+    "steps": 838860800,
+    "sec": 83.88608
+   },
+   "30": {
+    "subs": 1073741824,
+    "steps": 32212254720,
+    "sec": 3221.225472
+   },
+   "35": {
+    "subs": 34359738368,
+    "steps": 1202590842880,
+    "sec": 120259.084288
+   },
+   "40": {
+    "subs": 1099511627776,
+    "steps": 43980465111040,
+    "sec": 4398046.511104
+   }
+  },
+  "h35": 33,
+  "dig200": 61,
+  "tree": [
+   3,
+   1,
+   2
+  ],
+  "leaves": [
+   6,
+   4,
+   5,
+   3,
+   3,
+   1,
+   2,
+   0
+  ]
+ },
+ "small": {
+  "nums": [
+   3,
+   3,
+   2,
+   2,
+   2
+  ],
+  "total": 12,
+  "half": 6,
+  "sol": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "greedy": [
+   {
+    "k": 0,
+    "x": 3,
+    "side": "A",
+    "a": 3,
+    "b": 0
+   },
+   {
+    "k": 1,
+    "x": 3,
+    "side": "B",
+    "a": 3,
+    "b": 3
+   },
+   {
+    "k": 2,
+    "x": 2,
+    "side": "A",
+    "a": 5,
+    "b": 3
+   },
+   {
+    "k": 3,
+    "x": 2,
+    "side": "B",
+    "a": 5,
+    "b": 5
+   },
+   {
+    "k": 4,
+    "x": 2,
+    "side": "A",
+    "a": 7,
+    "b": 5
+   }
+  ],
+  "ga": 7,
+  "gb": 5,
+  "ok": [
+   [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  ],
+  "probe": [
+   3,
+   5
+  ]
+ },
+ "reduce": {
+  "lens": {
+   "cell": [
+    3,
+    5
+   ],
+   "x": 2,
+   "up": [
+    2,
+    5
+   ],
+   "upv": false,
+   "take": [
+    2,
+    3
+   ],
+   "takev": true,
+   "v": true
+  },
+  "fill": [
+   {
+    "i": 1,
+    "c": 0,
+    "x": 3,
+    "up": true,
+    "take": null,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 1,
+    "c": 1,
+    "x": 3,
+    "up": false,
+    "take": null,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 1,
+    "c": 2,
+    "x": 3,
+    "up": false,
+    "take": null,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 1,
+    "c": 3,
+    "x": 3,
+    "up": false,
+    "take": true,
+    "v": true,
+    "win": "take"
+   },
+   {
+    "i": 1,
+    "c": 4,
+    "x": 3,
+    "up": false,
+    "take": false,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 1,
+    "c": 5,
+    "x": 3,
+    "up": false,
+    "take": false,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 1,
+    "c": 6,
+    "x": 3,
+    "up": false,
+    "take": false,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 2,
+    "c": 0,
+    "x": 3,
+    "up": true,
+    "take": null,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 2,
+    "c": 1,
+    "x": 3,
+    "up": false,
+    "take": null,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 2,
+    "c": 2,
+    "x": 3,
+    "up": false,
+    "take": null,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 2,
+    "c": 3,
+    "x": 3,
+    "up": true,
+    "take": true,
+    "v": true,
+    "win": "both"
+   },
+   {
+    "i": 2,
+    "c": 4,
+    "x": 3,
+    "up": false,
+    "take": false,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 2,
+    "c": 5,
+    "x": 3,
+    "up": false,
+    "take": false,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 2,
+    "c": 6,
+    "x": 3,
+    "up": false,
+    "take": true,
+    "v": true,
+    "win": "take"
+   },
+   {
+    "i": 3,
+    "c": 0,
+    "x": 2,
+    "up": true,
+    "take": null,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 3,
+    "c": 1,
+    "x": 2,
+    "up": false,
+    "take": null,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 3,
+    "c": 2,
+    "x": 2,
+    "up": false,
+    "take": true,
+    "v": true,
+    "win": "take"
+   },
+   {
+    "i": 3,
+    "c": 3,
+    "x": 2,
+    "up": true,
+    "take": false,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 3,
+    "c": 4,
+    "x": 2,
+    "up": false,
+    "take": false,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 3,
+    "c": 5,
+    "x": 2,
+    "up": false,
+    "take": true,
+    "v": true,
+    "win": "take"
+   },
+   {
+    "i": 3,
+    "c": 6,
+    "x": 2,
+    "up": true,
+    "take": false,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 4,
+    "c": 0,
+    "x": 2,
+    "up": true,
+    "take": null,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 4,
+    "c": 1,
+    "x": 2,
+    "up": false,
+    "take": null,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 4,
+    "c": 2,
+    "x": 2,
+    "up": true,
+    "take": true,
+    "v": true,
+    "win": "both"
+   },
+   {
+    "i": 4,
+    "c": 3,
+    "x": 2,
+    "up": true,
+    "take": false,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 4,
+    "c": 4,
+    "x": 2,
+    "up": false,
+    "take": true,
+    "v": true,
+    "win": "take"
+   },
+   {
+    "i": 4,
+    "c": 5,
+    "x": 2,
+    "up": true,
+    "take": true,
+    "v": true,
+    "win": "both"
+   },
+   {
+    "i": 4,
+    "c": 6,
+    "x": 2,
+    "up": true,
+    "take": false,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 5,
+    "c": 0,
+    "x": 2,
+    "up": true,
+    "take": null,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 5,
+    "c": 1,
+    "x": 2,
+    "up": false,
+    "take": null,
+    "v": false,
+    "win": "none"
+   },
+   {
+    "i": 5,
+    "c": 2,
+    "x": 2,
+    "up": true,
+    "take": true,
+    "v": true,
+    "win": "both"
+   },
+   {
+    "i": 5,
+    "c": 3,
+    "x": 2,
+    "up": true,
+    "take": false,
+    "v": true,
+    "win": "up"
+   },
+   {
+    "i": 5,
+    "c": 4,
+    "x": 2,
+    "up": true,
+    "take": true,
+    "v": true,
+    "win": "both"
+   },
+   {
+    "i": 5,
+    "c": 5,
+    "x": 2,
+    "up": true,
+    "take": true,
+    "v": true,
+    "win": "both"
+   },
+   {
+    "i": 5,
+    "c": 6,
+    "x": 2,
+    "up": true,
+    "take": true,
+    "v": true,
+    "win": "both"
+   }
+  ],
+  "newByRow": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    4
+   ],
+   []
+  ],
+  "proofCells": 100581
+ },
+ "template": {
+  "code": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2:                       # odd: no halves\n        return False\n    half, n = total // 2, len(nums)\n    ok = [[False] * (half + 1) for _ in range(n + 1)]\n    ok[0][0] = True                     # no numbers: only 0\n    for i in range(1, n + 1):\n        x = nums[i - 1]\n        for c in range(half + 1):\n            ok[i][c] = ok[i - 1][c]             # skip x\n            if c >= x and ok[i - 1][c - x]:     # take x\n                ok[i][c] = True\n    return ok[n][half]",
+  "lines": {
+   "total": 2,
+   "odd": [
+    3,
+    4
+   ],
+   "sizes": 5,
+   "table": 6,
+   "base": 7,
+   "rows": [
+    8,
+    9
+   ],
+   "cols": 10,
+   "skip": 11,
+   "take": [
+    12,
+    13
+   ],
+   "answer": 14
+  },
+  "count": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    2,
+    1,
+    4,
+    1
+   ],
+   [
+    1,
+    0,
+    3,
+    2,
+    3,
+    6,
+    2
+   ]
+  ],
+  "ways6": 2,
+  "t494": {
+   "nums": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "target": 3,
+   "p": 4,
+   "ways": 5
+  },
+  "coins": [
+   1,
+   3,
+   4
+  ],
+  "amount": 6,
+  "minCoins": 2,
+  "s474": [
+   "10",
+   "0001",
+   "111001",
+   "1",
+   "0"
+  ],
+  "m474": 5,
+  "n474": 3,
+  "z474": [
+   [
+    1,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  "a474": 4,
+  "g474": [
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2,
+    2,
+    2
+   ],
+   [
+    1,
+    2,
+    3,
+    3
+   ],
+   [
+    1,
+    2,
+    3,
+    3
+   ],
+   [
+    1,
+    2,
+    3,
+    3
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "mc": [
+   [
+    0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   [
+    0,
+    1,
+    2,
+    1,
+    2,
+    3,
+    2
+   ],
+   [
+    0,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+   ]
+  ],
+  "variants": [
+   {
+    "id": 416,
+    "combine": "or",
+    "take": "row above",
+    "caps": 1,
+    "answer": "the corner"
+   },
+   {
+    "id": 494,
+    "combine": "+",
+    "take": "row above",
+    "caps": 1,
+    "answer": "a count"
+   },
+   {
+    "id": 322,
+    "combine": "min",
+    "take": "this row",
+    "caps": 1,
+    "answer": "fewest coins"
+   },
+   {
+    "id": 474,
+    "combine": "max",
+    "take": "row above",
+    "caps": 2,
+    "answer": "most strings"
+   }
+  ]
+ },
+ "stress": {
+  "draft": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2:\n        return False\n    half = total // 2\n    ok = [True] + [False] * half        # one row\n    for x in nums:\n        for c in range(x, half + 1):    # sums upward\n            if ok[c - x]:\n                ok[c] = True\n    return ok[half]",
+  "fixed": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2:\n        return False\n    half = total // 2\n    ok = [True] + [False] * half        # one row\n    for x in nums:\n        for c in range(half, x - 1, -1):    # sums DOWNWARD\n            if ok[c - x]:\n                ok[c] = True\n    return ok[half]",
+  "stressCode": "def random_nums(rng, n):            # n numbers, 1 to 9\n    return [rng.randint(1, 9) for _ in range(n)]\n\ndef stress(fast):\n    rng, test = random.Random(17), 0\n    for n in range(1, 9):               # small first\n        for _ in range(100):\n            test += 1\n            nums = random_nums(rng, n)\n            if fast(nums) != can_partition_brute(nums):\n                return test, nums\n    return f'all {test} tests pass'",
+  "first": {
+   "test": 103,
+   "n": 2,
+   "nums": [
+    1,
+    3
+   ],
+   "draft": true,
+   "brute": false
+  },
+  "perSize": [
+   {
+    "n": 1,
+    "bad": 0
+   },
+   {
+    "n": 2,
+    "bad": 14
+   },
+   {
+    "n": 3,
+    "bad": 23
+   },
+   {
+    "n": 4,
+    "bad": 20
+   },
+   {
+    "n": 5,
+    "bad": 13
+   },
+   {
+    "n": 6,
+    "bad": 5
+   },
+   {
+    "n": 7,
+    "bad": 1
+   },
+   {
+    "n": 8,
+    "bad": 0
+   }
+  ],
+  "truePerSize": [
+   38,
+   41,
+   40,
+   23,
+   14,
+   5,
+   1,
+   0
+  ],
+  "total": 800,
+  "draftTrace": [
+   {
+    "k": "start",
+    "row": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "k": "cell",
+    "x": 1,
+    "c": 1,
+    "read": 0,
+    "readv": true,
+    "row": [
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "k": "cell",
+    "x": 1,
+    "c": 2,
+    "read": 1,
+    "readv": true,
+    "row": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "k": "skip",
+    "x": 3,
+    "row": [
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  "fixedTrace": [
+   {
+    "k": "start",
+    "row": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "k": "cell",
+    "x": 1,
+    "c": 2,
+    "read": 1,
+    "readv": false,
+    "row": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "k": "cell",
+    "x": 1,
+    "c": 1,
+    "read": 0,
+    "readv": true,
+    "row": [
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "k": "skip",
+    "x": 3,
+    "row": [
+     true,
+     true,
+     false
+    ]
+   }
+  ],
+  "ok13": [
+   [
+    true,
+    false,
+    false
+   ],
+   [
+    true,
+    true,
+    false
+   ],
+   [
+    true,
+    true,
+    false
+   ]
+  ],
+  "draftLines": {
+   "row": 6,
+   "items": 7,
+   "up": 8,
+   "set": [
+    9,
+    10
+   ],
+   "answer": 11
+  },
+  "fixedLines": {
+   "down": 8,
+   "set": [
+    9,
+    10
+   ],
+   "answer": 11
+  },
+  "stressLines": {
+   "gen": [
+    1,
+    2
+   ],
+   "seed": 5,
+   "sizes": 6,
+   "hundred": 7,
+   "oracle": 10
+  },
+  "ocNums": [
+   1,
+   2
+  ],
+  "ocT": 3,
+  "combos": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "orders": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ]
+ },
+ "balloons": {
+  "nums": [
+   3,
+   1,
+   5,
+   8
+  ],
+  "orders": [
+   {
+    "total": 167,
+    "order": [
+     1,
+     5,
+     3,
+     8
+    ],
+    "each": [
+     15,
+     120,
+     24,
+     8
+    ]
+   },
+   {
+    "total": 162,
+    "order": [
+     1,
+     5,
+     8,
+     3
+    ],
+    "each": [
+     15,
+     120,
+     24,
+     3
+    ]
+   },
+   {
+    "total": 96,
+    "order": [
+     5,
+     1,
+     3,
+     8
+    ],
+    "each": [
+     40,
+     24,
+     24,
+     8
+    ]
+   },
+   {
+    "total": 91,
+    "order": [
+     5,
+     1,
+     8,
+     3
+    ],
+    "each": [
+     40,
+     24,
+     24,
+     3
+    ]
+   },
+   {
+    "total": 78,
+    "order": [
+     1,
+     3,
+     5,
+     8
+    ],
+    "each": [
+     15,
+     15,
+     40,
+     8
+    ]
+   },
+   {
+    "total": 75,
+    "order": [
+     1,
+     3,
+     8,
+     5
+    ],
+    "each": [
+     15,
+     15,
+     40,
+     5
+    ]
+   },
+   {
+    "total": 75,
+    "order": [
+     1,
+     8,
+     3,
+     5
+    ],
+    "each": [
+     15,
+     40,
+     15,
+     5
+    ]
+   },
+   {
+    "total": 75,
+    "order": [
+     8,
+     1,
+     3,
+     5
+    ],
+    "each": [
+     40,
+     15,
+     15,
+     5
+    ]
+   },
+   {
+    "total": 73,
+    "order": [
+     1,
+     8,
+     5,
+     3
+    ],
+    "each": [
+     15,
+     40,
+     15,
+     3
+    ]
+   },
+   {
+    "total": 73,
+    "order": [
+     8,
+     1,
+     5,
+     3
+    ],
+    "each": [
+     40,
+     15,
+     15,
+     3
+    ]
+   },
+   {
+    "total": 59,
+    "order": [
+     3,
+     5,
+     1,
+     8
+    ],
+    "each": [
+     3,
+     40,
+     8,
+     8
+    ]
+   },
+   {
+    "total": 59,
+    "order": [
+     5,
+     3,
+     1,
+     8
+    ],
+    "each": [
+     40,
+     3,
+     8,
+     8
+    ]
+   },
+   {
+    "total": 56,
+    "order": [
+     3,
+     1,
+     5,
+     8
+    ],
+    "each": [
+     3,
+     5,
+     40,
+     8
+    ]
+   },
+   {
+    "total": 54,
+    "order": [
+     5,
+     8,
+     1,
+     3
+    ],
+    "each": [
+     40,
+     8,
+     3,
+     3
+    ]
+   },
+   {
+    "total": 53,
+    "order": [
+     3,
+     1,
+     8,
+     5
+    ],
+    "each": [
+     3,
+     5,
+     40,
+     5
+    ]
+   },
+   {
+    "total": 53,
+    "order": [
+     3,
+     8,
+     1,
+     5
+    ],
+    "each": [
+     3,
+     40,
+     5,
+     5
+    ]
+   },
+   {
+    "total": 53,
+    "order": [
+     8,
+     3,
+     1,
+     5
+    ],
+    "each": [
+     40,
+     3,
+     5,
+     5
+    ]
+   },
+   {
+    "total": 52,
+    "order": [
+     3,
+     5,
+     8,
+     1
+    ],
+    "each": [
+     3,
+     40,
+     8,
+     1
+    ]
+   },
+   {
+    "total": 52,
+    "order": [
+     5,
+     3,
+     8,
+     1
+    ],
+    "each": [
+     40,
+     3,
+     8,
+     1
+    ]
+   },
+   {
+    "total": 52,
+    "order": [
+     5,
+     8,
+     3,
+     1
+    ],
+    "each": [
+     40,
+     8,
+     3,
+     1
+    ]
+   },
+   {
+    "total": 51,
+    "order": [
+     8,
+     5,
+     1,
+     3
+    ],
+    "each": [
+     40,
+     5,
+     3,
+     3
+    ]
+   },
+   {
+    "total": 49,
+    "order": [
+     3,
+     8,
+     5,
+     1
+    ],
+    "each": [
+     3,
+     40,
+     5,
+     1
+    ]
+   },
+   {
+    "total": 49,
+    "order": [
+     8,
+     3,
+     5,
+     1
+    ],
+    "each": [
+     40,
+     3,
+     5,
+     1
+    ]
+   },
+   {
+    "total": 49,
+    "order": [
+     8,
+     5,
+     3,
+     1
+    ],
+    "each": [
+     40,
+     5,
+     3,
+     1
+    ]
+   }
+  ],
+  "best": {
+   "total": 167,
+   "order": [
+    1,
+    5,
+    3,
+    8
+   ],
+   "each": [
+    15,
+    120,
+    24,
+    8
+   ]
+  },
+  "first": {
+   "k": 1,
+   "coins": 15
+  },
+  "cost": {
+   "4": {
+    "orders": 24,
+    "steps": 96,
+    "sec": 9.6e-06
+   },
+   "10": {
+    "orders": 3628800,
+    "steps": 36288000,
+    "sec": 3.6288
+   },
+   "13": {
+    "orders": 6227020800,
+    "steps": 80951270400,
+    "sec": 8095.12704
+   }
+  },
+  "h13": 2.25,
+  "h13s": "2.2",
+  "dig300": 615,
+  "split": {
+   "nums": [
+    3,
+    1,
+    5
+   ],
+   "says": 23,
+   "best": 35,
+   "bestOrder": [
+    1,
+    3,
+    5
+   ],
+   "bestEach": [
+    15,
+    15,
+    5
+   ],
+   "after1": {
+    "burst": 15,
+    "left": 3,
+    "right": 5
+   },
+   "orders": [
+    {
+     "total": 35,
+     "order": [
+      1,
+      3,
+      5
+     ],
+     "each": [
+      15,
+      15,
+      5
+     ]
+    },
+    {
+     "total": 33,
+     "order": [
+      1,
+      5,
+      3
+     ],
+     "each": [
+      15,
+      15,
+      3
+     ]
+    },
+    {
+     "total": 13,
+     "order": [
+      3,
+      1,
+      5
+     ],
+     "each": [
+      3,
+      5,
+      5
+     ]
+    },
+    {
+     "total": 11,
+     "order": [
+      5,
+      1,
+      3
+     ],
+     "each": [
+      5,
+      3,
+      3
+     ]
+    },
+    {
+     "total": 9,
+     "order": [
+      3,
+      5,
+      1
+     ],
+     "each": [
+      3,
+      5,
+      1
+     ]
+    },
+    {
+     "total": 9,
+     "order": [
+      5,
+      3,
+      1
+     ],
+     "each": [
+      5,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  "lasts": {
+   "1": 162,
+   "2": 52,
+   "3": 75,
+   "4": 167
+  }
+ },
+ "interval": {
+  "p": [
+   1,
+   3,
+   1,
+   5,
+   8,
+   1
+  ],
+  "dp": [
+   [
+    0,
+    0,
+    3,
+    30,
+    159,
+    167
+   ],
+   [
+    0,
+    0,
+    0,
+    15,
+    135,
+    159
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    40,
+    48
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    40
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "arg": [
+   [
+    null,
+    null,
+    1,
+    1,
+    1,
+    4
+   ],
+   [
+    null,
+    null,
+    null,
+    2,
+    3,
+    4
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    3,
+    4
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    4
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "cells": [
+   {
+    "i": 0,
+    "j": 2,
+    "len": 2,
+    "v": 3,
+    "k": 1,
+    "cands": [
+     {
+      "k": 1,
+      "left": 0,
+      "burst": 3,
+      "right": 0,
+      "v": 3
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "j": 3,
+    "len": 2,
+    "v": 15,
+    "k": 2,
+    "cands": [
+     {
+      "k": 2,
+      "left": 0,
+      "burst": 15,
+      "right": 0,
+      "v": 15
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "j": 4,
+    "len": 2,
+    "v": 40,
+    "k": 3,
+    "cands": [
+     {
+      "k": 3,
+      "left": 0,
+      "burst": 40,
+      "right": 0,
+      "v": 40
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "j": 5,
+    "len": 2,
+    "v": 40,
+    "k": 4,
+    "cands": [
+     {
+      "k": 4,
+      "left": 0,
+      "burst": 40,
+      "right": 0,
+      "v": 40
+     }
+    ]
+   },
+   {
+    "i": 0,
+    "j": 3,
+    "len": 3,
+    "v": 30,
+    "k": 1,
+    "cands": [
+     {
+      "k": 1,
+      "left": 0,
+      "burst": 15,
+      "right": 15,
+      "v": 30
+     },
+     {
+      "k": 2,
+      "left": 3,
+      "burst": 5,
+      "right": 0,
+      "v": 8
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "j": 4,
+    "len": 3,
+    "v": 135,
+    "k": 3,
+    "cands": [
+     {
+      "k": 2,
+      "left": 0,
+      "burst": 24,
+      "right": 40,
+      "v": 64
+     },
+     {
+      "k": 3,
+      "left": 15,
+      "burst": 120,
+      "right": 0,
+      "v": 135
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "j": 5,
+    "len": 3,
+    "v": 48,
+    "k": 4,
+    "cands": [
+     {
+      "k": 3,
+      "left": 0,
+      "burst": 5,
+      "right": 40,
+      "v": 45
+     },
+     {
+      "k": 4,
+      "left": 40,
+      "burst": 8,
+      "right": 0,
+      "v": 48
+     }
+    ]
+   },
+   {
+    "i": 0,
+    "j": 4,
+    "len": 4,
+    "v": 159,
+    "k": 1,
+    "cands": [
+     {
+      "k": 1,
+      "left": 0,
+      "burst": 24,
+      "right": 135,
+      "v": 159
+     },
+     {
+      "k": 2,
+      "left": 3,
+      "burst": 8,
+      "right": 40,
+      "v": 51
+     },
+     {
+      "k": 3,
+      "left": 30,
+      "burst": 40,
+      "right": 0,
+      "v": 70
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "j": 5,
+    "len": 4,
+    "v": 159,
+    "k": 4,
+    "cands": [
+     {
+      "k": 2,
+      "left": 0,
+      "burst": 3,
+      "right": 48,
+      "v": 51
+     },
+     {
+      "k": 3,
+      "left": 15,
+      "burst": 15,
+      "right": 40,
+      "v": 70
+     },
+     {
+      "k": 4,
+      "left": 135,
+      "burst": 24,
+      "right": 0,
+      "v": 159
+     }
+    ]
+   },
+   {
+    "i": 0,
+    "j": 5,
+    "len": 5,
+    "v": 167,
+    "k": 4,
+    "cands": [
+     {
+      "k": 1,
+      "left": 0,
+      "burst": 3,
+      "right": 159,
+      "v": 162
+     },
+     {
+      "k": 2,
+      "left": 3,
+      "burst": 1,
+      "right": 48,
+      "v": 52
+     },
+     {
+      "k": 3,
+      "left": 30,
+      "burst": 5,
+      "right": 40,
+      "v": 75
+     },
+     {
+      "k": 4,
+      "left": 159,
+      "burst": 8,
+      "right": 0,
+      "v": 167
+     }
+    ]
+   }
+  ],
+  "code": "def max_coins(nums):\n    p = [1] + nums + [1]                # a wall of 1 at each end\n    n = len(p)\n    dp = [[0] * n for _ in range(n)]\n    for length in range(2, n):          # shortest first\n        for i in range(n - length):\n            j = i + length\n            for k in range(i + 1, j):   # k bursts last\n                last = p[i] * p[k] * p[j]\n                dp[i][j] = max(dp[i][j], dp[i][k] + last + dp[k][j])\n    return dp[0][n - 1]",
+  "lines": {
+   "pad": 2,
+   "table": 4,
+   "length": 5,
+   "start": [
+    6,
+    7
+   ],
+   "last": [
+    8,
+    9,
+    10
+   ],
+   "answer": 11
+  },
+  "triples": 4545100,
+  "tripleSec": 0.45,
+  "cp4": {
+   "A": {
+    "v": 63,
+    "early": 10,
+    "first": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "B": {
+    "v": 63,
+    "early": 10,
+    "first": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "C": {
+    "v": 167,
+    "early": 0,
+    "first": null
+   },
+   "D": {
+    "v": 8,
+    "early": 20,
+    "first": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   }
+  },
+  "proofOrders": 129444
+ },
+ "widths": {
+  "brute": {
+   "fs": 20,
+   "w": 900
+  },
+  "template": {
+   "fs": 19,
+   "w": 900
+  },
+  "draft": {
+   "fs": 20,
+   "w": 860
+  },
+  "fixed": {
+   "fs": 20,
+   "w": 860
+  },
+  "stress": {
+   "fs": 18,
+   "w": 800
+  },
+  "burst": {
+   "fs": 19,
+   "w": 920
+  }
+ },
+ "outro": {
+  "tWordPhrases": 124,
+  "tplFs": 24,
+  "bank": {
+   "494": {
+    "title": "Target Sum",
+    "difficulty": "Medium",
+    "rating": 1800
+   },
+   "518": {
+    "title": "Coin Change II",
+    "difficulty": "Medium",
+    "rating": 1800
+   },
+   "322": {
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "rating": 1700
+   },
+   "377": {
+    "title": "Combination Sum IV",
+    "difficulty": "Medium",
+    "rating": 1750
+   },
+   "474": {
+    "title": "Ones and Zeroes",
+    "difficulty": "Medium",
+    "rating": 1850
+   },
+   "486": {
+    "title": "Predict the Winner",
+    "difficulty": "Medium",
+    "rating": 1750
+   },
+   "1547": {
+    "title": "Minimum Cost to Cut a Stick",
+    "difficulty": "Hard",
+    "rating": 2100
+   }
+  }
+ }
+}

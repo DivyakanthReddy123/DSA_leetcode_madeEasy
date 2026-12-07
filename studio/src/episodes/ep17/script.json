@@ -1,0 +1,365 @@
+{
+  "id": "ep17",
+  "series": "season02",
+  "code": "S02 · E17",
+  "title": "Knapsack & Interval DP",
+  "tagline": "Knapsack: skip or take each item against a capacity. Interval DP: one cell per range, split on the element that goes last.",
+  "topic": "dp",
+  "level": 17,
+  "ratingBand": [
+    1750,
+    2200
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 200 numbers of at most 100, so a numbers × sums table has about 2·10⁶ cells (≈ 0.2 s), while brute force tries all 2ⁿ subsets (25 numbers ≈ 84 s, 35 ≈ 33 hours)",
+    "Make the state (numbers so far, sum): skip or take the newest number, so a cell reads straight up and up x to the left; fill 3, 3, 2, 2, 2 by hand and read yes from the bottom row",
+    "Squeeze the table into one row and loop the sums downward (upward is the unbounded knapsack), stress test the upward draft against brute force, then change one thing for each cousin: + to count, the same row to reuse, a second capacity, the loops swapped to count orders",
+    "Interval DP on Burst Balloons: bursting first breaks the sides apart (3, 1, 5: 23 instead of 35), so choose the balloon that bursts last, prove the sides independent, and fill by length (3, 1, 5, 8 → 167)"
+  ],
+  "matches": [
+    377,
+    416,
+    474,
+    1049,
+    312,
+    1547,
+    879
+  ],
+  "patternCard": {
+    "name": "KNAPSACK & INTERVAL DP",
+    "rules": [
+      "ITEMS × CAPACITY — skip or take each item",
+      "ONE ROW — 0/1 loops down, unbounded up",
+      "INTERVAL — one cell per range i..j",
+      "SPLIT — on the element that goes last",
+      "ORDER — shorter ranges first"
+    ],
+    "template": "# 0/1 knapsack: one row, sums DOWNWARD\nok = [True] + [False] * half\nfor x in nums:\n    for c in range(half, x - 1, -1):\n        ok[c] = ok[c] or ok[c - x]\n# interval DP: shortest first, k goes LAST\nfor length in range(2, n):\n    for i in range(n - length):\n        j = i + length\n        dp[i][j] = max(dp[i][k] + w(i, k, j) + dp[k][j]\n                       for k in range(i + 1, j))"
+  },
+  "flashcards": [
+    {
+      "q": "Partition Equal Subset Sum (LC 416): what do the constraints say, and what does brute force cost?",
+      "a": "Up to 200 numbers of at most 100, so half the total is at most 10,000 and a numbers × sums table has about 2·10⁶ cells (≈ 0.2 s). Brute force sums all 2ⁿ subsets, n steps each: 25 numbers ≈ 84 s, 35 ≈ 33 hours. Keep it as the oracle for tiny lists."
+    },
+    {
+      "q": "Knapsack: what is the state, and which two cells does a cell read?",
+      "a": "ok[i][c] = can some of the first i numbers add up to c. Skip the newest number x: ok[i − 1][c], straight up. Take it: ok[i − 1][c − x], up and x to the left. Row 0 is true only at c = 0. For 3, 3, 2, 2, 2 the bottom row reaches 6: yes."
+    },
+    {
+      "q": "Count, reuse, two limits, orders: what is the one change for each knapsack cousin?",
+      "a": "Count (Target Sum): + instead of or, and ok[0][0] = 1. Reuse (Coin Change): the take reads the same row, so one row loops the sums upward. Two limits (Ones and Zeroes): a second capacity, both loops downward. Orders (Combination Sum IV): amounts outside, numbers inside; numbers outside counts combinations (Coin Change II)."
+    },
+    {
+      "q": "A one-row draft loops the sums upward. What does a stress test find?",
+      "a": "Test 103 of 800: nums = [1, 3]: draft True, brute force False. With x = 1, c = 1 sets ok[1], then c = 2 reads it again: the 1 was used twice. Loop the sums downward, so each read still sees the row above, and all 800 pass. The two LeetCode examples never fired the bug."
+    },
+    {
+      "q": "Burst Balloons (LC 312): why choose the balloon that bursts LAST instead of first?",
+      "a": "Burst k first and its two neighbours touch, so the sides aren't independent (3, 1, 5: the split says 23, the best is 35). If k bursts last it pays p[i]·p[k]·p[j] with the walls i and j, and until then it is a wall itself: dp[i][j] = max over k of dp[i][k] + p[i]·p[k]·p[j] + dp[k][j]."
+    },
+    {
+      "q": "Interval DP: in what order do you fill dp[i][j], and what does it cost?",
+      "a": "By length, shortest first: every cell reads shorter intervals inside it. Row by row from the top reads dp[k][j] while it is still 0 (3, 1, 5, 8 gives 63 instead of 167). Three loops (length, start, last balloon): about 4.5 million steps for 300 balloons (≈ 0.45 s)."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Five jobs take 3, 3, 2, 2 and 2 minutes. Can two servers split them so both finish at the same moment?",
+      "code": "jobs = [3, 3, 2, 2, 2]",
+      "options": [
+        "No: biggest first onto the lighter side ends at 7 and 5",
+        "Yes: 3 + 3 and 2 + 2 + 2",
+        "Yes: 3 + 2 and 3 + 2",
+        "No: the total is odd"
+      ],
+      "answer": 1,
+      "explain": "B. 3 + 3 = 6 = 2 + 2 + 2. A: that greedy really ends at 7 and 5 (3, 2, 2 against 3, 2), but one greedy failing doesn't mean no split exists. C: 3 + 2 and 3 + 2 leave one 2 out. D: the total is 12, which is even."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "can_partition([1, 3]): the draft returns True, brute force False. What went wrong?",
+      "code": "ok = [True] + [False] * half    # half = 2\nfor x in nums:\n    for c in range(x, half + 1):\n        if ok[c - x]:\n            ok[c] = True",
+      "options": [
+        "Brute force should say True: 1 + 3 = 4 is the total",
+        "The row needs one more cell",
+        "The odd-total check should come after the loops",
+        "Looping upward, ok[2] read the ok[1] that this same 1 had just set"
+      ],
+      "answer": 3,
+      "explain": "D. With x = 1, c = 1 sets ok[1]; then c = 2 reads ok[1], no longer the row above's False: 1 + 1 = 2. Loop the sums downward and all 800 tests pass. A: each half must be 2, and {1} and {3} aren't equal. B: half + 1 cells cover every sum from 0 to half, and the fix keeps that size. C: the total, 4, is even, so the check never fired."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · THE LAST BALLOON",
+      "prompt": "Balloons 3, 1, 5, 8 sit between two walls worth 1. If the 8 is burst last, how many coins does that last burst pay?",
+      "code": "1 | 3  1  5  8 | 1\n             ^ last",
+      "options": [
+        "8",
+        "24",
+        "40",
+        "167"
+      ],
+      "answer": 0,
+      "explain": "A. When the 8 goes last, every other balloon is gone, so its neighbours are the two walls: 1 × 8 × 1 = 8. B: 24 = 3 × 8 × 1 is what it would pay with the 3 still beside it. C: 40 = 5 × 8 × 1, its neighbours at the start. D: 167 is the best total; the last burst is 8 of it."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · FILL ORDER",
+      "prompt": "dp[i][j] reads dp[i][k] and dp[k][j] for every k between i and j. In what order can you fill the table?",
+      "code": "dp[i][j] = max(dp[i][k] + p[i] * p[k] * p[j] + dp[k][j]\n               for k in range(i + 1, j))",
+      "options": [
+        "Row by row, top to bottom",
+        "Column by column, each one top to bottom",
+        "By length: every gap of one balloon, then two, then three",
+        "Longest intervals first"
+      ],
+      "answer": 2,
+      "explain": "C. Every cell reads shorter intervals, and those are all done before it. A: dp[0][3] needs dp[1][3], a row further down, still 0: on 3, 1, 5, 8 that draft returns 63, not 167. B: dp[0][3] needs dp[1][3], lower in the same column. D: the longest interval is the whole row, and it needs all the others."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode seventeen. Knapsack and interval DP.",
+          "v": "Title slam S02 · E17 // KNAPSACK & INTERVAL DP"
+        },
+        {
+          "id": "b",
+          "say": "Two servers share a batch of jobs. To finish together, each needs exactly half the work. Choosing items to fill a capacity exactly: that's a knapsack.",
+          "key": "fill a capacity exactly",
+          "v": "SERVERS · six job bars (6, 2, 5, 3, 4, 4 · total 24); two lanes; the jobs slide in: 6 + 2 + 4 | 5 + 3 + 4 → both end at the same finish line, 12 | 12; HALF = 12 = THE CAPACITY; KNAPSACK: ITEMS → A CAPACITY"
+        },
+        {
+          "id": "c",
+          "say": "That's LeetCode four sixteen: Partition Equal Subset Sum. Can positive numbers be split into two groups with equal sums? Then each group is half the total, so: does some subset hit exactly half?",
+          "key": "does some subset hit exactly half",
+          "v": "Card LC 416 · PARTITION EQUAL SUBSET SUM (MEDIUM · ≈1800 EST.); example 1: nums = [1, 5, 11, 5] → true; total 22 → half 11; {11} | {1, 5, 5}"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop on both problems: seven steps, from constraints to stress test.",
+          "key": "the solver's loop on both problems",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to two hundred numbers, each at most a hundred, so half the total is at most ten thousand. Two hundred times ten thousand is two million steps. That fits.",
+          "key": "two million steps",
+          "v": "Loop 1 lit; constraints 1 ≤ nums.length ≤ 200 · 1 ≤ nums[i] ≤ 100; SUM ≤ 20,000 → HALF ≤ 10,000; BUDGET 200 × 10,000 = 2·10⁶ steps ≈ 0.2 s ✓; a numbers × sums grid sweeps"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force. Try all two to the n subsets, and sum each one. Twenty-five numbers take over a minute. Thirty-five, more than a day. With two hundred, the number of subsets has sixty-one digits. On tiny lists, it's a perfect oracle.",
+          "v": "Loop 2 lit; brute.py (every mask, sum the chosen numbers); the take/skip tree of 3 numbers: 8 subsets; 25 NUMBERS: 2²⁵ × 25 ≈ 8.4·10⁸ steps ≈ 84 s · 35: ≈ 1.2·10¹² ≈ 33 h ✗; 2²⁰⁰ HAS 61 DIGITS; ✓ ORACLE FOR TINY LISTS"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Five jobs: three, three, two, two, two. Can they be split into two equal halves?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; tiles 3 3 2 2 2; two empty lanes; ? EQUAL HALVES"
+        },
+        {
+          "id": "b",
+          "say": "B: yes. Three plus three is six, and so is two plus two plus two. Biggest first onto the lighter side ends at seven and five. Three plus two on each side leaves a two out. And twelve is even.",
+          "key": "Biggest first onto the lighter side",
+          "v": "3 + 3 | 2 + 2 + 2 = 6 | 6 ✓ (= B); greedy replay: 3 → A, 3 → B, 2 → A, 2 → B, 2 → A → 7 | 5 ✗ (= A); 3 + 2 | 3 + 2 with one 2 left out ✗ (= C); total 12 is even (D ✗)"
+        },
+        {
+          "id": "c",
+          "say": "Brute force can't scale, so shrink the question: can some of the first i numbers add up to c? One row per number, one column per sum up to half, which is six. With no numbers, only zero is reachable.",
+          "v": "The tiles fly into the row headers (rows i = 1..5: 3 3 2 2 2, row 0 = {}); columns c = 0..6; the 6 × 7 grid draws in; a probe cell (3, 5) lights its numbers 3 3 2 and its sum 5; ok[i][c] = can some of the first i numbers make c?; row 0: ✓ at c = 0, · elsewhere"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "label": "Skip or Take",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. Look at the newest number, x. Skip it, and the numbers before it must make c: the cell straight above. Take it, and they must make c minus x: the cell above, x columns to the left. If either is reachable, so is this cell.",
+          "key": "If either is reachable",
+          "v": "Loop 4 lit; lens on (3, 5) with x = 2: SKIP → (2, 5) = · (↑); TAKE → (2, 3) = ✓ (↖ two columns) → ✓; ok[i][c] = ok[i − 1][c] or ok[i − 1][c − x]"
+        },
+        {
+          "id": "b",
+          "say": "Now fill the table row by row. Each cell reads two cells in the row above, both already done. The bottom row reaches six, so the answer is yes.",
+          "key": "both already done",
+          "v": "The fill: a pulse wave runs row by row; each cell pulses its two reads (↑ and ↖ by x); reachable cells turn mint ✓; the bottom-right (5, 6) ✓ ringed: YES"
+        },
+        {
+          "id": "c",
+          "say": "Step five: prove it. Any subset of the first i numbers either uses the newest one, or it doesn't. Those are exactly the two cells, so nothing is missed.",
+          "key": "nothing is missed",
+          "v": "Loop 5 lit; EVERY SUBSET of the first i numbers → USES x (↖ c − x) | DOESN'T (↑ c); the two boxes cover everything; ✓ NOTHING MISSED"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Template & Variants",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. If the total is odd, stop. Otherwise build the table, one row per number and one column per sum. Each cell copies the cell above, or takes x. Return the bottom-right cell.",
+          "key": "copies the cell above",
+          "v": "Loop 6 lit; partition.py types in; each phrase lights its lines; the table beside it with the corner ringed"
+        },
+        {
+          "id": "b",
+          "say": "Each cousin is one change away. Count the subsets, and or becomes plus: Target Sum. Let the take read this row, not the row above, and numbers can be reused: Coin Change. Two limits, like Ones and Zeroes, add a second capacity.",
+          "key": "or becomes plus",
+          "v": "The two-read diagram (↑ skip, ↖ take): OR → + (#494 TARGET SUM: counts); the take reads THIS row (#322 COIN CHANGE: reuse); a second capacity axis (#474 ONES AND ZEROES: zeros × ones)"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft that saves memory: one row instead of the table, looping the sums upward, like Coin Change. It passes both LeetCode examples.",
+          "key": "one row instead of the table",
+          "v": "Loop 7 lit; draft.py (one row, for c in range(x, half + 1)); the two LC examples → True ✓ False ✓"
+        },
+        {
+          "id": "b",
+          "say": "Test it against brute force on tiny random lists: one number, then two, up to eight. A hundred per size, smallest first.",
+          "key": "smallest first",
+          "v": "stress.py (random numbers 1–9; the oracle = step two's brute force); the terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test one hundred and three: just one and three. The draft says true. Brute force says false. What went wrong?",
+          "checkpoint": "cp2",
+          "v": "Terminal: tests 1–102 ✓; test 103 · nums = [1, 3] · draft True ≠ brute force False ✗; the one row ok = [T, F, F]"
+        },
+        {
+          "id": "d",
+          "say": "Half is two. Looping upward, the draft marks one, then reads that mark again to make two: the one was used twice. Loop the sums downward, and every read sees the row above. All eight hundred tests pass.",
+          "key": "the one was used twice",
+          "v": "Trace x = 1: c = 1: ok[1] = ok[0] = T; c = 2 reads ok[1] = T (THIS ROW) → T ✗; the 2-D table: (1, 2) should read (0, 1) = F; fixed.py: range(half, x − 1, −1): c = 2 reads ok[1] = F first ✓; rerun 800 / 800 ✓"
+        },
+        {
+          "id": "e",
+          "say": "The upward loop isn't wrong, just a different problem: unbounded, like Coin Change. And loop order matters too: numbers outside counts combinations, amounts outside counts orders. That's Combination Sum Four.",
+          "key": "amounts outside counts orders",
+          "v": "UPWARD = UNBOUNDED (#322 · #518) · DOWNWARD = 0/1; two loop nests: for x in nums: for c ↑ → COMBINATIONS (#518) · for c: for x in nums → ORDERS (#377); nums [1, 2], amount 3: 1+1+1, 1+2 → 2 · 1+1+1, 1+2, 2+1 → 3"
+        }
+      ]
+    },
+    {
+      "id": "balloons",
+      "label": "Burst Balloons",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Second problem, same loop. LeetCode three twelve: Burst Balloons. Bursting a balloon pays its number times both neighbours, then the gap closes. Burst them all, for the most coins.",
+          "key": "its number times both neighbours",
+          "v": "Card LC 312 · BURST BALLOONS (HARD · ≈2100 EST.); balloons 3 1 5 8 between walls of 1; burst the 1: 3 × 1 × 5 = 15 coins; 3 and 5 slide together: 3 5 8"
+        },
+        {
+          "id": "b",
+          "say": "Step two: brute force. Try every order. Four balloons have twenty-four, and the best pays one hundred sixty-seven. But ten balloons take seconds, and thirteen take over two hours.",
+          "v": "Loop 2 lit (second lap); the 24 orders as chips with their coins; the best 1 → 5 → 3 → 8 = 15 + 120 + 24 + 8 = 167 ✓; n! orders × n bursts: 10 ≈ 3.6 s · 13 ≈ 2.2 h ✗ (n ≤ 300)"
+        },
+        {
+          "id": "c",
+          "say": "Step three: small cases. The obvious split: burst one balloon first, then solve each side alone. On three, one, five, that gives twenty-three, but the best is thirty-five. Once the one bursts, three and five touch: the sides aren't independent.",
+          "key": "the sides aren't independent",
+          "v": "Loop 3 lit; 3 1 5: burst the 1 first (3 × 1 × 5 = 15) → split [3] | [5], each alone: 3 + 5 → 23 ✗; the best: 1, 3, 5: 15 + 15 + 5 = 35 ✓; after the 1 bursts, 3 and 5 touch (red link): the sides interact"
+        },
+        {
+          "id": "d",
+          "say": "Step four: reduce. Flip it: choose the balloon that bursts last. Say the eight goes last in three, one, five, eight. What does that last burst pay?",
+          "checkpoint": "cp3",
+          "v": "Loop 4 lit; walls 1 | 3 1 5 8 | 1; the 8 tagged LAST; ? WHAT DOES IT PAY"
+        },
+        {
+          "id": "e",
+          "say": "A: eight. By then its only neighbours are the walls, one and one. Until then, the eight stays put: the balloons on its left only ever touch the left wall and the eight.",
+          "key": "the eight stays put",
+          "v": "8 bursts last: 1 × 8 × 1 = 8 ✓ (= A); 40 ✗ (its neighbours at the start); the 8 as a wall: the left side 3 1 5 sits between the walls 1 and 8"
+        }
+      ]
+    },
+    {
+      "id": "interval",
+      "label": "Shortest First",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Pad the row with a one at each end. Let D P of i, j be the most coins from the balloons between i and j. Try each balloon k as the last: D P of i, k, plus its last burst, plus D P of k, j.",
+          "key": "each balloon k as the last",
+          "v": "p = [1, 3, 1, 5, 8, 1] with indices 0..5; dp[i][j] = most coins from the balloons strictly between i and j; dp[i][j] = max over i < k < j of dp[i][k] + p[i]·p[k]·p[j] + dp[k][j]; the whole row: dp[0][5], k = 4 (the 8): dp[0][4] + 1·8·1 + dp[4][5]"
+        },
+        {
+          "id": "b",
+          "say": "Step five: prove it. While k waits, it's a wall: the left side only touches i and k, the right side only k and j. Neither changes the other, so their best scores add.",
+          "key": "their best scores add",
+          "v": "Loop 5 lit; walls i, k, j; LEFT touches only i and k · RIGHT only k and j; nothing crosses k; LEFT + k's burst + RIGHT"
+        },
+        {
+          "id": "c",
+          "say": "Step six: the template. Each cell reads shorter intervals inside it. In what order can you fill the table?",
+          "checkpoint": "cp4",
+          "v": "Loop 6 lit; the 6 × 6 table (rows i, columns j; cells with j ≥ i + 2); cell (0, 3) pulses the pairs it reads: (0, 1) + (1, 3), (0, 2) + (2, 3); ? WHICH ORDER"
+        },
+        {
+          "id": "d",
+          "say": "C: by length, every gap of one balloon first, then two, then three. Row by row from the top would read D P of k, j too early. The whole row holds one hundred sixty-seven.",
+          "key": "every gap of one balloon first",
+          "v": "C ✓; the diagonal sweep: length 2 (3, 15, 40, 40) → 3 (30, 135, 48) → 4 (159, 159) → 5 (167); each cell pulses its k candidates; row by row ✗: (0, 3) reads (1, 3) while it's empty → 63; dp[0][5] = 167 ✓"
+        },
+        {
+          "id": "e",
+          "say": "That's three loops: the length, the start, and the last balloon. Three hundred balloons take about four and a half million steps.",
+          "key": "three loops",
+          "v": "burst.py types in (length, i, k); C(302, 3) = 4,545,100 ≈ 4.5·10⁶ steps ≈ 0.45 s ✓ vs 300! orders (615 digits) ✗"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card KNAPSACK & INTERVAL DP"
+        },
+        {
+          "id": "b",
+          "say": "Knapsack: items by capacity, skip or take each one. In one row, zero-one loops down, unbounded loops up. Interval: one cell per range, split on the element that goes last, shorter ranges first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Seven matches are queued, from Combination Sum Four at about seventeen fifty, up to Profitable Schemes at about twenty-two hundred.",
+          "v": "Seven match cards: 377 · 416 (IN THIS VIDEO) · 474 · 1049 · 312 (IN THIS VIDEO) · 1547 · 879 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: intervals and sweep.",
+          "v": "Teaser NEXT · S02 · E18 // INTERVALS & SWEEP"
+        }
+      ]
+    }
+  ]
+}

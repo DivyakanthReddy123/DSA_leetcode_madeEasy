@@ -1,0 +1,1252 @@
+{
+ "id": "ep17",
+ "fps": 30,
+ "durationInFrames": 14387,
+ "seconds": 479.567,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2310,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 161,
+     "audio": "audio/ep17/open-a.wav",
+     "text": "Season two, episode seventeen. Knapsack and interval DP.",
+     "segments": [
+      {
+       "text": "Season two, episode seventeen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 82,
+       "w": [0.6, 20.6, 41.7, 59.7]
+      },
+      {
+       "text": "Knapsack and interval DP.",
+       "c": 31,
+       "from": 94,
+       "durationInFrames": 64,
+       "w": [94.5, 112.0, 120.8, 141.3]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 200,
+     "durationInFrames": 343,
+     "audio": "audio/ep17/open-b.wav",
+     "text": "Two servers share a batch of jobs. To finish together, each needs exactly half the work. Choosing items to fill a capacity exactly: that's a knapsack.",
+     "segments": [
+      {
+       "text": "Two servers share a batch of jobs.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 72,
+       "w": [0.6, 8.9, 25.5, 33.8, 39.4, 50.4, 56.0]
+      },
+      {
+       "text": "To finish together, each needs exactly half the work.",
+       "c": 35,
+       "from": 84,
+       "durationInFrames": 112,
+       "w": [84.3, 91.8, 104.2, 129.6, 139.8, 152.7, 173.1, 180.8, 186.0]
+      },
+      {
+       "text": "Choosing items to fill a capacity exactly: that's a knapsack.",
+       "c": 89,
+       "from": 208,
+       "durationInFrames": 134,
+       "w": [207.9, 224.4, 238.6, 245.7, 252.8, 257.5, 276.4, 309.3, 320.1, 325.6]
+      }
+     ],
+     "key": {
+      "text": "fill a capacity exactly",
+      "at": 246
+     }
+    },
+    {
+     "id": "c",
+     "from": 561,
+     "durationInFrames": 456,
+     "audio": "audio/ep17/open-c.wav",
+     "text": "That's LeetCode four sixteen: Partition Equal Subset Sum. Can positive numbers be split into two groups with equal sums? Then each group is half the total, so: does some subset hit exactly half?",
+     "segments": [
+      {
+       "text": "That's LeetCode four sixteen: Partition Equal Subset Sum.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 138,
+       "w": [0.6, 10.8, 31.3, 41.5, 74.2, 98.6, 114.8, 131.0]
+      },
+      {
+       "text": "Can positive numbers be split into two groups with equal sums?",
+       "c": 58,
+       "from": 151,
+       "durationInFrames": 132,
+       "w": [150.7, 158.5, 179.2, 194.8, 202.5, 215.5, 225.8, 233.6, 249.2, 256.9, 272.5]
+      },
+      {
+       "text": "Then each group is half the total, so: does some subset hit exactly half?",
+       "c": 121,
+       "from": 298,
+       "durationInFrames": 158,
+       "w": [297.5, 305.4, 315.8, 328.9, 334.2, 342.0, 347.3, 363.0, 384.5, 392.6, 400.8, 417.0, 425.2, 446.9]
+      }
+     ],
+     "key": {
+      "text": "does some subset hit exactly half",
+      "at": 384
+     }
+    },
+    {
+     "id": "d",
+     "from": 1035,
+     "durationInFrames": 205,
+     "audio": "audio/ep17/open-d.wav",
+     "text": "We'll run the solver's loop on both problems: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop on both problems: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 203,
+       "w": [0.6, 10.0, 17.0, 21.7, 38.0, 47.4, 52.1, 61.4, 98.2, 114.7, 141.0, 150.2, 175.6, 182.5, 194.0]
+      }
+     ],
+     "key": {
+      "text": "the solver's loop on both problems",
+      "at": 17
+     }
+    },
+    {
+     "id": "e",
+     "from": 1258,
+     "durationInFrames": 436,
+     "audio": "audio/ep17/open-e.wav",
+     "text": "Step one: constraints. Up to two hundred numbers, each at most a hundred, so half the total is at most ten thousand. Two hundred times ten thousand is two million steps. That fits.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to two hundred numbers, each at most a hundred, so half the total is at most ten thousand.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 202,
+       "w": [62.5, 67.1, 73.8, 80.6, 96.4, 121.2, 129.6, 133.8, 144.3, 148.5, 174.0, 182.2, 190.4, 195.9, 212.4, 217.9, 223.3, 237.0, 245.3]
+      },
+      {
+       "text": "Two hundred times ten thousand is two million steps.",
+       "c": 117,
+       "from": 276,
+       "durationInFrames": 117,
+       "w": [275.8, 284.4, 304.4, 318.7, 327.3, 347.3, 353.0, 361.6, 378.8]
+      },
+      {
+       "text": "That fits.",
+       "c": 170,
+       "from": 404,
+       "durationInFrames": 29,
+       "w": [404.3, 416.8]
+      }
+     ],
+     "key": {
+      "text": "two million steps",
+      "at": 353
+     }
+    },
+    {
+     "id": "f",
+     "from": 1712,
+     "durationInFrames": 559,
+     "audio": "audio/ep17/open-f.wav",
+     "text": "Step two: brute force. Try all two to the n subsets, and sum each one. Twenty-five numbers take over a minute. Thirty-five, more than a day. With two hundred, the number of subsets has sixty-one digits. On tiny lists, it's a perfect oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 52,
+       "w": [0.6, 13.0, 22.2, 37.7]
+      },
+      {
+       "text": "Try all two to the n subsets, and sum each one.",
+       "c": 23,
+       "from": 65,
+       "durationInFrames": 109,
+       "w": [64.8, 75.5, 83.5, 91.6, 99.6, 104.9, 110.3, 140.9, 148.5, 156.2, 166.5]
+      },
+      {
+       "text": "Twenty-five numbers take over a minute.",
+       "c": 71,
+       "from": 186,
+       "durationInFrames": 70,
+       "w": [185.9, 208.4, 222.0, 231.0, 240.1, 244.6]
+      },
+      {
+       "text": "Thirty-five, more than a day.",
+       "c": 111,
+       "from": 268,
+       "durationInFrames": 58,
+       "w": [267.6, 292.5, 303.5, 311.8, 317.4]
+      },
+      {
+       "text": "With two hundred, the number of subsets has sixty-one digits.",
+       "c": 141,
+       "from": 337,
+       "durationInFrames": 125,
+       "w": [337.3, 344.1, 350.9, 378.4, 383.2, 395.2, 400.0, 416.8, 424.0, 445.5]
+      },
+      {
+       "text": "On tiny lists, it's a perfect oracle.",
+       "c": 203,
+       "from": 474,
+       "durationInFrames": 83,
+       "w": [473.5, 478.9, 492.3, 505.7, 513.8, 519.2, 538.0]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2310,
+   "durationInFrames": 1522,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 246,
+     "audio": "audio/ep17/small-a.wav",
+     "text": "Step three: small cases. Five jobs: three, three, two, two, two. Can they be split into two equal halves?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Five jobs: three, three, two, two, two.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 84,
+       "w": [72.5, 85.6, 114.3, 124.3, 134.3, 141.9, 149.4]
+      },
+      {
+       "text": "Can they be split into two equal halves?",
+       "c": 65,
+       "from": 169,
+       "durationInFrames": 76,
+       "w": [168.6, 175.9, 183.2, 190.6, 202.7, 212.5, 219.8, 234.4]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 510,
+     "durationInFrames": 480,
+     "audio": "audio/ep17/small-b.wav",
+     "text": "B: yes. Three plus three is six, and so is two plus two plus two. Biggest first onto the lighter side ends at seven and five. Three plus two on each side leaves a two out. And twelve is even.",
+     "segments": [
+      {
+       "text": "B: yes.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 44,
+       "w": [0.6, 26.7]
+      },
+      {
+       "text": "Three plus three is six, and so is two plus two plus two.",
+       "c": 8,
+       "from": 56,
+       "durationInFrames": 123,
+       "w": [55.9, 66.9, 77.9, 88.8, 94.3, 117.4, 124.8, 132.3, 137.2, 144.6, 154.5, 161.9, 171.8]
+      },
+      {
+       "text": "Biggest first onto the lighter side ends at seven and five.",
+       "c": 66,
+       "from": 191,
+       "durationInFrames": 127,
+       "w": [190.9, 207.8, 221.9, 236.0, 241.6, 255.7, 267.0, 278.2, 283.9, 298.0, 306.4]
+      },
+      {
+       "text": "Three plus two on each side leaves a two out.",
+       "c": 126,
+       "from": 329,
+       "durationInFrames": 93,
+       "w": [329.4, 340.3, 351.3, 359.5, 365.0, 375.9, 386.9, 400.6, 406.1, 414.3]
+      },
+      {
+       "text": "And twelve is even.",
+       "c": 172,
+       "from": 434,
+       "durationInFrames": 44,
+       "w": [434.2, 442.9, 457.5, 463.3]
+      }
+     ],
+     "key": {
+      "text": "Biggest first onto the lighter side",
+      "at": 191
+     }
+    },
+    {
+     "id": "c",
+     "from": 1008,
+     "durationInFrames": 475,
+     "audio": "audio/ep17/small-c.wav",
+     "text": "Brute force can't scale, so shrink the question: can some of the first i numbers add up to c? One row per number, one column per sum up to half, which is six. With no numbers, only zero is reachable.",
+     "segments": [
+      {
+       "text": "Brute force can't scale, so shrink the question: can some of the first i numbers add up to c?",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 212,
+       "w": [0.6, 15.6, 30.5, 42.5, 66.0, 73.2, 85.2, 90.0, 126.7, 134.5, 142.3, 147.5, 152.7, 165.7, 170.9, 186.4, 191.6, 196.8, 204.6]
+      },
+      {
+       "text": "One row per number, one column per sum up to half, which is six.",
+       "c": 94,
+       "from": 228,
+       "durationInFrames": 138,
+       "w": [227.6, 236.0, 244.5, 252.9, 279.0, 286.9, 302.7, 310.6, 318.5, 323.8, 331.7, 339.6, 350.2, 355.5]
+      },
+      {
+       "text": "With no numbers, only zero is reachable.",
+       "c": 159,
+       "from": 377,
+       "durationInFrames": 97,
+       "w": [376.9, 384.8, 392.7, 420.7, 432.7, 447.1, 451.9]
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 285,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "label": "Skip or Take",
+   "index": 2,
+   "from": 3832,
+   "durationInFrames": 1358,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 569,
+     "audio": "audio/ep17/reduce-a.wav",
+     "text": "Step four: reduce. Look at the newest number, x. Skip it, and the numbers before it must make c: the cell straight above. Take it, and they must make c minus x: the cell above, x columns to the left. If either is reachable, so is this cell.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "Look at the newest number, x.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 63,
+       "w": [60.6, 67.4, 71.9, 76.5, 90.1, 109.2]
+      },
+      {
+       "text": "Skip it, and the numbers before it must make c: the cell straight above.",
+       "c": 49,
+       "from": 136,
+       "durationInFrames": 135,
+       "w": [135.7, 144.8, 149.3, 156.1, 160.6, 174.1, 187.7, 192.2, 201.2, 210.3, 229.8, 235.3, 243.5, 259.9]
+      },
+      {
+       "text": "Take it, and they must make c minus x: the cell above, x columns to the left.",
+       "c": 122,
+       "from": 283,
+       "durationInFrames": 188,
+       "w": [282.6, 292.7, 297.8, 305.4, 313.0, 323.2, 333.3, 340.9, 356.1, 378.6, 385.3, 395.3, 418.3, 426.6, 445.7, 454.0, 459.4]
+      },
+      {
+       "text": "If either is reachable, so is this cell.",
+       "c": 200,
+       "from": 482,
+       "durationInFrames": 85,
+       "w": [482.1, 487.4, 498.1, 503.4, 537.4, 545.6, 551.0, 559.2]
+      }
+     ],
+     "key": {
+      "text": "If either is reachable",
+      "at": 482
+     }
+    },
+    {
+     "id": "b",
+     "from": 608,
+     "durationInFrames": 324,
+     "audio": "audio/ep17/reduce-b.wav",
+     "text": "Now fill the table row by row. Each cell reads two cells in the row above, both already done. The bottom row reaches six, so the answer is yes.",
+     "segments": [
+      {
+       "text": "Now fill the table row by row.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 65,
+       "w": [0.6, 9.1, 17.6, 23.3, 40.3, 48.8, 57.3]
+      },
+      {
+       "text": "Each cell reads two cells in the row above, both already done.",
+       "c": 31,
+       "from": 78,
+       "durationInFrames": 125,
+       "w": [77.5, 88.1, 96.0, 109.2, 117.1, 127.7, 133.0, 138.3, 146.2, 167.8, 177.9, 195.4]
+      },
+      {
+       "text": "The bottom row reaches six, so the answer is yes.",
+       "c": 94,
+       "from": 215,
+       "durationInFrames": 108,
+       "w": [214.6, 219.4, 233.5, 240.5, 257.0, 277.8, 287.4, 293.8, 306.5, 312.9]
+      }
+     ],
+     "key": {
+      "text": "both already done",
+      "at": 168
+     }
+    },
+    {
+     "id": "c",
+     "from": 950,
+     "durationInFrames": 369,
+     "audio": "audio/ep17/reduce-c.wav",
+     "text": "Step five: prove it. Any subset of the first i numbers either uses the newest one, or it doesn't. Those are exactly the two cells, so nothing is missed.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "Any subset of the first i numbers either uses the newest one, or it doesn't.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 177,
+       "w": [62.6, 71.2, 88.5, 94.2, 100.0, 114.4, 120.1, 137.4, 148.9, 166.2, 171.9, 189.2, 211.4, 219.0, 224.0]
+      },
+      {
+       "text": "Those are exactly the two cells, so nothing is missed.",
+       "c": 98,
+       "from": 250,
+       "durationInFrames": 117,
+       "w": [250.5, 261.0, 268.9, 290.0, 295.3, 303.2, 325.0, 334.1, 349.3, 355.3]
+      }
+     ],
+     "key": {
+      "text": "nothing is missed",
+      "at": 334
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "template",
+   "label": "Template & Variants",
+   "index": 3,
+   "from": 5190,
+   "durationInFrames": 1091,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 478,
+     "audio": "audio/ep17/template-a.wav",
+     "text": "Step six: the template. If the total is odd, stop. Otherwise build the table, one row per number and one column per sum. Each cell copies the cell above, or takes x. Return the bottom-right cell.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "If the total is odd, stop.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 60,
+       "w": [66.5, 72.4, 78.4, 96.2, 102.2, 111.1]
+      },
+      {
+       "text": "Otherwise build the table, one row per number and one column per sum.",
+       "c": 51,
+       "from": 138,
+       "durationInFrames": 155,
+       "w": [137.7, 156.2, 166.7, 172.0, 200.9, 209.5, 218.1, 226.7, 241.1, 249.7, 258.3, 275.6, 284.2]
+      },
+      {
+       "text": "Each cell copies the cell above, or takes x.",
+       "c": 121,
+       "from": 305,
+       "durationInFrames": 106,
+       "w": [304.5, 316.1, 324.7, 342.1, 347.9, 356.5, 378.2, 387.0, 401.7]
+      },
+      {
+       "text": "Return the bottom-right cell.",
+       "c": 166,
+       "from": 422,
+       "durationInFrames": 54,
+       "w": [421.9, 437.5, 442.7, 468.6]
+      }
+     ],
+     "key": {
+      "text": "copies the cell above",
+      "at": 325
+     }
+    },
+    {
+     "id": "b",
+     "from": 517,
+     "durationInFrames": 535,
+     "audio": "audio/ep17/template-b.wav",
+     "text": "Each cousin is one change away. Count the subsets, and or becomes plus: Target Sum. Let the take read this row, not the row above, and numbers can be reused: Coin Change. Two limits, like Ones and Zeroes, add a second capacity.",
+     "segments": [
+      {
+       "text": "Each cousin is one change away.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 72,
+       "w": [0.6, 12.1, 26.5, 32.2, 40.8, 61.0]
+      },
+      {
+       "text": "Count the subsets, and or becomes plus: Target Sum.",
+       "c": 32,
+       "from": 84,
+       "durationInFrames": 111,
+       "w": [84.1, 96.3, 101.1, 118.1, 125.4, 132.7, 147.2, 167.1, 186.8]
+      },
+      {
+       "text": "Let the take read this row, not the row above, and numbers can be reused: Coin Change.",
+       "c": 84,
+       "from": 207,
+       "durationInFrames": 190,
+       "w": [207.0, 214.7, 219.8, 230.0, 240.2, 247.8, 267.3, 276.5, 281.1, 288.0, 297.2, 304.1, 317.9, 324.8, 331.7, 364.3, 376.1]
+      },
+      {
+       "text": "Two limits, like Ones and Zeroes, add a second capacity.",
+       "c": 171,
+       "from": 408,
+       "durationInFrames": 125,
+       "w": [407.8, 415.2, 429.9, 439.8, 449.6, 457.0, 485.4, 490.6, 495.9, 511.6]
+      }
+     ],
+     "key": {
+      "text": "or becomes plus",
+      "at": 125
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 4,
+   "from": 6281,
+   "durationInFrames": 2344,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 427,
+     "audio": "audio/ep17/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft that saves memory: one row instead of the table, looping the sums upward, like Coin Change. It passes both LeetCode examples.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft that saves memory: one row instead of the table, looping the sums upward, like Coin Change.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 267,
+       "w": [71.7, 82.1, 87.2, 100.2, 113.1, 120.9, 133.9, 167.5, 176.4, 185.3, 203.1, 209.0, 214.9, 241.5, 258.8, 264.5, 276.0, 299.5, 310.0, 320.4]
+      },
+      {
+       "text": "It passes both LeetCode examples.",
+       "c": 138,
+       "from": 350,
+       "durationInFrames": 74,
+       "w": [350.4, 355.7, 368.9, 379.5, 400.7]
+      }
+     ],
+     "key": {
+      "text": "one row instead of the table",
+      "at": 168
+     }
+    },
+    {
+     "id": "b",
+     "from": 466,
+     "durationInFrames": 294,
+     "audio": "audio/ep17/stress-b.wav",
+     "text": "Test it against brute force on tiny random lists: one number, then two, up to eight. A hundred per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against brute force on tiny random lists: one number, then two, up to eight.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 202,
+       "w": [0.6, 10.8, 15.9, 31.2, 43.9, 56.6, 61.7, 74.4, 89.7, 118.0, 126.6, 151.3, 162.3, 173.2, 180.5, 191.4]
+      },
+      {
+       "text": "A hundred per size, smallest first.",
+       "c": 85,
+       "from": 214,
+       "durationInFrames": 78,
+       "w": [214.1, 218.7, 235.1, 242.2, 255.2, 277.6]
+      }
+     ],
+     "key": {
+      "text": "smallest first",
+      "at": 255
+     }
+    },
+    {
+     "id": "c",
+     "from": 778,
+     "durationInFrames": 300,
+     "audio": "audio/ep17/stress-c.wav",
+     "text": "The first mismatch is test one hundred and three: just one and three. The draft says true. Brute force says false. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test one hundred and three: just one and three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 140,
+       "w": [0.6, 5.4, 17.4, 34.1, 38.9, 48.5, 55.7, 72.5, 79.7, 103.9, 116.1, 123.3, 130.6]
+      },
+      {
+       "text": "The draft says true.",
+       "c": 70,
+       "from": 152,
+       "durationInFrames": 44,
+       "w": [152.0, 158.2, 173.8, 183.1]
+      },
+      {
+       "text": "Brute force says false.",
+       "c": 91,
+       "from": 207,
+       "durationInFrames": 48,
+       "w": [207.3, 221.4, 235.4, 243.9]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 115,
+       "from": 267,
+       "durationInFrames": 31,
+       "w": [266.9, 276.2, 288.6]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1321,
+     "durationInFrames": 468,
+     "audio": "audio/ep17/stress-d.wav",
+     "text": "Half is two. Looping upward, the draft marks one, then reads that mark again to make two: the one was used twice. Loop the sums downward, and every read sees the row above. All eight hundred tests pass.",
+     "segments": [
+      {
+       "text": "Half is two.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 34,
+       "w": [0.6, 13.3, 21.7]
+      },
+      {
+       "text": "Looping upward, the draft marks one, then reads that mark again to make two: the one was used twice.",
+       "c": 13,
+       "from": 46,
+       "durationInFrames": 213,
+       "w": [46.1, 63.9, 78.7, 84.7, 99.6, 117.4, 130.4, 137.2, 148.7, 155.5, 167.0, 176.1, 183.0, 192.2, 215.6, 220.4, 227.6, 234.9, 247.0]
+      },
+      {
+       "text": "Loop the sums downward, and every read sees the row above.",
+       "c": 114,
+       "from": 270,
+       "durationInFrames": 125,
+       "w": [270.3, 280.7, 285.9, 296.4, 325.5, 334.2, 345.7, 357.3, 368.8, 374.6, 383.3]
+      },
+      {
+       "text": "All eight hundred tests pass.",
+       "c": 173,
+       "from": 406,
+       "durationInFrames": 60,
+       "w": [406.2, 414.8, 423.4, 443.4, 457.7]
+      }
+     ],
+     "key": {
+      "text": "the one was used twice",
+      "at": 216
+     }
+    },
+    {
+     "id": "e",
+     "from": 1807,
+     "durationInFrames": 498,
+     "audio": "audio/ep17/stress-e.wav",
+     "text": "The upward loop isn't wrong, just a different problem: unbounded, like Coin Change. And loop order matters too: numbers outside counts combinations, amounts outside counts orders. That's Combination Sum Four.",
+     "segments": [
+      {
+       "text": "The upward loop isn't wrong, just a different problem: unbounded, like Coin Change.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 187,
+       "w": [0.6, 6.1, 19.8, 30.7, 44.4, 61.7, 70.8, 74.4, 87.1, 118.7, 144.5, 156.0, 167.5]
+      },
+      {
+       "text": "And loop order matters too: numbers outside counts combinations, amounts outside counts orders.",
+       "c": 84,
+       "from": 199,
+       "durationInFrames": 224,
+       "w": [199.2, 207.2, 217.9, 231.3, 244.7, 268.3, 282.9, 299.8, 314.4, 356.7, 374.6, 392.5, 407.8]
+      },
+      {
+       "text": "That's Combination Sum Four.",
+       "c": 180,
+       "from": 435,
+       "durationInFrames": 61,
+       "w": [434.6, 445.3, 477.3, 485.3]
+      }
+     ],
+     "key": {
+      "text": "amounts outside counts orders",
+      "at": 357
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1096,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "balloons",
+   "label": "Burst Balloons",
+   "index": 5,
+   "from": 8625,
+   "durationInFrames": 2485,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 413,
+     "audio": "audio/ep17/balloons-a.wav",
+     "text": "Second problem, same loop. LeetCode three twelve: Burst Balloons. Bursting a balloon pays its number times both neighbours, then the gap closes. Burst them all, for the most coins.",
+     "segments": [
+      {
+       "text": "Second problem, same loop.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 17.0, 38.9, 49.8]
+      },
+      {
+       "text": "LeetCode three twelve: Burst Balloons.",
+       "c": 27,
+       "from": 72,
+       "durationInFrames": 88,
+       "w": [72.5, 93.3, 103.7, 124.8, 139.5]
+      },
+      {
+       "text": "Bursting a balloon pays its number times both neighbours, then the gap closes.",
+       "c": 66,
+       "from": 172,
+       "durationInFrames": 162,
+       "w": [171.8, 189.6, 194.7, 210.0, 220.2, 227.9, 240.6, 253.4, 263.6, 291.5, 300.0, 305.7, 314.3]
+      },
+      {
+       "text": "Burst them all, for the most coins.",
+       "c": 145,
+       "from": 346,
+       "durationInFrames": 66,
+       "w": [345.5, 357.7, 365.0, 372.3, 382.0, 386.9, 399.1]
+      }
+     ],
+     "key": {
+      "text": "its number times both neighbours",
+      "at": 220
+     }
+    },
+    {
+     "id": "b",
+     "from": 452,
+     "durationInFrames": 423,
+     "audio": "audio/ep17/balloons-b.wav",
+     "text": "Step two: brute force. Try every order. Four balloons have twenty-four, and the best pays one hundred sixty-seven. But ten balloons take seconds, and thirteen take over two hours.",
+     "segments": [
+      {
+       "text": "Step two: brute force.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 52,
+       "w": [0.6, 13.0, 22.2, 37.7]
+      },
+      {
+       "text": "Try every order.",
+       "c": 23,
+       "from": 65,
+       "durationInFrames": 40,
+       "w": [64.8, 77.1, 89.4]
+      },
+      {
+       "text": "Four balloons have twenty-four, and the best pays one hundred sixty-seven.",
+       "c": 40,
+       "from": 117,
+       "durationInFrames": 154,
+       "w": [116.6, 127.2, 145.9, 153.9, 194.0, 200.8, 205.3, 214.4, 223.4, 230.2, 246.1]
+      },
+      {
+       "text": "But ten balloons take seconds, and thirteen take over two hours.",
+       "c": 115,
+       "from": 283,
+       "durationInFrames": 139,
+       "w": [282.7, 290.3, 298.0, 315.8, 326.0, 355.0, 362.9, 381.6, 392.2, 402.9, 410.9]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 893,
+     "durationInFrames": 564,
+     "audio": "audio/ep17/balloons-c.wav",
+     "text": "Step three: small cases. The obvious split: burst one balloon first, then solve each side alone. On three, one, five, that gives twenty-three, but the best is thirty-five. Once the one bursts, three and five touch: the sides aren't independent.",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "The obvious split: burst one balloon first, then solve each side alone.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 166,
+       "w": [72.5, 78.1, 97.9, 122.4, 136.8, 145.4, 162.6, 184.8, 192.5, 205.4, 215.7, 225.9]
+      },
+      {
+       "text": "On three, one, five, that gives twenty-three, but the best is thirty-five.",
+       "c": 97,
+       "from": 250,
+       "durationInFrames": 150,
+       "w": [250.5, 256.2, 267.7, 276.2, 287.7, 296.3, 307.7, 347.6, 355.4, 360.7, 371.2, 376.4]
+      },
+      {
+       "text": "Once the one bursts, three and five touch: the sides aren't independent.",
+       "c": 172,
+       "from": 411,
+       "durationInFrames": 151,
+       "w": [411.4, 422.1, 427.4, 435.5, 454.9, 465.0, 472.5, 482.5, 506.8, 511.7, 523.8, 535.9]
+      }
+     ],
+     "key": {
+      "text": "the sides aren't independent",
+      "at": 507
+     }
+    },
+    {
+     "id": "d",
+     "from": 1475,
+     "durationInFrames": 335,
+     "audio": "audio/ep17/balloons-d.wav",
+     "text": "Step four: reduce. Flip it: choose the balloon that bursts last. Say the eight goes last in three, one, five, eight. What does that last burst pay?",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "Flip it: choose the balloon that bursts last.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 86,
+       "w": [60.6, 71.5, 86.4, 98.0, 102.6, 116.6, 123.5, 137.4]
+      },
+      {
+       "text": "Say the eight goes last in three, one, five, eight.",
+       "c": 65,
+       "from": 158,
+       "durationInFrames": 106,
+       "w": [158.4, 165.9, 170.8, 178.3, 188.3, 198.2, 203.2, 224.7, 236.7, 252.6]
+      },
+      {
+       "text": "What does that last burst pay?",
+       "c": 117,
+       "from": 276,
+       "durationInFrames": 56,
+       "w": [276.3, 284.4, 292.4, 300.5, 311.2, 324.6]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 2053,
+     "durationInFrames": 393,
+     "audio": "audio/ep17/balloons-e.wav",
+     "text": "A: eight. By then its only neighbours are the walls, one and one. Until then, the eight stays put: the balloons on its left only ever touch the left wall and the eight.",
+     "segments": [
+      {
+       "text": "A: eight.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 40,
+       "w": [0.6, 24.8]
+      },
+      {
+       "text": "By then its only neighbours are the walls, one and one.",
+       "c": 10,
+       "from": 52,
+       "durationInFrames": 108,
+       "w": [52.1, 58.7, 65.3, 72.0, 83.1, 96.4, 103.0, 107.4, 129.8, 139.9, 150.2]
+      },
+      {
+       "text": "Until then, the eight stays put: the balloons on its left only ever touch the left wall and the eight.",
+       "c": 66,
+       "from": 172,
+       "durationInFrames": 219,
+       "w": [172.1, 187.1, 204.0, 209.8, 218.5, 233.1, 259.1, 264.6, 283.9, 289.4, 297.6, 308.7, 322.4, 330.7, 341.7, 347.2, 358.3, 369.3, 377.6, 383.1]
+      }
+     ],
+     "key": {
+      "text": "the eight stays put",
+      "at": 204
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1828,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "interval",
+   "label": "Shortest First",
+   "index": 6,
+   "from": 11110,
+   "durationInFrames": 2153,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 491,
+     "audio": "audio/ep17/interval-a.wav",
+     "text": "Pad the row with a one at each end. Let D P of i, j be the most coins from the balloons between i and j. Try each balloon k as the last: D P of i, k, plus its last burst, plus D P of k, j.",
+     "segments": [
+      {
+       "text": "Pad the row with a one at each end.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 64,
+       "w": [0.6, 8.3, 13.4, 21.1, 28.8, 33.9, 41.6, 46.7, 57.0]
+      },
+      {
+       "text": "Let D P of i, j be the most coins from the balloons between i and j.",
+       "c": 36,
+       "from": 76,
+       "durationInFrames": 166,
+       "w": [76.4, 85.2, 94.0, 102.8, 108.7, 127.4, 136.9, 144.1, 148.9, 160.9, 172.9, 182.5, 187.3, 204.1, 220.8, 225.6, 232.8]
+      },
+      {
+       "text": "Try each balloon k as the last: D P of i, k, plus its last burst, plus D P of k, j.",
+       "c": 105,
+       "from": 254,
+       "durationInFrames": 236,
+       "w": [253.9, 264.4, 275.0, 290.8, 298.7, 304.0, 309.3, 335.0, 344.6, 354.2, 360.6, 375.2, 383.6, 394.8, 403.2, 414.3, 436.4, 447.6, 456.0, 464.4, 469.9, 478.3]
+      }
+     ],
+     "key": {
+      "text": "each balloon k as the last",
+      "at": 264
+     }
+    },
+    {
+     "id": "b",
+     "from": 530,
+     "durationInFrames": 410,
+     "audio": "audio/ep17/interval-b.wav",
+     "text": "Step five: prove it. While k waits, it's a wall: the left side only touches i and k, the right side only k and j. Neither changes the other, so their best scores add.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "While k waits, it's a wall: the left side only touches i and k, the right side only k and j.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 230,
+       "w": [62.6, 73.2, 81.2, 94.5, 102.5, 107.8, 136.4, 142.0, 153.3, 164.5, 178.6, 195.5, 201.2, 209.6, 226.7, 231.9, 242.4, 252.9, 266.0, 273.8, 281.7]
+      },
+      {
+       "text": "Neither changes the other, so their best scores add.",
+       "c": 114,
+       "from": 304,
+       "durationInFrames": 104,
+       "w": [303.9, 316.2, 338.4, 343.3, 362.3, 369.9, 377.6, 387.8, 403.1]
+      }
+     ],
+     "key": {
+      "text": "their best scores add",
+      "at": 370
+     }
+    },
+    {
+     "id": "c",
+     "from": 958,
+     "durationInFrames": 236,
+     "audio": "audio/ep17/interval-c.wav",
+     "text": "Step six: the template. Each cell reads shorter intervals inside it. In what order can you fill the table?",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Each cell reads shorter intervals inside it.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 87,
+       "w": [66.5, 76.7, 84.4, 97.2, 112.6, 133.1, 148.5]
+      },
+      {
+       "text": "In what order can you fill the table?",
+       "c": 69,
+       "from": 165,
+       "durationInFrames": 69,
+       "w": [165.3, 170.4, 178.0, 190.7, 198.3, 205.9, 213.5, 218.6]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1437,
+     "durationInFrames": 402,
+     "audio": "audio/ep17/interval-d.wav",
+     "text": "C: by length, every gap of one balloon first, then two, then three. Row by row from the top would read D P of k, j too early. The whole row holds one hundred sixty-seven.",
+     "segments": [
+      {
+       "text": "C: by length, every gap of one balloon first, then two, then three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 145,
+       "w": [0.6, 10.0, 19.4, 39.2, 49.1, 56.6, 61.6, 69.0, 84.0, 106.7, 115.7, 124.7, 133.8]
+      },
+      {
+       "text": "Row by row from the top would read D P of k, j too early.",
+       "c": 68,
+       "from": 157,
+       "durationInFrames": 142,
+       "w": [157.2, 165.1, 173.1, 181.0, 191.6, 196.9, 207.5, 215.4, 226.0, 234.0, 241.9, 247.2, 267.0, 278.8, 287.7]
+      },
+      {
+       "text": "The whole row holds one hundred sixty-seven.",
+       "c": 126,
+       "from": 311,
+       "durationInFrames": 89,
+       "w": [311.0, 315.9, 325.8, 333.3, 348.1, 355.5, 372.9]
+      }
+     ],
+     "key": {
+      "text": "every gap of one balloon first",
+      "at": 39
+     }
+    },
+    {
+     "id": "e",
+     "from": 1857,
+     "durationInFrames": 257,
+     "audio": "audio/ep17/interval-e.wav",
+     "text": "That's three loops: the length, the start, and the last balloon. Three hundred balloons take about four and a half million steps.",
+     "segments": [
+      {
+       "text": "That's three loops: the length, the start, and the last balloon.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 121,
+       "w": [0.6, 11.4, 22.2, 47.6, 52.6, 62.8, 67.9, 83.1, 90.7, 95.8, 106.0]
+      },
+      {
+       "text": "Three hundred balloons take about four and a half million steps.",
+       "c": 65,
+       "from": 133,
+       "durationInFrames": 122,
+       "w": [132.9, 142.7, 159.8, 176.9, 186.7, 198.9, 208.7, 216.0, 220.9, 228.3, 242.9]
+      }
+     ],
+     "key": {
+      "text": "three loops",
+      "at": 11
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 1212,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 7,
+   "from": 13263,
+   "durationInFrames": 1124,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep17/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 504,
+     "audio": "audio/ep17/outro-b.wav",
+     "text": "Knapsack: items by capacity, skip or take each one. In one row, zero-one loops down, unbounded loops up. Interval: one cell per range, split on the element that goes last, shorter ranges first.",
+     "segments": [
+      {
+       "text": "Knapsack: items by capacity, skip or take each one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 132,
+       "w": [0.6, 34.0, 49.8, 57.6, 86.4, 96.7, 104.5, 114.8, 125.2]
+      },
+      {
+       "text": "In one row, zero-one loops down, unbounded loops up.",
+       "c": 52,
+       "from": 145,
+       "durationInFrames": 131,
+       "w": [144.5, 151.1, 160.9, 180.8, 202.7, 214.8, 235.4, 258.1, 270.6]
+      },
+      {
+       "text": "Interval: one cell per range, split on the element that goes last, shorter ranges first.",
+       "c": 105,
+       "from": 287,
+       "durationInFrames": 215,
+       "w": [287.1, 317.4, 326.3, 335.1, 344.0, 372.8, 385.5, 390.6, 395.7, 413.6, 421.2, 431.4, 453.9, 469.2, 489.6]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 613,
+     "durationInFrames": 304,
+     "audio": "audio/ep17/outro-c.wav",
+     "text": "Seven matches are queued, from Combination Sum Four at about seventeen fifty, up to Profitable Schemes at about twenty-two hundred.",
+     "segments": [
+      {
+       "text": "Seven matches are queued, from Combination Sum Four at about seventeen fifty, up to Profitable Schemes at about twenty-two hundred.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 301,
+       "w": [0.6, 14.5, 31.2, 39.5, 66.3, 76.3, 106.1, 113.6, 123.5, 128.5, 141.0, 163.4, 192.4, 197.3, 204.6, 231.4, 246.0, 250.8, 263.0, 284.9]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 935,
+     "durationInFrames": 90,
+     "audio": "audio/ep17/outro-d.wav",
+     "text": "Next episode: intervals and sweep.",
+     "segments": [
+      {
+       "text": "Next episode: intervals and sweep.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 87,
+       "w": [0.6, 14.5, 46.2, 66.9, 74.7]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 2595
+  },
+  {
+   "id": "cp2",
+   "sceneId": "stress",
+   "frame": 7377
+  },
+  {
+   "id": "cp3",
+   "sceneId": "balloons",
+   "frame": 10453
+  },
+  {
+   "id": "cp4",
+   "sceneId": "interval",
+   "frame": 12322
+  }
+ ]
+}

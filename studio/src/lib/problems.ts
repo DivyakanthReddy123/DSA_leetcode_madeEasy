@@ -118,6 +118,14 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   72: { id: 72, title: "Edit Distance", difficulty: "Medium", rating: 1900 },
   115: { id: 115, title: "Distinct Subsequences", difficulty: "Hard", rating: 1900 },
   1092: { id: 1092, title: "Shortest Common Supersequence", difficulty: "Hard", rating: 2000 },
+  // S02 · E17 Knapsack & Interval DP (416 is the bank's own DP problem, same values)
+  377: { id: 377, title: "Combination Sum IV", difficulty: "Medium", rating: 1750 },
+  416: { id: 416, title: "Partition Equal Subset Sum", difficulty: "Medium", rating: 1800 },
+  474: { id: 474, title: "Ones and Zeroes", difficulty: "Medium", rating: 1850 },
+  1049: { id: 1049, title: "Last Stone Weight II", difficulty: "Medium", rating: 2100 },
+  312: { id: 312, title: "Burst Balloons", difficulty: "Hard", rating: 2100 },
+  1547: { id: 1547, title: "Minimum Cost to Cut a Stick", difficulty: "Hard", rating: 2100 },
+  879: { id: 879, title: "Profitable Schemes", difficulty: "Hard", rating: 2200 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */
