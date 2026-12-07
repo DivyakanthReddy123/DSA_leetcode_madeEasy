@@ -17,7 +17,7 @@ The ranked pool also contains tree-recursion problems (104, 226, 100, 112, 110, 
 (22, 90, 40, 131, 51), more DP (300, 53, 152, 62, 64, 1143, 72, 5, 416, 518, 494, 309), more greedy (45, 56, 122, 1029,
 846, 678, 135) and foundations for interleaving (1, 704, 33, 20, 739, 238, 347).
 
-## Season 02 — Patterns, Trees & Graphs  (in production: E06–E15 built)
+## Season 02 — Patterns, Trees & Graphs  (in production: E06–E16 built)
 
 Reordered on 2026-11-22 to follow [research C(b)](research/C_practitioner_methods.md): every major roadmap teaches
 the linear patterns (two pointers, sliding window, binary search, stacks) before trees and graphs. Every episode is
@@ -36,7 +36,7 @@ reduce → prove / break → template → stress test. Problem numbers are LeetC
 | E13 | **Order of Operations** ✅ built | Topological sort (Kahn's algorithm), cycle detection (three colours) — Course Schedule I/II | 207 · 210 · 2115 · 1462 · 802 · 2050 (6 new) |
 | E14 | **Who's Connected?** ✅ built | Union-Find with path halving + union by size; Kruskal | 684 · 1319 · 990 · 721 · 1584 · 947 (6 new; +547 from E12, re-solved with Union-Find) |
 | E15 | **The Weighted Road** ✅ built | Dijkstra with a heap (skip stale entries); when BFS stops working; minimax costs, a stop limit (Bellman-Ford rounds), 0-1 BFS | 743 · 787 · 1514 · 1631 · 1976 · 778 · 2290 (7 new) |
-| E16 | Two Strings, One Table | 2D DP: LCS, edit distance, distinct subsequences | 97, 115, 221, 329 (+62, 64, 1143, 72) |
+| E16 | **Two Strings, One Table** ✅ built | 2-D DP on two strings: one index per prefix, compare the last letters (match → 1 + the diagonal, mismatch → max(up, left)), the one-row table that must save the old diagonal; edit distance, counting (115), yes/no (97), runs that reset to 0 (718), walking the table back (1092) | 1143 · 718 · 1035 · 97 · 72 · 115 · 1092 (+583, 516 for practice; 7 new) |
 | E17 | Knapsack & Interval DP | 0/1 vs unbounded knapsack, interval DP (burst balloons) | 474, 1049, 312 (+416, 518, 494, 322) |
 | E18 | Intervals & Sweep | Merge, insert, intersect; sweep lines | 57, 986, 1851 (+56, 435, 452) |
 | E19 | Bits | XOR tricks, counting bits, bitwise addition | 136, 191, 338, 268, 371 |

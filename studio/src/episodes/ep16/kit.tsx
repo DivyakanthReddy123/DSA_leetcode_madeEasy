@@ -1,0 +1,584 @@
+import React from "react";
+import { Easing } from "remotion";
+import { useCurrentFrame } from "../../lib/time";
+import { C, FONT, cut } from "../../theme";
+import { alpha, EASE_IN_OUT, mix, mixCss, prog, pulse } from "../../lib/anim";
+import { PROBLEMS, TIERS } from "../../lib/problems";
+
+/* ======================================================================= *
+ * TWO STRINGS, ONE TABLE — shared pieces for ep16, copied from ep15's kit *
+ * (episode folders never import each other): the solver's loop ring,      *
+ * tags, arcs, the terminal and the match grid.                            *
+ * ======================================================================= */
+
+/** ease-out-cubic: snappy, but the first rendered frame never jumps */
+export const SOFT = Easing.bezier(0.33, 1, 0.68, 1);
+export const HEAD: React.CSSProperties = { fontFamily: FONT.head, fontWeight: 800, letterSpacing: 5, whiteSpace: "nowrap" };
+export const MONO: React.CSSProperties = { fontFamily: FONT.mono, fontWeight: 700, whiteSpace: "nowrap" };
+export const FULL: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1920, height: 1080 };
+
+/** 0..1 visibility of something that eases in at `at` and out at `until` */
+export const vis = (f: number, at: number, until?: number, din = 12, dout = 10) =>
+  prog(f, at, din, SOFT) * (until !== undefined ? 1 - prog(f, until, dout, EASE_IN_OUT) : 1);
+
+/** value of a step function [{at, v}] that glides between steps (EASE_IN_OUT over `dur`) */
+export const glide = (f: number, keys: { at: number; v: number }[], dur = 12, ease: (t: number) => number = EASE_IN_OUT) => {
+  if (!keys.length) return 0;
+  let from = keys[0].v;
+  let to = keys[0].v;
+  let start = -1e9;
+  for (const k of keys) {
+    if (k.at > f) break;
+    from = mix(from, to, prog(k.at, start, dur, ease));
+    to = k.v;
+    start = k.at;
+  }
+  return mix(from, to, prog(f, start, dur, ease));
+};
+
+export const Big: React.FC<{ children: React.ReactNode; color?: string; size?: number; style?: React.CSSProperties }> = ({ children, color = C.text, size = 110, style }) => (
+  <div style={{ fontFamily: FONT.display, fontSize: size, lineHeight: 1, color, whiteSpace: "nowrap", ...style }}>{children}</div>
+);
+export const Label: React.FC<{ children: React.ReactNode; color?: string; size?: number; style?: React.CSSProperties }> = ({ children, color = C.muted, size = 26, style }) => (
+  <div style={{ ...HEAD, fontSize: size, color, ...style }}>{children}</div>
+);
+export const Check: React.FC<{ ok: boolean; size?: number }> = ({ ok, size = 34 }) => (
+  <span style={{ fontFamily: FONT.display, fontSize: size, color: ok ? C.mint : C.red, lineHeight: 1 }}>{ok ? "✓" : "✗"}</span>
+);
+
+/** Cross-fades between texts at given frames. */
+export const Morph: React.FC<{ states: { at: number; text: React.ReactNode }[]; style?: React.CSSProperties; dur?: number; dy?: number; center?: boolean }> = ({ states, style, dur = 10, dy = 14, center }) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{ position: "relative", ...style }}>
+      {states.map((s, k) => {
+        const next = states[k + 1];
+        const tin = prog(f, s.at, dur, SOFT);
+        const tout = next ? prog(f, next.at, dur, EASE_IN_OUT) : 0;
+        const o = tin * (1 - tout);
+        if (o <= 0 && k > 0) return null;
+        return (
+          <div key={k} style={{ position: k === 0 ? "relative" : "absolute", left: center && k > 0 ? "50%" : 0, top: 0, whiteSpace: "nowrap", opacity: o, translate: `${center && k > 0 ? "-50%" : "0px"} ${(1 - tin) * dy - tout * dy}px` }}>
+            {s.text}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** A label that fades + slides in at `at` (and out at `until`). Absolutely positioned. */
+export const Tag: React.FC<{ at: number; until?: number; x: number; y: number; children: React.ReactNode; style?: React.CSSProperties; dy?: number; dx?: number; center?: boolean; right?: boolean }> = ({
+  at,
+  until,
+  x,
+  y,
+  children,
+  style,
+  dy = 14,
+  dx = 0,
+  center,
+  right,
+}) => {
+  const f = useCurrentFrame();
+  const t = prog(f, at, 12, SOFT);
+  const out = until !== undefined ? prog(f, until, 10, EASE_IN_OUT) : 0;
+  if (t <= 0 || out >= 1) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: y,
+        opacity: t * (1 - out),
+        translate: `calc(${center ? "-50%" : right ? "-100%" : "0px"} + ${(1 - t) * dx}px) ${(1 - t) * dy}px`,
+        whiteSpace: "nowrap",
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+/** a curved arrow (drawn progressively) between two points, bulging by `lift` (negative = below) */
+export const Arc: React.FC<{ a: [number, number]; b: [number, number]; at: number; until?: number; color: string; lift?: number; label?: string; labelDy?: number; width?: number; head?: boolean; labelSize?: number; travel?: { from: number; until: number; period?: number } }> = ({
+  a,
+  b,
+  at,
+  until,
+  color,
+  lift = 60,
+  label,
+  labelDy = 0,
+  width = 4,
+  head = true,
+  labelSize = 24,
+  travel,
+}) => {
+  const f = useCurrentFrame();
+  const o = vis(f, at, until, 8, 10);
+  if (o <= 0) return null;
+  const t = prog(f, at, 16, EASE_IN_OUT);
+  const mx = (a[0] + b[0]) / 2;
+  const my = (a[1] + b[1]) / 2 - lift;
+  const d = `M ${a[0]} ${a[1]} Q ${mx} ${my} ${b[0]} ${b[1]}`;
+  const ang = Math.atan2(b[1] - my, b[0] - mx);
+  const hs = 13;
+  const lx = 0.25 * a[0] + 0.5 * mx + 0.25 * b[0];
+  const ly = 0.25 * a[1] + 0.5 * my + 0.25 * b[1];
+  return (
+    <div style={{ ...FULL, opacity: o, pointerEvents: "none" }}>
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+        <path d={d} pathLength={1} stroke={color} strokeWidth={width} fill="none" strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - t} />
+        {travel && f >= travel.from && f < travel.until + 10
+          ? (() => {
+              const per = travel.period ?? 45;
+              const sT = ((f - travel.from) % per) / per;
+              const q = (1 - sT) * (1 - sT);
+              const px = q * a[0] + 2 * (1 - sT) * sT * mx + sT * sT * b[0];
+              const py = q * a[1] + 2 * (1 - sT) * sT * my + sT * sT * b[1];
+              const dotO = Math.sin(Math.PI * sT) * prog(f, travel.from, 8, SOFT) * (1 - prog(f, travel.until, 10, EASE_IN_OUT));
+              return <circle cx={px} cy={py} r={8} fill={color} opacity={dotO} style={{ filter: `drop-shadow(0 0 8px ${alpha(color, 0.9)})` }} />;
+            })()
+          : null}
+        {head && t > 0.9 ? (
+          <path
+            d={`M ${b[0]} ${b[1]} L ${b[0] - hs * Math.cos(ang - 0.45)} ${b[1] - hs * Math.sin(ang - 0.45)} L ${b[0] - hs * Math.cos(ang + 0.45)} ${b[1] - hs * Math.sin(ang + 0.45)} Z`}
+            fill={color}
+            opacity={prog(f, at + 13, 4, SOFT)}
+          />
+        ) : null}
+      </svg>
+      {label ? (
+        <div style={{ position: "absolute", left: lx, top: ly - 18 + labelDy, translate: "-50% -50%", opacity: prog(f, at + 8, 10, SOFT), ...MONO, fontSize: labelSize, color, textShadow: `0 0 10px ${C.bg}, 0 0 4px ${C.bg}` }}>{label}</div>
+      ) : null}
+    </div>
+  );
+};
+
+/* ======================================================================= *
+ * THE SOLVER'S LOOP — seven steps on a ring. Big once in the cold open,   *
+ * then a compact HUD in the top-right corner of every scene.              *
+ * (copied from raid02/odometer.tsx: episode folders never import each     *
+ * other)                                                                   *
+ * ======================================================================= */
+export const LOOP = ["CONSTRAINTS", "BRUTE FORCE", "SMALL CASES", "REDUCE", "PROVE IT", "TEMPLATE", "STRESS TEST"];
+const LOOP_SMALL = { cx: 1764, cy: 166, r: 34, node: 6.5 };
+const nodeXY = (cx: number, cy: number, r: number, i: number) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / LOOP.length;
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a), a] as const;
+};
+
+export type LoopKey = { at: number; step: number };
+/**
+ * keys: the step (1..7) that becomes current at each frame. visited: steps already done before this scene.
+ * big: the ring is first shown large in the middle (labels around it) and glides into the corner at `big.dock`.
+ * glowAt: extra highlight pulses on big-ring nodes (the narration naming them).
+ */
+export const LoopRing: React.FC<{
+  keys: LoopKey[];
+  visited?: number[];
+  appearAt?: number;
+  until?: number;
+  big?: { at: number; dock: number; nodeAts: number[]; glowAt?: { step: number; at: number }[] };
+  /** label when no step is current (the outro: every step done) */
+  doneLabel?: string;
+}> = ({ keys, visited = [], appearAt = 8, until, big, doneLabel }) => {
+  const f = useCurrentFrame();
+  const shown = big ? prog(f, big.at, 14, SOFT) : prog(f, appearAt, 14, SOFT);
+  const out = until !== undefined ? prog(f, until, 10, EASE_IN_OUT) : 0;
+  const o = shown * (1 - out);
+  if (o <= 0) return null;
+  const dockT = big ? prog(f, big.dock, 24, EASE_IN_OUT) : 1;
+  const cx = big ? mix(960, LOOP_SMALL.cx, dockT) : LOOP_SMALL.cx;
+  const cy = big ? mix(636, LOOP_SMALL.cy, dockT) : LOOP_SMALL.cy;
+  const r = big ? mix(232, LOOP_SMALL.r, dockT) : LOOP_SMALL.r;
+  const nodeR = big ? mix(17, LOOP_SMALL.node, dockT) : LOOP_SMALL.node;
+  const labelsO = big ? 1 - prog(f, big.dock - 2, 10, EASE_IN_OUT) : 0;
+  const hudO = big ? prog(f, big.dock + 14, 12, SOFT) : 1;
+  const past = keys.filter((k) => f >= k.at);
+  const cur = past.length ? past[past.length - 1] : null;
+  const state = (step: number) => {
+    const curT = cur && cur.step === step ? prog(f, cur.at, 10, SOFT) : 0;
+    const wasCurrent = keys.some((k) => k.step === step && f >= k.at);
+    const leftAt = (() => {
+      let last = -1;
+      keys.forEach((k, i) => {
+        if (k.step === step && f >= k.at) last = i;
+      });
+      if (last < 0) return null;
+      const nxt = keys[last + 1];
+      return nxt && f >= nxt.at ? nxt.at : null;
+    })();
+    const visT = visited.includes(step) ? 1 : wasCurrent && leftAt !== null ? prog(f, leftAt, 10, SOFT) : 0;
+    return { curT, visT };
+  };
+  const ringPts = Array.from({ length: 120 }, (_, k) => {
+    const a = (k / 120) * Math.PI * 2;
+    return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
+  }).join(" ");
+  const aHead = -Math.PI / 2 - (Math.PI / LOOP.length) * 0.9;
+  const hx = cx + r * Math.cos(aHead);
+  const hy = cy + r * Math.sin(aHead);
+  const tang = aHead + Math.PI / 2;
+  const hs = mix(16, 7, dockT);
+  return (
+    <div style={{ ...FULL, opacity: o, pointerEvents: "none" }}>
+      {big && labelsO > 0 ? (
+        <div style={{ position: "absolute", left: 0, width: 1920, top: 218, textAlign: "center", opacity: labelsO * prog(f, big.at, 12, SOFT) }}>
+          <Label color={C.red} size={28}>
+            THE SOLVER'S LOOP
+          </Label>
+          <div style={{ fontFamily: FONT.body, fontWeight: 500, fontSize: 30, color: C.muted, marginTop: 6 }}>run it on every problem</div>
+        </div>
+      ) : null}
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <polygon points={ringPts} fill="none" stroke={alpha(C.text, 0.22)} strokeWidth={mix(4, 2.5, dockT)} />
+        {big && labelsO > 0 && f >= (big.nodeAts[LOOP.length - 1] ?? big.at) + 8
+          ? (() => {
+              // one lap every 4 s, clockwise from step 1: the loop is run again and again
+              const start = (big.nodeAts[LOOP.length - 1] ?? big.at) + 8;
+              const a = -Math.PI / 2 + (((f - start) / 120) % 1) * Math.PI * 2;
+              const ro = prog(f, start, 12, SOFT) * labelsO;
+              return (
+                <g opacity={ro}>
+                  <circle cx={cx + r * Math.cos(a)} cy={cy + r * Math.sin(a)} r={14} fill={alpha(C.red, 0.18)} />
+                  <circle cx={cx + r * Math.cos(a)} cy={cy + r * Math.sin(a)} r={7} fill={C.red} style={{ filter: `drop-shadow(0 0 10px ${alpha(C.red, 0.8)})` }} />
+                </g>
+              );
+            })()
+          : null}
+        <path d={`M ${hx + hs * Math.cos(tang)} ${hy + hs * Math.sin(tang)} L ${hx - hs * 0.6 * Math.cos(tang) + hs * 0.7 * Math.cos(aHead)} ${hy - hs * 0.6 * Math.sin(tang) + hs * 0.7 * Math.sin(aHead)} L ${hx - hs * 0.6 * Math.cos(tang) - hs * 0.7 * Math.cos(aHead)} ${hy - hs * 0.6 * Math.sin(tang) - hs * 0.7 * Math.sin(aHead)} Z`} fill={alpha(C.text, 0.4)} />
+        {LOOP.map((_, i) => {
+          const step = i + 1;
+          const [x, y] = nodeXY(cx, cy, r, i);
+          const appear = big ? prog(f, big.nodeAts[i] ?? big.at, 10, SOFT) : 1;
+          if (appear <= 0) return null;
+          const { curT, visT } = state(step);
+          const glowKey = big?.glowAt?.filter((g) => g.step === step && f >= g.at).pop();
+          const gl = glowKey ? prog(f, glowKey.at, 8, SOFT) * (1 - prog(f, glowKey.at + 26, 14, EASE_IN_OUT)) : 0;
+          const base = mixCss(C.panelSolid, alpha(C.mint, 0.9), visT);
+          const fill = mixCss(base, C.red, curT);
+          const stroke = mixCss(mixCss(C.dim, C.mint, visT), C.red, Math.max(curT, gl));
+          const rr = nodeR * (0.6 + 0.4 * appear) * (1 + 0.35 * curT + 0.25 * gl);
+          return (
+            <g key={i}>
+              {curT > 0 ? <circle cx={x} cy={y} r={rr + 7 + 4 * pulse(f, 36)} fill={alpha(C.red, 0.18 * curT)} /> : null}
+              <circle cx={x} cy={y} r={rr} fill={fill} stroke={stroke} strokeWidth={mix(3, 2, dockT)} style={curT > 0 || gl > 0 ? { filter: `drop-shadow(0 0 ${8 + 8 * Math.max(curT, gl)}px ${alpha(C.red, 0.7)})` } : undefined} />
+              {big && labelsO > 0 ? (
+                <text x={x} y={y + 10} textAnchor="middle" fontFamily={FONT.display} fontSize={30} fill={mixCss(C.text, C.bg, Math.max(curT, visT))} opacity={labelsO}>
+                  {step}
+                </text>
+              ) : null}
+            </g>
+          );
+        })}
+      </svg>
+      {big && labelsO > 0
+        ? LOOP.map((name, i) => {
+            const [x, y, a] = nodeXY(cx, cy, r + 40, i);
+            const appear = prog(f, big.nodeAts[i] ?? big.at, 12, SOFT);
+            const glowKey = big.glowAt?.filter((g) => g.step === i + 1 && f >= g.at).pop();
+            const gl = glowKey ? prog(f, glowKey.at, 8, SOFT) * (1 - prog(f, glowKey.at + 26, 14, EASE_IN_OUT)) : 0;
+            const cos = Math.cos(a);
+            const anchor = Math.abs(cos) < 0.2 ? "-50%" : cos > 0 ? "0%" : "-100%";
+            return (
+              <div
+                key={name}
+                style={{
+                  position: "absolute",
+                  left: x,
+                  top: y,
+                  translate: `${anchor} -50%`,
+                  opacity: appear * labelsO,
+                  ...HEAD,
+                  fontSize: 30,
+                  color: mixCss(C.text, C.red, gl),
+                  textShadow: gl > 0 ? `0 0 ${16 * gl}px ${alpha(C.red, 0.6)}` : undefined,
+                }}
+              >
+                {name}
+              </div>
+            );
+          })
+        : null}
+      {hudO > 0 ? (
+        <div style={{ position: "absolute", left: LOOP_SMALL.cx - LOOP_SMALL.r - 26 - 470, top: 126, width: 470, textAlign: "right", opacity: hudO }}>
+          <div style={{ ...HEAD, fontSize: 20, letterSpacing: 4, color: C.muted }}>SOLVER'S LOOP</div>
+          <Morph
+            dy={10}
+            style={{ marginTop: 4, height: 34, width: 470 }}
+            states={[
+              {
+                at: -1e6,
+                text: doneLabel ? (
+                  <div style={{ ...HEAD, fontSize: 28, letterSpacing: 3, color: C.mint, width: 470, textAlign: "right" }}>{doneLabel}</div>
+                ) : (
+                  <div style={{ width: 470, height: 34 }} />
+                ),
+              },
+              ...keys.map((k) => ({
+                at: k.at,
+                text: (
+                  <div style={{ ...HEAD, fontSize: 28, letterSpacing: 3, color: C.text, width: 470, textAlign: "right" }}>
+                    <span style={{ color: C.red }}>STEP {k.step}</span> · {LOOP[k.step - 1]}
+                  </div>
+                ),
+              })),
+            ]}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+/* ======================================================================= *
+ * ARRAY TILES + L / R POINTERS                                             *
+ * ======================================================================= */
+export type TileGeo = { x: number; y: number; w: number; h: number; gap: number };
+export const tileX = (g: TileGeo, i: number) => g.x + i * (g.w + g.gap);
+export const tileCX = (g: TileGeo, i: number) => tileX(g, i) + g.w / 2;
+export const tilesW = (g: TileGeo, n: number) => n * g.w + (n - 1) * g.gap;
+
+type Win = { at: number; until?: number; cells: number[] };
+/** weight 0..1 of the windows that cover cell i at frame f (eases in over 10, out over 10) */
+const cover = (f: number, list: Win[] | undefined, i: number) => {
+  let t = 0;
+  for (const w of list ?? []) {
+    if (!w.cells.includes(i) || f < w.at) continue;
+    t = Math.max(t, prog(f, w.at, 10, SOFT) * (w.until !== undefined ? 1 - prog(f, w.until, 10, EASE_IN_OUT) : 1));
+  }
+  return t;
+};
+
+export const Tiles: React.FC<{
+  g: TileGeo;
+  values: (string | number)[];
+  /** appear frame (one for all, or one per tile) */
+  at: number | number[];
+  until?: number;
+  mono?: boolean;
+  fontSize?: number;
+  /** coloured outlines over time (a later entry blends over an earlier one) */
+  hl?: (Win & { color: string })[];
+  /** fade cells back (already ruled out) */
+  dim?: (Win & { amount?: number })[];
+  /** struck cells: a red bar through the value */
+  strike?: (Win & { color?: string })[];
+  /** index labels under the tiles (true = 0..n-1) */
+  idx?: boolean | (string | number)[];
+  idxAt?: number;
+}> = ({ g, values, at, until, mono, fontSize, hl, dim, strike, idx, idxAt }) => {
+  const f = useCurrentFrame();
+  const fs = fontSize ?? Math.round(g.h * (mono ? 0.5 : 0.56));
+  const out = until !== undefined ? prog(f, until, 10, EASE_IN_OUT) : 0;
+  if (out >= 1) return null;
+  return (
+    <div style={{ ...FULL, opacity: 1 - out, pointerEvents: "none" }}>
+      {values.map((v, i) => {
+        const a = Array.isArray(at) ? at[i] ?? at[at.length - 1] : at + i * 3;
+        const t = prog(f, a, 12, SOFT);
+        if (t <= 0) return null;
+        // colour: the latest active highlight wins, blended over earlier ones
+        let col: string | null = null;
+        let ct = 0;
+        for (const h of hl ?? []) {
+          if (!h.cells.includes(i) || f < h.at) continue;
+          const ht = prog(f, h.at, 10, SOFT) * (h.until !== undefined ? 1 - prog(f, h.until, 10, EASE_IN_OUT) : 1);
+          if (ht <= 0) continue;
+          col = col ? mixCss(col, h.color, ht) : h.color;
+          ct = Math.max(ct, ht);
+        }
+        let dimT = 0;
+        for (const d of dim ?? []) {
+          if (!d.cells.includes(i) || f < d.at) continue;
+          dimT = Math.max(dimT, (d.amount ?? 0.7) * prog(f, d.at, 12, SOFT) * (d.until !== undefined ? 1 - prog(f, d.until, 10, EASE_IN_OUT) : 1));
+        }
+        const st = strike?.find((s) => s.cells.includes(i) && f >= s.at);
+        const sT = st ? prog(f, st.at, 12, EASE_IN_OUT) * (st.until !== undefined ? 1 - prog(f, st.until, 10, EASE_IN_OUT) : 1) : 0;
+        const c = col ?? C.line;
+        const idxText = idx === true ? String(i) : Array.isArray(idx) ? String(idx[i] ?? "") : null;
+        return (
+          <div key={i} style={{ position: "absolute", left: tileX(g, i), top: g.y, width: g.w, height: g.h, opacity: t * (1 - dimT), translate: `0px ${(1 - t) * 18}px` }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: col ? mixCss(C.panel, alpha(c, 0.16), ct) : `linear-gradient(180deg, ${C.panel2}, ${C.panelSolid})`,
+                border: `3px solid ${col ? mixCss(C.line, c, ct) : C.line}`,
+                boxShadow: col && ct > 0 ? `0 0 ${24 * ct}px ${alpha(c, 0.35 * ct)}` : undefined,
+                clipPath: cut(10),
+                boxSizing: "border-box",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                paddingTop: mono ? 0 : 6,
+                fontFamily: mono ? FONT.mono : FONT.display,
+                fontWeight: mono ? 700 : 400,
+                fontSize: fs,
+                lineHeight: 1,
+                color: col ? mixCss(C.text, c, ct * 0.35) : C.text,
+              }}
+            >
+              {v}
+            </div>
+            {sT > 0 ? (
+              <div style={{ position: "absolute", left: 10, top: g.h / 2 - 3, height: 6, width: (g.w - 20) * sT, background: st?.color ?? C.red, boxShadow: `0 0 10px ${alpha(st?.color ?? C.red, 0.7)}`, rotate: "-18deg" }} />
+            ) : null}
+            {idxText !== null ? (
+              <div style={{ position: "absolute", left: 0, width: g.w, top: g.h + 10, textAlign: "center", ...MONO, fontWeight: 500, fontSize: 22, color: C.dim, opacity: idxAt !== undefined ? prog(f, idxAt, 10, SOFT) : 1 }}>
+                {idxText}
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/* ======================================================================= *
+ * TERMINAL — test output, one row per line, scrolling                      *
+ * ======================================================================= */
+export type TRow = { at: number; node: React.ReactNode; until?: number };
+export const Terminal: React.FC<{ x: number; y: number; w: number; h: number; title: string; rows: TRow[]; at: number; until?: number; lineH?: number; status?: React.ReactNode; accent?: string }> = ({
+  x,
+  y,
+  w,
+  h,
+  title,
+  rows,
+  at,
+  until,
+  lineH = 40,
+  status,
+  accent = C.cyan,
+}) => {
+  const f = useCurrentFrame();
+  const o = vis(f, at, until, 12, 10);
+  if (o <= 0) return null;
+  const bodyH = h - 64;
+  const fit = Math.floor(bodyH / lineH);
+  const keys = rows.map((r, i) => ({ at: r.at, v: Math.max(0, i + 1 - fit) }));
+  const scroll = keys.length ? glide(f, [{ at: -1e6, v: 0 }, ...keys], 8) : 0;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, opacity: o, translate: `0px ${(1 - prog(f, at, 14, SOFT)) * 20}px` }}>
+      <div style={{ position: "absolute", inset: 0, background: alpha("#081017", 0.94), border: `2px solid ${C.line}`, clipPath: cut(16) }} />
+      <div style={{ position: "absolute", left: 22, top: 16, right: 22, display: "flex", alignItems: "center", gap: 10 }}>
+        {[C.red, C.amber, C.mint].map((c) => (
+          <span key={c} style={{ width: 12, height: 12, borderRadius: 6, background: alpha(c, 0.75) }} />
+        ))}
+        <span style={{ ...HEAD, fontSize: 20, letterSpacing: 4, color: accent, marginLeft: 10 }}>{title}</span>
+        <span style={{ marginLeft: "auto" }}>{status}</span>
+      </div>
+      <div style={{ position: "absolute", left: 22, right: 22, top: 56, height: bodyH, overflow: "hidden" }}>
+        {rows.map((r, i) => {
+          const t = prog(f, r.at, 8, SOFT);
+          if (t <= 0) return null;
+          const out = r.until !== undefined ? prog(f, r.until, 8, EASE_IN_OUT) : 0;
+          return (
+            <div key={i} style={{ position: "absolute", left: 0, right: 0, top: (i - scroll) * lineH, height: lineH, display: "flex", alignItems: "center", opacity: t * (1 - out), translate: `${(1 - t) * 16}px 0px` }}>
+              {r.node}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/* ======================================================================= *
+ * MATCH GRID — ten queued matches in two rows (the shared MatchCards row   *
+ * only fits six); same card language: tier stripe, #id, title, rating.    *
+ * ======================================================================= */
+const tierOf = (r: number) => [...TIERS].reverse().find((t) => r >= t.min) ?? TIERS[0];
+export const MatchGrid: React.FC<{ ids: number[]; at: number; until?: number; lit?: Record<number, number>; tags?: Record<number, { text: string; color: string }>; y?: number; perRow?: number }> = ({
+  ids,
+  at,
+  until,
+  lit = {},
+  tags = {},
+  y = 312,
+  perRow = 5,
+}) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const out = until !== undefined ? prog(f, until, 12, EASE_IN_OUT) : 0;
+  const cardW = 310;
+  const cardH = 298;
+  const gap = 26;
+  const rowGap = 24;
+  const total = perRow * cardW + (perRow - 1) * gap;
+  const x0 = 960 - total / 2;
+  return (
+    <div style={{ ...FULL, opacity: 1 - out }}>
+      <div style={{ position: "absolute", left: x0, top: y - 60, ...HEAD, fontSize: 28, letterSpacing: 8, color: C.text, opacity: prog(f, at, 10, SOFT) }}>
+        RANKED MATCHES <span style={{ color: C.red }}>// QUEUED</span>
+      </div>
+      <div style={{ position: "absolute", left: x0 + total, top: y - 56, translate: "-100% 0px", ...HEAD, fontSize: 22, letterSpacing: 4, color: C.muted, opacity: prog(f, at + 6, 10, SOFT) }}>
+        {ids.length} PROBLEMS · RATINGS ARE ESTIMATES
+      </div>
+      {ids.map((id, k) => {
+        const p = PROBLEMS[id];
+        if (!p) return null;
+        const row = Math.floor(k / perRow);
+        const col = k % perRow;
+        // a last row with fewer cards is centred under the full rows
+        const inRow = Math.min(perRow, ids.length - row * perRow);
+        const rowShift = ((perRow - inRow) * (cardW + gap)) / 2;
+        const t = prog(f, at + 6 + k * 4, 14, SOFT);
+        const slide = Math.min(1, Math.max(0, (f - (at + 6 + k * 4)) / 10));
+        const tier = tierOf(p.rating);
+        const litT = lit[id] !== undefined ? prog(f, lit[id], 10, SOFT) : 0;
+        const tag = tags[id];
+        const diffColor = p.difficulty === "Easy" ? C.mint : p.difficulty === "Medium" ? C.amber : C.red;
+        const long = p.title.length > 30;
+        return (
+          // the slide is linear on whole pixels (40 px over 10 scene frames = 2 px per video frame): an eased sub-pixel
+          // tail made Chrome snap the text 1 px in a single frame near the end (a measured POP)
+          <div key={id} style={{ position: "absolute", left: x0 + rowShift + col * (cardW + gap), top: y + row * (cardH + rowGap), width: cardW, height: cardH, opacity: t, translate: `0px ${(1 - slide) * 40}px` }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: `linear-gradient(180deg, ${C.panel2}, ${C.panelSolid})`,
+                clipPath: cut(20),
+                border: `2px solid ${mixCss(C.line, C.red, litT)}`,
+                boxShadow: litT > 0 ? `0 0 ${30 * litT}px ${alpha(C.red, 0.35 * litT)}` : undefined,
+              }}
+            />
+            {(() => {
+              // slow staggered sheen so the queued cards never sit frozen while the narration runs
+              const cyc = f - at - 30 - k * 14;
+              const s = cyc > 0 ? (cyc % 160) / 60 : -1;
+              return s >= 0 && s <= 1 ? (
+                <div style={{ position: "absolute", inset: 0, clipPath: cut(20), overflow: "hidden" }}>
+                  <div style={{ position: "absolute", top: -40, left: -260 + (cardW + 420) * EASE_IN_OUT(s), width: 140, height: 400, background: `linear-gradient(90deg, transparent, ${alpha(C.text, 0.07)}, transparent)`, transform: "skewX(-20deg)" }} />
+                </div>
+              ) : null;
+            })()}
+            <div style={{ position: "absolute", left: 0, top: 0, width: cardW, height: 6, background: tier.color }} />
+            <div style={{ position: "absolute", left: 24, top: tag && id >= 1000 ? 30 : 24, fontFamily: FONT.display, fontSize: tag && id >= 1000 ? 48 : 56, color: C.text, lineHeight: 1 }}>#{id}</div>
+            {tag ? (
+              <div style={{ position: "absolute", right: 20, top: 30, ...HEAD, fontSize: 18, letterSpacing: 3, color: C.bg, background: tag.color, padding: "6px 10px 4px", clipPath: cut(6) }}>{tag.text}</div>
+            ) : null}
+            <div style={{ position: "absolute", left: 24, right: 20, top: 94, fontFamily: FONT.head, fontWeight: 700, fontSize: long ? 27 : 30, lineHeight: 1.1, color: C.text }}>{p.title}</div>
+            <div style={{ position: "absolute", left: 24, bottom: 78, ...HEAD, fontWeight: 700, fontSize: 21, letterSpacing: 3, color: diffColor }}>{p.difficulty.toUpperCase()}</div>
+            <div style={{ position: "absolute", left: 24, bottom: 24, display: "flex", alignItems: "baseline", gap: 10 }}>
+              <span style={{ fontFamily: FONT.display, fontSize: 44, color: tier.color, lineHeight: 1 }}>≈{p.rating}</span>
+              <span style={{ ...HEAD, fontWeight: 600, fontSize: 17, letterSpacing: 3, color: C.muted }}>EST. RATING</span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};

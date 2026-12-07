@@ -110,6 +110,14 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   1976: { id: 1976, title: "Number of Ways to Arrive at Destination", difficulty: "Medium", rating: 2100 },
   778: { id: 778, title: "Swim in Rising Water", difficulty: "Hard", rating: 2100 },
   2290: { id: 2290, title: "Minimum Obstacle Removal to Reach Corner", difficulty: "Hard", rating: 2150 },
+  // S02 · E16 Two Strings, One Table (1143 and 72 are the bank's own DP problems, same values)
+  1143: { id: 1143, title: "Longest Common Subsequence", difficulty: "Medium", rating: 1700 },
+  718: { id: 718, title: "Maximum Length of Repeated Subarray", difficulty: "Medium", rating: 1700 },
+  1035: { id: 1035, title: "Uncrossed Lines", difficulty: "Medium", rating: 1800 },
+  97: { id: 97, title: "Interleaving String", difficulty: "Medium", rating: 1850 },
+  72: { id: 72, title: "Edit Distance", difficulty: "Medium", rating: 1900 },
+  115: { id: 115, title: "Distinct Subsequences", difficulty: "Hard", rating: 1900 },
+  1092: { id: 1092, title: "Shortest Common Supersequence", difficulty: "Hard", rating: 2000 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

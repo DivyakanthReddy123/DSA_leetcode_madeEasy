@@ -1,0 +1,336 @@
+{
+  "id": "ep16",
+  "series": "season02",
+  "code": "S02 · E16",
+  "title": "Two Strings, One Table",
+  "tagline": "Two strings make one table: a cell for every pair of prefixes, each decided by comparing their last letters.",
+  "topic": "dp",
+  "level": 16,
+  "ratingBand": [
+    1700,
+    2000
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: two strings of up to 1,000 letters, so n × m ≈ 10⁶ table cells fit (about 0.1 s), while brute force checks all 2ⁿ subsequences of the shorter string (20 letters each ≈ 2 s, 30 ≈ 54 min)",
+    "Make the state a pair of prefixes: dp[i][j] = the LCS of text1[:i] and text2[:j], an (n + 1) × (m + 1) table whose row 0 and column 0 are the empty prefix; fill bread × beard by hand and read bead back from the corner",
+    "Compare the last letters and prove both cases: a match takes 1 + the diagonal (some longest answer pairs the two letters), a mismatch takes max(up, left) (one of the two last letters is unused)",
+    "Reuse the table: Edit Distance (three moves, base row and column 0, 1, 2 …), counting (LC 115: diagonal + up), yes/no (LC 97), contiguous runs (LC 718: reset to 0), and stress test a one-row draft that reads an overwritten cell"
+  ],
+  "matches": [
+    1143,
+    718,
+    1035,
+    97,
+    72,
+    115,
+    1092
+  ],
+  "patternCard": {
+    "name": "2-D DP · TWO STRINGS",
+    "rules": [
+      "PREFIXES — dp[i][j] for a[:i] and b[:j]",
+      "MATCH — last letters equal: diagonal + 1",
+      "MISMATCH — drop one letter: max(up, left)",
+      "ORDER — row by row; the answer is the corner",
+      "STRESS TEST — tiny inputs, smallest first"
+    ],
+    "template": "dp = [[0] * (m + 1) for _ in range(n + 1)]\nfor i in range(1, n + 1):\n    for j in range(1, m + 1):\n        if a[i - 1] == b[j - 1]:        # match\n            dp[i][j] = dp[i - 1][j - 1] + 1\n        else:                           # drop a letter\n            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\nreturn dp[n][m]"
+  },
+  "flashcards": [
+    {
+      "q": "Longest Common Subsequence (LC 1143): what do the constraints say, and what does brute force cost?",
+      "a": "Up to 1,000 letters each, so a table with one cell per pair of positions has about 10⁶ cells (≈ 0.1 s). Brute force tries all 2ⁿ subsequences of the shorter string and checks each in m steps: 20 letters each ≈ 2 s, 30 ≈ 54 minutes. Keep it as the oracle for tiny strings."
+    },
+    {
+      "q": "Two strings: what is the state, and how big is the table?",
+      "a": "dp[i][j] = the LCS of the first i letters of text1 and the first j letters of text2: one cell for each pair of prefixes, (n + 1) × (m + 1) cells. Row 0 and column 0 are the empty prefix, so they hold 0."
+    },
+    {
+      "q": "Which cells does dp[i][j] read when the last letters match, and when they differ?",
+      "a": "Match: 1 + the diagonal, dp[i − 1][j − 1]. Differ: max(dp[i − 1][j], dp[i][j − 1]), dropping the last letter of one string or the other. Fill row by row; the answer is dp[n][m]. For bread and beard it's 4: bead."
+    },
+    {
+      "q": "Why is max(up, left) enough when the last letters differ, and why is 1 + the diagonal safe when they match?",
+      "a": "Differ: if a longest answer used both last letters, they'd be paired with each other, but they're different, so one is unused. Match: some longest answer pairs them; if one is paired with an earlier copy, re-pair it with the last one (same length). Not every longest answer does: ad and add."
+    },
+    {
+      "q": "Edit Distance, Distinct Subsequences, Interleaving String, Repeated Subarray: what's the one change to the table?",
+      "a": "72: a mismatch costs 1 + min(diagonal, up, left), a match is free, row 0 and column 0 count 0, 1, 2 … (bread → beard = 2). 115: count; a match adds the diagonal and up (ban in banana: 3). 97: yes/no; s3's next letter comes from up or left. 718: a mismatch resets to 0, the answer is the largest cell."
+    },
+    {
+      "q": "A one-row draft writes dp[j] = dp[j − 1] + 1 on a match. What does a stress test find?",
+      "a": "Test 102 of 600: text1 = \"a\", text2 = \"aa\": draft 2, brute force 1. Dropping the row index turned both the diagonal and the left cell into dp[j − 1], which already holds this row's value. Save the old value in prev before overwriting it, and all 600 pass."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "bread and beard have the same five letters. How long is their longest common subsequence?",
+      "code": "text1 = \"bread\"\ntext2 = \"beard\"",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "C. bead (b, e, a, d) is in both words, in order. 5 counts the shared letters but ignores their order; 2 is the longest run of touching letters (e a); matching bread's letters greedily into beard takes b, r, d: the r skips beard's e and a, so 3."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHY IS A MATCH SAFE?",
+      "prompt": "Both words end in d. What makes dp[5][5] = 1 + the diagonal safe?",
+      "code": "bread   b r e a d\nbeard   b e a r d\ndp[5][5] = 1 + dp[4][4]",
+      "options": [
+        "Some longest common subsequence pairs those two letters with each other",
+        "Every longest common subsequence uses both of those letters",
+        "The diagonal is always the largest of the three neighbours",
+        "A matching pair is always worth taking as early as possible"
+      ],
+      "answer": 0,
+      "explain": "A. If a longest answer uses neither last letter, adding that pair makes it longer: impossible. If it pairs one of them with an earlier copy, re-pair it with the last one: same length. B: for ad and add, a longest answer can pair ad's d with add's middle d. C: the diagonal is never bigger than up or left (br vs beard: diagonal 1, left 2). D: taking the r early gave 3, not 4."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · EDIT DISTANCE",
+      "prompt": "Inserting, deleting or replacing one letter costs one edit. What's the fewest edits that turn bread into beard?",
+      "code": "word1 = \"bread\"\nword2 = \"beard\"",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explain": "B. Delete the r (bead), then insert an r after the a (beard): 2. Moving a letter isn't one edit, it's a delete plus an insert; replacing r, e, a with e, a, r costs 3; 4 is the LCS length, not an edit count. The edit table's corner is 2."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "longest_common_subsequence(\"a\", \"aa\"): the draft returns 2, brute force 1. What went wrong?",
+      "code": "for j in range(1, len(text2) + 1):\n    if text1[i - 1] == text2[j - 1]:\n        dp[j] = dp[j - 1] + 1\n    else:\n        dp[j] = max(dp[j], dp[j - 1])",
+      "options": [
+        "The brute force miscounts repeated letters",
+        "The row needs one more cell",
+        "A match should add one to the better of up and left",
+        "dp[j − 1] was already overwritten in this row: it's the left cell, not the diagonal"
+      ],
+      "answer": 3,
+      "explain": "D. Dropping the row index turned both the diagonal dp[i − 1][j − 1] and the left cell dp[i][j − 1] into dp[j − 1]; at j = 2 it already holds this row's 1. Save the old value in prev before overwriting it, and all 600 tests pass. A: brute force is right, \"aa\" isn't in \"a\". B: the row has one cell per prefix of text2, and the fix keeps that size. C: max(up, left) + 1 also gives 2."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode sixteen. Two strings, one table.",
+          "v": "Title slam S02 · E16 // TWO STRINGS, ONE TABLE"
+        },
+        {
+          "id": "b",
+          "say": "When you diff two versions of a file, the tool lines them up by their longest common subsequence: the lines both versions keep, in the same order. Every other line was deleted, or inserted.",
+          "key": "the lines both versions keep",
+          "v": "DIFF · mean.py: version 1 (6 lines) and version 2 (7 lines) side by side; the 4 shared lines link in order (mint, each slanting down a row); version 1's other 2 lines turn red with −, version 2's other 3 mint with +; LONGEST COMMON SUBSEQUENCE: 4 LINES"
+        },
+        {
+          "id": "c",
+          "say": "That's LeetCode eleven forty-three: Longest Common Subsequence. Given two strings, return the length of the longest subsequence they share. A subsequence keeps the order, but may skip letters.",
+          "v": "Card LC 1143 · LONGEST COMMON SUBSEQUENCE (MEDIUM · ≈1700 EST.); example 1: text1 = \"abcde\", text2 = \"ace\" → 3; a c e light in abcde while b and d dim (skipped); \"aec\" ✗ (out of order)"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+          "key": "from constraints to stress test",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Each string has up to a thousand lowercase letters. That's about a million pairs of positions: one step for each pair would fit easily. Anything exponential won't.",
+          "key": "about a million pairs of positions",
+          "v": "Loop 1 lit; constraints 1 ≤ text1.length, text2.length ≤ 1000 · lowercase English letters; BUDGET: n × m = 1,000 × 1,000 = 10⁶ steps ≈ 0.1 s ✓ (a grid of pairs sweeps); 2ⁿ ✗"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force, anyway. Each letter of the shorter string is kept or skipped, so n letters make two to the n subsequences. Check each one against the other string, longest first. With twenty letters each, that's about two seconds. With thirty, almost an hour. On tiny strings, though, it's a perfect oracle.",
+          "v": "Loop 2 lit; brute.py (combinations + two pointers); the keep/skip tree of \"ace\": 8 subsequences; 20 LETTERS: 2²⁰ × 20 ≈ 2.1·10⁷ steps ≈ 2 s · 30 LETTERS: ≈ 3.2·10¹⁰ ≈ 54 min ✗; ✓ ORACLE FOR TINY STRINGS"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Two words with the same five letters: bread and beard. How long is their longest common subsequence?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; BREAD over BEARD as letter tiles; ? HOW LONG"
+        },
+        {
+          "id": "b",
+          "say": "C: four. Bead appears in both words, in order. Five ignores the order. Two is only the longest run of touching letters. And matching greedily from the left grabs the r, which skips the e and the a: just three.",
+          "key": "matching greedily from the left",
+          "v": "b-e-a-d link in order (mint) = 4 ✓ (= C); 5 ✗: linking all five letters crosses; 2: e a, a run of touching letters (amber bracket); greedy replay: b–b, r–r (amber), e and a find nothing to the right (red ✗), d–d: 3 ✗"
+        },
+        {
+          "id": "c",
+          "say": "Brute force can't scale, so shrink the question. Take the first i letters of bread and the first j letters of beard, and call their answer D P of i, j: one cell per pair of prefixes. With the empty prefix, that's six rows and six columns. An empty prefix shares nothing, so the first row and column are all zeros.",
+          "v": "The tiles fly into the headers: bread down the left (rows i = 1..5), beard across the top (columns j = 1..5); the 6 × 6 grid draws in; a probe cell (3, 2) lights its prefixes b r e and b e; dp[i][j] = LCS(text1[:i], text2[:j]); row 0 and column 0 fill with 0 (the empty prefix)"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "label": "The Last Letters",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. Compare the last letters of the two prefixes. Here, both end in e: pair them up, and add one to the answer without them. That's the cell diagonally up and to the left. Here, the last letters differ, so one of them must go. Drop either one, and keep the better: that's the cell above, or the cell to the left.",
+          "key": "Compare the last letters",
+          "v": "Loop 4 lit; lens 1: b r e | b e: e = e → drop both → b r | b = 1 → 1 + 1 = 2 (↖ diagonal); lens 2: b r e | b e a: e ≠ a → drop e: b r | b e a = 1 (↑ up) · drop a: b r e | b e = 2 (← left) → max = 2; the neighbour cells outline in the table"
+        },
+        {
+          "id": "b",
+          "say": "Now fill the table row by row. Every cell reads only cells that are already done: the one above, the one to the left, and the diagonal. The bottom-right corner holds the answer for the whole words: four.",
+          "key": "row by row",
+          "v": "The fill: a cursor runs row by row, each cell pulses the cells it reads; matches flash mint with a ↖ arrow, mismatches show the winning ↑ or ← arrow; corner = 4 ✓"
+        },
+        {
+          "id": "c",
+          "say": "To recover the letters, walk back from the corner. Every diagonal step is a matched letter. Read them backwards, and you get bead.",
+          "key": "walk back from the corner",
+          "v": "Traceback from the corner: ↖ d, ←, ↖ a, ↖ e, ↑, ↖ b; the matched letters light in both headers; B E A D"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "label": "Prove It",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. When the last letters differ, why is the better of up and left enough? Take a longest common subsequence. If it used both last letters, they'd have to be paired with each other, but they're different. So at least one is unused, and dropping it loses nothing.",
+          "key": "at least one is unused",
+          "v": "Loop 5 lit; CLAIM: mismatch → max(up, left); b r e | b e a with its longest answer b e linked; the two last letters e and a boxed; a link between them: e ≠ a ✗; a stays unused (dim); drop it → b r e | b e: still 2 = the left cell ✓"
+        },
+        {
+          "id": "b",
+          "say": "And when the last letters match, adding one to the diagonal is safe. Why?",
+          "checkpoint": "cp2",
+          "v": "Cell (5, 5): bread and beard both end in d; 1 + the diagonal; ? WHY SAFE"
+        },
+        {
+          "id": "c",
+          "say": "A: some longest answer pairs them. Take any longest answer. If it uses neither letter, adding that pair would make it longer: impossible. If it pairs one of them with an earlier copy, re-pair it with the last one: same length, still in order. Not every longest answer pairs them, but one always does.",
+          "key": "re-pair it with the last one",
+          "v": "ad | add: a longest answer links ad's d to add's middle d (EVERY ✗); the link slides to the last d: same length, still in order ✓; NOT EVERY · BUT SOME ✓ (= A)"
+        },
+        {
+          "id": "d",
+          "say": "Each cell costs one comparison. So the whole table takes n times m steps: a million when both strings have a thousand letters, about a tenth of a second.",
+          "key": "n times m steps",
+          "v": "ONE CELL = ONE COMPARISON; n × m = 10⁶ steps ≈ 0.1 s ✓ vs 2¹⁰⁰⁰ subsequences ✗ (bars on a log scale)"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Template & Variants",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Make the table one row and one column bigger, all zeros. Fill it row by row: a match takes the diagonal plus one, a mismatch takes the better of up and left. Return the bottom-right corner.",
+          "key": "Return the bottom-right corner",
+          "v": "Loop 6 lit; lcs.py types in; each phrase lights its lines; the bread × beard table beside it with the corner ringed"
+        },
+        {
+          "id": "b",
+          "say": "Edit Distance is the same table with three moves. Inserting, deleting or replacing a letter costs one each, and a match is free. The first row and column count up: an empty prefix needs one insert or delete per letter. How many edits turn bread into beard?",
+          "key": "the same table with three moves",
+          "checkpoint": "cp3",
+          "v": "#72 EDIT DISTANCE; the neighbour diagram: ↖ replace, ↑ delete, ← insert (+ 1 each), a match ↖ free; the table's row 0 and column 0 count 0 1 2 3 4 5, the other cells empty; ? BREAD → BEARD"
+        },
+        {
+          "id": "c",
+          "say": "B: two. Delete the r, then insert it after the a. Moving a letter isn't one edit, and three replaces cost three. Distinct Subsequences counts instead. When the letters match, use this letter or skip it, so add the diagonal and the cell above.",
+          "key": "the diagonal and the cell above",
+          "v": "The edit table fills (corner 2 ✓ = B); bread → bead → beard: − r, + r; A MOVE = 2 EDITS · 3 REPLACES = 3; #115: the diagram ↖ + ↑ on a match, ↑ otherwise, column 0 = 1; ban in banana: 3 ways light one by one"
+        },
+        {
+          "id": "d",
+          "say": "Interleaving String asks yes or no: the third string's next letter comes from the first string, from the cell above, or from the second, from the left. And when the shared part must be contiguous, a mismatch resets the cell to zero, and the answer is the biggest cell anywhere.",
+          "key": "resets the cell to zero",
+          "v": "#97: ↑ or ← if s3's next letter fits · TRUE / FALSE; #718: a mismatch → 0, a match ↖ + 1, the answer = the largest cell: bread × beard → e a = 2 (step three's 2)"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft that saves memory: one row, not the whole table. It drops the row index everywhere, so the diagonal becomes D P of j minus one. It passes all three LeetCode examples.",
+          "key": "one row, not the whole table",
+          "v": "Loop 7 lit; draft.py (one row); dp[i][j] = dp[i - 1][j - 1] + 1 → drop the row index → dp[j] = dp[j - 1] + 1; the three LC examples → 3 ✓ 3 ✓ 0 ✓"
+        },
+        {
+          "id": "b",
+          "say": "Test it against the brute force on tiny random strings: one letter, then two, up to six. A hundred per size, smallest first.",
+          "key": "tiny random strings",
+          "v": "stress.py (random strings of a and b; the oracle = step two's brute force); the terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test one hundred and two: text one is a, and text two is a, a. The draft says two. Brute force says one. What went wrong?",
+          "checkpoint": "cp4",
+          "v": "Terminal: tests 1–101 ✓; test 102 · text1 = \"a\", text2 = \"aa\" · draft 2 ≠ brute force 1 ✗; the one-row array dp = [0, 0, 0]"
+        },
+        {
+          "id": "d",
+          "say": "Dropping the row index merged two different cells. By the time the draft reads D P of j minus one, it holds this row's left cell, not the diagonal. Save the old value in prev before you overwrite it, and all six hundred tests pass.",
+          "key": "Save the old value in prev",
+          "v": "Trace: j = 1: dp[1] = 0 + 1 = 1; j = 2 reads dp[1] = 1 (THIS ROW: the left cell) → 2 ✗; the real diagonal was 0, already gone; fixed.py: prev = 0 · old = dp[j] · dp[j] = prev + 1 · prev = old; rerun 600 / 600 ✓"
+        },
+        {
+          "id": "e",
+          "say": "One letter against two was enough. The examples passed only because, at every match, the cell to the left still equalled the diagonal.",
+          "key": "One letter against two",
+          "v": "Mismatches per 100 tests by size; FIRST FAILURE: TEST 102 OF 600 · 1 LETTER VS 2; the examples: at every match, left = diagonal"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card 2-D DP · TWO STRINGS"
+        },
+        {
+          "id": "b",
+          "say": "One cell per pair of prefixes. Compare the last letters: a match takes the diagonal plus one, a mismatch drops one letter. Fill row by row, and read the corner. And stress test, smallest first.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Seven matches are queued, from Longest Common Subsequence at about seventeen hundred, up to Shortest Common Supersequence at about two thousand.",
+          "v": "Seven match cards: 1143 (IN THIS VIDEO) · 718 · 1035 · 97 · 72 · 115 · 1092 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: knapsack and interval DP.",
+          "v": "Teaser NEXT · S02 · E17 // KNAPSACK & INTERVAL DP"
+        }
+      ]
+    }
+  ]
+}

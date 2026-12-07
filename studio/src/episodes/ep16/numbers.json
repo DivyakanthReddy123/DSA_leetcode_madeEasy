@@ -1,0 +1,991 @@
+{
+ "open": {
+  "v1": [
+   "def mean(xs):",
+   "    n = len(xs)",
+   "    total = 0",
+   "    for x in xs:",
+   "        total += x",
+   "    return total / n"
+  ],
+  "v2": [
+   "def mean(xs):",
+   "    if not xs:",
+   "        return 0",
+   "    total = 0",
+   "    for x in xs:",
+   "        total += x",
+   "    return total / len(xs)"
+  ],
+  "kept": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "deleted": [
+   1,
+   5
+  ],
+  "inserted": [
+   1,
+   2,
+   6
+  ],
+  "shared": 4,
+  "ex1": {
+   "a": "abcde",
+   "b": "ace",
+   "pos": [
+    0,
+    2,
+    4
+   ],
+   "skipped": [
+    1,
+    3
+   ]
+  },
+  "nmax": 1000,
+  "cells": 1000000,
+  "cellSec": 0.1,
+  "brute": "def lcs_brute(text1, text2):\n    a, b = sorted((text1, text2), key=len)  # a is shorter\n    for k in range(len(a), 0, -1):          # longest first\n        for keep in combinations(range(len(a)), k):\n            i = 0                           # two pointers\n            for ch in b:\n                if i < k and a[keep[i]] == ch:\n                    i += 1\n            if i == k:                      # all k found\n                return k\n    return 0",
+  "bruteLines": {
+   "shorter": 2,
+   "longest": 3,
+   "subsets": 4,
+   "pointers": [
+    5,
+    8
+   ],
+   "found": [
+    9,
+    10
+   ]
+  },
+  "br": {
+   "10": {
+    "subs": 1024,
+    "steps": 10240,
+    "sec": 0.001024
+   },
+   "20": {
+    "subs": 1048576,
+    "steps": 20971520,
+    "sec": 2.097152
+   },
+   "30": {
+    "subs": 1073741824,
+    "steps": 32212254720,
+    "sec": 3221.225472
+   }
+  },
+  "min30": 54,
+  "dig1000": 302,
+  "leaves": [
+   "ace",
+   "ac",
+   "ae",
+   "a",
+   "ce",
+   "c",
+   "e",
+   ""
+  ]
+ },
+ "small": {
+  "a": "bread",
+  "b": "beard",
+  "lcs": 4,
+  "bead": "bead",
+  "beadA": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "beadB": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "shared": 5,
+  "run": 2,
+  "runAt": [
+   2,
+   1
+  ],
+  "greedy": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    4,
+    4
+   ]
+  ],
+  "greedySkip": [
+   2,
+   3
+  ],
+  "dp": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   [
+    0,
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    1,
+    2,
+    3,
+    3,
+    4
+   ]
+  ],
+  "probe": [
+   3,
+   2
+  ]
+ },
+ "reduce": {
+  "lens": {
+   "match": {
+    "cell": [
+     3,
+     2
+    ],
+    "diag": [
+     2,
+     1
+    ],
+    "a": "bre",
+    "b": "be",
+    "inner": 1,
+    "val": 2
+   },
+   "miss": {
+    "cell": [
+     3,
+     3
+    ],
+    "up": [
+     2,
+     3
+    ],
+    "left": [
+     3,
+     2
+    ],
+    "a": "bre",
+    "b": "bea",
+    "upv": 1,
+    "leftv": 2,
+    "val": 2
+   }
+  },
+  "fill": [
+   {
+    "i": 1,
+    "j": 1,
+    "k": "match",
+    "v": 1,
+    "win": "diag"
+   },
+   {
+    "i": 1,
+    "j": 2,
+    "k": "miss",
+    "v": 1,
+    "win": "left"
+   },
+   {
+    "i": 1,
+    "j": 3,
+    "k": "miss",
+    "v": 1,
+    "win": "left"
+   },
+   {
+    "i": 1,
+    "j": 4,
+    "k": "miss",
+    "v": 1,
+    "win": "left"
+   },
+   {
+    "i": 1,
+    "j": 5,
+    "k": "miss",
+    "v": 1,
+    "win": "left"
+   },
+   {
+    "i": 2,
+    "j": 1,
+    "k": "miss",
+    "v": 1,
+    "win": "up"
+   },
+   {
+    "i": 2,
+    "j": 2,
+    "k": "miss",
+    "v": 1,
+    "win": "tie"
+   },
+   {
+    "i": 2,
+    "j": 3,
+    "k": "miss",
+    "v": 1,
+    "win": "tie"
+   },
+   {
+    "i": 2,
+    "j": 4,
+    "k": "match",
+    "v": 2,
+    "win": "diag"
+   },
+   {
+    "i": 2,
+    "j": 5,
+    "k": "miss",
+    "v": 2,
+    "win": "left"
+   },
+   {
+    "i": 3,
+    "j": 1,
+    "k": "miss",
+    "v": 1,
+    "win": "up"
+   },
+   {
+    "i": 3,
+    "j": 2,
+    "k": "match",
+    "v": 2,
+    "win": "diag"
+   },
+   {
+    "i": 3,
+    "j": 3,
+    "k": "miss",
+    "v": 2,
+    "win": "left"
+   },
+   {
+    "i": 3,
+    "j": 4,
+    "k": "miss",
+    "v": 2,
+    "win": "tie"
+   },
+   {
+    "i": 3,
+    "j": 5,
+    "k": "miss",
+    "v": 2,
+    "win": "tie"
+   },
+   {
+    "i": 4,
+    "j": 1,
+    "k": "miss",
+    "v": 1,
+    "win": "up"
+   },
+   {
+    "i": 4,
+    "j": 2,
+    "k": "miss",
+    "v": 2,
+    "win": "up"
+   },
+   {
+    "i": 4,
+    "j": 3,
+    "k": "match",
+    "v": 3,
+    "win": "diag"
+   },
+   {
+    "i": 4,
+    "j": 4,
+    "k": "miss",
+    "v": 3,
+    "win": "left"
+   },
+   {
+    "i": 4,
+    "j": 5,
+    "k": "miss",
+    "v": 3,
+    "win": "left"
+   },
+   {
+    "i": 5,
+    "j": 1,
+    "k": "miss",
+    "v": 1,
+    "win": "up"
+   },
+   {
+    "i": 5,
+    "j": 2,
+    "k": "miss",
+    "v": 2,
+    "win": "up"
+   },
+   {
+    "i": 5,
+    "j": 3,
+    "k": "miss",
+    "v": 3,
+    "win": "up"
+   },
+   {
+    "i": 5,
+    "j": 4,
+    "k": "miss",
+    "v": 3,
+    "win": "tie"
+   },
+   {
+    "i": 5,
+    "j": 5,
+    "k": "match",
+    "v": 4,
+    "win": "diag"
+   }
+  ],
+  "path": [
+   {
+    "from": [
+     5,
+     5
+    ],
+    "to": [
+     4,
+     4
+    ],
+    "k": "diag"
+   },
+   {
+    "from": [
+     4,
+     4
+    ],
+    "to": [
+     4,
+     3
+    ],
+    "k": "left"
+   },
+   {
+    "from": [
+     4,
+     3
+    ],
+    "to": [
+     3,
+     2
+    ],
+    "k": "diag"
+   },
+   {
+    "from": [
+     3,
+     2
+    ],
+    "to": [
+     2,
+     1
+    ],
+    "k": "diag"
+   },
+   {
+    "from": [
+     2,
+     1
+    ],
+    "to": [
+     1,
+     1
+    ],
+    "k": "up"
+   },
+   {
+    "from": [
+     1,
+     1
+    ],
+    "to": [
+     0,
+     0
+    ],
+    "k": "diag"
+   }
+  ],
+  "letters": [
+   "d",
+   "a",
+   "e",
+   "b"
+  ]
+ },
+ "prove": {
+  "pa": "bre",
+  "pb": "bea",
+  "palign": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "ca": "ad",
+  "cb": "add",
+  "cells": 1000000,
+  "sec": 0.1,
+  "dig1000": 302,
+  "steps1000exp": 304
+ },
+ "template": {
+  "inter": {
+   "s1": "ab",
+   "s2": "cd",
+   "s3": "acbd",
+   "steps": [
+    {
+     "from": "s1",
+     "k": 0,
+     "cell": [
+      1,
+      0
+     ]
+    },
+    {
+     "from": "s2",
+     "k": 0,
+     "cell": [
+      1,
+      1
+     ]
+    },
+    {
+     "from": "s1",
+     "k": 1,
+     "cell": [
+      2,
+      1
+     ]
+    },
+    {
+     "from": "s2",
+     "k": 1,
+     "cell": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  "code": "def longest_common_subsequence(text1, text2):\n    n, m = len(text1), len(text2)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if text1[i - 1] == text2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[n][m]",
+  "lines": {
+   "sizes": 2,
+   "table": 3,
+   "rows": 4,
+   "cols": 5,
+   "match": [
+    6,
+    7
+   ],
+   "miss": [
+    8,
+    9
+   ],
+   "answer": 10
+  },
+  "ed": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    1,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    2,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   [
+    3,
+    2,
+    1,
+    2,
+    3,
+    3
+   ],
+   [
+    4,
+    3,
+    2,
+    1,
+    2,
+    3
+   ],
+   [
+    5,
+    4,
+    3,
+    2,
+    2,
+    2
+   ]
+  ],
+  "edv": 2,
+  "step1": "bead",
+  "ham": 3,
+  "repl": [
+   [
+    1,
+    "r",
+    "e"
+   ],
+   [
+    2,
+    "e",
+    "a"
+   ],
+   [
+    3,
+    "a",
+    "r"
+   ]
+  ],
+  "cs": "banana",
+  "ct": "ban",
+  "ways": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    4
+   ],
+   [
+    0,
+    3,
+    4
+   ]
+  ],
+  "cnt": [
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    1,
+    3,
+    3
+   ]
+  ],
+  "runs": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "rmax": 2,
+  "rcell": [
+   4,
+   3
+  ],
+  "variants": [
+   {
+    "id": 1143,
+    "match": "↖ + 1",
+    "miss": "max(↑, ←)",
+    "base": "0s",
+    "answer": "the corner"
+   },
+   {
+    "id": 72,
+    "match": "↖",
+    "miss": "1 + min(↖, ↑, ←)",
+    "base": "0, 1, 2 …",
+    "answer": "the corner"
+   },
+   {
+    "id": 115,
+    "match": "↖ + ↑",
+    "miss": "↑",
+    "base": "column 0 = 1",
+    "answer": "the corner"
+   },
+   {
+    "id": 97,
+    "match": "↑ or ←",
+    "miss": "if s3's letter fits",
+    "base": "dp[0][0] = True",
+    "answer": "the corner"
+   },
+   {
+    "id": 718,
+    "match": "↖ + 1",
+    "miss": "0",
+    "base": "0s",
+    "answer": "the largest cell"
+   }
+  ]
+ },
+ "stress": {
+  "ex1Matches": [
+   {
+    "ch": "a",
+    "cell": [
+     1,
+     1
+    ],
+    "left": 0,
+    "diag": 0
+   },
+   {
+    "ch": "c",
+    "cell": [
+     3,
+     2
+    ],
+    "left": 1,
+    "diag": 1
+   },
+   {
+    "ch": "e",
+    "cell": [
+     5,
+     3
+    ],
+    "left": 2,
+    "diag": 2
+   }
+  ],
+  "draft": "def longest_common_subsequence(text1, text2):\n    dp = [0] * (len(text2) + 1)         # one row\n    for i in range(1, len(text1) + 1):\n        for j in range(1, len(text2) + 1):\n            if text1[i - 1] == text2[j - 1]:\n                dp[j] = dp[j - 1] + 1   # the diagonal?\n            else:\n                dp[j] = max(dp[j], dp[j - 1])\n    return dp[-1]",
+  "fixed": "def longest_common_subsequence(text1, text2):\n    dp = [0] * (len(text2) + 1)         # one row\n    for i in range(1, len(text1) + 1):\n        prev = 0                        # old dp[j - 1]\n        for j in range(1, len(text2) + 1):\n            old = dp[j]                 # save it first\n            if text1[i - 1] == text2[j - 1]:\n                dp[j] = prev + 1        # the real diagonal\n            else:\n                dp[j] = max(dp[j], dp[j - 1])\n            prev = old\n    return dp[-1]",
+  "stressCode": "def random_pair(rng, n):            # letters a and b\n    t1 = ''.join(rng.choices('ab', k=rng.randint(1, n)))\n    t2 = ''.join(rng.choices('ab', k=rng.randint(1, n)))\n    return t1, t2\n\ndef stress(fast):\n    rng, test = random.Random(16), 0\n    for n in range(1, 7):               # small first\n        for _ in range(100):\n            test += 1\n            t1, t2 = random_pair(rng, n)\n            if fast(t1, t2) != lcs_brute(t1, t2):\n                return test, t1, t2\n    return f'all {test} tests pass'",
+  "first": {
+   "test": 102,
+   "n": 2,
+   "t1": "a",
+   "t2": "aa",
+   "draft": 2,
+   "brute": 1
+  },
+  "perSize": [
+   {
+    "n": 1,
+    "bad": 0
+   },
+   {
+    "n": 2,
+    "bad": 13
+   },
+   {
+    "n": 3,
+    "bad": 23
+   },
+   {
+    "n": 4,
+    "bad": 23
+   },
+   {
+    "n": 5,
+    "bad": 29
+   },
+   {
+    "n": 6,
+    "bad": 45
+   }
+  ],
+  "total": 600,
+  "draftTrace": [
+   {
+    "k": "start",
+    "row": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "k": "match",
+    "i": 1,
+    "j": 1,
+    "read": 0,
+    "v": 1,
+    "row": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "k": "match",
+    "i": 1,
+    "j": 2,
+    "read": 1,
+    "v": 2,
+    "row": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "fixedTrace": [
+   {
+    "k": "start",
+    "row": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "k": "match",
+    "i": 1,
+    "j": 1,
+    "prev": 0,
+    "old": 0,
+    "v": 1,
+    "row": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "k": "match",
+    "i": 1,
+    "j": 2,
+    "prev": 0,
+    "old": 0,
+    "v": 1,
+    "row": [
+     0,
+     1,
+     1
+    ]
+   }
+  ],
+  "draftLines": {
+   "row": 2,
+   "rows": 3,
+   "cols": 4,
+   "match": [
+    5,
+    6
+   ],
+   "bug": 6,
+   "miss": [
+    7,
+    8
+   ],
+   "answer": 9
+  },
+  "fixedLines": {
+   "prev0": 4,
+   "old": 6,
+   "diag": 8,
+   "prevOld": 11,
+   "answer": 12
+  },
+  "stressLines": {
+   "gen": [
+    1,
+    4
+   ],
+   "seed": 7,
+   "sizes": 8,
+   "hundred": 9,
+   "oracle": 12
+  }
+ },
+ "widths": {
+  "brute": {
+   "fs": 20,
+   "w": 880
+  },
+  "template": {
+   "fs": 20,
+   "w": 860
+  },
+  "draft": {
+   "fs": 20,
+   "w": 860
+  },
+  "fixed": {
+   "fs": 20,
+   "w": 860
+  },
+  "stress": {
+   "fs": 18,
+   "w": 800
+  }
+ },
+ "outro": {
+  "tWordPhrases": 126,
+  "tplFs": 24
+ }
+}
