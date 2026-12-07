@@ -18,6 +18,8 @@
 
   let cleanup = null;
   let current = null;
+  /** views with no tab of their own light up the tab they live under */
+  const HOME = { mock: "ranked", probe: "career", calibration: "lobby" };
 
   /* phones: bottom tab bar with the most-used destinations + a MORE sheet for the rest */
   const TABS = ["lobby", "briefings", "ranked", "raids", "review"];
@@ -189,7 +191,7 @@
   function route() {
     const { name, params } = OPT.parseHash();
     const view = OPT.views[name] || OPT.views.lobby;
-    current = OPT.views[name] ? name : "lobby";
+    current = OPT.views[name] ? HOME[name] || name : "lobby";
     if (typeof cleanup === "function") {
       try {
         cleanup();
