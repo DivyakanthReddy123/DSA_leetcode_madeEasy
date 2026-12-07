@@ -410,3 +410,30 @@ real-device phone testing.
   audio and timings are unchanged.
 - Started (agent): **research #16 Mock Room**, a 45-minute think-aloud interview on a hidden-pattern problem, with
   Claude as the interviewer through copied prompts and a 4-axis rubric.
+
+## 2026-12-06 (evening) — research #16 Mock Room; S02 · E16 started
+- After the 19:50 reset the monitor came back on. The paused Mock Room agent's edits were scanned (its `depth.css`
+  change is only the block `gen_softcut.py` regenerates for the new `.mk-ph` cut), then the agent was resumed.
+- **Research #16 — Mock Room** is done (`#/mock`; Ranked's fifth mode card, MOCK INTERVIEW):
+  - the pick: one unplayed problem from briefings you've watched, ≈ 55 % to win (a bell curve, Medium preferred),
+    never one whose title names a pattern (12 of 133 today), a seeded draw among the 4 best fits; one reroll, fixed
+    for the day so reloading can't buy more
+  - a 45-minute clock kept from the start time (it survives reloads and keeps running with the tab closed), an UMPIRE
+    phase strip (5 / 10 / 20 / 10 min), a time-stamped think-aloud log and a code box (Tab = 4 spaces)
+  - Claude as the interviewer through 5 copy-paste prompts (START, I'M STUCK, CHECK MY APPROACH, WRAP UP, SCORE ME).
+    None names the pattern, topic or family, checked for all 121 problems that can be picked. Each I'M STUCK copy is
+    a hint; a re-copy within 30 s isn't counted twice
+  - the debrief: score yourself on 4 axes first, then Claude (paste its SCORES line); yours lock once Claude's are in;
+    the gap, the outcome (SOLVED / PARTIAL / NOT SOLVED) and an optional pattern call
+  - recorded through Ranked's shared `recordMatch` as a rated first attempt (PARTIAL is a new outcome scoring 0.35);
+    a miss becomes an upsolve; Ranked and contests wait while an interview is open
+  - opens at ⌈60 % × Season 2's planned briefings⌉ = 9, with OPEN ANYWAY. The lobby resumes or scores an open
+    interview, Plan nudges every 7 days (not on rest days), and Career has a new section 05 MOCK ROOM (interviews
+    toward the 5 before real ones, the last rubric, a trend per axis, the calibration gap); 2 awards, FIRST INTERVIEW
+    and FULL LOOP
+  - `tools/check_mock.js` (133 checks), independent of the bank's size
+- Lead fixes on top: COPY SCORE ME no longer gets the main-action glow (FINISH has it); `.mk-note`'s margin reset no
+  longer swallows `.mt-s`; Review's upsolve card rounds the interview time like the results screen (01:29, not
+  01:28); Review's empty UPSOLVE state mentions interviews too.
+- Started (agent): **S02 · E16 "Two Strings, One Table"** (2-D DP on two strings: LCS, edit distance, counting and
+  yes/no variants).
