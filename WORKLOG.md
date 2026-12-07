@@ -547,3 +547,60 @@ real-device phone testing.
 - Render 2: 0 flickers, 0 static stretches and 1 pop exactly at the threshold (strength 6.0 at 4:32.1). It is the
   eased start of a lane swap, and the frames show no jump.
 - Next: **S02 · E19 "Bits"**. The bank has no bit-manipulation pattern family yet, so one is added first.
+
+## 2026-12-07 (afternoon) — S02 · E19 "Bits", the Season 02 finale
+- Before E19, the lead added a "Bit manipulation" pattern family (`bits`): prefixes "Bit manipulation" and "Bits"
+  (the second keeps titles like "Counting Bits" out of the Mock Room), confusable with hash-map, prefix and dp-1d.
+- The E19 agent started at 12:25 and paused at 50% usage (13:13), after 48 full-resolution stills. The resume job
+  ran after the usage reset (16:35). Before resuming the agent, the lead scanned its uncommitted files:
+  - 7 new problems with unique ids, topic "foundations" and "Bit manipulation…" patterns
+  - no premium problems, and nothing already in the bank edited
+  - every hint checked by hand, including 371's 32-bit mask and sign fix and the operator precedence in 421's
+    set lookup
+  - the scripts run hint code in `python -I`, with no network calls
+  - one voice-only say-fix, "XOR" → "ex-or"; no earlier script contains the word, so no cached audio changes
+  - three small fixes sent back: tag every match the video works through IN THIS VIDEO (191, 268 and 260 were
+    untagged), reword cp4's option-D explanation, and correct a stale rating in an unspoken note
+- **S02 · E19 "Bits"** is done: three laps of the solver's loop.
+  - XOR, worked on LC 136 Single Number:
+    - constraints: up to 3·10⁴ numbers, in linear time and constant extra space
+    - brute force: a dictionary of counts (up to 15,000 keys) or every pair (about 9·10⁸ checks, ≈ 90 s); both
+      stay as oracles for tiny lists
+    - small cases: [4, 1, 2, 1, 2] in binary, column by column. A pair's 1 bits come in twos, so the loner has a
+      1 wherever a column holds an odd number of 1s → 100 = 4
+    - reduce: that column rule is XOR, so x ^ x = 0 and x ^ 0 = x; prove: order and grouping don't matter, and
+      the running XOR goes 0 → 4 → 5 → 7 → 6 → 4
+    - template: one running XOR, matched against the dictionary on 1,000 random lists with negatives. Each
+      cousin is one change:
+      - XOR in 0..n too (268)
+      - split on the lowest 1 bit of x = a ^ b, x & −x, and XOR each group (260)
+  - Counting bits, worked on LC 338 (lap 2):
+    - n & (n − 1) clears the lowest 1 bit (44 & 43 = 40), so LC 191's loop runs once per 1 bit: 3 rounds for 44,
+      not 6
+    - dp[i] = dp[i >> 1] + (i & 1) fills 0..n in one pass; it matches bin(i).count("1") on all 100,001 numbers
+      up to 10⁵
+  - Bitwise addition, worked on LC 371 Sum of Two Integers (lap 3):
+    - XOR adds without the carries, and (a & b) << 1 is the carries; in 32 bits they fall off the end within 32
+      rounds
+    - stress test: the textbook loop, capped at 100 rounds, passes both LeetCode examples. The first failure is
+      test 9 of 800, (−1, 1), still carrying, because Python's integers never overflow. A 32-bit mask every round
+      and a sign fix, `a if a <= 0x7FFFFFFF else ~(a ^ MASK)`, pass all 800
+  - The outro shows the pattern card and the seven matches (421 Maximum XOR as the stretch), then lights the
+    fourteen Season 02 episodes and points to the Mock Room. No teaser.
+  - 7:55 long (475.3 s), 950 words, 137 wpm while speaking, 4 checkpoints (answers D, B, A, C), 6 flashcards.
+- 7 new problems (bank 154 → 161), all topic "foundations", in the bits family. None has a zerotrac rating, so all
+  are estimates:
+  - 191 and 268 (1200), 136 (1250), 338 (1300) and 260 (1650): each the mean of zerotrac's ratings for one or two
+    contest problems with the same idea (LC 1342, 2595, 1486, 1720, 2220, 2425, 2317), rounded to 50
+  - judgement calls: 371 (1700, a notch above 260) and 421 (2000, STRETCH; well below LC 2935 and 1707, which add
+    a window or offline queries to the same greedy)
+- Motion:
+  - the quarter-scale draft flagged 57 pops, 2 flickers and 3 static holds. Re-rendered at full resolution, 53 of
+    54 events were draft artifacts. The real one: a right-aligned round counter jumped one character going from
+    ROUND 9 to ROUND 10 (counters are now fixed-width)
+  - two more were fixed from the audit's timings alone: a scan band that jumped from bit 16 back to bit 0 (it now
+    sweeps back and forth) and the outro clock's digits (they now cross-fade)
+  - every hold of 4 s or more and every chart with moving lines was checked at full resolution before render 1
+    (24 windows, 10,283 frames): 5 static stretches, fixed with reading waves and stronger sheens
+  - render 1 of 2 was clean (0 pops, 0 flickers, 0 static stretches), so render 2 wasn't needed
+- Season 02 is complete: 14 episodes (E06–E19), 161 ranked problems, 22 pattern families. Nothing else is queued.
