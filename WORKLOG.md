@@ -437,3 +437,34 @@ real-device phone testing.
   01:28); Review's empty UPSOLVE state mentions interviews too.
 - Started (agent): **S02 · E16 "Two Strings, One Table"** (2-D DP on two strings: LCS, edit distance, counting and
   yes/no variants).
+
+## 2026-12-07 — S02 · E16 "Two Strings, One Table"; two Mock Room fixes
+- The 00:55 resume job fired after the reset. The 5-minute monitor came back on; the paused E16 agent's files were
+  scanned (7 new problems, unique ids, topic "dp", "2D" patterns) and the agent was resumed.
+- Lead fixes while it rendered:
+  - nav: views without a tab of their own light the tab they live under (`#/mock` → RANKED, `#/probe` → CAREER,
+    `#/calibration` → PLAY), on desktop and in the phone tab bar (88bb73f)
+  - Ranked: SPEEDRUN no longer fires from a Mock Room interview, a 45-minute think-aloud; its win awards still count
+    (59599cb)
+- **S02 · E16 "Two Strings, One Table"** is done: 2-D DP on two strings, worked on LC 1143. The solver's loop, step by
+  step:
+  - constraints: both strings up to 1,000 letters
+  - brute force: every subsequence of one string checked against the other (2ⁿ × m)
+  - small cases: bread × beard by hand, one index per prefix, row 0 and column 0 for the empty prefix; the corner is
+    4 and walking back gives "bead"
+  - reduce: compare the last letters; a match takes 1 + the diagonal, a mismatch max(up, left)
+  - prove: some longest answer pairs a matching last pair (not every one: ad vs add); when they differ, one of them is
+    unused
+  - template: bottom-up, then the one-row table that must save the old diagonal; variants for edit distance (bread →
+    beard is 2 edits), counting (115), yes/no (97), runs that reset to 0 (718) and walking the table back (1092)
+  - stress test: the one-row draft writes `dp[j] = dp[j − 1] + 1` on a match. It passes all three LeetCode examples;
+    the first mismatch is test 102 of 600, "a" vs "aa": the draft says 2, brute force 1.
+  - 7:52 long, 141 wpm, 4 checkpoints (answers C, A, B, D), 6 flashcards.
+- 7 new problems (bank 133 → 140): 583 (1650), 718 (1700), 516 (1750), 1035 (1800, zerotrac), 97 (1850), 115 (1900)
+  and 1092 (2000, zerotrac, STRETCH); the rest are estimates. All topic "dp", in the existing 2-D DP family; 583 and
+  516 are practice extras (not on the match cards). The curriculum's 221 and 329 were left out: grid tables, not two
+  strings.
+- Motion: render 1 had 7 flickers and 5 static stretches of 5.7–8.1 s. The agent replaced jumping cursors with a pulse
+  wave, kept the scan box steady, let the probe walk neighbouring cells, swept soft sheen bands over the panel being
+  discussed and used fading overlays for highlights; render 2 audits at 0 pops, 0 flickers, 0 static stretches.
+- Next: **S02 · E17 "Knapsack & Interval DP"**.
