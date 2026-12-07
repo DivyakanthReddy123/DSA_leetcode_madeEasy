@@ -1,0 +1,350 @@
+{
+  "id": "ep18",
+  "series": "season02",
+  "code": "S02 · E18",
+  "title": "Intervals & Sweep",
+  "tagline": "Merge: sort by start, then one pass. Sweep: +1 at each start, −1 just after each end, and the answer is the running count's peak.",
+  "topic": "greedy",
+  "level": 18,
+  "ratingBand": [
+    1450,
+    2300
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: up to 10⁴ intervals, so sorting costs about 1.3·10⁵ steps, while merging overlapping pairs until nothing changes checks 5·10⁷ pairs per pass and takes hours in the worst case",
+    "Merge six intervals by hand on a number line, then sort by start and sweep once: an interval joins the open block when it starts at or before the block's end, and a finished block never grows again",
+    "Change one thing per cousin: insert into a sorted list (57), intersect two sorted lists with two pointers (986), keep the most by sorting on the end (435 / 452); stress test a draft that forgets the max",
+    "Sweep line on 2406: +1 at each start, −1 just after each end, −1 first on ties; the peak of the running count is the fewest groups, proved in both directions"
+  ],
+  "matches": [
+    1094,
+    56,
+    986,
+    57,
+    2406,
+    2251,
+    1851
+  ],
+  "patternCard": {
+    "name": "INTERVALS & SWEEP",
+    "rules": [
+      "SORT BY START — then merge in one pass",
+      "GROW — the end becomes max(end, e)",
+      "SORT BY END — to keep the most",
+      "EVENTS — +1 at l, −1 just after r",
+      "SWEEP — read the running count"
+    ],
+    "template": "iv.sort()                            # MERGE: by start\nout = []\nfor s, e in iv:\n    if out and s <= out[-1][1]:      # overlap: grow\n        out[-1][1] = max(out[-1][1], e)\n    else:\n        out.append([s, e])           # gap: new block\nev = sorted([(l, 1) for l, r in iv] +    # SWEEP\n            [(r + 1, -1) for l, r in iv])\ncount = peak = 0\nfor _, d in ev:                      # ties: -1 first\n    count += d\n    peak = max(peak, count)"
+  },
+  "flashcards": [
+    {
+      "q": "Merge Intervals (LC 56): what do the constraints say, and what does brute force cost?",
+      "a": "Up to 10⁴ intervals, so sorting is about 1.3·10⁵ steps. Brute force merges any two that overlap and repeats, because a merge can create a new overlap: one pass checks about 5·10⁷ pairs (≈ 5 s), and the worst case takes hours. Keep it as the oracle for tiny lists."
+    },
+    {
+      "q": "Why does sorting by start let one pass merge everything?",
+      "a": "Walk left to right with one open block. An interval that starts at or before the block's end joins it, and the end becomes the larger of the two ends. Once an interval starts past the end, every later one starts even further right, so a finished block never grows again. [6, 8], [1, 3], [9, 11], [5, 6], [13, 14], [2, 5] → [1, 8], [9, 11], [13, 14]."
+    },
+    {
+      "q": "Insert Interval (LC 57) and Interval List Intersections (LC 986): what is the one change from merging?",
+      "a": "57: the list is already sorted and disjoint, so copy the intervals that end before the new one, absorb the ones that overlap it (the smaller start, the larger end), then copy the rest: O(n), no sort. 986: two pointers; two intervals overlap from the later start to the earlier end; then advance the one that ends first."
+    },
+    {
+      "q": "A merge draft sets the end to e instead of max(end, e). What does a stress test find?",
+      "a": "Test 105 of 800: [[2, 3], [1, 8]]: draft [[1, 3]], brute force [[1, 8]]. Sorted, [2, 3] sits inside [1, 8], and end = e cut the block back to 3. With the max, all 800 pass. All three LeetCode examples never fired the bug."
+    },
+    {
+      "q": "Divide Intervals Into Minimum Number of Groups (LC 2406): why is the answer the peak of the sweep?",
+      "a": "At the peak, that many intervals share one point, so each needs its own group. Sweeping left to right and reusing any group that has come free, a new group opens only when every open group is busy, so you never need more than the peak. Example 1: [[5, 10], [6, 8], [1, 5], [2, 3], [1, 10]] → 3."
+    },
+    {
+      "q": "Sweep events with inclusive ends: where does the −1 go, and which event wins a tie?",
+      "a": "+1 at the start l, −1 at r + 1, just after the end, because r itself is still covered. At the same coordinate the −1 goes first (Python's tuple sort does it): [1, 5] is over by 6, so [6, 8] can take its group. Counting the +1 first gives 4 instead of 3 on example 1."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "Six intervals, in no particular order. How many blocks do they merge into?",
+      "code": "[6, 8], [1, 3], [9, 11], [5, 6], [13, 14], [2, 5]",
+      "options": [
+        "6: no two neighbours in the list overlap",
+        "2: [1, 11] and [13, 14]",
+        "3: [1, 8], [9, 11] and [13, 14]",
+        "5: [5, 6] only touches [2, 5] and [6, 8]"
+      ],
+      "answer": 2,
+      "explain": "C. Sorted, [1, 3] and [2, 5] overlap, then [5, 6] and [6, 8] touch, and touching counts, so one block runs from 1 to 8. [9, 11] starts after 8, and [13, 14] after 11. A: neighbours in the given order never overlap, but that order hides the overlaps. B: 8 and 9 are different points with a gap between them. D: touching counts here: LeetCode merges [1, 4] and [4, 5] into [1, 5]."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHICH POINTER MOVES?",
+      "prompt": "A[i] = [5, 10] and B[j] = [1, 5] overlap in [5, 5]. Which pointer moves next?",
+      "code": "A = [[0, 2], [5, 10], [13, 23], [24, 25]]\nB = [[1, 5], [8, 12], [15, 24], [25, 26]]",
+      "options": [
+        "j: [1, 5] ends first, so nothing later in A can meet it",
+        "i: [5, 10] starts later",
+        "Both: their overlap has been counted",
+        "i: [5, 10] ends later"
+      ],
+      "answer": 0,
+      "explain": "A. Every later interval in A starts after 10, past 5, so [1, 5] is done; [5, 10] stays, because [8, 12] still meets it. B and D move i, and the walk never sees [8, 10] = [5, 10] ∩ [8, 12]. C: advancing both skips [8, 10] too."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT WENT WRONG?",
+      "prompt": "merge([[2, 3], [1, 8]]): the draft returns [[1, 3]], brute force [[1, 8]]. What went wrong?",
+      "code": "for s, e in intervals:          # sorted by start\n    if out and s <= out[-1][1]:\n        out[-1][1] = e\n    else:\n        out.append([s, e])",
+      "options": [
+        "Brute force is wrong: [1, 8] and [2, 3] don't overlap",
+        "The list should be sorted by end, not by start",
+        "With < instead of <=, [2, 3] would start its own block",
+        "[2, 3] sits inside the block, and end = e cut it back to 3"
+      ],
+      "answer": 3,
+      "explain": "D. [2, 3] lies inside [1, 8], so it should change nothing: keep the larger end, out[-1][1] = max(out[-1][1], e), and all 800 tests pass. A: 2 ≤ 8 and 1 ≤ 3, so they overlap, and [1, 8] covers both. B: sorted by end, [2, 3] comes first and the draft returns [[2, 8]], still wrong. C: 2 < 8 as well, so [2, 3] still joins, and the end still drops to 3."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHO GOES FIRST?",
+      "prompt": "In example 1, [1, 5] puts its −1 at 6, the same spot as [6, 8]'s +1. Which should the sweep count first?",
+      "code": "intervals = [[5, 10], [6, 8], [1, 5], [2, 3], [1, 10]]\nx = 6:  -1 from [1, 5]    +1 from [6, 8]",
+      "options": [
+        "The +1: a new interval always counts first",
+        "The −1: [1, 5] is over, so its group is free",
+        "Either: the peak is 3 both ways",
+        "Whichever interval comes first in the input"
+      ],
+      "answer": 1,
+      "explain": "B. [1, 5] holds the numbers 1 to 5, so by 6 its group is free and [6, 8] can take it: the peak is 3. A: the +1 first lifts the count to 4 at 6, though [1, 5] and [6, 8] share no number. C: one order gives 4, the other 3. D: [6, 8] comes before [1, 5] in the input, so its +1 would go first: 4 again. Python's tuple sort puts (6, −1) before (6, 1) by itself."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode eighteen. Intervals and sweep.",
+          "v": "Title slam S02 · E18 // INTERVALS & SWEEP"
+        },
+        {
+          "id": "b",
+          "say": "Five meetings, drawn as bars on a timeline. Two questions. Which stretches of the day are busy? Merge the bars that overlap. And how many rooms do they need? Sweep a line across, and count.",
+          "key": "Merge the bars that overlap",
+          "v": "A timeline 8:00–18:00 with five meeting bars (9–11, 10–12, 13–16, 14–17, 15–16); BUSY? the bars drop into one row and fuse: 9–12 · 13–17; ROOMS? a sweep line crosses the day with a live count, peaking at 3 during 15–16 → 3 ROOMS"
+        },
+        {
+          "id": "c",
+          "say": "The first is LeetCode fifty-six: Merge Intervals. Merge every pair that overlaps, and return the blocks. Touching counts: one to four and four to five become one to five.",
+          "key": "Touching counts",
+          "v": "Card LC 56 · MERGE INTERVALS (MEDIUM · ≈1550 EST.); example 1 on a number line: [1, 3] [2, 6] [8, 10] [15, 18] → [1, 6] [8, 10] [15, 18]; example 2: [1, 4] + [4, 5] → [1, 5] (touching counts)"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop on both questions: seven steps, from constraints to stress test.",
+          "key": "the solver's loop on both questions",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to ten thousand intervals. Sorting them takes about a hundred and thirty thousand steps. That fits.",
+          "key": "Up to ten thousand intervals",
+          "v": "Loop 1 lit; constraints 1 ≤ intervals.length ≤ 10⁴ · 0 ≤ start ≤ end ≤ 10⁴; SORT: n · log₂ n ≈ 1.3·10⁵ steps ≈ 0.01 s ✓"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force. Merge any two that overlap, and repeat, because a merge can create a new overlap. One pass over ten thousand intervals checks fifty million pairs, and the worst case takes hours. On tiny lists, it's a perfect oracle.",
+          "key": "the worst case takes hours",
+          "v": "Loop 2 lit; brute.py (every pair, merge, start over); [1, 3] [5, 7] [2, 6]: pass 1 merges [1, 3] + [2, 6] → [1, 6], which now overlaps [5, 7] → pass 2 → [1, 7]; ONE PASS: C(10⁴, 2) ≈ 5·10⁷ pairs ≈ 5 s · WORST CASE ≈ 1.25·10¹¹ checks ≈ 3.5 h ✗; ✓ ORACLE FOR TINY LISTS"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. Six intervals, in no particular order. How many blocks do they merge into?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; a number line 0–15; six bars in input order, one lane each: [6, 8] [1, 3] [9, 11] [5, 6] [13, 14] [2, 5]; ? HOW MANY BLOCKS"
+        },
+        {
+          "id": "b",
+          "say": "C: three. One to three and two to five overlap. Five to six and six to eight only touch, but touching counts, so one block runs from one to eight. Nine to eleven starts after eight, and thirteen to fourteen stands alone. In the given order, no neighbours overlap: the order hides them.",
+          "key": "the order hides them",
+          "v": "C ✓; links light between the pairs: [1, 3]–[2, 5] OVERLAP, [2, 5]–[5, 6] and [5, 6]–[6, 8] TOUCH; mint blocks under the axis: [1, 8] · [9, 11] · [13, 14]; the gap 8 | 9; neighbours in the given order: none overlap ✗ (= A)"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "label": "Sort by Start",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. Sort by start, then walk left to right with one open block. If the next interval starts at or before the block's end, it joins, and the end stretches to the farther end. If it starts after, the block is done: open a new one.",
+          "key": "Sort by start",
+          "v": "Loop 4 lit; the bars glide into start order; a cursor walks them one by one; the open block grows [1, 3] → [1, 5] → [1, 6] → [1, 8] (s ≤ end ✓ each time); [9, 11]: 9 > 8 → the block locks, a new block opens; [13, 14] the same"
+        },
+        {
+          "id": "b",
+          "say": "Step five: prove it. Can a finished block ever grow again? Every later interval starts at or after the one that closed it, so past the block's end. Nothing reaches back: one pass finds every block.",
+          "key": "Nothing reaches back",
+          "v": "Loop 5 lit; the locked block [1, 8]; [9, 11] closed it (9 > 8); every later start ≥ 9 > 8 (arrows point right); NOTHING REACHES BACK ✓ ONE PASS"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Template & Variants",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Sort. If an interval starts by the last block's end, stretch that end to the larger of the two. Otherwise, append a new block. The sort is the cost: O(n log n).",
+          "key": "stretch that end to the larger",
+          "v": "Loop 6 lit; merge.py types in; each phrase lights its lines; the six sorted bars and their three blocks beside it; O(n log n) SORT + O(n) PASS"
+        },
+        {
+          "id": "b",
+          "say": "Each cousin is one change away. Already sorted and disjoint, plus one new interval: that's Insert Interval. Copy the ones that end before it, absorb the ones that overlap it, then copy the rest. No sort: O(n).",
+          "key": "one change away",
+          "v": "#57 INSERT INTERVAL: [1, 2] [3, 5] [6, 7] [8, 10] [12, 16] + new [4, 8]; BEFORE [1, 2] copied · OVERLAP [3, 5] [6, 7] [8, 10] absorbed → [3, 10] · AFTER [12, 16] copied; NO SORT: O(n)"
+        },
+        {
+          "id": "c",
+          "say": "Two sorted lists: Interval List Intersections. Two intervals overlap from the later start to the earlier end. Then one pointer moves on. Which one?",
+          "checkpoint": "cp2",
+          "v": "#986: rows A and B on a number line 0–26 (example 1); pointers i, j; [0, 2] ∩ [1, 5] = [1, 2], A ends first → i; [5, 10] ∩ [1, 5] = [5, 5] (the later start, the earlier end); ? WHICH POINTER MOVES"
+        },
+        {
+          "id": "d",
+          "say": "A: advance j. One to five ends first, so it can't reach anything later in the other list. And to keep the most intervals with no overlap, sort by end instead: season one's greedy. The earliest end leaves the most room.",
+          "key": "sort by end instead",
+          "v": "A ✓; j moves; the walk finishes: [1, 2] [5, 5] [8, 10] [15, 23] [24, 24] [25, 25]; MERGE → SORT BY START · KEEP THE MOST → SORT BY END (#435 · #452, S01·E05: the earliest end leaves the most room)"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step seven: stress test. Here's a first draft, typed fast: on an overlap, it sets the end to the new interval's end. On our six, the new end was always the bigger one, and it passes all three LeetCode examples.",
+          "key": "it passes all three LeetCode examples",
+          "v": "Loop 7 lit; draft.py (out[-1][1] = e); the three LC examples → ✓ ✓ ✓"
+        },
+        {
+          "id": "b",
+          "say": "Test it against brute force on tiny random lists: one interval, then two, up to eight. A hundred per size, smallest first.",
+          "key": "smallest first",
+          "v": "stress.py (random intervals inside 0–9; the oracle = step two's brute force); the terminal opens"
+        },
+        {
+          "id": "c",
+          "say": "The first mismatch is test one hundred and five: just two to three, and one to eight. The draft says one to three. Brute force says one to eight. What went wrong?",
+          "checkpoint": "cp3",
+          "v": "Terminal: tests 1–104 ✓; test 105 · [[2, 3], [1, 8]] · draft [[1, 3]] ≠ brute force [[1, 8]] ✗; the two bars on a number line"
+        },
+        {
+          "id": "d",
+          "say": "D: sorted, one to eight comes first, and two to three sits inside it. It should change nothing, but the draft cut the end back to three. Keep the larger end, and all eight hundred tests pass.",
+          "key": "Keep the larger end",
+          "v": "Replay: block [1, 8]; [2, 3] joins (2 ≤ 8); end = 3 → the block shrinks to [1, 3] ✗; fixed.py: max(8, 3) = 8 → [1, 8] ✓; rerun 800 / 800 ✓"
+        }
+      ]
+    },
+    {
+      "id": "sweep",
+      "label": "The Sweep Line",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Second question, second lap. LeetCode twenty-four oh six: put the intervals into groups, so no two in a group share a number. The ends are inclusive: one to five and five to eight share the five. What's the fewest groups?",
+          "key": "The ends are inclusive",
+          "v": "Card LC 2406 · DIVIDE INTERVALS INTO MINIMUM NUMBER OF GROUPS (MEDIUM · ≈1700); [1, 5] and [5, 8] share 5 (red point) → different groups"
+        },
+        {
+          "id": "b",
+          "say": "Steps one to three. Up to a hundred thousand intervals. Brute force tries every way to split them into groups, and twelve intervals already have over four million. In LeetCode's first example, three intervals cover the point five, so they need three groups. Is the answer always the most intervals over one point?",
+          "key": "the most intervals over one point",
+          "v": "Loop 1 → 2 → 3 (second lap); n ≤ 10⁵, ends ≤ 10⁶; BRUTE: every grouping, Bell(12) = 4,213,597 ✗ (oracle only); example 1 [5, 10] [6, 8] [1, 5] [2, 3] [1, 10] on a number line; a probe at 5 crosses three bars → ≥ 3 GROUPS; ? THE MOST OVER ONE POINT"
+        },
+        {
+          "id": "c",
+          "say": "Step four: reduce. Counting every point is a hundred billion steps, but the count only changes at the ends. So each interval becomes two events: plus one at its start, and minus one just after its end. Sort them, sweep left to right with a running count, and keep the peak.",
+          "key": "minus one just after its end",
+          "v": "Loop 4 lit; EVERY POINT: 10⁵ × 10⁶ = 10¹¹ ✗; each bar drops a +1 at l and a −1 at r + 1; the events sort into a strip; the sweep line slides across, each event pulses as it is counted; a running-count step chart grows; PEAK 3"
+        },
+        {
+          "id": "d",
+          "say": "Two events can share a spot. One to five ends, so its minus one sits at six, right where six to eight starts. Which should the sweep count first?",
+          "checkpoint": "cp4",
+          "v": "Zoom on x = 6: −1 from [1, 5] and +1 from [6, 8]; ? WHICH FIRST"
+        },
+        {
+          "id": "e",
+          "say": "B: the minus one. One to five is over, so its group is free for six to eight. Count the plus first, and the peak says four, not three.",
+          "key": "its group is free",
+          "v": "B ✓; at 6: −1 first → 2 → 3 ✓; the +1 first (ghost, red) → 4 ✗; tuples sort (6, −1) before (6, 1)"
+        }
+      ]
+    },
+    {
+      "id": "peak",
+      "label": "Why the Peak",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step five: prove it. At the peak, that many intervals share one point, so no fewer groups will do. And sweeping left to right, reuse any group that has come free. A new group opens only when every group is busy, so never more than the peak.",
+          "key": "never more than the peak",
+          "v": "Loop 5 lit; ≥: the three bars over 5 → three different groups; ≤: the intervals in start order fill group lanes G1 G2 G3, reusing a freed lane ([5, 10] takes [2, 3]'s, [6, 8] takes [1, 5]'s); a new lane only when all are busy → 3 = THE PEAK"
+        },
+        {
+          "id": "b",
+          "say": "Step six: two events each, one sort, one sweep: O(n log n). Step seven: against brute force on a thousand tiny lists, every answer matches.",
+          "key": "every answer matches",
+          "v": "Loop 6 → 7; groups.py types in (events, sort, running count, peak); 1,000 / 1,000 ✓ vs every grouping"
+        },
+        {
+          "id": "c",
+          "say": "The sweep reaches further. Car Pooling checks the running count against a capacity. Flowers in Full Bloom reads the count at each arrival, with binary search. And the stretch, Minimum Interval to Include Each Query, sweeps the sorted queries with a heap.",
+          "key": "The sweep reaches further",
+          "v": "Three cards: #1094 CAR POOLING (count ≤ capacity) · #2251 FLOWERS IN FULL BLOOM (count at each arrival: bisect the sorted starts and ends) · #1851 MINIMUM INTERVAL TO INCLUDE EACH QUERY (STRETCH: sorted queries + a heap of (size, end))"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Your Turn",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card INTERVALS & SWEEP"
+        },
+        {
+          "id": "b",
+          "say": "Sort by start to merge, and grow each block to the farther end. Sort by end to keep the most. To sweep, add one at each start, take one away just after each end, and read the answer off the running count.",
+          "v": "Rules light one by one"
+        },
+        {
+          "id": "c",
+          "say": "Seven matches are queued, from Car Pooling at about fourteen fifty, up to Minimum Interval to Include Each Query at about twenty-three hundred.",
+          "v": "Seven match cards: 1094 · 56 (IN THIS VIDEO) · 986 · 57 · 2406 (IN THIS VIDEO) · 2251 · 1851 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "Next episode: bits.",
+          "v": "Teaser NEXT · S02 · E19 // BITS"
+        }
+      ]
+    }
+  ]
+}

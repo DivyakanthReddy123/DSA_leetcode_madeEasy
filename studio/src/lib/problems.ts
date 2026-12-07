@@ -126,6 +126,14 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   312: { id: 312, title: "Burst Balloons", difficulty: "Hard", rating: 2100 },
   1547: { id: 1547, title: "Minimum Cost to Cut a Stick", difficulty: "Hard", rating: 2100 },
   879: { id: 879, title: "Profitable Schemes", difficulty: "Hard", rating: 2200 },
+  // S02 · E18 Intervals & Sweep (56 is the bank's own greedy problem, same values)
+  1094: { id: 1094, title: "Car Pooling", difficulty: "Medium", rating: 1450 },
+  56: { id: 56, title: "Merge Intervals", difficulty: "Medium", rating: 1550 },
+  986: { id: 986, title: "Interval List Intersections", difficulty: "Medium", rating: 1550 },
+  57: { id: 57, title: "Insert Interval", difficulty: "Medium", rating: 1600 },
+  2406: { id: 2406, title: "Divide Intervals Into Minimum Number of Groups", difficulty: "Medium", rating: 1700 },
+  2251: { id: 2251, title: "Number of Flowers in Full Bloom", difficulty: "Hard", rating: 2000 },
+  1851: { id: 1851, title: "Minimum Interval to Include Each Query", difficulty: "Hard", rating: 2300 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

@@ -17,7 +17,7 @@ The ranked pool also contains tree-recursion problems (104, 226, 100, 112, 110, 
 (22, 90, 40, 131, 51), more DP (300, 53, 152, 62, 64, 1143, 72, 5, 416, 518, 494, 309), more greedy (45, 56, 122, 1029,
 846, 678, 135) and foundations for interleaving (1, 704, 33, 20, 739, 238, 347).
 
-## Season 02 — Patterns, Trees & Graphs  (in production: E06–E17 built)
+## Season 02 — Patterns, Trees & Graphs  (in production: E06–E18 built)
 
 Reordered on 2026-11-22 to follow [research C(b)](research/C_practitioner_methods.md): every major roadmap teaches
 the linear patterns (two pointers, sliding window, binary search, stacks) before trees and graphs. Every episode is
@@ -38,7 +38,7 @@ reduce → prove / break → template → stress test. Problem numbers are LeetC
 | E15 | **The Weighted Road** ✅ built | Dijkstra with a heap (skip stale entries); when BFS stops working; minimax costs, a stop limit (Bellman-Ford rounds), 0-1 BFS | 743 · 787 · 1514 · 1631 · 1976 · 778 · 2290 (7 new) |
 | E16 | **Two Strings, One Table** ✅ built | 2-D DP on two strings: one index per prefix, compare the last letters (match → 1 + the diagonal, mismatch → max(up, left)), the one-row table that must save the old diagonal; edit distance, counting (115), yes/no (97), runs that reset to 0 (718), walking the table back (1092) | 1143 · 718 · 1035 · 97 · 72 · 115 · 1092 (+583, 516 for practice; 7 new) |
 | E17 | **Knapsack & Interval DP** ✅ built | Knapsack: one row per item, one column per capacity, skip or take (straight up, or up and x to the left); one row with the sums looped downward (upward silently reuses an item = unbounded); one change per cousin: + to count (494), the same row to reuse (322, 518), a second capacity (474), amounts outside to count orders (377). Interval DP on Burst Balloons: choose the balloon that bursts last so the sides stay independent, fill by length | 377 · 416 · 474 · 1049 · 312 · 1547 · 879 (+486 for practice; 7 new) |
-| E18 | Intervals & Sweep | Merge, insert, intersect; sweep lines | 57, 986, 1851 (+56, 435, 452) |
+| E18 | **Intervals & Sweep** ✅ built | Merge on LC 56: sort by start, then one pass that grows the open block to the farther end (a stress test catches a draft that sets end = e); one change per cousin: insert into a sorted list with no sort (57), two pointers over two sorted lists that advance the one ending first (986), sort by end to keep the most (435, 452). Sweep line on LC 2406: +1 at each start, −1 just after each end (−1 first on ties), and the running count's peak is the fewest groups; the same count against a capacity (1094), read by binary search (2251), over sorted queries with a heap (1851) | 1094 · 56 · 986 · 57 · 2406 · 2251 · 1851 (+1288 for practice; 7 new) |
 | E19 | Bits | XOR tricks, counting bits, bitwise addition | 136, 191, 338, 268, 371 |
 
 The ranked pool is 76 problems after E06 (70 + 6 new); the plan is about 160–180 by the end of Season 02.

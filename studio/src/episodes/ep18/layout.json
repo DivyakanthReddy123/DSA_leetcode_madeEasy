@@ -1,0 +1,1190 @@
+{
+ "id": "ep18",
+ "fps": 30,
+ "durationInFrames": 14047,
+ "seconds": 468.233,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2189,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 130,
+     "audio": "audio/ep18/open-a.wav",
+     "text": "Season two, episode eighteen. Intervals and sweep.",
+     "segments": [
+      {
+       "text": "Season two, episode eighteen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 70,
+       "w": [0.6, 19.9, 38.3, 55.8]
+      },
+      {
+       "text": "Intervals and sweep.",
+       "c": 30,
+       "from": 82,
+       "durationInFrames": 46,
+       "w": [82.5, 105.3, 113.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 169,
+     "durationInFrames": 450,
+     "audio": "audio/ep18/open-b.wav",
+     "text": "Five meetings, drawn as bars on a timeline. Two questions. Which stretches of the day are busy? Merge the bars that overlap. And how many rooms do they need? Sweep a line across, and count.",
+     "segments": [
+      {
+       "text": "Five meetings, drawn as bars on a timeline.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 106,
+       "w": [0.6, 12.1, 43.5, 56.7, 62.0, 75.2, 80.4, 85.7]
+      },
+      {
+       "text": "Two questions.",
+       "c": 44,
+       "from": 118,
+       "durationInFrames": 36,
+       "w": [118.3, 127.3]
+      },
+      {
+       "text": "Which stretches of the day are busy?",
+       "c": 59,
+       "from": 166,
+       "durationInFrames": 62,
+       "w": [165.9, 175.5, 194.6, 199.4, 204.2, 211.4, 218.6]
+      },
+      {
+       "text": "Merge the bars that overlap.",
+       "c": 96,
+       "from": 243,
+       "durationInFrames": 61,
+       "w": [243.4, 257.4, 262.9, 276.8, 285.2]
+      },
+      {
+       "text": "And how many rooms do they need?",
+       "c": 125,
+       "from": 316,
+       "durationInFrames": 56,
+       "w": [316.0, 322.7, 329.5, 338.5, 349.7, 356.5, 363.2]
+      },
+      {
+       "text": "Sweep a line across, and count.",
+       "c": 158,
+       "from": 388,
+       "durationInFrames": 61,
+       "w": [387.5, 399.7, 404.6, 414.3, 429.0, 436.3]
+      }
+     ],
+     "key": {
+      "text": "Merge the bars that overlap",
+      "at": 243
+     }
+    },
+    {
+     "id": "c",
+     "from": 637,
+     "durationInFrames": 388,
+     "audio": "audio/ep18/open-c.wav",
+     "text": "The first is LeetCode fifty-six: Merge Intervals. Merge every pair that overlaps, and return the blocks. Touching counts: one to four and four to five become one to five.",
+     "segments": [
+      {
+       "text": "The first is LeetCode fifty-six: Merge Intervals.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 116,
+       "w": [0.6, 5.9, 19.3, 24.6, 45.9, 80.8, 94.6]
+      },
+      {
+       "text": "Merge every pair that overlaps, and return the blocks.",
+       "c": 50,
+       "from": 128,
+       "durationInFrames": 114,
+       "w": [128.3, 142.6, 154.1, 162.7, 171.3, 204.5, 211.0, 224.2, 228.6]
+      },
+      {
+       "text": "Touching counts: one to four and four to five become one to five.",
+       "c": 105,
+       "from": 253,
+       "durationInFrames": 133,
+       "w": [253.0, 270.2, 299.1, 305.8, 312.5, 321.5, 328.2, 337.1, 343.9, 352.8, 364.0, 370.7, 377.4]
+      }
+     ],
+     "key": {
+      "text": "Touching counts",
+      "at": 253
+     }
+    },
+    {
+     "id": "d",
+     "from": 1043,
+     "durationInFrames": 207,
+     "audio": "audio/ep18/open-d.wav",
+     "text": "We'll run the solver's loop on both questions: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop on both questions: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 205,
+       "w": [0.6, 10.3, 17.5, 22.4, 39.3, 48.9, 53.8, 63.4, 101.2, 117.5, 143.2, 152.4, 177.8, 184.6, 196.2]
+      }
+     ],
+     "key": {
+      "text": "the solver's loop on both questions",
+      "at": 18
+     }
+    },
+    {
+     "id": "e",
+     "from": 1268,
+     "durationInFrames": 299,
+     "audio": "audio/ep18/open-e.wav",
+     "text": "Step one: constraints. Up to ten thousand intervals. Sorting them takes about a hundred and thirty thousand steps. That fits.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to ten thousand intervals.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 61,
+       "w": [62.6, 67.8, 75.8, 83.7, 102.3]
+      },
+      {
+       "text": "Sorting them takes about a hundred and thirty thousand steps.",
+       "c": 53,
+       "from": 135,
+       "durationInFrames": 121,
+       "w": [135.2, 152.5, 159.9, 172.3, 184.7, 189.6, 207.0, 214.4, 226.8, 244.1]
+      },
+      {
+       "text": "That fits.",
+       "c": 115,
+       "from": 268,
+       "durationInFrames": 29,
+       "w": [268.0, 280.5]
+      }
+     ],
+     "key": {
+      "text": "Up to ten thousand intervals",
+      "at": 63
+     }
+    },
+    {
+     "id": "f",
+     "from": 1585,
+     "durationInFrames": 565,
+     "audio": "audio/ep18/open-f.wav",
+     "text": "Step two: brute force. Merge any two that overlap, and repeat, because a merge can create a new overlap. One pass over ten thousand intervals checks fifty million pairs, and the worst case takes hours. On tiny lists, it's a perfect oracle.",
+     "segments": [
+      {
+       "text": "Step two: brute force.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 52,
+       "w": [0.6, 13.0, 22.2, 37.7]
+      },
+      {
+       "text": "Merge any two that overlap, and repeat, because a merge can create a new overlap.",
+       "c": 23,
+       "from": 65,
+       "durationInFrames": 184,
+       "w": [64.8, 77.5, 85.1, 92.8, 100.4, 131.3, 139.4, 168.0, 179.8, 184.6, 196.4, 203.5, 220.0, 224.8, 231.8]
+      },
+      {
+       "text": "One pass over ten thousand intervals checks fifty million pairs, and the worst case takes hours.",
+       "c": 105,
+       "from": 260,
+       "durationInFrames": 209,
+       "w": [259.8, 268.4, 277.0, 288.4, 296.9, 316.9, 339.7, 354.0, 368.3, 385.4, 411.6, 419.1, 424.0, 436.4, 446.2, 458.6]
+      },
+      {
+       "text": "On tiny lists, it's a perfect oracle.",
+       "c": 202,
+       "from": 480,
+       "durationInFrames": 83,
+       "w": [479.7, 485.1, 498.5, 511.9, 520.0, 525.4, 544.2]
+      }
+     ],
+     "key": {
+      "text": "the worst case takes hours",
+      "at": 419
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2189,
+   "durationInFrames": 1212,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 237,
+     "audio": "audio/ep18/small-a.wav",
+     "text": "Step three: small cases. Six intervals, in no particular order. How many blocks do they merge into?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "Six intervals, in no particular order.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 89,
+       "w": [72.5, 83.6, 115.8, 120.6, 127.7, 149.2]
+      },
+      {
+       "text": "How many blocks do they merge into?",
+       "c": 64,
+       "from": 173,
+       "durationInFrames": 62,
+       "w": [172.8, 179.5, 188.3, 201.6, 208.3, 214.9, 226.0]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 501,
+     "durationInFrames": 672,
+     "audio": "audio/ep18/small-b.wav",
+     "text": "C: three. One to three and two to five overlap. Five to six and six to eight only touch, but touching counts, so one block runs from one to eight. Nine to eleven starts after eight, and thirteen to fourteen stands alone. In the given order, no neighbours overlap: the order hides them.",
+     "segments": [
+      {
+       "text": "C: three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 28,
+       "w": [0.6, 12.7]
+      },
+      {
+       "text": "One to three and two to five overlap.",
+       "c": 10,
+       "from": 41,
+       "durationInFrames": 79,
+       "w": [40.5, 48.4, 56.4, 67.0, 74.9, 82.8, 90.8, 101.3]
+      },
+      {
+       "text": "Five to six and six to eight only touch, but touching counts, so one block runs from one to eight.",
+       "c": 48,
+       "from": 132,
+       "durationInFrames": 222,
+       "w": [131.6, 142.5, 150.8, 161.8, 170.0, 181.0, 189.2, 197.4, 211.2, 234.0, 241.2, 255.7, 282.3, 289.9, 297.5, 310.2, 320.4, 330.5, 338.2, 345.8]
+      },
+      {
+       "text": "Nine to eleven starts after eight, and thirteen to fourteen stands alone.",
+       "c": 147,
+       "from": 365,
+       "durationInFrames": 164,
+       "w": [365.1, 375.8, 383.8, 399.8, 418.5, 429.2, 450.6, 457.9, 475.0, 482.3, 501.8, 516.4]
+      },
+      {
+       "text": "In the given order, no neighbours overlap: the order hides them.",
+       "c": 221,
+       "from": 540,
+       "durationInFrames": 130,
+       "w": [540.0, 544.6, 549.1, 560.6, 579.3, 587.6, 604.3, 634.5, 639.3, 651.1, 663.0]
+      }
+     ],
+     "key": {
+      "text": "the order hides them",
+      "at": 634
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 276,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "label": "Sort by Start",
+   "index": 2,
+   "from": 3401,
+   "durationInFrames": 1105,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 568,
+     "audio": "audio/ep18/reduce-a.wav",
+     "text": "Step four: reduce. Sort by start, then walk left to right with one open block. If the next interval starts at or before the block's end, it joins, and the end stretches to the farther end. If it starts after, the block is done: open a new one.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "Sort by start, then walk left to right with one open block.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 130,
+       "w": [60.6, 73.1, 80.7, 106.2, 113.7, 123.6, 133.6, 141.0, 151.0, 158.5, 165.9, 178.4]
+      },
+      {
+       "text": "If the next interval starts at or before the block's end, it joins, and the end stretches to the farther end.",
+       "c": 79,
+       "from": 202,
+       "durationInFrames": 235,
+       "w": [202.1, 206.8, 211.5, 223.3, 239.8, 256.4, 261.1, 268.2, 282.3, 287.0, 301.2, 323.0, 330.2, 365.3, 372.4, 377.2, 384.4, 403.5, 410.7, 415.5, 429.8]
+      },
+      {
+       "text": "If it starts after, the block is done: open a new one.",
+       "c": 189,
+       "from": 449,
+       "durationInFrames": 117,
+       "w": [448.7, 454.1, 459.4, 478.3, 489.0, 494.4, 507.8, 513.2, 534.2, 546.2, 551.1, 558.3]
+      }
+     ],
+     "key": {
+      "text": "Sort by start",
+      "at": 61
+     }
+    },
+    {
+     "id": "b",
+     "from": 607,
+     "durationInFrames": 459,
+     "audio": "audio/ep18/reduce-b.wav",
+     "text": "Step five: prove it. Can a finished block ever grow again? Every later interval starts at or after the one that closed it, so past the block's end. Nothing reaches back: one pass finds every block.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "Can a finished block ever grow again?",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 68,
+       "w": [62.6, 70.2, 75.2, 90.4, 103.1, 110.7, 120.8]
+      },
+      {
+       "text": "Every later interval starts at or after the one that closed it, so past the block's end.",
+       "c": 59,
+       "from": 146,
+       "durationInFrames": 184,
+       "w": [146.3, 156.4, 169.1, 187.0, 204.8, 209.8, 217.5, 227.7, 232.7, 240.4, 248.0, 263.3, 280.5, 288.8, 299.9, 305.4, 322.0]
+      },
+      {
+       "text": "Nothing reaches back: one pass finds every block.",
+       "c": 148,
+       "from": 342,
+       "durationInFrames": 116,
+       "w": [342.0, 356.7, 377.3, 396.6, 405.3, 414.0, 431.4, 443.0]
+      }
+     ],
+     "key": {
+      "text": "Nothing reaches back",
+      "at": 342
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "template",
+   "label": "Template & Variants",
+   "index": 3,
+   "from": 4506,
+   "durationInFrames": 2197,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 466,
+     "audio": "audio/ep18/template-a.wav",
+     "text": "Step six: the template. Sort. If an interval starts by the last block's end, stretch that end to the larger of the two. Otherwise, append a new block. The sort is the cost: O(n log n).",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Sort.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 21,
+       "w": [66.5]
+      },
+      {
+       "text": "If an interval starts by the last block's end, stretch that end to the larger of the two.",
+       "c": 30,
+       "from": 99,
+       "durationInFrames": 190,
+       "w": [99.3, 104.4, 109.5, 127.4, 145.3, 152.9, 158.0, 168.3, 183.6, 204.7, 221.1, 229.3, 237.4, 245.6, 251.1, 270.1, 275.6, 281.0]
+      },
+      {
+       "text": "Otherwise, append a new block.",
+       "c": 120,
+       "from": 301,
+       "durationInFrames": 63,
+       "w": [300.9, 320.9, 335.3, 341.0, 349.6]
+      },
+      {
+       "text": "The sort is the cost: O(n log n).",
+       "c": 151,
+       "from": 376,
+       "durationInFrames": 88,
+       "w": [375.6, 380.9, 394.3, 399.6, 405.0, 428.6, 444.4, 456.2]
+      }
+     ],
+     "key": {
+      "text": "stretch that end to the larger",
+      "at": 205
+     }
+    },
+    {
+     "id": "b",
+     "from": 505,
+     "durationInFrames": 527,
+     "audio": "audio/ep18/template-b.wav",
+     "text": "Each cousin is one change away. Already sorted and disjoint, plus one new interval: that's Insert Interval. Copy the ones that end before it, absorb the ones that overlap it, then copy the rest. No sort: O(n).",
+     "segments": [
+      {
+       "text": "Each cousin is one change away.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 72,
+       "w": [0.6, 12.1, 26.5, 32.2, 40.8, 61.0]
+      },
+      {
+       "text": "Already sorted and disjoint, plus one new interval: that's Insert Interval.",
+       "c": 32,
+       "from": 84,
+       "durationInFrames": 168,
+       "w": [84.1, 99.4, 114.6, 121.1, 149.7, 159.2, 166.4, 173.5, 204.4, 215.6, 232.4]
+      },
+      {
+       "text": "Copy the ones that end before it, absorb the ones that overlap it, then copy the rest.",
+       "c": 108,
+       "from": 264,
+       "durationInFrames": 202,
+       "w": [263.7, 277.2, 282.6, 293.3, 301.4, 309.5, 325.7, 343.2, 361.1, 366.1, 376.4, 384.0, 401.8, 419.5, 429.5, 446.2, 452.9]
+      },
+      {
+       "text": "No sort: O(n).",
+       "c": 195,
+       "from": 477,
+       "durationInFrames": 48,
+       "w": [477.4, 487.7, 504.8]
+      }
+     ],
+     "key": {
+      "text": "one change away",
+      "at": 32
+     }
+    },
+    {
+     "id": "c",
+     "from": 1050,
+     "durationInFrames": 346,
+     "audio": "audio/ep18/template-c.wav",
+     "text": "Two sorted lists: Interval List Intersections. Two intervals overlap from the later start to the earlier end. Then one pointer moves on. Which one?",
+     "segments": [
+      {
+       "text": "Two sorted lists: Interval List Intersections.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 104,
+       "w": [0.6, 8.0, 25.2, 47.7, 65.8, 76.1]
+      },
+      {
+       "text": "Two intervals overlap from the later start to the earlier end.",
+       "c": 47,
+       "from": 116,
+       "durationInFrames": 124,
+       "w": [116.3, 124.0, 144.6, 162.7, 173.0, 178.1, 191.0, 206.5, 214.2, 219.4, 232.3]
+      },
+      {
+       "text": "Then one pointer moves on.",
+       "c": 110,
+       "from": 252,
+       "durationInFrames": 55,
+       "w": [251.7, 260.4, 269.2, 286.6, 301.2]
+      },
+      {
+       "text": "Which one?",
+       "c": 137,
+       "from": 319,
+       "durationInFrames": 26,
+       "w": [318.7, 333.3]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1639,
+     "durationInFrames": 519,
+     "audio": "audio/ep18/template-d.wav",
+     "text": "A: advance j. One to five ends first, so it can't reach anything later in the other list. And to keep the most intervals with no overlap, sort by end instead: season one's greedy. The earliest end leaves the most room.",
+     "segments": [
+      {
+       "text": "A: advance j.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 51,
+       "w": [0.6, 20.1, 39.1]
+      },
+      {
+       "text": "One to five ends first, so it can't reach anything later in the other list.",
+       "c": 14,
+       "from": 63,
+       "durationInFrames": 149,
+       "w": [63.4, 71.8, 80.1, 91.2, 102.4, 129.3, 136.2, 140.9, 150.1, 161.7, 175.6, 187.1, 191.7, 196.4, 203.3]
+      },
+      {
+       "text": "And to keep the most intervals with no overlap, sort by end instead: season one's greedy.",
+       "c": 90,
+       "from": 224,
+       "durationInFrames": 206,
+       "w": [223.7, 230.5, 237.3, 246.3, 250.8, 262.1, 280.1, 286.9, 293.6, 316.9, 331.1, 339.6, 348.1, 380.9, 399.3, 411.5]
+      },
+      {
+       "text": "The earliest end leaves the most room.",
+       "c": 180,
+       "from": 442,
+       "durationInFrames": 76,
+       "w": [441.5, 447.0, 465.9, 474.1, 487.6, 493.0, 506.6]
+      }
+     ],
+     "key": {
+      "text": "sort by end instead",
+      "at": 317
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1414,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 4,
+   "from": 6703,
+   "durationInFrames": 1912,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 494,
+     "audio": "audio/ep18/stress-a.wav",
+     "text": "Step seven: stress test. Here's a first draft, typed fast: on an overlap, it sets the end to the new interval's end. On our six, the new end was always the bigger one, and it passes all three LeetCode examples.",
+     "segments": [
+      {
+       "text": "Step seven: stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 13.8, 30.3, 46.8]
+      },
+      {
+       "text": "Here's a first draft, typed fast: on an overlap, it sets the end to the new interval's end.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 193,
+       "w": [71.7, 82.1, 87.3, 100.3, 117.1, 134.6, 165.3, 170.1, 175.0, 191.9, 196.7, 206.3, 211.2, 218.4, 225.7, 230.5, 237.7, 257.1]
+      },
+      {
+       "text": "On our six, the new end was always the bigger one, and it passes all three LeetCode examples.",
+       "c": 117,
+       "from": 276,
+       "durationInFrames": 217,
+       "w": [276.0, 282.6, 292.5, 315.9, 320.9, 328.4, 335.9, 343.3, 360.8, 365.8, 375.8, 399.0, 407.3, 412.8, 426.6, 434.8, 445.9, 467.9]
+      }
+     ],
+     "key": {
+      "text": "it passes all three LeetCode examples",
+      "at": 407
+     }
+    },
+    {
+     "id": "b",
+     "from": 533,
+     "durationInFrames": 300,
+     "audio": "audio/ep18/stress-b.wav",
+     "text": "Test it against brute force on tiny random lists: one interval, then two, up to eight. A hundred per size, smallest first.",
+     "segments": [
+      {
+       "text": "Test it against brute force on tiny random lists: one interval, then two, up to eight.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 208,
+       "w": [0.6, 10.8, 16.0, 31.3, 44.1, 56.9, 62.1, 74.9, 90.2, 119.5, 128.1, 157.3, 168.3, 179.2, 186.5, 197.4]
+      },
+      {
+       "text": "A hundred per size, smallest first.",
+       "c": 87,
+       "from": 220,
+       "durationInFrames": 78,
+       "w": [220.1, 224.7, 241.1, 248.2, 261.2, 283.6]
+      }
+     ],
+     "key": {
+      "text": "smallest first",
+      "at": 261
+     }
+    },
+    {
+     "id": "c",
+     "from": 851,
+     "durationInFrames": 359,
+     "audio": "audio/ep18/stress-c.wav",
+     "text": "The first mismatch is test one hundred and five: just two to three, and one to eight. The draft says one to three. Brute force says one to eight. What went wrong?",
+     "segments": [
+      {
+       "text": "The first mismatch is test one hundred and five: just two to three, and one to eight.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 180,
+       "w": [0.6, 5.5, 17.7, 34.9, 39.8, 49.6, 56.9, 74.1, 81.4, 107.9, 118.8, 125.4, 131.9, 149.1, 157.0, 164.9, 172.8]
+      },
+      {
+       "text": "The draft says one to three.",
+       "c": 86,
+       "from": 192,
+       "durationInFrames": 53,
+       "w": [192.4, 197.8, 211.0, 219.0, 227.0, 234.9]
+      },
+      {
+       "text": "Brute force says one to eight.",
+       "c": 115,
+       "from": 257,
+       "durationInFrames": 57,
+       "w": [257.3, 270.1, 283.0, 290.8, 298.5, 306.2]
+      },
+      {
+       "text": "What went wrong?",
+       "c": 146,
+       "from": 326,
+       "durationInFrames": 31,
+       "w": [325.7, 335.0, 347.4]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1453,
+     "durationInFrames": 420,
+     "audio": "audio/ep18/stress-d.wav",
+     "text": "D: sorted, one to eight comes first, and two to three sits inside it. It should change nothing, but the draft cut the end back to three. Keep the larger end, and all eight hundred tests pass.",
+     "segments": [
+      {
+       "text": "D: sorted, one to eight comes first, and two to three sits inside it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 156,
+       "w": [0.6, 24.6, 42.1, 49.6, 57.0, 64.5, 74.5, 100.2, 106.9, 113.7, 120.4, 129.4, 138.3, 151.8]
+      },
+      {
+       "text": "It should change nothing, but the draft cut the end back to three.",
+       "c": 70,
+       "from": 168,
+       "durationInFrames": 128,
+       "w": [168.0, 172.9, 180.4, 197.6, 221.9, 229.8, 235.1, 248.3, 256.2, 261.5, 269.4, 277.3, 285.2]
+      },
+      {
+       "text": "Keep the larger end, and all eight hundred tests pass.",
+       "c": 137,
+       "from": 308,
+       "durationInFrames": 111,
+       "w": [307.5, 317.9, 323.0, 341.1, 362.1, 369.1, 376.2, 383.2, 399.6, 411.3]
+      }
+     ],
+     "key": {
+      "text": "Keep the larger end",
+      "at": 308
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1228,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "label": "The Sweep Line",
+   "index": 5,
+   "from": 8615,
+   "durationInFrames": 2826,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 504,
+     "audio": "audio/ep18/sweep-a.wav",
+     "text": "Second question, second lap. LeetCode twenty-four oh six: put the intervals into groups, so no two in a group share a number. The ends are inclusive: one to five and five to eight share the five. What's the fewest groups?",
+     "segments": [
+      {
+       "text": "Second question, second lap.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 68,
+       "w": [0.6, 16.4, 41.2, 59.2]
+      },
+      {
+       "text": "LeetCode twenty-four oh six: put the intervals into groups, so no two in a group share a number.",
+       "c": 29,
+       "from": 80,
+       "durationInFrames": 208,
+       "w": [79.8, 102.4, 130.7, 136.3, 162.4, 169.0, 173.4, 190.9, 199.6, 222.3, 229.3, 236.3, 243.3, 247.9, 252.6, 264.2, 271.2, 275.9]
+      },
+      {
+       "text": "The ends are inclusive: one to five and five to eight share the five.",
+       "c": 126,
+       "from": 299,
+       "durationInFrames": 145,
+       "w": [299.3, 304.6, 315.2, 323.1, 360.5, 368.3, 376.2, 386.7, 394.6, 405.1, 413.0, 420.8, 428.7, 434.0]
+      },
+      {
+       "text": "What's the fewest groups?",
+       "c": 196,
+       "from": 456,
+       "durationInFrames": 46,
+       "w": [456.0, 465.7, 470.6, 487.7]
+      }
+     ],
+     "key": {
+      "text": "The ends are inclusive",
+      "at": 299
+     }
+    },
+    {
+     "id": "b",
+     "from": 543,
+     "durationInFrames": 689,
+     "audio": "audio/ep18/sweep-b.wav",
+     "text": "Steps one to three. Up to a hundred thousand intervals. Brute force tries every way to split them into groups, and twelve intervals already have over four million. In LeetCode's first example, three intervals cover the point five, so they need three groups. Is the answer always the most intervals over one point?",
+     "segments": [
+      {
+       "text": "Steps one to three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 41,
+       "w": [0.6, 14.4, 22.6, 30.9]
+      },
+      {
+       "text": "Up to a hundred thousand intervals.",
+       "c": 20,
+       "from": 54,
+       "durationInFrames": 70,
+       "w": [53.6, 58.4, 65.7, 70.6, 87.6, 104.6]
+      },
+      {
+       "text": "Brute force tries every way to split them into groups, and twelve intervals already have over four million.",
+       "c": 56,
+       "from": 136,
+       "durationInFrames": 212,
+       "w": [135.8, 147.5, 159.2, 171.0, 180.4, 187.4, 194.4, 206.2, 213.2, 222.6, 251.2, 258.5, 270.5, 289.7, 306.5, 313.7, 323.3, 332.9]
+      },
+      {
+       "text": "In LeetCode's first example, three intervals cover the point five, so they need three groups.",
+       "c": 164,
+       "from": 359,
+       "durationInFrames": 203,
+       "w": [358.8, 364.1, 388.0, 401.3, 433.2, 444.1, 466.0, 476.9, 482.4, 496.1, 517.4, 524.0, 530.6, 539.4, 548.2]
+      },
+      {
+       "text": "Is the answer always the most intervals over one point?",
+       "c": 258,
+       "from": 573,
+       "durationInFrames": 114,
+       "w": [572.8, 578.2, 583.7, 594.6, 613.6, 619.1, 632.7, 654.4, 665.3, 673.5]
+      }
+     ],
+     "key": {
+      "text": "the most intervals over one point",
+      "at": 614
+     }
+    },
+    {
+     "id": "c",
+     "from": 1250,
+     "durationInFrames": 645,
+     "audio": "audio/ep18/sweep-c.wav",
+     "text": "Step four: reduce. Counting every point is a hundred billion steps, but the count only changes at the ends. So each interval becomes two events: plus one at its start, and minus one just after its end. Sort them, sweep left to right with a running count, and keep the peak.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "Counting every point is a hundred billion steps, but the count only changes at the ends.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 203,
+       "w": [60.6, 80.5, 91.8, 106.0, 111.7, 117.4, 137.2, 154.3, 183.5, 191.0, 196.0, 208.5, 221.1, 243.6, 248.7, 253.7]
+      },
+      {
+       "text": "So each interval becomes two events: plus one at its start, and minus one just after its end.",
+       "c": 108,
+       "from": 275,
+       "durationInFrames": 222,
+       "w": [275.2, 283.0, 293.4, 311.6, 327.2, 335.0, 367.6, 378.1, 386.0, 391.2, 399.1, 423.5, 431.7, 447.9, 456.1, 469.6, 480.5, 488.6]
+      },
+      {
+       "text": "Sort them, sweep left to right with a running count, and keep the peak.",
+       "c": 202,
+       "from": 508,
+       "durationInFrames": 135,
+       "w": [508.4, 520.4, 527.5, 539.4, 549.0, 556.1, 565.7, 572.8, 577.6, 589.5, 612.4, 619.5, 628.9, 633.6]
+      }
+     ],
+     "key": {
+      "text": "minus one just after its end",
+      "at": 432
+     }
+    },
+    {
+     "id": "d",
+     "from": 1913,
+     "durationInFrames": 320,
+     "audio": "audio/ep18/sweep-d.wav",
+     "text": "Two events can share a spot. One to five ends, so its minus one sits at six, right where six to eight starts. Which should the sweep count first?",
+     "segments": [
+      {
+       "text": "Two events can share a spot.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 56,
+       "w": [0.6, 8.3, 23.6, 31.3, 39.0, 44.1]
+      },
+      {
+       "text": "One to five ends, so its minus one sits at six, right where six to eight starts.",
+       "c": 29,
+       "from": 69,
+       "durationInFrames": 181,
+       "w": [68.6, 77.2, 85.8, 97.3, 119.0, 126.7, 134.4, 149.9, 157.7, 168.0, 173.1, 195.9, 204.9, 211.6, 220.5, 227.2, 233.9]
+      },
+      {
+       "text": "Which should the sweep count first?",
+       "c": 110,
+       "from": 261,
+       "durationInFrames": 57,
+       "w": [261.0, 270.5, 277.6, 282.3, 294.1, 305.9]
+      }
+     ]
+    },
+    {
+     "id": "e",
+     "from": 2476,
+     "durationInFrames": 311,
+     "audio": "audio/ep18/sweep-e.wav",
+     "text": "B: the minus one. One to five is over, so its group is free for six to eight. Count the plus first, and the peak says four, not three.",
+     "segments": [
+      {
+       "text": "B: the minus one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.3, 18.4, 39.7]
+      },
+      {
+       "text": "One to five is over, so its group is free for six to eight.",
+       "c": 18,
+       "from": 62,
+       "durationInFrames": 124,
+       "w": [62.1, 70.5, 78.9, 90.0, 95.6, 117.0, 123.6, 130.3, 141.4, 145.8, 154.7, 163.5, 172.4, 179.1]
+      },
+      {
+       "text": "Count the plus first, and the peak says four, not three.",
+       "c": 78,
+       "from": 197,
+       "durationInFrames": 112,
+       "w": [197.4, 209.2, 213.9, 223.3, 246.8, 254.6, 259.8, 270.3, 278.1, 288.6, 299.0]
+      }
+     ],
+     "key": {
+      "text": "its group is free",
+      "at": 124
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 2251,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "peak",
+   "label": "Why the Peak",
+   "index": 6,
+   "from": 11441,
+   "durationInFrames": 1550,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 528,
+     "audio": "audio/ep18/peak-a.wav",
+     "text": "Step five: prove it. At the peak, that many intervals share one point, so no fewer groups will do. And sweeping left to right, reuse any group that has come free. A new group opens only when every group is busy, so never more than the peak.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "At the peak, that many intervals share one point, so no fewer groups will do.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 154,
+       "w": [62.6, 67.8, 73.1, 83.7, 91.7, 102.3, 123.4, 131.4, 139.3, 163.1, 170.1, 177.1, 188.7, 202.7, 209.7]
+      },
+      {
+       "text": "And sweeping left to right, reuse any group that has come free.",
+       "c": 99,
+       "from": 228,
+       "durationInFrames": 124,
+       "w": [227.9, 234.5, 249.9, 258.7, 265.3, 284.6, 301.5, 308.8, 320.8, 328.1, 335.3, 342.6]
+      },
+      {
+       "text": "A new group opens only when every group is busy, so never more than the peak.",
+       "c": 163,
+       "from": 364,
+       "durationInFrames": 162,
+       "w": [363.9, 369.0, 376.7, 389.4, 404.7, 417.4, 425.0, 435.2, 447.9, 453.0, 475.4, 483.0, 493.1, 503.3, 510.9, 515.9]
+      }
+     ],
+     "key": {
+      "text": "never more than the peak",
+      "at": 483
+     }
+    },
+    {
+     "id": "b",
+     "from": 567,
+     "durationInFrames": 356,
+     "audio": "audio/ep18/peak-b.wav",
+     "text": "Step six: two events each, one sort, one sweep: O(n log n). Step seven: against brute force on a thousand tiny lists, every answer matches.",
+     "segments": [
+      {
+       "text": "Step six: two events each, one sort, one sweep: O(n log n).",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 146,
+       "w": [0.6, 13.8, 27.1, 37.0, 56.9, 70.1, 80.0, 110.0, 116.5, 127.4, 136.1, 142.6]
+      },
+      {
+       "text": "Step seven: against brute force on a thousand tiny lists, every answer matches.",
+       "c": 60,
+       "from": 159,
+       "durationInFrames": 195,
+       "w": [158.7, 172.0, 200.4, 215.9, 228.8, 241.7, 246.8, 252.0, 270.0, 282.9, 306.5, 320.0, 333.5]
+      }
+     ],
+     "key": {
+      "text": "every answer matches",
+      "at": 306
+     }
+    },
+    {
+     "id": "c",
+     "from": 941,
+     "durationInFrames": 570,
+     "audio": "audio/ep18/peak-c.wav",
+     "text": "The sweep reaches further. Car Pooling checks the running count against a capacity. Flowers in Full Bloom reads the count at each arrival, with binary search. And the stretch, Minimum Interval to Include Each Query, sweeps the sorted queries with a heap.",
+     "segments": [
+      {
+       "text": "The sweep reaches further.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 52,
+       "w": [0.6, 6.1, 19.7, 38.8]
+      },
+      {
+       "text": "Car Pooling checks the running count against a capacity.",
+       "c": 27,
+       "from": 64,
+       "durationInFrames": 119,
+       "w": [64.2, 75.3, 91.8, 105.6, 111.2, 125.0, 138.8, 155.4, 160.9]
+      },
+      {
+       "text": "Flowers in Full Bloom reads the count at each arrival, with binary search.",
+       "c": 84,
+       "from": 195,
+       "durationInFrames": 164,
+       "w": [194.7, 210.8, 216.1, 224.2, 237.5, 250.9, 256.3, 269.7, 275.0, 285.8, 317.0, 325.2, 344.5]
+      },
+      {
+       "text": "And the stretch, Minimum Interval to Include Each Query, sweeps the sorted queries with a heap.",
+       "c": 159,
+       "from": 369,
+       "durationInFrames": 199,
+       "w": [369.5, 376.8, 381.7, 406.2, 422.6, 438.9, 446.0, 462.3, 471.7, 498.0, 511.6, 516.2, 532.1, 547.9, 554.7, 559.3]
+      }
+     ],
+     "key": {
+      "text": "The sweep reaches further",
+      "at": 1
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "outro",
+   "label": "Your Turn",
+   "index": 7,
+   "from": 12991,
+   "durationInFrames": 1056,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep18/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 452,
+     "audio": "audio/ep18/outro-b.wav",
+     "text": "Sort by start to merge, and grow each block to the farther end. Sort by end to keep the most. To sweep, add one at each start, take one away just after each end, and read the answer off the running count.",
+     "segments": [
+      {
+       "text": "Sort by start to merge, and grow each block to the farther end.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 128,
+       "w": [0.6, 11.7, 18.4, 31.8, 38.5, 60.9, 67.7, 76.7, 85.7, 96.9, 103.7, 108.2, 121.6]
+      },
+      {
+       "text": "Sort by end to keep the most.",
+       "c": 64,
+       "from": 140,
+       "durationInFrames": 60,
+       "w": [140.1, 152.2, 159.4, 166.6, 173.9, 183.5, 188.3]
+      },
+      {
+       "text": "To sweep, add one at each start, take one away just after each end, and read the answer off the running count.",
+       "c": 94,
+       "from": 212,
+       "durationInFrames": 238,
+       "w": [212.1, 220.9, 243.5, 248.5, 256.1, 261.2, 271.3, 298.9, 308.2, 315.2, 324.4, 336.0, 345.3, 354.6, 374.3, 382.7, 393.9, 399.5, 410.6, 416.2, 421.9, 435.8]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 561,
+     "durationInFrames": 322,
+     "audio": "audio/ep18/outro-c.wav",
+     "text": "Seven matches are queued, from Car Pooling at about fourteen fifty, up to Minimum Interval to Include Each Query at about twenty-three hundred.",
+     "segments": [
+      {
+       "text": "Seven matches are queued, from Car Pooling at about fourteen fifty, up to Minimum Interval to Include Each Query at about twenty-three hundred.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 320,
+       "w": [0.6, 14.5, 31.2, 39.5, 66.8, 76.8, 86.9, 102.0, 107.1, 119.7, 139.8, 169.2, 174.0, 181.2, 198.1, 214.9, 222.1, 238.9, 248.6, 263.0, 267.8, 279.8, 303.9]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 901,
+     "durationInFrames": 56,
+     "audio": "audio/ep18/outro-d.wav",
+     "text": "Next episode: bits.",
+     "segments": [
+      {
+       "text": "Next episode: bits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 53,
+       "w": [0.6, 14.8, 38.8]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 2465
+  },
+  {
+   "id": "cp2",
+   "sceneId": "template",
+   "frame": 5920
+  },
+  {
+   "id": "cp3",
+   "sceneId": "stress",
+   "frame": 7931
+  },
+  {
+   "id": "cp4",
+   "sceneId": "sweep",
+   "frame": 10866
+  }
+ ]
+}

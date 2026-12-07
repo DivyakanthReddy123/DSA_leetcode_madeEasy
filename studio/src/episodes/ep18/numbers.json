@@ -1,0 +1,1088 @@
+{
+ "hook": {
+  "meet": [
+   [
+    9,
+    11
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    14,
+    17
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "busy": [
+   [
+    9,
+    12
+   ],
+   [
+    13,
+    17
+   ]
+  ],
+  "segs": [
+   {
+    "from": 8,
+    "to": 9,
+    "count": 0
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "count": 1
+   },
+   {
+    "from": 10,
+    "to": 11,
+    "count": 2
+   },
+   {
+    "from": 11,
+    "to": 12,
+    "count": 1
+   },
+   {
+    "from": 12,
+    "to": 13,
+    "count": 0
+   },
+   {
+    "from": 13,
+    "to": 14,
+    "count": 1
+   },
+   {
+    "from": 14,
+    "to": 15,
+    "count": 2
+   },
+   {
+    "from": 15,
+    "to": 16,
+    "count": 3
+   },
+   {
+    "from": 16,
+    "to": 17,
+    "count": 1
+   },
+   {
+    "from": 17,
+    "to": 18,
+    "count": 0
+   }
+  ],
+  "rooms": 3
+ },
+ "open": {
+  "ex": [
+   {
+    "in": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      15,
+      18
+     ]
+    ],
+    "out": [
+     [
+      1,
+      6
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      15,
+      18
+     ]
+    ]
+   },
+   {
+    "in": [
+     [
+      1,
+      4
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "out": [
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   {
+    "in": [
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "out": [
+     [
+      1,
+      7
+     ]
+    ]
+   }
+  ],
+  "nmax": 10000,
+  "vmax": 10000,
+  "sortSteps": 132877,
+  "sortSec": 0.01,
+  "pairs": 49995000,
+  "passSec": 5.0,
+  "worst": 125000004999,
+  "worstH": 3.5,
+  "newov": [
+   [
+    1,
+    3
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    2,
+    6
+   ]
+  ],
+  "passes": [
+   {
+    "i": 0,
+    "j": 2,
+    "a": [
+     1,
+     3
+    ],
+    "b": [
+     2,
+     6
+    ],
+    "into": [
+     1,
+     6
+    ]
+   },
+   {
+    "i": 0,
+    "j": 1,
+    "a": [
+     1,
+     6
+    ],
+    "b": [
+     5,
+     7
+    ],
+    "into": [
+     1,
+     7
+    ]
+   }
+  ],
+  "brute": "from itertools import combinations\n\ndef merge_brute(intervals):\n    blocks = [list(iv) for iv in intervals]\n    merged = True\n    while merged:                       # until nothing merges\n        merged = False\n        for i, j in combinations(range(len(blocks)), 2):\n            (a, b), (c, d) = blocks[i], blocks[j]\n            if a <= d and c <= b:       # they overlap\n                blocks[i] = [min(a, c), max(b, d)]\n                del blocks[j]\n                merged = True\n                break                   # start over\n    return sorted(blocks)",
+  "bruteLines": {
+   "copy": 4,
+   "loop": 6,
+   "pairs": 8,
+   "test": 10,
+   "merge": [
+    11,
+    12
+   ],
+   "again": 14,
+   "ret": 15
+  }
+ },
+ "small": {
+  "six": [
+   [
+    6,
+    8
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "blocks": [
+   [
+    1,
+    8
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    13,
+    14
+   ]
+  ],
+  "links": [
+   {
+    "a": [
+     1,
+     3
+    ],
+    "b": [
+     2,
+     5
+    ],
+    "kind": "overlap"
+   },
+   {
+    "a": [
+     2,
+     5
+    ],
+    "b": [
+     5,
+     6
+    ],
+    "kind": "touch"
+   },
+   {
+    "a": [
+     5,
+     6
+    ],
+    "b": [
+     6,
+     8
+    ],
+    "kind": "touch"
+   }
+  ],
+  "cp1": {
+   "A": 6,
+   "B": [
+    [
+     1,
+     11
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   "D": [
+    [
+     1,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     14
+    ]
+   ]
+  }
+ },
+ "reduce": {
+  "order": [
+   1,
+   5,
+   3,
+   0,
+   2,
+   4
+  ],
+  "sorted": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    13,
+    14
+   ]
+  ],
+  "trace": [
+   {
+    "k": 1,
+    "iv": [
+     1,
+     3
+    ],
+    "act": "new",
+    "endBefore": null,
+    "endAfter": 3,
+    "block": 0
+   },
+   {
+    "k": 5,
+    "iv": [
+     2,
+     5
+    ],
+    "act": "join",
+    "endBefore": 3,
+    "endAfter": 5,
+    "block": 0
+   },
+   {
+    "k": 3,
+    "iv": [
+     5,
+     6
+    ],
+    "act": "join",
+    "endBefore": 5,
+    "endAfter": 6,
+    "block": 0
+   },
+   {
+    "k": 0,
+    "iv": [
+     6,
+     8
+    ],
+    "act": "join",
+    "endBefore": 6,
+    "endAfter": 8,
+    "block": 0
+   },
+   {
+    "k": 2,
+    "iv": [
+     9,
+     11
+    ],
+    "act": "new",
+    "endBefore": 8,
+    "endAfter": 11,
+    "block": 1
+   },
+   {
+    "k": 4,
+    "iv": [
+     13,
+     14
+    ],
+    "act": "new",
+    "endBefore": 11,
+    "endAfter": 14,
+    "block": 2
+   }
+  ],
+  "proofLists": 54240
+ },
+ "variants": {
+  "ins": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    16
+   ]
+  ],
+  "new": [
+   4,
+   8
+  ],
+  "zones": {
+   "before": [
+    [
+     1,
+     2
+    ]
+   ],
+   "middle": [
+    [
+     3,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "after": [
+    [
+     12,
+     16
+    ]
+   ]
+  },
+  "insOut": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    12,
+    16
+   ]
+  ],
+  "A": [
+   [
+    0,
+    2
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    13,
+    23
+   ],
+   [
+    24,
+    25
+   ]
+  ],
+  "B": [
+   [
+    1,
+    5
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    15,
+    24
+   ],
+   [
+    25,
+    26
+   ]
+  ],
+  "res": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    15,
+    23
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    25,
+    25
+   ]
+  ],
+  "steps": [
+   {
+    "i": 0,
+    "j": 0,
+    "lo": 1,
+    "hi": 2,
+    "keep": true,
+    "move": "i"
+   },
+   {
+    "i": 1,
+    "j": 0,
+    "lo": 5,
+    "hi": 5,
+    "keep": true,
+    "move": "j"
+   },
+   {
+    "i": 1,
+    "j": 1,
+    "lo": 8,
+    "hi": 10,
+    "keep": true,
+    "move": "i"
+   },
+   {
+    "i": 2,
+    "j": 1,
+    "lo": 13,
+    "hi": 12,
+    "keep": false,
+    "move": "j"
+   },
+   {
+    "i": 2,
+    "j": 2,
+    "lo": 15,
+    "hi": 23,
+    "keep": true,
+    "move": "i"
+   },
+   {
+    "i": 3,
+    "j": 2,
+    "lo": 24,
+    "hi": 24,
+    "keep": true,
+    "move": "j"
+   },
+   {
+    "i": 3,
+    "j": 3,
+    "lo": 25,
+    "hi": 25,
+    "keep": true,
+    "move": "i"
+   }
+  ]
+ },
+ "stress": {
+  "draft": "def merge(intervals):\n    intervals.sort()                    # by start\n    out = []\n    for s, e in intervals:\n        if out and s <= out[-1][1]:     # overlaps the block\n            out[-1][1] = e              # the new end\n        else:\n            out.append([s, e])          # a new block\n    return out",
+  "fixedLine": "out[-1][1] = max(out[-1][1], e)",
+  "stressCode": "def random_interval(rng):            # inside 0..9\n    s = rng.randint(0, 9)\n    return [s, rng.randint(s, 9)]\n\ndef stress(fast):\n    rng, test = random.Random(11), 0\n    for n in range(1, 9):                # small first\n        for _ in range(100):\n            test += 1\n            iv = [random_interval(rng) for _ in range(n)]\n            if fast([x[:] for x in iv]) != merge_brute(iv):\n                return test, iv\n    return f'all {test} tests pass'",
+  "draftLines": {
+   "sort": 2,
+   "test": 5,
+   "set": 6,
+   "ret": 9
+  },
+  "stressLines": {
+   "gen": [
+    1,
+    2,
+    3
+   ],
+   "sizes": 7,
+   "hundred": 8,
+   "oracle": 11
+  },
+  "first": {
+   "test": 105,
+   "n": 2,
+   "iv": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     8
+    ]
+   ],
+   "draft": [
+    [
+     1,
+     3
+    ]
+   ],
+   "brute": [
+    [
+     1,
+     8
+    ]
+   ]
+  },
+  "per": [
+   {
+    "n": 1,
+    "bad": 0
+   },
+   {
+    "n": 2,
+    "bad": 9
+   },
+   {
+    "n": 3,
+    "bad": 27
+   },
+   {
+    "n": 4,
+    "bad": 39
+   },
+   {
+    "n": 5,
+    "bad": 59
+   },
+   {
+    "n": 6,
+    "bad": 62
+   },
+   {
+    "n": 7,
+    "bad": 70
+   },
+   {
+    "n": 8,
+    "bad": 73
+   }
+  ],
+  "total": 800,
+  "code": "def merge(intervals):\n    intervals.sort()                    # by start\n    out = []\n    for s, e in intervals:\n        if out and s <= out[-1][1]:     # overlaps the block\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])          # a new block\n    return out",
+  "lines": {
+   "sort": 2,
+   "test": 5,
+   "grow": 6,
+   "new": [
+    7,
+    8
+   ],
+   "ret": 9
+  }
+ },
+ "sweep": {
+  "ex": [
+   {
+    "in": [
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      10
+     ]
+    ],
+    "out": 3
+   },
+   {
+    "in": [
+     [
+      1,
+      3
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      11,
+      13
+     ]
+    ],
+    "out": 1
+   }
+  ],
+  "incl": [
+   [
+    1,
+    5
+   ],
+   [
+    5,
+    8
+   ]
+  ],
+  "n": 100000,
+  "r": 1000000,
+  "bell12": 4213597,
+  "cover5": [
+   [
+    5,
+    10
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    10
+   ]
+  ],
+  "events": [
+   {
+    "x": 1,
+    "d": 1,
+    "k": 2,
+    "count": 1
+   },
+   {
+    "x": 1,
+    "d": 1,
+    "k": 4,
+    "count": 2
+   },
+   {
+    "x": 2,
+    "d": 1,
+    "k": 3,
+    "count": 3
+   },
+   {
+    "x": 4,
+    "d": -1,
+    "k": 3,
+    "count": 2
+   },
+   {
+    "x": 5,
+    "d": 1,
+    "k": 0,
+    "count": 3
+   },
+   {
+    "x": 6,
+    "d": -1,
+    "k": 2,
+    "count": 2
+   },
+   {
+    "x": 6,
+    "d": 1,
+    "k": 1,
+    "count": 3
+   },
+   {
+    "x": 9,
+    "d": -1,
+    "k": 1,
+    "count": 2
+   },
+   {
+    "x": 11,
+    "d": -1,
+    "k": 0,
+    "count": 1
+   },
+   {
+    "x": 11,
+    "d": -1,
+    "k": 4,
+    "count": 0
+   }
+  ],
+  "peak": 3,
+  "cp4": {
+   "A": 4,
+   "B": 3,
+   "D": 4
+  },
+  "code": "def min_groups(intervals):\n    events = []\n    for l, r in intervals:\n        events.append((l, 1))           # +1 at the start\n        events.append((r + 1, -1))      # -1 just after the end\n    events.sort()                       # ties: (x, -1) first\n    count = peak = 0\n    for x, d in events:\n        count += d\n        peak = max(peak, count)\n    return peak",
+  "lines": {
+   "loop": 3,
+   "plus": 4,
+   "minus": 5,
+   "sort": 6,
+   "sweep": [
+    8,
+    9
+   ],
+   "peak": 10,
+   "ret": 11
+  }
+ },
+ "peak": {
+  "greedy": [
+   {
+    "k": 2,
+    "iv": [
+     1,
+     5
+    ],
+    "g": 0
+   },
+   {
+    "k": 4,
+    "iv": [
+     1,
+     10
+    ],
+    "g": 1
+   },
+   {
+    "k": 3,
+    "iv": [
+     2,
+     3
+    ],
+    "g": 2
+   },
+   {
+    "k": 0,
+    "iv": [
+     5,
+     10
+    ],
+    "g": 2
+   },
+   {
+    "k": 1,
+    "iv": [
+     6,
+     8
+    ],
+    "g": 0
+   }
+  ],
+  "groups": [
+   [
+    [
+     1,
+     5
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   [
+    [
+     1,
+     10
+    ]
+   ],
+   [
+    [
+     2,
+     3
+    ],
+    [
+     5,
+     10
+    ]
+   ]
+  ],
+  "stressN": 1000,
+  "trips": [
+   [
+    2,
+    1,
+    5
+   ],
+   [
+    3,
+    3,
+    7
+   ]
+  ],
+  "load": [
+   0,
+   2,
+   2,
+   5,
+   5,
+   3,
+   3,
+   0
+  ],
+  "flowers": [
+   [
+    1,
+    6
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    4,
+    13
+   ]
+  ],
+  "people": [
+   2,
+   3,
+   7,
+   11
+  ],
+  "bloom": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "qiv": [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    4
+   ]
+  ],
+  "qs": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "miniv": [
+   3,
+   3,
+   1,
+   4
+  ]
+ },
+ "widths": {
+  "brute": {
+   "fs": 19,
+   "w": 880
+  },
+  "template": {
+   "fs": 22,
+   "w": 940
+  },
+  "draft": {
+   "fs": 20,
+   "w": 860
+  },
+  "stress": {
+   "fs": 18,
+   "w": 800
+  },
+  "groups": {
+   "fs": 21,
+   "w": 940
+  }
+ },
+ "outro": {
+  "tWordPhrases": 115,
+  "tplFs": 24,
+  "bank": {
+   "435": {
+    "title": "Non-overlapping Intervals",
+    "difficulty": "Medium",
+    "rating": 1650
+   },
+   "452": {
+    "title": "Minimum Number of Arrows to Burst Balloons",
+    "difficulty": "Medium",
+    "rating": 1650
+   },
+   "1288": {
+    "title": "Remove Covered Intervals",
+    "difficulty": "Medium",
+    "rating": 1400
+   }
+  }
+ }
+}
