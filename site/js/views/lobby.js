@@ -17,6 +17,13 @@
         ? { label: "RESUME CONTEST", sub: `Mock contest · ${Math.ceil(left / 60000)} min left on the clock`, go: ["ranked"] }
         : { label: "SEE RESULTS", sub: "Time ran out on your mock contest — its summary is ready", go: ["ranked"] };
     }
+    // a Mock Room interview (views/mock.js, roadmap #16): its clock keeps running with the tab closed, then it waits to be scored
+    const MK = OPT.mock;
+    const mk = MK && MK.active ? MK.active() : null;
+    if (mk)
+      return !MK.isOver(mk)
+        ? { label: "RESUME INTERVIEW", sub: `Mock interview · ${Math.ceil(MK.left(mk) / 60000)} min left on the clock`, go: ["mock"] }
+        : { label: "SCORE INTERVIEW", sub: "Your mock interview is over — score it while it's fresh", go: ["mock"] };
     if (st.activeMatch) return { label: "RESUME MATCH", sub: `#${st.activeMatch.pid} is still on the clock`, go: ["ranked"] };
     const today = OPT.player.today();
     const due = OPT.srs.queue().items.length; // within the daily caps

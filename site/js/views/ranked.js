@@ -8,7 +8,9 @@
    · rematch ladder (roadmap #8, C F6): 3 clean rematches on different days retire a problem (rules in core.js);
      a due rematch can be played as a SIBLING (same pattern family, unplayed, ±150) that counts as its review
    · mock contest + upsolve queue (roadmap #14, C F9): 3 unplayed problems on one 90-minute clock; the 1–2 misses
-     nearest your rating become upsolves (Editorial mode, then the rematch ladder) — see "Mock contest" below */
+     nearest your rating become upsolves (Editorial mode, then the rematch ladder) — see "Mock contest" below
+   · Mock Room (roadmap #16, views/mock.js): a 45-minute interview's problem is recorded through R.recordMock →
+     recordMatch (rated first attempt); Ranked waits while an interview is open (mode card: MOCK INTERVIEW) */
 (function () {
   "use strict";
   const { h, fmtClock } = OPT.util;
@@ -28,8 +30,10 @@
     { id: "solution", label: "STUDIED", desc: "Editorial mode: read → re-typed → accepted", score: 0.15, kind: "amber" },
     { id: "forfeit", label: "FORFEIT", desc: "Couldn't crack it — that's data, not failure", score: 0, kind: "dark" },
     { id: "unsolved", label: "UNSOLVED", desc: "Opened in a mock contest, still unsolved when it ended", score: 0, kind: "dark" }, // never a button: the contest's end records it
+    { id: "partial", label: "PARTIAL", desc: "Mock interview: the key idea or most of the code, not a working solution", score: 0.35, kind: "amber" }, // the Mock Room's debrief records it (views/mock.js)
   ];
   const UNSOLVED = OUTCOMES[4];
+  const PARTIAL = OUTCOMES[5];
 
   const R = (OPT.ranked = {});
   R.problem = (id) => byId[id];
@@ -243,9 +247,10 @@
   const isSolved = (cp) => !!(cp && cp.result && (cp.result.outcome === "clean" || cp.result.outcome === "win"));
   const isMissed = (cp) => !!(cp && cp.result) && !isSolved(cp);
   R.contestSolved = isSolved;
-  /** Start a contest with contestPick()'s picks. Returns it, or null (one is running, a match is live, or too few picks). */
+  /** Start a contest with contestPick()'s picks. Returns it, or null (one is running, a match is live, a Mock Room
+   *  interview is open, or too few picks). */
   R.startContest = function (picks, seed) {
-    if (R.contest() || S().activeMatch || !Array.isArray(picks) || picks.length < CONTEST.N) return null;
+    if (R.contest() || S().activeMatch || mockOpen() || !Array.isArray(picks) || picks.length < CONTEST.N) return null;
     const now = Date.now();
     const c = {
       id: `cx-${now.toString(36)}`,
@@ -568,7 +573,7 @@
     if (o.id === "clean" || o.id === "win") score = Math.min(score, HINT_CAP[hints]);
     const rated = a.rated != null ? !!a.rated && !a.rematch : !a.rematch && !played(p.id);
     const r0 = OPT.player.rating(p.topic);
-    const res = rated ? OPT.player.rate({ topic: p.topic, difficulty: p.rating, score, source: a.contest ? "contest" : "match" }) : null;
+    const res = rated ? OPT.player.rate({ topic: p.topic, difficulty: p.rating, score, source: a.contest ? "contest" : a.mock ? "mock" : "match" }) : null;
     const xp = Math.round((rated ? 40 : 20) + (rated ? 60 : 30) * score);
     const grade = OPT.srs.gradeFromResult(score, seconds, p.difficulty); // a slow clean solve is Hard (research B §2.1.4)
     // a sibling counts as the original's review: schedule (and climb) the original's card
@@ -609,6 +614,7 @@
         labelled: a.labelled ? true : undefined,
         siblingOf: of ? of.id : undefined, // played as this problem's rematch (it joins the pool as played)
         contest: a.contest || undefined, // a mock contest's problem (state.contests)
+        mock: a.mock || undefined, // a Mock Room interview's problem (state.mocks)
         upsolve: a.upsolve ? true : undefined, // a contest miss played as its upsolve
       });
       if (s.activeMatch && s.activeMatch.pid === p.id) s.activeMatch = null;
@@ -632,6 +638,18 @@
     return { score, res, xp, srs, grade, insight, recal, lad: { step: lad.step, of, id: sid, slow, easy, difficulty: p.difficulty, upsolve: !!a.upsolve } };
   }
   R.recordMatch = recordMatch;
+  /** A Mock Room interview's problem (views/mock.js, roadmap #16), recorded like a contest problem: it was unplayed and
+   *  opened, so it's a rated first attempt through recordMatch. info: {outcome: "solved" | "partial" | "unsolved", hints
+   *  (I'M STUCK copies; caps a solve like the hint ladder, 3+ count as 3), seconds, expected (win chance at the start),
+   *  pick (the pattern call, or null), mock (the interview's id)}. SOLVED is a CLEAN WIN, PARTIAL scores 0.35 and NOT
+   *  SOLVED is UNSOLVED. Returns recordMatch's result. */
+  R.recordMock = function (p, info) {
+    const o = info.outcome === "solved" ? OUTCOMES[0] : info.outcome === "partial" ? PARTIAL : UNSOLVED;
+    const a = { hints: Math.min(3, Math.max(0, info.hints | 0)), rated: !played(p.id), rematch: false, expected: info.expected != null ? info.expected : OPT.elo.expected(OPT.player.rating(p.topic), p.rating), contract: "", mode: "mock", explain: [], checks: { log: [] }, editorial: null, pick: info.pick || null, labelled: false, mock: info.mock || "mock" };
+    return recordMatch(p, a, o, Math.max(0, Math.round(info.seconds || 0)));
+  };
+  /** the Mock Room's interview while it's open (on the clock or waiting to be scored): Ranked waits for it */
+  const mockOpen = () => !!(OPT.mock && OPT.mock.active && OPT.mock.active());
   /** the toast when a review completed a calibration window of 20 rematches */
   function recalToast(recal) {
     const f = recal.last.factor;
@@ -690,6 +708,11 @@
           return cleanup;
         }
       }
+      // a Mock Room interview (views/mock.js) is open: one clock at a time, and its problem must stay unplayed until it's scored
+      if (mockOpen() && !st.activeMatch && !R.contest()) {
+        showMockBusy();
+        return cleanup;
+      }
       if (params.pid && !st.activeMatch && !R.contest()) {
         const p = byId[Number(params.pid)];
         if (p) {
@@ -717,14 +740,33 @@
       showQueue(params.topic, params.mode);
       return cleanup;
 
+      /* ---------------- a Mock Room interview is open ---------------- */
+      function showMockBusy() {
+        reset();
+        const MK = OPT.mock;
+        const a = MK.active();
+        const over = MK.isOver(a);
+        root.appendChild(
+          h(
+            "div",
+            { class: "card card--flat empty mk-busy" },
+            h("div", { class: "label label--cyan" }, over ? "MOCK INTERVIEW · TIME'S UP" : "MOCK INTERVIEW · IN PROGRESS"),
+            h("div", { class: "h2 mt-s" }, over ? "SCORE IT FIRST" : `${Math.ceil(MK.left(a) / 60000)} MIN LEFT ON ITS CLOCK`),
+            h("p", null, over ? "Ranked waits until your interview is scored: its problem is a rated first attempt too." : "Ranked waits until the interview is over and scored: one clock at a time."),
+            h("button", { class: "btn btn--lg", onclick: () => OPT.go("mock") }, over ? "SCORE THE INTERVIEW" : "BACK TO THE INTERVIEW"),
+          ),
+        );
+      }
+
       /* ---------------- queue ---------------- */
       function showQueue(preTopic, preMode) {
         if (R.contest()) return showBoard();
+        if (mockOpen()) return showMockBusy();
         reset();
         const overall = OPT.player.overall();
-        let mode = preMode === "contest" ? "contest" : preTopic ? "focus" : "standard";
+        let mode = preMode === "contest" || (preMode === "mock" && OPT.mock) ? preMode : preTopic ? "focus" : "standard";
         let topic = preTopic || "recursion";
-        const modeCards = h("div", { class: "grid grid-4" });
+        const modeCards = h("div", { class: "grid mode-grid" }); // 3 match modes on top, the 2 mock modes below (views.css)
         const topicSeg = h(
           "div",
           { class: "seg mt-s" },
@@ -750,7 +792,8 @@
           { id: "stretch", t: "STRETCH", d: "~50% win chance. One per session — this is where the rating jumps happen.", c: "var(--amber)" },
           { id: "focus", t: "FOCUS", d: "Pick a topic. ~70% win chance inside it.", c: "var(--cyan)" },
           { id: "contest", t: "MOCK CONTEST", d: `3 unplayed problems, one ${CONTEST.MIN}-minute clock, any order: ~75% / ~50% / ~35% win chances. No hints until it ends; the 1–2 nearest misses become upsolves.`, c: "var(--violet)" },
-        ];
+          OPT.mock ? { id: "mock", t: "MOCK INTERVIEW", d: `One hidden-pattern problem on a ${OPT.mock.RULES.MIN}-minute clock. You think aloud; Claude plays the interviewer through copy-paste prompts. Scored on 4 axes, by you and by Claude.`, c: "var(--mint)" } : null,
+        ].filter(Boolean);
         const goBtn = h(
           "button",
           {
@@ -759,6 +802,10 @@
               if (mode === "contest") {
                 OPT.sfx.play("select");
                 return showContestReady();
+              }
+              if (mode === "mock") {
+                OPT.sfx.play("select");
+                return OPT.go("mock");
               }
               OPT.sfx.play("match");
               search(mode, mode === "focus" ? topic : null);
@@ -779,9 +826,25 @@
             last ? h("a", { class: "label label--cyan link-tap", href: `#/ranked?contest=${encodeURIComponent(last.id)}`, onclick: (e) => e.stopPropagation() }, `LAST · ${R.dayWord(last.day).toUpperCase()} · ${last.problems.filter(isSolved).length}/${last.problems.length} SOLVED →`) : null,
           );
         }
+        /** the interview card's extra line: locked (with the count), due, or the last one's link */
+        function mockNote() {
+          const MK = OPT.mock;
+          const u = MK.unlock();
+          const d = MK.due();
+          const last = MK.log().slice(-1)[0];
+          const left = d.next ? OPT.util.daysBetween(OPT.util.todayKey(), d.next) : 0;
+          return h(
+            "div",
+            { class: "cx-extra" },
+            !u.ok
+              ? h("span", { class: "chip", title: "A nudge, not a lock: the Mock Room has an OPEN ANYWAY" }, `UNLOCKS AT ${u.need} SEASON 2 BRIEFINGS · ${u.watched}/${u.need}`)
+              : h("span", { class: `chip${d.due ? " chip--mint" : ""}` }, d.due ? `${MK.log().length ? "DUE" : "READY"} · ${MK.log().length} OF ${MK.RULES.GOAL} DONE` : `NEXT IN ${left} DAY${left === 1 ? "" : "S"} · ${MK.log().length} OF ${MK.RULES.GOAL} DONE`),
+            last ? h("a", { class: "label label--cyan link-tap", href: `#/mock?id=${encodeURIComponent(last.id)}`, onclick: (e) => e.stopPropagation() }, `LAST · ${R.dayWord(last.day).toUpperCase()} · ${(MK.OUTCOMES.find((o) => o.id === last.outcome) || {}).label || ""} →`) : null,
+          );
+        }
         function paintModes() {
           modeCards.innerHTML = "";
-          goBtn.textContent = mode === "contest" ? "ENTER CONTEST" : "FIND MATCH";
+          goBtn.textContent = mode === "contest" ? "ENTER CONTEST" : mode === "mock" ? "ENTER MOCK ROOM" : "FIND MATCH";
           MODES.forEach((m) =>
             modeCards.appendChild(
               h(
@@ -799,6 +862,7 @@
                 h("p", { class: "muted", style: { marginBottom: 0 } }, m.d),
                 m.id === "focus" ? topicSeg : null,
                 m.id === "contest" ? contestNote() : null,
+                m.id === "mock" ? mockNote() : null,
               ),
             ),
           );
@@ -2163,7 +2227,9 @@
                           ? h("span", { class: "chip chip--cyan", style: { marginLeft: "6px" } }, "REMATCH")
                           : m.contest
                             ? h("span", { class: "chip chip--violet", style: { marginLeft: "6px" }, title: "A mock contest problem (rated first attempt)" }, "CONTEST")
-                            : null,
+                            : m.mock
+                              ? h("span", { class: "chip chip--mint", style: { marginLeft: "6px" }, title: "A Mock Room interview's problem (rated first attempt)" }, "INTERVIEW")
+                              : null,
                   ),
                   h("td", null, (OUTCOMES.find((o) => o.id === m.outcome) || {}).label || m.outcome),
                   h("td", null, String(m.hints)),

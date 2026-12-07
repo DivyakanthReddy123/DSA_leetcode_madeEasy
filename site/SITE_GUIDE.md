@@ -74,6 +74,16 @@ remove global listeners). Navigation is hash-based: `#/range?lab=xray`.
   `OPT.srs.upsolves()` lists them; they count toward the 2-rematch cap and go first in `queue()`; any review clears the
   flag. Review's UPSOLVE tab opens them in Editorial mode (`#/ranked?pid=…&rematch=1&upsolve=1`).
   `node tools/check_contest.js` tests all of it.
+- Mock Room (roadmap #16, `views/mock.js`, route `#/mock`, Ranked's MOCK INTERVIEW card): a 45-minute think-aloud interview
+  on one unplayed, title-safe problem from briefings you've watched (Medium preferred, ≈ 50–60 % win chance, pattern
+  hidden, one reroll; `OPT.mock.pick(seed)` / `offer`). Opens at ⌈60 % × Season 2's planned briefings⌉ (built + `upcoming`)
+  with an OPEN ANYWAY nudge. UMPIRE phase strip (5 / 10 / 20 / 10 min), a time-stamped think-aloud log, a code box (Tab =
+  4 spaces) and Claude as the interviewer through copy-paste prompts (`OPT.mock.prompts`: START · I'M STUCK (logs a hint) ·
+  CHECK MY APPROACH · WRAP UP · SCORE ME; none names the pattern, topic or family). Debrief: self-score 4 axes first, then
+  Claude's (they lock yours), the gap, SOLVED / PARTIAL / NOT SOLVED, an optional pattern call. The problem is a rated first
+  attempt through `OPT.ranked.recordMock` → `recordMatch`; a miss becomes an upsolve (Review's UPSOLVE card says "Mock
+  interview" for `mk-` ids, `OPT.review.upsolveFrom`). While an interview is open Ranked waits. State: `state.mocks =
+  {active, log}` (normalize drops a malformed interview, keeps 30). `node tools/check_mock.js`.
 - Episodes: `OPT.episodeIds()` (every season in order, never the raid videos), `OPT.SEASONS` (code, name, lead text,
   `upcoming` planned episodes), `OPT.seasonOf(id)` (an episode's `series`, default `season01`), `OPT.seasonEpisodeIds(season)`,
   `OPT.episodeNum(id)`. Briefings shows one group per season; the lobby track shows the season of your next briefing.

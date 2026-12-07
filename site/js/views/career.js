@@ -1,5 +1,5 @@
 /* CAREER — stats, rating curve, hexagon, mastery gate, calibration, the 4-week held-out check (+ its #/probe view),
-   heatmap, playbook (pattern notes), achievements, history. */
+   the Mock Room panel, heatmap, playbook (pattern notes), achievements, history. */
 (function () {
   "use strict";
   const { h, fmtClock } = OPT.util;
@@ -14,6 +14,8 @@
     ["ten-wins", "DOUBLE DIGITS", "Ten ranked wins."],
     ["contest-debut", "CONTEST DEBUT", "Your first 90-minute mock contest."],
     ["full-clear", "FULL CLEAR", "Solved all three problems of a mock contest."],
+    ["mock-first", "FIRST INTERVIEW", "Your first 45-minute mock interview, scored."],
+    ["mock-five", "FULL LOOP", "Five mock interviews scored: the research's minimum before real ones."],
     ["ten-cards", "TOTAL RECALL", "Ten flashcards in one sitting."],
     ["season1", "SEASON 01 COMPLETE", "All five briefings cleared."],
   ];
@@ -148,7 +150,7 @@
       h("div", { class: "row row--between" }, h("div", { class: "label label--cyan" }, "RANKED · ELO PREDICTED vs ACTUAL"), h("span", { class: "label" }, n >= c.last ? `LAST ${c.last} RATED` : `${n} RATED`)),
       h("p", { class: "cal-note" }, c.note),
       h("div", { class: "cal-list" }, c.buckets.map((b, i, a) => bandRow(b, i, a.length, "scored", "matches"))),
-      h("p", { class: "dim cal-legend" }, "Bands of predicted win chance. Bar: your average score there (clean win 1 · win .85 · hint caps .75 / .55 / .35 · studied .15 · forfeit 0). Tick: what Elo predicted. Amber: more than 10 points apart. A band needs 5 matches before it counts."),
+      h("p", { class: "dim cal-legend" }, "Bands of predicted win chance. Bar: your average score there (clean win 1 · win .85 · hint caps .75 / .55 / .35 · interview partial .35 · studied .15 · forfeit 0). Tick: what Elo predicted. Amber: more than 10 points apart. A band needs 5 matches before it counts."),
     );
   }
   function memoryCard(c) {
@@ -252,6 +254,74 @@
             )
           : null,
       ),
+    );
+    return box;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Mock Room (roadmap #16; views/mock.js): interviews done against the *
+   * 5 the research suggests before real ones, the last interview's four *
+   * axes (you vs Claude), a small per-axis trend and the calibration    *
+   * gap (your score − Claude's).                                        *
+   * ------------------------------------------------------------------ */
+  function mockPanel() {
+    const MK = OPT.mock;
+    if (!MK) return h("div", { class: "card card--flat empty" }, "The Mock Room isn't loaded.");
+    const s = MK.summary();
+    const u = MK.unlock();
+    const d = MK.due();
+    const G = s.goal;
+    const left = d.next ? Math.max(0, OPT.util.daysBetween(OPT.util.todayKey(), d.next)) : 0;
+    const status = !u.ok ? `UNLOCKS AT ${u.need} SEASON 2 BRIEFINGS · ${u.watched}/${u.need}` : d.due ? (s.done ? "NEXT ONE DUE" : "READY") : `NEXT IN ${left} DAY${left === 1 ? "" : "S"}`;
+    const open = h(
+      "button",
+      {
+        class: "btn btn--sm btn--dark",
+        onclick: () => {
+          OPT.sfx.play("click");
+          OPT.go("mock");
+        },
+      },
+      "OPEN THE MOCK ROOM",
+    );
+    const box = h("div", { class: "card card--flat mk-career" }, h("div", { class: "row row--between" }, h("div", { class: "label label--cyan" }, "MOCK ROOM · THINK-ALOUD INTERVIEWS"), h("span", { class: `label${d.due ? " label--mint" : ""}` }, status)));
+    if (!s.done) {
+      box.append(
+        h("p", { class: "cal-note" }, u.ok ? `No interviews yet: 45 minutes on one hidden-pattern problem, thinking aloud, with Claude as the interviewer, then a 4-axis score from you and from Claude. The research suggests at least ${G} before real interviews, one every 1–2 weeks.` : `It opens at about 60% of Season 2: ${u.watched} of ${u.need} briefings so far. A nudge, not a lock: the Mock Room has an OPEN ANYWAY.`),
+        h("div", { class: "row pb-foot" }, open),
+      );
+      return box;
+    }
+    const last = s.last;
+    const p = OPT.ranked && OPT.ranked.problem(last.pid);
+    const o = MK.OUTCOMES.find((x) => x.id === last.outcome) || { label: String(last.outcome || "").toUpperCase() };
+    const trendRow = (ax) =>
+      h(
+        "div",
+        { class: "mk-trend-row" },
+        h("span", { class: "mk-trend-name" }, ax.name),
+        h(
+          "span",
+          { class: "mk-spark", role: "img", "aria-label": `${ax.name}: ${s.trend[ax.id].map((t) => t.v || "—").join(", ")} (oldest first)` },
+          s.trend[ax.id].map((t) => h("i", { class: t.claude ? "is-claude" : null, style: { height: `${t.v ? t.v * 25 : 6}%` }, title: t.v ? `${t.v} · ${t.claude ? "Claude" : "you"}` : "not scored" })),
+        ),
+      );
+    box.append(
+      h(
+        "div",
+        { class: "grid mk-c-grid" },
+        h(
+          "div",
+          { class: "mk-c-done" },
+          h("div", { class: "display mk-c-big" }, String(s.done), h("span", { class: "dim" }, ` / ${G}`)),
+          h("span", { class: "calib-pips", role: "img", "aria-label": `${Math.min(s.done, G)} of ${G} interviews` }, Array.from({ length: G }, (_, i) => h("span", { class: i < s.done ? "ok" : null }))),
+          h("div", { class: "label mt-s" }, `INTERVIEWS · ${G} BEFORE REAL ONES`),
+        ),
+        h("div", { style: { minWidth: 0 } }, h("div", { class: "label" }, `LAST · ${OPT.ranked ? OPT.ranked.dayWord(last.day).toUpperCase() : last.day} · #${last.pid} ${p ? p.title.toUpperCase() : ""} · ${o.label}`), MK.gapTable(last.self, last.claude, { note: false })),
+        h("div", { style: { minWidth: 0 } }, h("div", { class: "label" }, `TREND · LAST ${s.trend.comm.length}`), h("div", { class: "mk-trend" }, MK.AXES.map(trendRow)), h("p", { class: "dim mk-note" }, "Bars: Claude's score where you entered it (cyan), else yours.")),
+      ),
+      h("p", { class: "cal-note" }, s.gapN ? MK.gapSentence(s.meanGap, s.gapN) : "No Claude scores yet: paste the SCORES line from SCORE ME in the debrief to see your calibration."),
+      h("div", { class: "row pb-foot" }, h("a", { class: "label label--cyan link-tap", href: `#/mock?id=${encodeURIComponent(last.id)}` }, "LAST INTERVIEW →"), open),
     );
     return box;
   }
@@ -411,8 +481,12 @@
       root.appendChild(OPT.ui.section("04", "4-WEEK CHECK"));
       root.appendChild(probePanel());
 
+      /* mock interviews (roadmap #16): several, with feedback, because one interview says little */
+      root.appendChild(OPT.ui.section("05", "MOCK ROOM"));
+      root.appendChild(mockPanel());
+
       /* heatmap */
-      root.appendChild(OPT.ui.section("05", "ACTIVITY"));
+      root.appendChild(OPT.ui.section("06", "ACTIVITY"));
       // 16 week-columns, Sunday on top, ending with today (no future cells)
       const today = OPT.util.todayKey();
       const start = OPT.util.addDays(today, -new Date().getDay() - 7 * 15);
@@ -434,7 +508,7 @@
       /* playbook */
       root.appendChild(
         OPT.ui.section(
-          "06",
+          "07",
           "YOUR PLAYBOOK",
           h(
             "button",
@@ -469,7 +543,7 @@
         );
 
       /* achievements */
-      root.appendChild(OPT.ui.section("07", "ACHIEVEMENTS"));
+      root.appendChild(OPT.ui.section("08", "ACHIEVEMENTS"));
       const known = new Set(ACH.map((a) => a[0]));
       // the core list always shows (locked ones as "?"); the rest appear once unlocked, oldest first
       const extra = Object.keys(st.achievements)
@@ -488,7 +562,7 @@
       );
 
       /* history */
-      root.appendChild(OPT.ui.section("08", "MATCH HISTORY"));
+      root.appendChild(OPT.ui.section("09", "MATCH HISTORY"));
       if (!matches.length) root.appendChild(h("div", { class: "card card--flat empty" }, "No matches yet."));
       else
         root.appendChild(

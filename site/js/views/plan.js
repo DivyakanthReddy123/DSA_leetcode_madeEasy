@@ -293,6 +293,51 @@
     return note("SATURDAY · MOCK CONTEST DAY", `3 unplayed problems on one ${RK.CONTEST.MIN}-minute clock, in any order. The 1–2 misses nearest your rating become upsolves for your next training day.`, "MOCK CONTEST", { mode: "contest" });
   };
 
+  /* ------------------------------------------------------------------ *
+   * Mock interview (roadmap #16, research weekly plan: "from ~60 % of   *
+   * Season 2, a think-aloud mock interview every 1–2 weeks (≥ 5 before  *
+   * real interviews)"). A nudge once the Mock Room is unlocked and 7+   *
+   * days have passed since the last interview (not on rest days), and a *
+   * pointer while one is open. Never a mission.                         *
+   * ------------------------------------------------------------------ */
+  plan.mockNote = function () {
+    const MK = OPT.mock;
+    if (!MK || !MK.active) return null;
+    const note = (label, text, btn) =>
+      h(
+        "div",
+        { class: "gate-note" },
+        h("div", { class: "gate-top" }, h("span", { class: "label label--cyan" }, label)),
+        h("div", { class: "gate-text" }, text),
+        h(
+          "div",
+          { class: "gate-act" }, // not a .row: a lone filled button in a .row gets the main-action aura (depth.css), and this is a nudge
+          h(
+            "button",
+            {
+              class: "btn btn--sm btn--dark",
+              onclick: () => {
+                OPT.sfx.play("click");
+                OPT.go("mock");
+              },
+            },
+            btn,
+          ),
+        ),
+      );
+    const a = MK.active();
+    if (a) return MK.isOver(a) ? note("MOCK INTERVIEW · WAITING TO BE SCORED", "Time's up. Score it while it's fresh: yourself first, then Claude.", "SCORE IT") : note("MOCK INTERVIEW · IN PROGRESS", `${Math.ceil(MK.left(a) / 60000)} minutes left on the clock.`, "BACK TO IT");
+    const d = MK.due();
+    if (!d.due || OPT.player.isRestDay(OPT.util.todayKey())) return null;
+    const n = MK.log().length;
+    const G = MK.RULES.GOAL;
+    return note(
+      n ? `MOCK INTERVIEW · ${d.days} DAYS SINCE THE LAST` : "MOCK INTERVIEW · UNLOCKED",
+      `${MK.RULES.MIN} minutes on one hidden-pattern problem, thinking aloud, with Claude as the interviewer. ${n < G ? `${n} of ${G} done: the research suggests at least ${G} before real interviews, one every 1–2 weeks.` : `${n} done. Keep one every 1–2 weeks while you prepare.`}`,
+      "MOCK INTERVIEW",
+    );
+  };
+
   /** A mission row (used by the lobby and the plan page). */
   plan.missionRow = function (m) {
     return h(
@@ -401,6 +446,8 @@
         );
       const cx = plan.contestNote();
       if (cx) today.appendChild(cx);
+      const mk = plan.mockNote();
+      if (mk) today.appendChild(mk);
       today.appendChild(h("p", { class: "muted mt", style: { fontSize: "14px", marginBottom: 0 } }, "⚑ ", R.minimumViableDay));
       root.appendChild(today);
       root.appendChild(plan.streakCard());

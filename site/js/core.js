@@ -435,6 +435,16 @@
     const log = (Array.isArray(c.log) ? c.log : []).filter((x) => x && typeof x === "object" && typeof x.id === "string" && okProblems(x.problems)).slice(-CONTEST_KEEP);
     return { active, log };
   }
+  /* Mock Room interviews (roadmap #16 — views/mock.js runs them): state.mocks = {active: the interview on the clock or
+     waiting to be scored, or null; log: the scored ones, newest last}. A malformed interview is dropped, not patched. */
+  const MOCK_KEEP = 30;
+  function normMocks(m) {
+    m = m && typeof m === "object" && !Array.isArray(m) ? m : {};
+    const a = m.active;
+    const ok = a && typeof a === "object" && !Array.isArray(a) && typeof a.id === "string" && Number.isFinite(a.pid) && Number.isFinite(a.startedAt) && Number.isFinite(a.ms) && a.ms > 0 && (a.log == null || Array.isArray(a.log)) && (a.code == null || typeof a.code === "string");
+    const log = (Array.isArray(m.log) ? m.log : []).filter((x) => x && typeof x === "object" && typeof x.id === "string" && Number.isFinite(x.pid)).slice(-MOCK_KEEP);
+    return { active: ok ? a : null, log };
+  }
 
   /* ------------------------------------------------------------------ *
    * Persistent store (localStorage, with export/import)                *
@@ -454,6 +464,7 @@
     matches: [],
     activeMatch: null,
     contests: { active: null, log: [] }, // mock contests (ranked.js, roadmap #14): the running one + finished summaries
+    mocks: { active: null, log: [] }, // Mock Room interviews (views/mock.js, roadmap #16): the open one + scored ones
     srs: {},
     revlog: [],
     srsCal: { mult: 1, done: 0, checks: [] }, // rematch interval calibration (see LADDER above)
@@ -481,6 +492,7 @@
     });
     s.insights = Object.assign({}, obj.insights || {});
     s.contests = normContests(obj.contests); // saves from before mock contests get {active: null, log: []}
+    s.mocks = normMocks(obj.mocks); // saves from before the Mock Room get {active: null, log: []}
     s.streak.repairs = Object.assign({}, s.streak.repairs || {});
     if (obj.unc && typeof obj.unc === "object") s.unc = Object.assign({}, obj.unc);
     else {

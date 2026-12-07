@@ -505,3 +505,132 @@
   .cal-row { grid-template-columns: 58px minmax(0, 1fr) 92px; gap: 10px; }
   .cal-x { font-size: 40px; }
 }
+/* ---- roadmap #16: Mock Room (views/mock.js) + Ranked's 3 + 2 mode grid. Plain .card / .chip / .btn / .option / .table /
+        .textarea pieces, so the soft cut and depth come for free; one new cut (.mk-ph — re-run tools/gen_softcut.py if it
+        changes); palette tokens only; auras only on the READY screen's START and the debrief's FINISH. ---- */
+.mode-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mode-grid > .mode-pick { grid-column: span 2; } /* STANDARD · STRETCH · FOCUS */
+.mode-grid > .mode-pick:nth-child(n + 4) { grid-column: span 3; } /* MOCK CONTEST · MOCK INTERVIEW */
+@media (max-width: 1000px) {
+  .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode-grid > .mode-pick, .mode-grid > .mode-pick:nth-child(n + 4) { grid-column: auto; }
+  .mode-grid > .mode-pick:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .mode-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.mk-head .lead { max-width: 64ch; }
+.mk-note { margin: 0; font-size: 14px; line-height: 1.45; }
+.mk-note.mt-s { margin-top: 8px; } /* .mk-note's margin: 0 would swallow the utility */
+.mk-why { margin: 12px 0 0; font-size: 15px; line-height: 1.45; max-width: 78ch; }
+.mk-lock-act { gap: 10px 16px; margin-top: 14px; }
+.mk-ready .mk-note { margin-top: 2px; }
+.mk-ready .cx-rules { text-align: left; } /* .found centres its text */
+@media (max-width: 700px) { /* phones: the three short stats stay on one row */
+  .mk-ready .found-card .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .mk-ready .found-card .stat .stat-v { font-size: 28px; }
+  .mk-ready .found-card .stat .stat-l { font-size: 10px; letter-spacing: 0.12em; }
+}
+.mk-title { overflow-wrap: anywhere; }
+/* the phase strip: widths follow the minutes (5 · 10 · 20 · 10); a top line fills as the phase runs */
+.mk-phases { display: grid; grid-template-columns: 5fr 10fr 20fr 10fr; gap: 6px; margin-top: 16px; }
+.mk-ph { position: relative; min-width: 0; overflow: hidden; padding: 12px 12px 9px; background: var(--bg-deep); clip-path: var(--cut-s); }
+.mk-ph-bar { position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--line); }
+.mk-ph-bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width 0.9s linear; }
+.mk-ph.is-done .mk-ph-bar i { background: var(--mint); }
+.mk-ph.is-now { background: var(--panel-2); }
+.mk-ph.is-now .mk-ph-bar i { box-shadow: 0 0 10px var(--red); }
+.mk-ph-name { font-family: var(--f-head); font-weight: 700; font-size: 13px; letter-spacing: 0.16em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-ph.is-next .mk-ph-name, .mk-ph.is-done .mk-ph-name { color: var(--muted); }
+.mk-ph.is-done .mk-ph-name::after { content: " ✓"; color: var(--mint); }
+.mk-ph-min { font-family: var(--f-head); font-weight: 600; font-size: 11px; letter-spacing: 0.14em; color: var(--dim); }
+.mk-ph-say { margin: 8px 0 0; font-size: 15px; }
+/* live: two columns; on phones they dissolve and the cards reorder (Claude first) */
+.mk-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: start; }
+.mk-say-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.mk-say-row .btn { min-height: 44px; }
+.textarea.mk-say { min-height: 70px; font-family: var(--f-body); font-size: 16px; line-height: 1.4; resize: vertical; }
+.mk-log { display: flex; flex-direction: column; margin-top: 12px; max-height: 340px; overflow-y: auto; border-top: 1px solid var(--line-faint); }
+.mk-line { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line-faint); font-size: 15px; line-height: 1.4; }
+.mk-t { font-family: var(--f-mono); font-size: 13px; color: var(--cyan); padding-top: 2px; }
+.mk-txt { overflow-wrap: anywhere; }
+.mk-empty { padding: 10px 0 2px; font-size: 14px; }
+.mk-code { min-height: 300px; }
+.mk-prompts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-prompts .btn { min-height: 44px; }
+.mk-chips { gap: 8px; }
+@media (max-width: 950px) {
+  .mk-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .mk-col { display: contents; }
+  .mk-claude-card { order: 1; }
+  .mk-say-card { order: 2; }
+  .mk-code-card { order: 3; }
+  .mk-end-card { order: 4; }
+}
+@media (max-width: 1000px) {
+  .mk-phases { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .mk-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mk-say-row { grid-template-columns: minmax(0, 1fr); }
+  .mk-say-row .btn { width: 100%; }
+  .mk-log { max-height: none; }
+  .mk-code { min-height: 240px; font-size: 13px; }
+  .mk-prompts .btn { flex: 1 1 calc(50% - 4px); }
+}
+/* the debrief: the rubric grid (rows = axes, columns = levels 1–4, each with its anchor) */
+.mk-debrief { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.mk-step { display: flex; flex-direction: column; gap: 10px; }
+.mk-step.is-off .mk-rubric { opacity: 0.45; }
+.mk-rubric { display: flex; flex-direction: column; gap: 14px; }
+.mk-axis { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 16px; align-items: start; }
+.mk-axis-what { font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.mk-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.option.mk-lvl { align-items: flex-start; gap: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.35; min-height: 44px; }
+.option.mk-lvl .key { width: 28px; height: 28px; font-size: 20px; }
+.option.mk-lvl:disabled { cursor: default; }
+.option.mk-lvl:disabled:hover { transform: none; background: rgba(236, 232, 225, 0.035); box-shadow: inset 0 0 0 2px var(--line); }
+.mk-rubric.is-claude .option.mk-lvl .key { color: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan); }
+.mk-rubric.is-claude .option.mk-lvl.selected { box-shadow: inset 0 0 0 2px var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, transparent); }
+.mk-rubric.is-self .option.mk-lvl.selected:disabled:hover { box-shadow: inset 0 0 0 2px var(--amber); background: var(--amber-soft); }
+/* a pick stays visible under (sticky) hover: .option:hover outranks .option.selected */
+.option.mk-lvl.selected:hover:not([disabled]), .option.mk-out.selected:hover:not([disabled]) { box-shadow: inset 0 0 0 2px var(--amber); background: var(--amber-soft); }
+.mk-rubric.is-claude .option.mk-lvl.selected:hover:not([disabled]) { box-shadow: inset 0 0 0 2px var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, transparent); }
+.mk-lvl-txt { min-width: 0; }
+.option.mk-out { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 14px; font-size: 15px; }
+.mk-out-name { font-family: var(--f-head); font-weight: 800; letter-spacing: 0.16em; font-size: 15px; }
+.mk-out-name.is-mint { color: var(--mint); }
+.mk-out-name.is-amber { color: var(--amber); }
+.mk-out-name.is-dark { color: var(--muted); }
+.mk-gap .table { margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.mk-gap .table td:first-child { font-family: var(--f-head); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; }
+.mk-next { display: flex; flex-direction: column; gap: 6px; }
+/* results: the rubric table gets the wide middle column */
+.mk-res-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+.mk-gap .table td:last-child { white-space: nowrap; }
+.mk-busy { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mk-busy p { margin: 0; }
+@media (max-width: 1000px) {
+  .mk-res-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .mk-axis { grid-template-columns: minmax(0, 1fr); }
+  .mk-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .option.mk-out { grid-template-columns: minmax(0, 1fr); }
+  .mk-gap .table th, .mk-gap .table td { padding: 8px 5px; }
+  .mk-gap .table td:first-child { font-size: 12px; letter-spacing: 0.06em; }
+}
+/* Career's MOCK ROOM panel */
+.mk-career .mk-c-grid { margin-top: 12px; align-items: start; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1.1fr); }
+.mk-c-done { display: flex; flex-direction: column; gap: 8px; }
+.mk-c-big { font-size: 64px; line-height: 0.9; }
+.mk-c-big .dim { font-size: 34px; }
+.mk-trend { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.mk-trend-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: end; }
+.mk-trend-name { font-family: var(--f-head); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: var(--muted); }
+.mk-spark { display: inline-flex; align-items: flex-end; gap: 4px; height: 22px; }
+.mk-spark i { display: block; width: 9px; background: var(--dim); }
+.mk-spark i.is-claude { background: var(--cyan); }
+@media (max-width: 1000px) { .mk-career .mk-c-grid { grid-template-columns: minmax(0, 1fr); } } /* after its base rule: same specificity */

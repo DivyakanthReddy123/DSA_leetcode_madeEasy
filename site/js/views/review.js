@@ -21,6 +21,24 @@
   }
   /** days until the next review for each grade button — FSRS-6 (js/fsrs.js) via OPT.srs.preview */
   const previewInterval = (id, grade) => OPT.srs.preview(id, grade);
+  /** where an upsolve card came from: a mock contest (roadmap #14, state.contests) or a Mock Room interview (roadmap #16,
+   *  ids "mk-…", state.mocks) → {what, when, how, why(due)} for its card (tools/check_mock.js tests it) */
+  function upsolveFrom(u, pid) {
+    const R = OPT.ranked;
+    const up = (u && u.upsolve) || {};
+    const clock = OPT.util.fmtClock;
+    if (typeof up.cid === "string" && up.cid.startsWith("mk-")) {
+      const x = OPT.mock ? OPT.mock.log().find((e) => e.id === up.cid) : null;
+      const o = x ? OPT.mock.OUTCOMES.find((k) => k.id === x.outcome) : null;
+      return { what: "Mock interview", when: up.day || (x && x.day) || null, how: o ? `${o.label} after ${clock(Math.round((x.endedAt - x.startedAt) / 1000))}` : "missed", why: () => "Due on your next training day after the interview." };
+    }
+    const x = (R.contestLog() || []).find((e) => e.id === up.cid);
+    const cp = x && x.problems.find((e) => e.pid === pid);
+    const res = cp && cp.result;
+    const how = res ? `${((R.OUTCOMES || []).find((o) => o.id === res.outcome) || {}).label || res.outcome}${res.seconds ? ` after ${clock(res.seconds)}` : ""}` : "missed";
+    return { what: "Mock contest", when: up.day || (x && x.day) || null, how, why: (due) => (x ? R.upsolveWhy(x.endDay || x.day, due) : "Due on your next training day after the contest.") };
+  }
+  OPT.review = { upsolveFrom };
 
   OPT.register("review", {
     title: "Review",
@@ -85,14 +103,14 @@
       /* ---- upsolves (roadmap #14, research C F9): a mock contest's nearest misses, each straight into Editorial mode ---- */
       function renderUpsolves() {
         const cap = q.caps.rematches;
-        stage.appendChild(h("p", { class: "muted rl-intro" }, `Upsolve: when a mock contest ends, the 1–2 misses nearest your rating land here — never one far above you. Each opens straight into Editorial mode (staged reveal → re-type it → missing insight), then joins the rematch ladder. They count toward the ${cap}-rematch daily cap and go first: each one is the rematch a missed first attempt gets anyway, so a contest adds no extra load.`));
+        stage.appendChild(h("p", { class: "muted rl-intro" }, `Upsolve: when a mock contest ends, the 1–2 misses nearest your rating land here — never one far above you — and so does a missed mock interview. Each opens straight into Editorial mode (staged reveal → re-type it → missing insight), then joins the rematch ladder. They count toward the ${cap}-rematch daily cap and go first: each one is the rematch a missed first attempt gets anyway, so a contest adds no extra load.`));
         if (!ups.length) {
           stage.appendChild(
             h(
               "div",
               { class: "card card--flat empty" },
               h("div", { class: "h2" }, "NO UPSOLVES"),
-              h("p", null, "Play a mock contest in Ranked: its nearest misses land here on your next training day."),
+              h("p", null, "Play a mock contest or a mock interview in Ranked: the misses nearest your rating land here on your next training day."),
               h("button", { class: "btn btn--sm", onclick: () => OPT.go("ranked", { mode: "contest" }) }, "MOCK CONTEST"),
             ),
           );
@@ -109,18 +127,13 @@
         const pid = Number(u.id.slice(2));
         const p = R.problem(pid);
         if (!p) return null;
-        const cid = u.upsolve && u.upsolve.cid;
-        const x = (R.contestLog() || []).find((e) => e.id === cid);
-        const cp = x && x.problems.find((e) => e.pid === pid);
-        const res = cp && cp.result;
-        const how = res ? `${((R.OUTCOMES || []).find((o) => o.id === res.outcome) || {}).label || res.outcome}${res.seconds ? ` after ${OPT.util.fmtClock(res.seconds)}` : ""}` : "missed";
-        const when = (u.upsolve && u.upsolve.day) || (x && x.day);
+        const src = upsolveFrom(u, pid); // a mock contest's miss, or a mock interview's
         return h(
           "div",
           { class: `card card--amber rl-due up-card is-${st}` },
           h("div", { class: "row row--between" }, h("span", { class: "display", style: { fontSize: "34px" } }, `#${pid}`), h("span", { class: `chip diff-${p.difficulty}` }, p.difficulty)),
           h("div", { class: "h3" }, p.title),
-          h("div", { class: "muted", style: { fontSize: "14px" } }, `Mock contest${when ? ` · ${R.dayWord(when)}` : ""} · ${how}`),
+          h("div", { class: "muted", style: { fontSize: "14px" } }, `${src.what}${src.when ? ` · ${R.dayWord(src.when)}` : ""} · ${src.how}`),
           R.ladderPips(u.id),
           h(
             "div",
@@ -132,7 +145,7 @@
                 ]
               : st === "held"
                 ? h("div", { class: "label label--amber" }, `WAITS FOR TOMORROW · TODAY'S ${q.caps.rematches} REMATCH SLOTS ARE USED`)
-                : [h("div", { class: "label label--amber" }, `DUE ${R.dayWord(u.due).toUpperCase()}`), h("div", { class: "muted rl-note" }, x ? R.upsolveWhy(x.endDay || x.day, u.due) : "Due on your next training day after the contest.")],
+                : [h("div", { class: "label label--amber" }, `DUE ${R.dayWord(u.due).toUpperCase()}`), h("div", { class: "muted rl-note" }, src.why(u.due))],
           ),
         );
       }
