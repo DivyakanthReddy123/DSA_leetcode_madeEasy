@@ -468,3 +468,36 @@ real-device phone testing.
   wave, kept the scan box steady, let the probe walk neighbouring cells, swept soft sheen bands over the panel being
   discussed and used fading overlays for highlights; render 2 audits at 0 pops, 0 flickers, 0 static stretches.
 - Next: **S02 · E17 "Knapsack & Interval DP"**.
+
+## 2026-12-07 (morning) — S02 · E17 "Knapsack & Interval DP"
+- The resume job ran after the usage reset (08:35). The 5-minute monitor came back on; the paused E17 agent's files
+  were scanned (7 new problems, unique ids, topic "dp", "Knapsack…" / "Interval DP…" patterns; the scripts run hint
+  code in `python -I`, no network calls) and the agent was resumed.
+- **S02 · E17 "Knapsack & Interval DP"** is done: two laps of the solver's loop.
+  - Knapsack, worked on LC 416 Partition Equal Subset Sum:
+    - constraints: up to 200 numbers of at most 100, so half the total is at most 10,000 and the table has about
+      2·10⁶ cells
+    - brute force: every subset (25 numbers ≈ 84 s, 35 ≈ 33 hours)
+    - small cases: 3, 3, 2, 2, 2 by hand (half 6), one row per number, one column per sum; the bottom row reaches 6
+    - reduce: skip (straight up) or take (up and x to the left); prove: every subset uses the newest number or not
+    - template: the table, then one row with the sums looped downward; each cousin is one change: + to count (494),
+      the same row to reuse (322, 518), a second capacity (474), amounts outside to count orders (377)
+    - stress test: the one-row draft loops the sums upward. It passes both LeetCode examples; the first mismatch is
+      test 103 of 800, [1, 3]: the draft says True, brute force False.
+  - Interval DP, worked on LC 312 Burst Balloons (lap 2):
+    - brute force: every burst order (4 balloons: 24 orders, the best pays 167)
+    - small cases: bursting first breaks the sides apart (3, 1, 5: 23 instead of 35)
+    - reduce and prove: choose the balloon that bursts last, so it walls the two sides off from each other
+    - template: fill by length (row by row would give 63)
+  - 7:59.6 long, 139 wpm, 4 checkpoints (answers B, D, A, C), 6 flashcards.
+- 7 new problems (bank 140 → 147): 377 (1750), 474 (1850), 1049 (2100, zerotrac), 879 (2200, zerotrac, STRETCH),
+  312 (2100), 1547 (2100, zerotrac) and 486 (1750); the rest are estimates. All topic "dp": the knapsack ones in the
+  Knapsack family, the interval ones in the 2-D DP family; 486 is a practice extra (not on the match cards).
+- Motion: before any full render, a quarter-scale draft plus full-resolution spot renders caught two problems:
+  - a 5.8 s static stretch, fixed by letting the balloons float under a sheen
+  - a likely pop, fixed by fading the row headers in under the flying tiles
+- Render 1 had 0 pops, 0 flickers and 2 static stretches: the solver's-loop ring (5.3 s) and the pre-question
+  (8.0 s). A radar sweep and feathered sheens fixed both.
+- Render 2: 0 pops, 0 static stretches and one weak flicker (one half-frame as the ring docks), which the same
+  frames rendered as lossless PNGs don't show.
+- Next: **S02 · E18 "Intervals & Sweep"**.
