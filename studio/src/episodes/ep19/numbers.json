@@ -1,0 +1,687 @@
+{
+ "hook": {
+  "n": 13,
+  "bits": "1101",
+  "places": [
+   8,
+   4,
+   2,
+   1
+  ],
+  "xor": "0000",
+  "nm1": "1100",
+  "and": "1100",
+  "shr": "0110",
+  "andV": 12,
+  "shrV": 6
+ },
+ "open": {
+  "ex": [
+   {
+    "in": [
+     2,
+     2,
+     1
+    ],
+    "out": 1
+   },
+   {
+    "in": [
+     4,
+     1,
+     2,
+     1,
+     2
+    ],
+    "out": 4
+   },
+   {
+    "in": [
+     1
+    ],
+    "out": 1
+   }
+  ],
+  "nmax": 30000,
+  "vmax": 30000,
+  "nOdd": 29999,
+  "keys": 15000,
+  "pairChecks": 899940001,
+  "pairSec": 90,
+  "count": "from collections import Counter\n\ndef single_dict(nums):\n    counts = Counter(nums)            # value -> how many times\n    return next(v for v, k in counts.items() if k == 1)",
+  "pairs": "def single_pairs(nums):\n    for x in nums:\n        copies = 0\n        for y in nums:                # against every number\n            if y == x:\n                copies += 1\n        if copies == 1:\n            return x",
+  "countLines": {
+   "counter": 4,
+   "ret": 5
+  },
+  "pairsLines": {
+   "outer": 2,
+   "inner": 4,
+   "test": 5,
+   "ret": 8
+  }
+ },
+ "small": {
+  "five": [
+   4,
+   1,
+   2,
+   1,
+   2
+  ],
+  "rows": [
+   "100",
+   "001",
+   "010",
+   "001",
+   "010"
+  ],
+  "colCount": [
+   1,
+   2,
+   2
+  ],
+  "colRows": [
+   [
+    0
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "loner": "100",
+  "cp1": {
+   "A": 7,
+   "B": 0,
+   "C": 2,
+   "D": 4
+  }
+ },
+ "reduce": {
+  "truth": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ]
+  ],
+  "x": 13,
+  "xBits": "1101",
+  "run": [
+   0,
+   4,
+   5,
+   7,
+   6,
+   4
+  ],
+  "runBits": [
+   "000",
+   "100",
+   "101",
+   "111",
+   "110",
+   "100"
+  ],
+  "sorted": [
+   1,
+   1,
+   2,
+   2,
+   4
+  ],
+  "order": [
+   1,
+   3,
+   2,
+   4,
+   0
+  ]
+ },
+ "variants": {
+  "m268": [
+   3,
+   0,
+   1
+  ],
+  "range268": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "pairs268": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "x268": 2,
+  "n260": [
+   1,
+   2,
+   1,
+   3,
+   2,
+   5
+  ],
+  "x260": 6,
+  "low260": 2,
+  "has": [
+   2,
+   3,
+   2
+  ],
+  "not": [
+   1,
+   1,
+   5
+  ],
+  "cp2": {
+   "A": 1,
+   "B": 2,
+   "C": 6,
+   "D": 8
+  },
+  "code": "def single_number(nums):\n    x = 0\n    for v in nums:\n        x ^= v                        # pairs cancel\n    return x",
+  "lines": {
+   "init": 2,
+   "loop": 3,
+   "xor": 4,
+   "ret": 5
+  },
+  "stressN": 1000
+ },
+ "count": {
+  "n": 100000,
+  "n17": "11000011010100000",
+  "dp32": [
+   0,
+   1,
+   1,
+   2,
+   1,
+   2,
+   2,
+   3,
+   1,
+   2,
+   2,
+   3,
+   2,
+   3,
+   3,
+   4,
+   1,
+   2,
+   2,
+   3,
+   2,
+   3,
+   3,
+   4,
+   2,
+   3,
+   3,
+   4,
+   3,
+   4,
+   4,
+   5
+  ],
+  "bitLen": 17,
+  "bitByBit": 1568946,
+  "ex5": [
+   0,
+   1,
+   1,
+   2,
+   1,
+   2
+  ],
+  "n191": 44,
+  "b44": "101100",
+  "b43": "101011",
+  "and44": "101000",
+  "flip": [
+   3,
+   4,
+   5
+  ],
+  "trace": [
+   44,
+   40,
+   32,
+   0
+  ],
+  "traceBits": [
+   "101100",
+   "101000",
+   "100000",
+   "000000"
+  ],
+  "cp3": {
+   "A": 40,
+   "B": 12,
+   "C": 22,
+   "D": 7
+  },
+  "table": [
+   {
+    "i": 0,
+    "bits": "0000",
+    "half": 0,
+    "last": 0,
+    "dp": 0
+   },
+   {
+    "i": 1,
+    "bits": "0001",
+    "half": 0,
+    "last": 1,
+    "dp": 1
+   },
+   {
+    "i": 2,
+    "bits": "0010",
+    "half": 1,
+    "last": 0,
+    "dp": 1
+   },
+   {
+    "i": 3,
+    "bits": "0011",
+    "half": 1,
+    "last": 1,
+    "dp": 2
+   },
+   {
+    "i": 4,
+    "bits": "0100",
+    "half": 2,
+    "last": 0,
+    "dp": 1
+   },
+   {
+    "i": 5,
+    "bits": "0101",
+    "half": 2,
+    "last": 1,
+    "dp": 2
+   },
+   {
+    "i": 6,
+    "bits": "0110",
+    "half": 3,
+    "last": 0,
+    "dp": 2
+   },
+   {
+    "i": 7,
+    "bits": "0111",
+    "half": 3,
+    "last": 1,
+    "dp": 3
+   },
+   {
+    "i": 8,
+    "bits": "1000",
+    "half": 4,
+    "last": 0,
+    "dp": 1
+   }
+  ],
+  "match": 100001,
+  "code": "def count_bits(n):\n    dp = [0] * (n + 1)\n    for i in range(1, n + 1):\n        dp[i] = dp[i >> 1] + (i & 1)  # i >> 1: already counted\n    return dp",
+  "lines": {
+   "init": 2,
+   "loop": 3,
+   "rec": 4,
+   "ret": 5
+  }
+ },
+ "stress": {
+  "ex": [
+   {
+    "a": 1,
+    "b": 2,
+    "out": 3
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "out": 5
+   }
+  ],
+  "rounds23": [
+   {
+    "a": 2,
+    "b": 3,
+    "aBits": "010",
+    "bBits": "011",
+    "xor": 1,
+    "and": 2,
+    "carry": 4
+   },
+   {
+    "a": 1,
+    "b": 4,
+    "aBits": "001",
+    "bBits": "100",
+    "xor": 5,
+    "and": 0,
+    "carry": 0
+   },
+   {
+    "a": 5,
+    "b": 0,
+    "aBits": "101",
+    "bBits": "000",
+    "xor": 5,
+    "and": 0,
+    "carry": 0
+   }
+  ],
+  "worst32": 32,
+  "trail": 32,
+  "draft": "def get_sum(a, b, cap=100):           # cap: for testing\n    for _ in range(cap):\n        if b == 0:                    # no carry left\n            return a\n        a, b = a ^ b, (a & b) << 1    # XOR, then the carries\n    return None                       # still carrying: no end",
+  "draftLines": {
+   "loop": 2,
+   "test": 3,
+   "ret": 4,
+   "step": 5,
+   "none": 6
+  },
+  "stressCode": "def stress(get_sum):\n    rng, test = random.Random(12), 0\n    for size in range(1, 9):              # small first\n        for _ in range(100):\n            test += 1\n            a = rng.randint(-size, size)\n            b = rng.randint(-size, size)\n            if get_sum(a, b) != a + b:    # the oracle: plain +\n                return test, (a, b), get_sum(a, b)\n    return f'all {test} tests pass'",
+  "stressLines": {
+   "seed": 2,
+   "sizes": 3,
+   "hundred": 4,
+   "gen": [
+    6,
+    7
+   ],
+   "oracle": 8,
+   "ret": 9
+  },
+  "fixed": "MASK = 0xFFFFFFFF                     # 32 one bits\ndef get_sum(a, b, cap=100):\n    a, b = a & MASK, b & MASK         # keep 32 bits\n    for _ in range(cap):\n        if b == 0:                    # bit 31 set: negative\n            return a if a <= 0x7FFFFFFF else ~(a ^ MASK)\n        a, b = (a ^ b) & MASK, ((a & b) << 1) & MASK\n    return None",
+  "fixedLines": {
+   "mask": 1,
+   "keep": 3,
+   "sign": 6,
+   "step": 7
+  },
+  "first": {
+   "test": 9,
+   "a": -1,
+   "b": 1,
+   "got": null,
+   "want": 0
+  },
+  "seen": [
+   {
+    "test": 1,
+    "a": 0,
+    "b": 0,
+    "got": 0
+   },
+   {
+    "test": 2,
+    "a": 1,
+    "b": 1,
+    "got": 2
+   },
+   {
+    "test": 3,
+    "a": 1,
+    "b": 0,
+    "got": 1
+   },
+   {
+    "test": 4,
+    "a": -1,
+    "b": 0,
+    "got": -1
+   },
+   {
+    "test": 5,
+    "a": -1,
+    "b": 0,
+    "got": -1
+   },
+   {
+    "test": 6,
+    "a": 0,
+    "b": 0,
+    "got": 0
+   },
+   {
+    "test": 7,
+    "a": 1,
+    "b": 0,
+    "got": 1
+   },
+   {
+    "test": 8,
+    "a": 1,
+    "b": 1,
+    "got": 2
+   },
+   {
+    "test": 9,
+    "a": -1,
+    "b": 1,
+    "got": null
+   }
+  ],
+  "per": [
+   {
+    "size": 1,
+    "bad": 28
+   },
+   {
+    "size": 2,
+    "bad": 21
+   },
+   {
+    "size": 3,
+    "bad": 29
+   },
+   {
+    "size": 4,
+    "bad": 19
+   },
+   {
+    "size": 5,
+    "bad": 19
+   },
+   {
+    "size": 6,
+    "bad": 26
+   },
+   {
+    "size": 7,
+    "bad": 26
+   },
+   {
+    "size": 8,
+    "bad": 33
+   }
+  ],
+  "total": 800,
+  "hang": [
+   [
+    -1,
+    1
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    -4,
+    4
+   ],
+   [
+    -8,
+    8
+   ]
+  ],
+  "signEx": {
+   "a": -5,
+   "b": 2,
+   "masked": "0xFFFFFFFD",
+   "flip": 2,
+   "out": -3
+  }
+ },
+ "widths": {
+  "count": {
+   "fs": 19,
+   "w": 860,
+   "h": 241
+  },
+  "pairs": {
+   "fs": 19,
+   "w": 860,
+   "h": 330
+  },
+  "single": {
+   "fs": 24,
+   "w": 880,
+   "h": 280
+  },
+  "bits": {
+   "fs": 22,
+   "w": 960,
+   "h": 264
+  },
+  "draft": {
+   "fs": 18,
+   "w": 800,
+   "h": 261
+  },
+  "stress": {
+   "fs": 18,
+   "w": 840,
+   "h": 373
+  },
+  "fixed": {
+   "fs": 18,
+   "w": 800,
+   "h": 317
+  }
+ },
+ "outro": {
+  "tWordPhrases": 124,
+  "tplFs": 25,
+  "tplH": [
+   {
+    "from": 1,
+    "to": 3
+   },
+   {
+    "from": 4,
+    "to": 4
+   },
+   {
+    "from": 5,
+    "to": 6
+   },
+   {
+    "from": 7,
+    "to": 8
+   },
+   {
+    "from": 9,
+    "to": 12
+   }
+  ],
+  "season": [
+   {
+    "code": "E06",
+    "title": "Squeeze & Slide"
+   },
+   {
+    "code": "E07",
+    "title": "Binary Search the Answer"
+   },
+   {
+    "code": "E08",
+    "title": "Stacks & Monotonic Stacks"
+   },
+   {
+    "code": "E09",
+    "title": "Trees Think Recursively"
+   },
+   {
+    "code": "E10",
+    "title": "Tries"
+   },
+   {
+    "code": "E11",
+    "title": "Heaps & Top-K"
+   },
+   {
+    "code": "E12",
+    "title": "Flood the Map"
+   },
+   {
+    "code": "E13",
+    "title": "Order of Operations"
+   },
+   {
+    "code": "E14",
+    "title": "Who's Connected?"
+   },
+   {
+    "code": "E15",
+    "title": "The Weighted Road"
+   },
+   {
+    "code": "E16",
+    "title": "Two Strings, One Table"
+   },
+   {
+    "code": "E17",
+    "title": "Knapsack & Interval DP"
+   },
+   {
+    "code": "E18",
+    "title": "Intervals & Sweep"
+   },
+   {
+    "code": "E19",
+    "title": "Bits"
+   }
+  ]
+ }
+}

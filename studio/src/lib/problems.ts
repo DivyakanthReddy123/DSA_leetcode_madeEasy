@@ -134,6 +134,14 @@ export const PROBLEMS: Record<number, ProblemMeta> = {
   2406: { id: 2406, title: "Divide Intervals Into Minimum Number of Groups", difficulty: "Medium", rating: 1700 },
   2251: { id: 2251, title: "Number of Flowers in Full Bloom", difficulty: "Hard", rating: 2000 },
   1851: { id: 1851, title: "Minimum Interval to Include Each Query", difficulty: "Hard", rating: 2300 },
+  // S02 · E19 Bits
+  191: { id: 191, title: "Number of 1 Bits", difficulty: "Easy", rating: 1200 },
+  268: { id: 268, title: "Missing Number", difficulty: "Easy", rating: 1200 },
+  136: { id: 136, title: "Single Number", difficulty: "Easy", rating: 1250 },
+  338: { id: 338, title: "Counting Bits", difficulty: "Easy", rating: 1300 },
+  260: { id: 260, title: "Single Number III", difficulty: "Medium", rating: 1650 },
+  371: { id: 371, title: "Sum of Two Integers", difficulty: "Medium", rating: 1700 },
+  421: { id: 421, title: "Maximum XOR of Two Numbers in an Array", difficulty: "Medium", rating: 2000 },
 };
 
 /** Rank tiers — named after complexity classes. You climb from O(n!) to O(1). */

@@ -1,0 +1,338 @@
+{
+  "id": "ep19",
+  "series": "season02",
+  "code": "S02 · E19",
+  "title": "Bits",
+  "tagline": "XOR cancels pairs. n & (n − 1) clears the lowest 1 bit. And in Python, a 32-bit mask stops a carry that would run forever.",
+  "topic": "foundations",
+  "level": 19,
+  "ratingBand": [
+    1200,
+    2000
+  ],
+  "voice": "af_heart",
+  "speed": 0.8,
+  "objectives": [
+    "Read the constraints first: 3·10⁴ numbers in linear time and constant space rules out a dictionary of counts (up to 15,000 keys) and checking every pair (about 9·10⁸ checks, a minute and a half)",
+    "Work [4, 1, 2, 1, 2] in binary, column by column: a pair's 1 bits come in twos, so an odd count (XOR) leaves only the loner; x ^ x = 0, x ^ 0 = x, and the order doesn't matter",
+    "Change one thing per cousin: XOR 0..n in too (268), split on x & −x (260), clear the lowest 1 bit with n & (n − 1) (191), and count every number from dp[i >> 1] + (i & 1) (338)",
+    "Stress test the textbook bitwise addition (371) against + with a round cap: −1 + 1 never ends in Python's unbounded integers, and a 32-bit mask with a sign fix makes all 800 tests pass"
+  ],
+  "matches": [
+    191,
+    268,
+    136,
+    338,
+    260,
+    371,
+    421
+  ],
+  "patternCard": {
+    "name": "BIT MANIPULATION",
+    "rules": [
+      "XOR — equal pairs cancel, in any order",
+      "x & −x — the lowest 1 bit",
+      "n & (n − 1) — clears it: once per 1 bit",
+      "i >> 1 — drops the last bit: a smaller i",
+      "MASK — 32 bits, or a carry runs forever"
+    ],
+    "template": "x = 0\nfor v in nums:                    # XOR: pairs cancel\n    x ^= v\nlow = x & -x                      # the lowest 1 bit\nwhile n:                          # once per 1 bit\n    n, ones = n & (n - 1), ones + 1\nfor i in range(1, m + 1):         # counts for 0..m\n    dp[i] = dp[i >> 1] + (i & 1)\na, b = a & MASK, b & MASK         # MASK = 0xFFFFFFFF\nwhile b:                          # XOR + the carries\n    a, b = (a ^ b) & MASK, ((a & b) << 1) & MASK\ns = a if a <= 0x7FFFFFFF else ~(a ^ MASK)"
+  },
+  "flashcards": [
+    {
+      "q": "Single Number (LC 136): what do the constraints rule out, and what do the brute forces cost?",
+      "a": "Up to 3·10⁴ numbers, in linear time AND constant extra space. A dictionary of counts takes one pass but holds up to 15,000 keys; checking every number against every other needs no memory but about 9·10⁸ checks (≈ 90 s). Neither fits, but both are fine oracles for tiny lists."
+    },
+    {
+      "q": "Why does XOR-ing the whole list leave the single number?",
+      "a": "x ^ x = 0, x ^ 0 = x, and XOR ignores order and grouping, so every pair cancels wherever it sits. Column by column, a pair puts its 1 bits in the same places, so only the loner leaves an odd count. [4, 1, 2, 1, 2]: the running XOR goes 0 → 4 → 5 → 7 → 6 → 4."
+    },
+    {
+      "q": "Missing Number (LC 268) and Single Number III (LC 260): what is the one change from 136?",
+      "a": "268: XOR every number from 0 to n with every value; each present number shows up twice, the missing one once ([3, 0, 1] → 2). 260: XOR everything to get x = a ^ b, split the list on x & −x (the lowest 1 bit, where a and b differ), and XOR each group: [1, 2, 1, 3, 2, 5] → x = 6 → split on 2 → 3 and 5."
+    },
+    {
+      "q": "What does n & (n − 1) do, and why does it make Number of 1 Bits (LC 191) fast?",
+      "a": "Subtracting 1 flips the lowest 1 bit and every 0 below it, so the AND clears exactly that bit: 44 = 101100 → 40 = 101000. A loop of n &= n − 1 runs once per 1 bit: 3 rounds for 44, not one per bit. (LeetCode passes n as a positive int, so the loop always ends.)"
+    },
+    {
+      "q": "Counting Bits (LC 338): what is the recurrence, and why is one pass enough?",
+      "a": "dp[i] = dp[i >> 1] + (i & 1): i >> 1 is i without its last bit (6 = 110 → 3 = 11). It is smaller than i, so it is already counted: O(n), no built-in. dp[i & (i − 1)] + 1 works too. Python 3.10+ has int.bit_count(), which the follow-up asks you not to use."
+    },
+    {
+      "q": "Sum of Two Integers (LC 371): the textbook while b: a, b = a ^ b, (a & b) << 1 in Python. What does a stress test find, and what is the fix?",
+      "a": "Test 9 of 800: −1 + 1 is still carrying after the 100-round cap. Python's integers never overflow: −1 has 1 bits forever, so the carry moves left forever. Mask every round to 32 bits (0xFFFFFFFF) and finish with a if a <= 0x7FFFFFFF else ~(a ^ 0xFFFFFFFF): all 800 pass. Both LeetCode examples never fired the bug."
+    }
+  ],
+  "checkpoints": {
+    "cp1": {
+      "kind": "prequestion",
+      "title": "PRE-QUESTION · GUT CHECK",
+      "prompt": "4, 1, 2, 1, 2 in binary, three bits each. Which rule gives the loner's bit in each column?",
+      "code": "4 = 100\n1 = 001\n2 = 010\n1 = 001\n2 = 010",
+      "options": [
+        "1 if any of the five has a 1 there",
+        "1 if all five have a 1 there",
+        "The same bit of their sum, 10",
+        "1 if the column holds an odd number of 1s"
+      ],
+      "answer": 3,
+      "explain": "D. A pair puts its 1s in the same columns, so they come in twos: the right column holds two (the two 1s), the middle two (the two 2s) and the left one (the 4), so the loner is 100 = 4. A gives 111 = 7. B gives 000 = 0. C: the sum is 10 = 1010, and its low three bits, 010, give 2: real addition carries between columns."
+    },
+    "cp2": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHICH MASK?",
+      "prompt": "XOR all of [1, 2, 1, 3, 2, 5] and you get x = 3 ^ 5 = 6, which is 110. Which mask puts 3 and 5 in different groups?",
+      "code": "nums = [1, 2, 1, 3, 2, 5]\nx = 3 ^ 5        # 6 == 0b110\n# 3 == 0b011, 5 == 0b101\ngroup = [v for v in nums if v & mask]",
+      "options": [
+        "1: split the odd numbers from the even ones",
+        "2 = x & −x: the lowest 1 bit of x",
+        "6: x itself",
+        "8: the bit just above x's top bit"
+      ],
+      "answer": 1,
+      "explain": "B. x has a 1 exactly where 3 and 5 differ, so any 1 bit of x splits them; x & −x picks the lowest, 2. 3 = 011 has it and 5 = 101 doesn't, so [2, 3, 2] XORs to 3 and [1, 1, 5] to 5. A: 3 and 5 are both odd. C: 3 & 6 = 2 and 5 & 6 = 4 are both non-zero. D: neither has the bit 8."
+    },
+    "cp3": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHAT'S LEFT?",
+      "prompt": "44 is 101100 and 43 is 101011: subtracting 1 flipped the lowest 1 bit and every 0 below it. What does 44 & 43 leave?",
+      "code": "n = 44           # 0b101100\nn - 1            # 0b101011\nn & (n - 1)      # ?",
+      "options": [
+        "101000 = 40: the lowest 1 bit is gone",
+        "001100 = 12: the highest 1 bit is gone",
+        "010110 = 22: 44 halved",
+        "000111 = 7: the bits that differ"
+      ],
+      "answer": 0,
+      "explain": "A. Above the lowest 1 bit, 43 matches 44, so the AND keeps those bits; from that bit down, one of the two always has a 0. Exactly the lowest 1 bit is cleared: 101000 = 40. B would clear the top bit instead. C is 44 >> 1. D is 44 ^ 43, the XOR: the bits that differ."
+    },
+    "cp4": {
+      "kind": "mcq",
+      "title": "CHECKPOINT · WHY NO END?",
+      "prompt": "get_sum(−1, 1) is still carrying after 100 rounds, so the test reports it. Why doesn't the loop stop?",
+      "code": "while b:\n    a, b = a ^ b, (a & b) << 1\n# (-1, 1) → (-2, 2) → (-4, 4) → (-8, 8) → …",
+      "options": [
+        "The cap is too low: a thousand rounds would finish",
+        "Python's ^ and & don't work on negative numbers",
+        "Python's integers never overflow: −1 has endless 1 bits, so the carry moves left forever",
+        "The carry should move right, not left"
+      ],
+      "answer": 2,
+      "explain": "C. In 32 bits, −1 is thirty-two 1s, and the carry falls off the end after 32 rounds. Python's −1 has 1 bits forever: a stays negative, b stays a positive power of two, and b never reaches 0. A: after 1,000 rounds, b is 2¹⁰⁰⁰. B: −1 ^ 1 = −2 and −1 & 1 = 1, exactly as two's complement says. D: a right shift ends the loop at once, with −2 instead of 0."
+    }
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "label": "The Problem",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Season two, episode nineteen. Bits.",
+          "v": "Title slam S02 · E19 // BITS"
+        },
+        {
+          "id": "b",
+          "say": "Every number is a row of bits. Thirteen is one one zero one: eight, plus four, plus one. Three moves do most of the work: XOR cancels equal pairs, n and n minus one clears the lowest 1 bit, and a shift slides the row.",
+          "key": "XOR cancels equal pairs",
+          "v": "A row of bit cells for 13 with place values 8 4 2 1 under it; the 1-cells light as 'eight, plus four, plus one' is spoken; three panels: XOR 1101 ^ 1101 = 0000 (the rows cancel) · AND 1101 & 1100 = 1100 (the lowest 1 bit goes dark) · SHIFT 1101 >> 1 = 0110 (the row slides right, the last bit falls off)"
+        },
+        {
+          "id": "c",
+          "say": "First up: LeetCode one thirty-six, Single Number. Every element appears twice, except one. Find that one, in linear time, with constant extra space.",
+          "key": "constant extra space",
+          "v": "Card LC 136 · SINGLE NUMBER (EASY · ≈1250 EST.); example 2 tiles [4, 1, 2, 1, 2]: the pairs link, the 4 glows → 4; O(n) TIME · O(1) EXTRA SPACE"
+        },
+        {
+          "id": "d",
+          "say": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+          "key": "the solver's loop",
+          "v": "THE SOLVER'S LOOP ring, big; it docks in the top-right corner"
+        },
+        {
+          "id": "e",
+          "say": "Step one: constraints. Up to thirty thousand numbers, from minus thirty thousand to thirty thousand. Linear time is easy; constant space is the catch.",
+          "key": "constant space is the catch",
+          "v": "Loop 1 lit; constraints 1 ≤ nums.length ≤ 3·10⁴ · −3·10⁴ ≤ nums[i] ≤ 3·10⁴; O(n) TIME ✓ · O(1) SPACE ← THE CATCH"
+        },
+        {
+          "id": "f",
+          "say": "Step two: brute force. A dictionary of counts takes one pass, but up to fifteen thousand keys. Checking every number against every other needs no memory, but nine hundred million checks, about a minute and a half. Neither fits, but both are fine oracles for tiny lists.",
+          "key": "fine oracles for tiny lists",
+          "v": "Loop 2 lit; count.py (Counter, one pass) → 15,000 KEYS ✗ O(1) SPACE; pairs.py (every number against every other) → n² ≈ 9·10⁸ CHECKS ≈ 90 s ✗; ✓ ORACLES FOR TINY LISTS"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "label": "Small Cases",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step three: small cases. LeetCode's example: four, one, two, one, two. Write each in binary, three bits wide, and read down the columns. Which rule gives the loner's bit in each column?",
+          "checkpoint": "cp1",
+          "v": "Loop 3 lit; a binary table: rows 4 = 100, 1 = 001, 2 = 010, 1 = 001, 2 = 010; three columns (4s · 2s · 1s); a soft band reads down the columns; ? WHICH RULE PER COLUMN"
+        },
+        {
+          "id": "b",
+          "say": "D: an odd count. A pair puts its 1 bits in the same columns, so they come in twos: the two ones on the right, the two twos in the middle. Only the left column has a single 1 bit: the loner is one zero zero, four.",
+          "key": "they come in twos",
+          "v": "D ✓; the band slides right to left; in each column the pair's 1-cells link and fade (cancel); the result bit drops under each column: 0, 0, 1 → 100 = 4"
+        }
+      ]
+    },
+    {
+      "id": "reduce",
+      "label": "XOR Cancels",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step four: reduce. That column rule is called XOR: one XOR one is zero, one XOR zero is one. It runs every column at once, so a number XOR itself is zero, and a number XOR zero is itself.",
+          "key": "a number XOR itself is zero",
+          "v": "Loop 4 lit; the XOR truth table (0 ^ 0 = 0, 0 ^ 1 = 1, 1 ^ 0 = 1, 1 ^ 1 = 0), entries light as spoken; 13 ^ 13 = 1101 ^ 1101 = 0000; 13 ^ 0 = 1101"
+        },
+        {
+          "id": "b",
+          "say": "Step five: prove it. XOR ignores order and grouping, so slide each pair together. Each pair becomes zero, and zero XOR the loner is the loner. So in any order, one pass leaves the answer.",
+          "key": "in any order, one pass",
+          "v": "Loop 5 lit; the five tiles glide into 1 1 2 2 4; each pair → 0; 0 ^ 0 ^ 4 = 4; then the running XOR in the given order: 0 → 4 → 5 → 7 → 6 → 4 (bit rows flip as each number comes in)"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "label": "Template & Variants",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Step six: the template. Start at zero, XOR in every number, and return it: linear time, constant space. Step seven: against the dictionary, on a thousand random lists with negative numbers, every answer matches.",
+          "key": "XOR in every number",
+          "v": "Loop 6 lit; single.py types in; O(n) TIME · O(1) SPACE; loop 7: terminal 1,000 random lists with negatives · single == the dictionary · 1,000 / 1,000 ✓; NEGATIVE NUMBERS XOR AS TWO'S COMPLEMENT: PAIRS STILL CANCEL"
+        },
+        {
+          "id": "b",
+          "say": "Each cousin is one change away. Missing Number: zero to n, with one number missing. XOR in every number from zero to n as well: each one that's there shows up twice and cancels, and the missing one is left.",
+          "key": "one change away",
+          "v": "#268 MISSING NUMBER: [3, 0, 1], n = 3; a row 0 1 2 3 and the values 3 0 1; equal tiles link and fade; 2 is left"
+        },
+        {
+          "id": "c",
+          "say": "Single Number Three: now two numbers appear once. XOR everything, and you're left with the XOR of those two: three and five give six. They differ wherever six has a 1 bit. Which mask puts them in different groups?",
+          "checkpoint": "cp2",
+          "v": "#260 SINGLE NUMBER III: [1, 2, 1, 3, 2, 5]; the pairs cancel, x = 3 ^ 5 = 6; rows 3 = 011, 5 = 101, x = 110 (the columns where they differ glow); ? WHICH MASK"
+        },
+        {
+          "id": "d",
+          "say": "B: x and minus x, the lowest 1 bit. Three has that bit and five doesn't. Split the list on it, and XOR each group on its own: the pairs still cancel, leaving three and five.",
+          "key": "XOR each group on its own",
+          "v": "B ✓; x & −x = 010; the tiles split into two lanes by that bit: [2, 3, 2] → 3 and [1, 1, 5] → 5; IN PYTHON x & −x WORKS FOR NEGATIVE x TOO"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "label": "Counting Bits",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Second lap: LeetCode three thirty-eight, Counting Bits. Count the 1 bits of every number from zero to n, up to a hundred thousand. Bit by bit, that's about seventeen checks each. It fits, but the follow-up wants one linear pass.",
+          "key": "one linear pass",
+          "v": "Loop lap 2: 1 → 2; card #338 COUNTING BITS (EASY · ≈1300 EST.); n ≤ 10⁵; n = 5 → [0, 1, 1, 2, 1, 2]; BIT BY BIT: ≤ 17 CHECKS × 10⁵ ≈ 1.7·10⁶ ✓; FOLLOW-UP: O(n), ONE PASS, NO BUILT-IN"
+        },
+        {
+          "id": "b",
+          "say": "One number first: that's LeetCode one ninety-one. Take forty-four, one zero one one zero zero. Subtracting one flips its lowest 1 bit and every zero below it. So what does forty-four and forty-three leave?",
+          "checkpoint": "cp3",
+          "v": "Loop 3; #191 NUMBER OF 1 BITS; 44 = 101100; 43 = 101011 (the flipped tail glows); 44 & 43 = ? ; ? WHAT'S LEFT"
+        },
+        {
+          "id": "c",
+          "say": "A: the lowest 1 bit is gone. So a loop of n and n minus one runs once per 1 bit: three rounds for forty-four, not one for every bit.",
+          "key": "once per 1 bit",
+          "v": "A ✓; Loop 4; 101100 → 101000 → 100000 → 000000, the lowest 1 bit going dark each round: 3 ROUNDS = 3 ONE BITS (a bit-by-bit loop: 6 rounds)"
+        },
+        {
+          "id": "d",
+          "say": "For every number at once, shift right. Six, one one zero, shifted right is three, one one: the same bits without the last. So the count for i is the count for i shifted right, plus its last bit, and that smaller count is already done.",
+          "key": "plus its last bit",
+          "v": "Loop 4 → 5; rows 0..8 in binary with their counts; 6 = 110 slides right → 11 = 3; dp[i] = dp[i >> 1] + (i & 1); arrows from each i to i >> 1 point left (already filled); the counts fill in one pass"
+        },
+        {
+          "id": "e",
+          "say": "Step six: one loop. Step seven: on every number up to a hundred thousand, it matches Python's own count. Python three point ten even has bit count built in.",
+          "key": "it matches Python's own count",
+          "v": "Loop 6 → 7; bits.py; terminal: n = 10⁵ · dp == [bin(i).count('1')] · 100,001 / 100,001 ✓; chip int.bit_count() · PYTHON 3.10+"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "label": "Stress Test",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Last lap, and the season's last trap: LeetCode three seventy-one. Add two integers without plus or minus, both between minus a thousand and a thousand. The oracle is Python's own plus.",
+          "key": "without plus or minus",
+          "v": "Loop lap 3: 1 → 2; card #371 SUM OF TWO INTEGERS (MEDIUM · ≈1700 EST.); −1000 ≤ a, b ≤ 1000; NO + OR −; ORACLE: a + b"
+        },
+        {
+          "id": "b",
+          "say": "Step three: two plus three. XOR adds each column but drops the carries: one. The carries sit where both numbers have a 1 bit, moved one place left: four. Add those the same way: one XOR four is five, with nothing left to carry.",
+          "key": "drops the carries",
+          "v": "Loop 3; rows 2 = 010, 3 = 011; XOR → 001; AND → 010, the carry chip travels one cell left → 100; round 2: 001 ^ 100 = 101 = 5, carry 000 ✓"
+        },
+        {
+          "id": "c",
+          "say": "Steps four to six: repeat until no carry is left. In thirty-two bits, the carries move left every round and fall off the end within thirty-two rounds. Here's the textbook loop, capped at a hundred rounds for testing: it passes both LeetCode examples.",
+          "key": "capped at a hundred rounds",
+          "v": "Loop 4 → 5 → 6; a 32-cell row: the carries' lowest bit marches left and falls off bit 31 (≤ 32 rounds); draft.py (a ^ b, (a & b) << 1, cap 100); (1, 2) → 3 ✓ · (2, 3) → 5 ✓"
+        },
+        {
+          "id": "d",
+          "say": "Step seven: test it against plus, on small pairs from minus eight to eight, smallest first.",
+          "key": "smallest first",
+          "v": "Loop 7; stress.py (seeded; sizes 1..8, |a|, |b| ≤ size, 100 each; the oracle a + b); the terminal opens"
+        },
+        {
+          "id": "e",
+          "say": "The first failure is test nine: minus one plus one. After a hundred rounds, it's still carrying. Why?",
+          "checkpoint": "cp4",
+          "v": "Terminal: tests 1–8 ✓; test 9 · (−1, 1) · still carrying after 100 rounds ≠ 0 ✗; −1 as a row of 1 bits running off the left edge; ? WHY NO END"
+        },
+        {
+          "id": "f",
+          "say": "C: Python's integers never overflow. Minus one has 1 bits forever, so the carry just keeps moving left. Keep thirty-two bits with a mask, and at the end, turn a set top bit back into a negative number. Now all eight hundred tests pass.",
+          "key": "Python's integers never overflow",
+          "v": "C ✓; the carry runs past bit 31 and off the screen (Python) vs falls off at 32 bits (masked); fixed.py: & MASK every round, the sign fix a if a <= 0x7FFFFFFF else ~(a ^ MASK) (~x = −x − 1); rerun 800 / 800 ✓"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "Season Finale",
+      "beats": [
+        {
+          "id": "a",
+          "say": "Here's your pattern card.",
+          "v": "Pattern card BIT MANIPULATION"
+        },
+        {
+          "id": "b",
+          "say": "XOR cancels equal pairs. The lowest 1 bit is x and minus x, and n and n minus one clears it. A shift right drops the last bit. And in Python, keep thirty-two bits, or a carry runs forever.",
+          "v": "Rules light one by one; the template lines light with them"
+        },
+        {
+          "id": "c",
+          "say": "Seven matches are queued, from Number of 1 Bits at about twelve hundred, up to Maximum XOR of Two Numbers at about two thousand, which builds its answer from the top bit down.",
+          "v": "Seven match cards: 191 · 268 · 136 · 338 · 260 · 371 (IN THIS VIDEO: every one the video works through) · 421 (STRETCH)"
+        },
+        {
+          "id": "d",
+          "say": "That's season two: two pointers, sliding windows, binary search, stacks, trees, tries, heaps, four kinds of graph, DP on strings and knapsacks, intervals, and bits. Now take it all to the Mock Room: one unseen problem, forty-five minutes, thinking out loud.",
+          "v": "SEASON 02 COMPLETE: fourteen episode chips E06–E19 light in turn; then THE MOCK ROOM card (RANKED → MOCK INTERVIEW · 45:00 · think aloud); end card"
+        }
+      ]
+    }
+  ]
+}

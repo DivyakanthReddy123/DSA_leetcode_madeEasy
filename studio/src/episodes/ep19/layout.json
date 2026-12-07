@@ -1,0 +1,1062 @@
+{
+ "id": "ep19",
+ "fps": 30,
+ "durationInFrames": 14260,
+ "seconds": 475.333,
+ "voice": "af_heart",
+ "speed": 0.8,
+ "scenes": [
+  {
+   "id": "open",
+   "label": "The Problem",
+   "index": 0,
+   "from": 0,
+   "durationInFrames": 2311,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 108,
+     "audio": "audio/ep19/open-a.wav",
+     "text": "Season two, episode nineteen. Bits.",
+     "segments": [
+      {
+       "text": "Season two, episode nineteen.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 73,
+       "w": [0.6, 19.7, 38.3, 55.0]
+      },
+      {
+       "text": "Bits.",
+       "c": 30,
+       "from": 86,
+       "durationInFrames": 21,
+       "w": [85.8]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 147,
+     "durationInFrames": 578,
+     "audio": "audio/ep19/open-b.wav",
+     "text": "Every number is a row of bits. Thirteen is one one zero one: eight, plus four, plus one. Three moves do most of the work: XOR cancels equal pairs, n and n minus one clears the lowest 1 bit, and a shift slides the row.",
+     "segments": [
+      {
+       "text": "Every number is a row of bits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 12.7, 27.8, 33.9, 40.0, 49.0, 55.1]
+      },
+      {
+       "text": "Thirteen is one one zero one: eight, plus four, plus one.",
+       "c": 31,
+       "from": 79,
+       "durationInFrames": 153,
+       "w": [78.9, 99.2, 105.0, 113.7, 122.4, 139.8, 164.2, 185.2, 197.7, 210.1, 222.6]
+      },
+      {
+       "text": "Three moves do most of the work: XOR cancels equal pairs, n and n minus one clears the lowest 1 bit, and a shift slides the row.",
+       "c": 89,
+       "from": 244,
+       "durationInFrames": 333,
+       "w": [243.6, 252.9, 264.4, 271.4, 283.0, 287.6, 292.2, 319.5, 337.4, 358.3, 376.3, 399.0, 405.1, 414.2, 420.3, 438.6, 447.8, 463.0, 469.1, 487.4, 496.5, 516.9, 525.8, 531.8, 543.6, 561.4, 567.4]
+      }
+     ],
+     "key": {
+      "text": "XOR cancels equal pairs",
+      "at": 320
+     }
+    },
+    {
+     "id": "c",
+     "from": 743,
+     "durationInFrames": 354,
+     "audio": "audio/ep19/open-c.wav",
+     "text": "First up: LeetCode one thirty-six, Single Number. Every element appears twice, except one. Find that one, in linear time, with constant extra space.",
+     "segments": [
+      {
+       "text": "First up: LeetCode one thirty-six, Single Number.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 106,
+       "w": [0.6, 16.7, 32.9, 52.0, 59.2, 80.8, 95.1]
+      },
+      {
+       "text": "Every element appears twice, except one.",
+       "c": 50,
+       "from": 119,
+       "durationInFrames": 93,
+       "w": [118.8, 129.7, 148.7, 162.3, 185.6, 203.0]
+      },
+      {
+       "text": "Find that one, in linear time, with constant extra space.",
+       "c": 91,
+       "from": 223,
+       "durationInFrames": 129,
+       "w": [223.4, 236.3, 244.0, 251.8, 256.9, 269.9, 293.4, 301.1, 324.2, 339.5]
+      }
+     ],
+     "key": {
+      "text": "constant extra space",
+      "at": 301
+     }
+    },
+    {
+     "id": "d",
+     "from": 1115,
+     "durationInFrames": 155,
+     "audio": "audio/ep19/open-d.wav",
+     "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+     "segments": [
+      {
+       "text": "We'll run the solver's loop: seven steps, from constraints to stress test.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 152,
+       "w": [0.6, 9.8, 16.7, 21.3, 37.3, 58.5, 71.3, 84.0, 94.3, 122.4, 130.0, 142.8]
+      }
+     ],
+     "key": {
+      "text": "the solver's loop",
+      "at": 17
+     }
+    },
+    {
+     "id": "e",
+     "from": 1288,
+     "durationInFrames": 354,
+     "audio": "audio/ep19/open-e.wav",
+     "text": "Step one: constraints. Up to thirty thousand numbers, from minus thirty thousand to thirty thousand. Linear time is easy; constant space is the catch.",
+     "segments": [
+      {
+       "text": "Step one: constraints.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 11.8, 20.1]
+      },
+      {
+       "text": "Up to thirty thousand numbers, from minus thirty thousand to thirty thousand.",
+       "c": 23,
+       "from": 63,
+       "durationInFrames": 164,
+       "w": [62.6, 67.7, 75.5, 88.4, 106.6, 132.9, 143.0, 158.1, 170.7, 188.4, 195.9, 208.5]
+      },
+      {
+       "text": "Linear time is easy; constant space is the catch.",
+       "c": 101,
+       "from": 238,
+       "durationInFrames": 115,
+       "w": [237.6, 253.2, 265.6, 271.8, 296.0, 319.0, 331.8, 336.9, 342.0]
+      }
+     ],
+     "key": {
+      "text": "constant space is the catch",
+      "at": 296
+     }
+    },
+    {
+     "id": "f",
+     "from": 1660,
+     "durationInFrames": 612,
+     "audio": "audio/ep19/open-f.wav",
+     "text": "Step two: brute force. A dictionary of counts takes one pass, but up to fifteen thousand keys. Checking every number against every other needs no memory, but nine hundred million checks, about a minute and a half. Neither fits, but both are fine oracles for tiny lists.",
+     "segments": [
+      {
+       "text": "Step two: brute force.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 52,
+       "w": [0.6, 13.0, 22.2, 37.7]
+      },
+      {
+       "text": "A dictionary of counts takes one pass, but up to fifteen thousand keys.",
+       "c": 23,
+       "from": 65,
+       "durationInFrames": 153,
+       "w": [64.8, 69.9, 93.0, 98.1, 113.5, 126.4, 134.1, 154.4, 161.6, 166.5, 173.8, 190.8, 207.8]
+      },
+      {
+       "text": "Checking every number against every other needs no memory, but nine hundred million checks, about a minute and a half.",
+       "c": 95,
+       "from": 228,
+       "durationInFrames": 243,
+       "w": [228.5, 244.8, 255.7, 269.3, 285.6, 296.5, 304.7, 318.3, 326.5, 357.5, 365.0, 375.0, 392.4, 407.4, 431.1, 441.3, 445.4, 455.5, 461.6, 465.7]
+      },
+      {
+       "text": "Neither fits, but both are fine oracles for tiny lists.",
+       "c": 214,
+       "from": 483,
+       "durationInFrames": 128,
+       "w": [482.8, 498.9, 523.5, 530.8, 540.5, 547.8, 557.5, 577.0, 586.7, 598.9]
+      }
+     ],
+     "key": {
+      "text": "fine oracles for tiny lists",
+      "at": 548
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "small",
+   "label": "Small Cases",
+   "index": 1,
+   "from": 2311,
+   "durationInFrames": 1251,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 430,
+     "audio": "audio/ep19/small-a.wav",
+     "text": "Step three: small cases. LeetCode's example: four, one, two, one, two. Write each in binary, three bits wide, and read down the columns. Which rule gives the loner's bit in each column?",
+     "segments": [
+      {
+       "text": "Step three: small cases.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 60,
+       "w": [0.6, 13.3, 25.9, 41.8]
+      },
+      {
+       "text": "LeetCode's example: four, one, two, one, two.",
+       "c": 25,
+       "from": 72,
+       "durationInFrames": 102,
+       "w": [72.5, 94.6, 125.9, 137.9, 146.9, 155.9, 165.0]
+      },
+      {
+       "text": "Write each in binary, three bits wide, and read down the columns.",
+       "c": 71,
+       "from": 186,
+       "durationInFrames": 142,
+       "w": [185.7, 195.2, 204.6, 209.3, 238.2, 248.9, 259.6, 280.4, 287.4, 296.8, 306.3, 311.0]
+      },
+      {
+       "text": "Which rule gives the loner's bit in each column?",
+       "c": 137,
+       "from": 338,
+       "durationInFrames": 90,
+       "w": [338.5, 348.8, 359.1, 369.3, 374.5, 389.9, 397.6, 402.8, 413.1]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 694,
+     "durationInFrames": 518,
+     "audio": "audio/ep19/small-b.wav",
+     "text": "D: an odd count. A pair puts its 1 bits in the same columns, so they come in twos: the two ones on the right, the two twos in the middle. Only the left column has a single 1 bit: the loner is one zero zero, four.",
+     "segments": [
+      {
+       "text": "D: an odd count.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.1, 19.8, 31.2]
+      },
+      {
+       "text": "A pair puts its 1 bits in the same columns, so they come in twos: the two ones on the right, the two twos in the middle.",
+       "c": 17,
+       "from": 62,
+       "durationInFrames": 258,
+       "w": [62.1, 68.0, 76.9, 88.8, 97.7, 106.6, 118.5, 124.5, 130.4, 142.3, 166.8, 175.2, 183.7, 192.1, 197.7, 226.5, 231.4, 238.8, 248.6, 253.5, 258.4, 276.9, 281.7, 288.9, 298.4, 303.2, 308.0]
+      },
+      {
+       "text": "Only the left column has a single 1 bit: the loner is one zero zero, four.",
+       "c": 138,
+       "from": 332,
+       "durationInFrames": 184,
+       "w": [331.6, 343.9, 348.9, 358.7, 373.4, 380.8, 385.7, 400.5, 407.8, 431.4, 437.4, 452.6, 458.6, 467.7, 485.8, 503.9]
+      }
+     ],
+     "key": {
+      "text": "they come in twos",
+      "at": 175
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp1",
+     "from": 469,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "reduce",
+   "label": "XOR Cancels",
+   "index": 2,
+   "from": 3562,
+   "durationInFrames": 1074,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 527,
+     "audio": "audio/ep19/reduce-a.wav",
+     "text": "Step four: reduce. That column rule is called XOR: one XOR one is zero, one XOR zero is one. It runs every column at once, so a number XOR itself is zero, and a number XOR zero is itself.",
+     "segments": [
+      {
+       "text": "Step four: reduce.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 48,
+       "w": [0.6, 14.4, 28.2]
+      },
+      {
+       "text": "That column rule is called XOR: one XOR one is zero, one XOR zero is one.",
+       "c": 19,
+       "from": 61,
+       "durationInFrames": 206,
+       "w": [60.6, 68.3, 83.7, 94.0, 99.1, 111.9, 144.3, 152.5, 169.0, 177.2, 182.7, 208.8, 217.4, 234.7, 251.9, 257.6]
+      },
+      {
+       "text": "It runs every column at once, so a number XOR itself is zero, and a number XOR zero is itself.",
+       "c": 93,
+       "from": 278,
+       "durationInFrames": 248,
+       "w": [277.9, 284.1, 296.4, 308.7, 327.1, 333.3, 357.1, 364.8, 369.9, 382.7, 398.0, 413.3, 418.5, 448.5, 456.2, 461.3, 474.2, 489.6, 505.0, 510.2]
+      }
+     ],
+     "key": {
+      "text": "a number XOR itself is zero",
+      "at": 365
+     }
+    },
+    {
+     "id": "b",
+     "from": 566,
+     "durationInFrames": 469,
+     "audio": "audio/ep19/reduce-b.wav",
+     "text": "Step five: prove it. XOR ignores order and grouping, so slide each pair together. Each pair becomes zero, and zero XOR the loner is the loner. So in any order, one pass leaves the answer.",
+     "segments": [
+      {
+       "text": "Step five: prove it.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 14.0, 27.4, 44.2]
+      },
+      {
+       "text": "XOR ignores order and grouping, so slide each pair together.",
+       "c": 21,
+       "from": 63,
+       "durationInFrames": 137,
+       "w": [62.6, 77.0, 93.8, 105.8, 113.0, 140.7, 149.1, 163.2, 174.5, 182.9]
+      },
+      {
+       "text": "Each pair becomes zero, and zero XOR the loner is the loner.",
+       "c": 82,
+       "from": 212,
+       "durationInFrames": 146,
+       "w": [211.5, 221.7, 229.3, 244.5, 272.7, 280.9, 297.3, 313.6, 319.1, 332.7, 338.2, 343.7]
+      },
+      {
+       "text": "So in any order, one pass leaves the answer.",
+       "c": 143,
+       "from": 369,
+       "durationInFrames": 99,
+       "w": [368.6, 376.5, 381.8, 389.8, 414.8, 424.0, 433.3, 448.7, 454.9]
+      }
+     ],
+     "key": {
+      "text": "in any order, one pass",
+      "at": 376
+     }
+    }
+   ],
+   "checkpoints": []
+  },
+  {
+   "id": "template",
+   "label": "Template & Variants",
+   "index": 3,
+   "from": 4636,
+   "durationInFrames": 2253,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 525,
+     "audio": "audio/ep19/template-a.wav",
+     "text": "Step six: the template. Start at zero, XOR in every number, and return it: linear time, constant space. Step seven: against the dictionary, on a thousand random lists with negative numbers, every answer matches.",
+     "segments": [
+      {
+       "text": "Step six: the template.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 54,
+       "w": [0.6, 13.3, 26.1, 32.5]
+      },
+      {
+       "text": "Start at zero, XOR in every number, and return it: linear time, constant space.",
+       "c": 24,
+       "from": 66,
+       "durationInFrames": 188,
+       "w": [66.5, 79.6, 83.9, 104.6, 118.6, 123.3, 132.7, 144.4, 151.5, 165.6, 186.9, 201.6, 213.3, 239.7]
+      },
+      {
+       "text": "Step seven: against the dictionary, on a thousand random lists with negative numbers, every answer matches.",
+       "c": 104,
+       "from": 266,
+       "durationInFrames": 258,
+       "w": [266.0, 279.2, 311.4, 326.4, 331.3, 364.4, 369.6, 374.7, 392.9, 408.4, 421.3, 429.1, 447.2, 474.0, 488.2, 502.4]
+      }
+     ],
+     "key": {
+      "text": "XOR in every number",
+      "at": 105
+     }
+    },
+    {
+     "id": "b",
+     "from": 564,
+     "durationInFrames": 484,
+     "audio": "audio/ep19/template-b.wav",
+     "text": "Each cousin is one change away. Missing Number: zero to n, with one number missing. XOR in every number from zero to n as well: each one that's there shows up twice and cancels, and the missing one is left.",
+     "segments": [
+      {
+       "text": "Each cousin is one change away.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 72,
+       "w": [0.6, 12.1, 26.5, 32.2, 40.8, 61.0]
+      },
+      {
+       "text": "Missing Number: zero to n, with one number missing.",
+       "c": 32,
+       "from": 84,
+       "durationInFrames": 107,
+       "w": [84.1, 98.0, 122.7, 137.9, 145.6, 150.6, 158.2, 165.9, 178.6]
+      },
+      {
+       "text": "XOR in every number from zero to n as well: each one that's there shows up twice and cancels, and the missing one is left.",
+       "c": 84,
+       "from": 203,
+       "durationInFrames": 279,
+       "w": [202.9, 219.6, 225.2, 236.3, 250.2, 261.3, 277.9, 286.3, 291.8, 297.4, 325.7, 337.2, 345.8, 357.4, 366.0, 377.6, 383.3, 397.8, 406.4, 437.7, 444.6, 449.3, 460.8, 467.8, 472.4]
+      }
+     ],
+     "key": {
+      "text": "one change away",
+      "at": 32
+     }
+    },
+    {
+     "id": "c",
+     "from": 1066,
+     "durationInFrames": 471,
+     "audio": "audio/ep19/template-c.wav",
+     "text": "Single Number Three: now two numbers appear once. XOR everything, and you're left with the XOR of those two: three and five give six. They differ wherever six has a 1 bit. Which mask puts them in different groups?",
+     "segments": [
+      {
+       "text": "Single Number Three: now two numbers appear once.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 101,
+       "w": [0.6, 14.9, 26.8, 49.1, 56.9, 64.8, 80.5, 90.9]
+      },
+      {
+       "text": "XOR everything, and you're left with the XOR of those two: three and five give six.",
+       "c": 50,
+       "from": 113,
+       "durationInFrames": 183,
+       "w": [112.9, 131.1, 162.2, 169.6, 176.9, 186.6, 194.0, 198.8, 213.5, 218.4, 228.1, 248.2, 258.9, 266.9, 277.6, 285.6]
+      },
+      {
+       "text": "They differ wherever six has a 1 bit.",
+       "c": 134,
+       "from": 307,
+       "durationInFrames": 80,
+       "w": [307.5, 316.0, 327.4, 344.5, 355.8, 364.4, 370.1, 378.6]
+      },
+      {
+       "text": "Which mask puts them in different groups?",
+       "c": 172,
+       "from": 399,
+       "durationInFrames": 71,
+       "w": [398.8, 408.2, 417.7, 427.1, 434.2, 438.9, 455.3]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1780,
+     "durationInFrames": 434,
+     "audio": "audio/ep19/template-d.wav",
+     "text": "B: x and minus x, the lowest 1 bit. Three has that bit and five doesn't. Split the list on it, and XOR each group on its own: the pairs still cancel, leaving three and five.",
+     "segments": [
+      {
+       "text": "B: x and minus x, the lowest 1 bit.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 108,
+       "w": [0.6, 23.1, 30.8, 38.6, 54.1, 69.5, 75.0, 91.7, 100.0]
+      },
+      {
+       "text": "Three has that bit and five doesn't.",
+       "c": 36,
+       "from": 120,
+       "durationInFrames": 77,
+       "w": [120.0, 131.9, 140.8, 149.7, 158.6, 167.5, 179.4]
+      },
+      {
+       "text": "Split the list on it, and XOR each group on its own: the pairs still cancel, leaving three and five.",
+       "c": 73,
+       "from": 209,
+       "durationInFrames": 223,
+       "w": [209.0, 221.5, 226.5, 236.6, 241.6, 246.6, 254.1, 269.2, 279.2, 291.8, 296.8, 304.3, 330.6, 336.8, 349.2, 361.5, 388.5, 403.9, 414.2, 421.9]
+      }
+     ],
+     "key": {
+      "text": "XOR each group on its own",
+      "at": 254
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp2",
+     "from": 1555,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "label": "Counting Bits",
+   "index": 4,
+   "from": 6889,
+   "durationInFrames": 2649,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 513,
+     "audio": "audio/ep19/count-a.wav",
+     "text": "Second lap: LeetCode three thirty-eight, Counting Bits. Count the 1 bits of every number from zero to n, up to a hundred thousand. Bit by bit, that's about seventeen checks each. It fits, but the follow-up wants one linear pass.",
+     "segments": [
+      {
+       "text": "Second lap: LeetCode three thirty-eight, Counting Bits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 118,
+       "w": [0.6, 19.0, 40.4, 60.5, 70.6, 90.8, 108.4]
+      },
+      {
+       "text": "Count the 1 bits of every number from zero to n, up to a hundred thousand.",
+       "c": 56,
+       "from": 130,
+       "durationInFrames": 164,
+       "w": [129.5, 142.4, 147.5, 155.2, 165.5, 170.6, 180.9, 193.7, 204.0, 219.4, 227.1, 244.6, 249.2, 256.1, 260.7, 276.9]
+      },
+      {
+       "text": "Bit by bit, that's about seventeen checks each.",
+       "c": 131,
+       "from": 304,
+       "durationInFrames": 95,
+       "w": [304.3, 313.3, 322.4, 341.8, 350.3, 361.0, 380.2, 390.9]
+      },
+      {
+       "text": "It fits, but the follow-up wants one linear pass.",
+       "c": 179,
+       "from": 411,
+       "durationInFrames": 100,
+       "w": [410.7, 416.4, 427.8, 436.4, 442.1, 464.9, 479.2, 487.8, 502.0]
+      }
+     ],
+     "key": {
+      "text": "one linear pass",
+      "at": 479
+     }
+    },
+    {
+     "id": "b",
+     "from": 552,
+     "durationInFrames": 505,
+     "audio": "audio/ep19/count-b.wav",
+     "text": "One number first: that's LeetCode one ninety-one. Take forty-four, one zero one one zero zero. Subtracting one flips its lowest 1 bit and every zero below it. So what does forty-four and forty-three leave?",
+     "segments": [
+      {
+       "text": "One number first: that's LeetCode one ninety-one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 112,
+       "w": [0.6, 9.5, 24.4, 52.2, 62.3, 82.4, 90.0]
+      },
+      {
+       "text": "Take forty-four, one zero one one zero zero.",
+       "c": 50,
+       "from": 124,
+       "durationInFrames": 116,
+       "w": [124.3, 134.2, 171.8, 179.3, 194.5, 202.1, 209.7, 224.8]
+      },
+      {
+       "text": "Subtracting one flips its lowest 1 bit and every zero below it.",
+       "c": 95,
+       "from": 251,
+       "durationInFrames": 154,
+       "w": [251.4, 280.5, 289.3, 303.8, 312.6, 330.1, 338.8, 347.6, 356.3, 368.0, 385.5, 400.0]
+      },
+      {
+       "text": "So what does forty-four and forty-three leave?",
+       "c": 159,
+       "from": 418,
+       "durationInFrames": 86,
+       "w": [417.6, 424.7, 431.8, 439.0, 462.8, 469.9, 493.7]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 1300,
+     "durationInFrames": 354,
+     "audio": "audio/ep19/count-c.wav",
+     "text": "A: the lowest 1 bit is gone. So a loop of n and n minus one runs once per 1 bit: three rounds for forty-four, not one for every bit.",
+     "segments": [
+      {
+       "text": "A: the lowest 1 bit is gone.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 71,
+       "w": [0.6, 21.6, 26.9, 42.7, 50.6, 58.5, 63.8]
+      },
+      {
+       "text": "So a loop of n and n minus one runs once per 1 bit: three rounds for forty-four, not one for every bit.",
+       "c": 29,
+       "from": 83,
+       "durationInFrames": 269,
+       "w": [83.4, 92.4, 98.4, 110.4, 116.4, 122.4, 131.4, 137.4, 155.4, 164.4, 176.4, 188.4, 197.4, 206.4, 233.4, 243.3, 258.1, 268.0, 305.0, 315.5, 323.4, 333.9, 344.5]
+      }
+     ],
+     "key": {
+      "text": "once per 1 bit",
+      "at": 176
+     }
+    },
+    {
+     "id": "d",
+     "from": 1672,
+     "durationInFrames": 532,
+     "audio": "audio/ep19/count-d.wav",
+     "text": "For every number at once, shift right. Six, one one zero, shifted right is three, one one: the same bits without the last. So the count for i is the count for i shifted right, plus its last bit, and that smaller count is already done.",
+     "segments": [
+      {
+       "text": "For every number at once, shift right.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 71,
+       "w": [0.6, 11.1, 21.5, 34.6, 39.9, 50.3, 60.8]
+      },
+      {
+       "text": "Six, one one zero, shifted right is three, one one: the same bits without the last.",
+       "c": 39,
+       "from": 83,
+       "durationInFrames": 186,
+       "w": [82.9, 95.8, 105.5, 115.2, 143.7, 160.0, 170.9, 176.3, 187.2, 195.4, 217.3, 222.1, 231.5, 240.9, 255.0, 259.7]
+      },
+      {
+       "text": "So the count for i is the count for i shifted right, plus its last bit, and that smaller count is already done.",
+       "c": 123,
+       "from": 281,
+       "durationInFrames": 250,
+       "w": [280.7, 288.8, 294.2, 307.7, 318.4, 323.8, 329.2, 334.6, 348.1, 358.9, 364.3, 380.5, 404.9, 416.2, 424.7, 436.0, 459.0, 466.4, 473.8, 488.6, 500.9, 505.8, 523.1]
+      }
+     ],
+     "key": {
+      "text": "plus its last bit",
+      "at": 405
+     }
+    },
+    {
+     "id": "e",
+     "from": 2222,
+     "durationInFrames": 388,
+     "audio": "audio/ep19/count-e.wav",
+     "text": "Step six: one loop. Step seven: on every number up to a hundred thousand, it matches Python's own count. Python three point ten even has bit count built in.",
+     "segments": [
+      {
+       "text": "Step six: one loop.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 49,
+       "w": [0.6, 13.6, 26.7, 36.5]
+      },
+      {
+       "text": "Step seven: on every number up to a hundred thousand, it matches Python's own count.",
+       "c": 20,
+       "from": 61,
+       "durationInFrames": 193,
+       "w": [61.2, 74.7, 102.9, 107.5, 116.6, 128.0, 132.6, 139.4, 144.0, 160.0, 188.1, 193.8, 211.0, 231.0, 239.6]
+      },
+      {
+       "text": "Python three point ten even has bit count built in.",
+       "c": 105,
+       "from": 266,
+       "durationInFrames": 121,
+       "w": [265.7, 283.8, 295.9, 311.0, 320.1, 335.2, 344.2, 353.3, 368.4, 380.5]
+      }
+     ],
+     "key": {
+      "text": "it matches Python's own count",
+      "at": 188
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp3",
+     "from": 1075,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "label": "Stress Test",
+   "index": 5,
+   "from": 9538,
+   "durationInFrames": 2988,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 448,
+     "audio": "audio/ep19/stress-a.wav",
+     "text": "Last lap, and the season's last trap: LeetCode three seventy-one. Add two integers without plus or minus, both between minus a thousand and a thousand. The oracle is Python's own plus.",
+     "segments": [
+      {
+       "text": "Last lap, and the season's last trap: LeetCode three seventy-one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 148,
+       "w": [0.6, 11.9, 20.4, 28.9, 34.5, 54.3, 65.6, 90.1, 111.5, 122.2]
+      },
+      {
+       "text": "Add two integers without plus or minus, both between minus a thousand and a thousand.",
+       "c": 66,
+       "from": 161,
+       "durationInFrames": 201,
+       "w": [160.7, 166.2, 174.5, 196.5, 213.1, 224.2, 232.4, 262.8, 273.2, 291.4, 307.0, 312.2, 330.4, 338.2, 343.4]
+      },
+      {
+       "text": "The oracle is Python's own plus.",
+       "c": 152,
+       "from": 373,
+       "durationInFrames": 74,
+       "w": [372.8, 378.8, 399.6, 405.5, 426.3, 435.2]
+      }
+     ],
+     "key": {
+      "text": "without plus or minus",
+      "at": 196
+     }
+    },
+    {
+     "id": "b",
+     "from": 487,
+     "durationInFrames": 561,
+     "audio": "audio/ep19/stress-b.wav",
+     "text": "Step three: two plus three. XOR adds each column but drops the carries: one. The carries sit where both numbers have a 1 bit, moved one place left: four. Add those the same way: one XOR four is five, with nothing left to carry.",
+     "segments": [
+      {
+       "text": "Step three: two plus three.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 59,
+       "w": [0.6, 12.9, 25.3, 34.6, 46.9]
+      },
+      {
+       "text": "XOR adds each column but drops the carries: one.",
+       "c": 28,
+       "from": 71,
+       "durationInFrames": 118,
+       "w": [71.0, 86.9, 94.9, 105.6, 121.6, 129.6, 145.6, 150.9, 175.8]
+      },
+      {
+       "text": "The carries sit where both numbers have a 1 bit, moved one place left: four.",
+       "c": 77,
+       "from": 201,
+       "durationInFrames": 170,
+       "w": [200.9, 206.0, 218.9, 226.6, 234.3, 244.6, 260.0, 267.7, 272.9, 280.6, 297.5, 310.1, 317.7, 330.4, 353.9]
+      },
+      {
+       "text": "Add those the same way: one XOR four is five, with nothing left to carry.",
+       "c": 154,
+       "from": 383,
+       "durationInFrames": 177,
+       "w": [382.5, 389.0, 401.9, 408.3, 421.3, 446.9, 456.0, 474.3, 486.6, 492.7, 513.9, 521.1, 533.0, 542.5, 549.7]
+      }
+     ],
+     "key": {
+      "text": "drops the carries",
+      "at": 130
+     }
+    },
+    {
+     "id": "c",
+     "from": 1066,
+     "durationInFrames": 584,
+     "audio": "audio/ep19/stress-c.wav",
+     "text": "Steps four to six: repeat until no carry is left. In thirty-two bits, the carries move left every round and fall off the end within thirty-two rounds. Here's the textbook loop, capped at a hundred rounds for testing: it passes both LeetCode examples.",
+     "segments": [
+      {
+       "text": "Steps four to six: repeat until no carry is left.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 121,
+       "w": [0.6, 13.5, 23.9, 31.7, 52.8, 70.1, 84.4, 93.1, 104.6, 110.3]
+      },
+      {
+       "text": "In thirty-two bits, the carries move left every round and fall off the end within thirty-two rounds.",
+       "c": 50,
+       "from": 134,
+       "durationInFrames": 209,
+       "w": [133.5, 139.3, 162.5, 185.1, 190.6, 204.4, 215.5, 226.5, 237.6, 251.4, 259.7, 270.8, 276.3, 281.8, 290.1, 303.9, 326.0]
+      },
+      {
+       "text": "Here's the textbook loop, capped at a hundred rounds for testing: it passes both LeetCode examples.",
+       "c": 151,
+       "from": 354,
+       "durationInFrames": 228,
+       "w": [354.0, 364.9, 370.4, 392.3, 415.8, 424.4, 428.8, 433.1, 448.2, 461.1, 469.8, 501.0, 506.8, 521.3, 532.9, 556.1]
+      }
+     ],
+     "key": {
+      "text": "capped at a hundred rounds",
+      "at": 416
+     }
+    },
+    {
+     "id": "d",
+     "from": 1668,
+     "durationInFrames": 215,
+     "audio": "audio/ep19/stress-d.wav",
+     "text": "Step seven: test it against plus, on small pairs from minus eight to eight, smallest first.",
+     "segments": [
+      {
+       "text": "Step seven: test it against plus, on small pairs from minus eight to eight, smallest first.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 213,
+       "w": [0.6, 13.6, 41.7, 53.2, 59.0, 76.2, 95.7, 100.5, 112.4, 121.9, 131.5, 145.8, 152.9, 160.1, 176.7, 199.3]
+      }
+     ],
+     "key": {
+      "text": "smallest first",
+      "at": 177
+     }
+    },
+    {
+     "id": "e",
+     "from": 1901,
+     "durationInFrames": 254,
+     "audio": "audio/ep19/stress-e.wav",
+     "text": "The first failure is test nine: minus one plus one. After a hundred rounds, it's still carrying. Why?",
+     "segments": [
+      {
+       "text": "The first failure is test nine: minus one plus one.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 122,
+       "w": [0.6, 5.7, 18.5, 33.9, 39.0, 49.3, 71.6, 90.7, 100.2, 113.0]
+      },
+      {
+       "text": "After a hundred rounds, it's still carrying.",
+       "c": 52,
+       "from": 134,
+       "durationInFrames": 87,
+       "w": [134.2, 143.1, 147.6, 163.1, 186.0, 194.2, 205.1]
+      },
+      {
+       "text": "Why?",
+       "c": 97,
+       "from": 233,
+       "durationInFrames": 19,
+       "w": [233.1]
+      }
+     ]
+    },
+    {
+     "id": "f",
+     "from": 2398,
+     "durationInFrames": 551,
+     "audio": "audio/ep19/stress-f.wav",
+     "text": "C: Python's integers never overflow. Minus one has 1 bits forever, so the carry just keeps moving left. Keep thirty-two bits with a mask, and at the end, turn a set top bit back into a negative number. Now all eight hundred tests pass.",
+     "segments": [
+      {
+       "text": "C: Python's integers never overflow.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 93,
+       "w": [0.6, 22.5, 41.0, 62.2, 72.7]
+      },
+      {
+       "text": "Minus one has 1 bits forever, so the carry just keeps moving left.",
+       "c": 37,
+       "from": 106,
+       "durationInFrames": 149,
+       "w": [105.6, 122.3, 130.7, 139.1, 147.4, 158.6, 187.0, 194.0, 198.7, 208.0, 219.6, 231.3, 245.2]
+      },
+      {
+       "text": "Keep thirty-two bits with a mask, and at the end, turn a set top bit back into a negative number.",
+       "c": 104,
+       "from": 266,
+       "durationInFrames": 209,
+       "w": [265.8, 276.7, 298.6, 309.6, 317.8, 323.2, 346.2, 353.9, 359.1, 364.2, 385.6, 395.2, 400.0, 407.2, 416.8, 424.0, 431.2, 440.8, 445.6, 462.4]
+      },
+      {
+       "text": "Now all eight hundred tests pass.",
+       "c": 202,
+       "from": 486,
+       "durationInFrames": 63,
+       "w": [486.1, 494.1, 502.0, 509.9, 528.4, 541.7]
+      }
+     ],
+     "key": {
+      "text": "Python's integers never overflow",
+      "at": 22
+     }
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "cp4",
+     "from": 2173,
+     "durationInFrames": 210
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "label": "Season Finale",
+   "index": 6,
+   "from": 12526,
+   "durationInFrames": 1734,
+   "beats": [
+    {
+     "id": "a",
+     "from": 21,
+     "durationInFrames": 52,
+     "audio": "audio/ep19/outro-a.wav",
+     "text": "Here's your pattern card.",
+     "segments": [
+      {
+       "text": "Here's your pattern card.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 50,
+       "w": [0.6, 12.3, 21.0, 35.6]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "from": 91,
+     "durationInFrames": 489,
+     "audio": "audio/ep19/outro-b.wav",
+     "text": "XOR cancels equal pairs. The lowest 1 bit is x and minus x, and n and n minus one clears it. A shift right drops the last bit. And in Python, keep thirty-two bits, or a carry runs forever.",
+     "segments": [
+      {
+       "text": "XOR cancels equal pairs.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 67,
+       "w": [0.6, 18.1, 38.6, 56.1]
+      },
+      {
+       "text": "The lowest 1 bit is x and minus x, and n and n minus one clears it.",
+       "c": 25,
+       "from": 79,
+       "durationInFrames": 174,
+       "w": [79.5, 85.3, 102.6, 111.2, 119.9, 125.6, 134.3, 142.9, 160.2, 182.4, 190.6, 196.1, 204.3, 209.8, 226.2, 234.5, 248.2]
+      },
+      {
+       "text": "A shift right drops the last bit.",
+       "c": 93,
+       "from": 265,
+       "durationInFrames": 68,
+       "w": [265.3, 270.8, 281.7, 292.6, 309.0, 314.5, 325.4]
+      },
+      {
+       "text": "And in Python, keep thirty-two bits, or a carry runs forever.",
+       "c": 127,
+       "from": 345,
+       "durationInFrames": 142,
+       "w": [345.3, 354.0, 359.8, 387.7, 398.1, 418.9, 439.6, 447.1, 452.1, 462.1, 472.1]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "from": 598,
+     "durationInFrames": 395,
+     "audio": "audio/ep19/outro-c.wav",
+     "text": "Seven matches are queued, from Number of 1 Bits at about twelve hundred, up to Maximum XOR of Two Numbers at about two thousand, which builds its answer from the top bit down.",
+     "segments": [
+      {
+       "text": "Seven matches are queued, from Number of 1 Bits at about twelve hundred, up to Maximum XOR of Two Numbers at about two thousand, which builds its answer from the top bit down.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 392,
+       "w": [0.6, 14.6, 31.3, 39.7, 66.6, 76.1, 88.1, 92.8, 100.0, 109.5, 114.3, 126.2, 138.1, 170.1, 175.6, 183.7, 205.6, 221.9, 227.4, 235.6, 252.0, 257.4, 271.1, 279.2, 313.1, 322.7, 334.9, 342.1, 351.8, 361.5, 366.3, 376.0, 383.3]
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "from": 1011,
+     "durationInFrames": 624,
+     "audio": "audio/ep19/outro-d.wav",
+     "text": "That's season two: two pointers, sliding windows, binary search, stacks, trees, tries, heaps, four kinds of graph, DP on strings and knapsacks, intervals, and bits. Now take it all to the Mock Room: one unseen problem, forty-five minutes, thinking out loud.",
+     "segments": [
+      {
+       "text": "That's season two: two pointers, sliding windows, binary search, stacks, trees, tries, heaps, four kinds of graph, DP on strings and knapsacks, intervals, and bits.",
+       "c": 0,
+       "from": 1,
+       "durationInFrames": 401,
+       "w": [0.6, 10.3, 24.8, 46.8, 56.3, 78.5, 100.8, 123.0, 145.2, 161.1, 176.9, 192.8, 208.7, 234.0, 242.5, 255.3, 259.5, 280.6, 299.4, 305.6, 324.3, 333.7, 363.4, 383.9, 391.6]
+      },
+      {
+       "text": "Now take it all to the Mock Room: one unseen problem, forty-five minutes, thinking out loud.",
+       "c": 165,
+       "from": 413,
+       "durationInFrames": 209,
+       "w": [413.1, 419.9, 428.8, 433.3, 440.0, 446.7, 451.2, 460.1, 485.0, 493.6, 510.8, 533.8, 562.6, 587.9, 603.5, 611.4]
+      }
+     ]
+    }
+   ],
+   "checkpoints": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "cp1",
+   "sceneId": "small",
+   "frame": 2780
+  },
+  {
+   "id": "cp2",
+   "sceneId": "template",
+   "frame": 6191
+  },
+  {
+   "id": "cp3",
+   "sceneId": "count",
+   "frame": 7964
+  },
+  {
+   "id": "cp4",
+   "sceneId": "stress",
+   "frame": 11711
+  }
+ ]
+}

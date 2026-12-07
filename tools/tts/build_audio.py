@@ -97,6 +97,7 @@ CAPTION_MAX_CHARS = 90
 SAY_FIXES = [
     (r"\bLeetCode\b", "Leet Code"),
     (r"\bDijkstra", "Dikestra"),  # Kokoro reads "Dijkstra" as DAYK-struh; this spelling comes out DIKE-struh
+    (r"\bXOR\b", "ex-or"),  # Kokoro says "zor" alone and spells X-O-R mid-sentence; "ex-or" is the same every time
     (r"\bmemoization\b", "memo-ization"),
     (r"\bmemoize\b", "memo-ize"),
     (r"\bmemoized\b", "memo-ized"),
