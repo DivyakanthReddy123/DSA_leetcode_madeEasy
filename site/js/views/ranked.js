@@ -628,7 +628,8 @@
     if (score >= 0.85) {
       OPT.player.award("first-win", "FIRST BLOOD", "Your first ranked win.");
       if (a.expected < 0.6 && rated) OPT.player.award("giant-slayer", "GIANT SLAYER", "Won a match you had under 60% to win.");
-      if (hints === 0 && seconds < 15 * 60) OPT.player.award("speedrun", "SPEEDRUN", "Clean win in under 15 minutes.");
+      // not from a Mock Room interview: it's a 45-minute think-aloud, so speed isn't what it measures
+      if (hints === 0 && seconds < 15 * 60 && !a.mock) OPT.player.award("speedrun", "SPEEDRUN", "Clean win in under 15 minutes.");
       const last3 = S().matches.slice(-3);
       if (last3.length === 3 && last3.every((x) => x.score >= 0.85)) OPT.player.award("hat-trick", "HAT TRICK", "Three wins in a row.");
     }
