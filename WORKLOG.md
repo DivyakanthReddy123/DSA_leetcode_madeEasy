@@ -501,3 +501,49 @@ real-device phone testing.
 - Render 2: 0 pops, 0 static stretches and one weak flicker (one half-frame as the ring docks), which the same
   frames rendered as lossless PNGs don't show.
 - Next: **S02 · E18 "Intervals & Sweep"**.
+
+## 2026-12-07 (midday) — S02 · E18 "Intervals & Sweep"
+- The E18 agent started at 09:25 and paused at 49% usage (10:18), after its quarter-scale draft. The resume job ran
+  after the usage reset (11:35). Before resuming the agent, the lead scanned its uncommitted files:
+  - 7 new problems with unique ids, topic "greedy" and "Intervals…" patterns
+  - no premium problems, and no edits to 56, 435, 452, 763, 55 or 45
+  - the scripts run hint code in `python -I`, with no network calls
+  - the narration, checkpoints and flashcards checked out as written
+- **S02 · E18 "Intervals & Sweep"** is done: two laps of the solver's loop.
+  - Merge, worked on LC 56 Merge Intervals:
+    - constraints: up to 10⁴ intervals, so sorting costs about 1.3·10⁵ steps
+    - brute force: merge any overlapping pair until nothing changes. One pass checks 5·10⁷ pairs; a worst case
+      needs about 1.25·10¹¹ checks (3.5 hours)
+    - small cases: [6, 8] [1, 3] [9, 11] [5, 6] [13, 14] [2, 5] by hand → 3 blocks. No neighbours overlap in the
+      given order, and touching counts
+    - reduce: sort by start and keep one open block; prove: a finished block never grows again
+    - template: grow the end to max(end, e). Each cousin is one change:
+      - insert into a sorted list, with no sort (57)
+      - two pointers over two sorted lists, advancing the one that ends first (986)
+      - sort by end to keep the most (435 and 452, from S01 · E05)
+    - stress test: a draft sets the end to e. It passes all three LeetCode examples; the first mismatch is test
+      105 of 800, [[2, 3], [1, 8]]: the draft says [[1, 3]], brute force [[1, 8]].
+  - Sweep line, worked on LC 2406 Divide Intervals Into Minimum Number of Groups (lap 2):
+    - brute force: every grouping (12 intervals already have over 4 million)
+    - small cases: in example 1, 3 intervals cover the point 5
+    - reduce: +1 at each start and −1 just after each end (r + 1), sorted, keeping the running count's peak. On a
+      tie the −1 goes first; counting the +1 first gives 4 instead of 3
+    - prove: the peak is a lower bound, and reusing any freed group never needs more groups than the peak
+    - the same sweep, three more ways: Car Pooling (against a capacity), Flowers in Full Bloom (binary search on
+      the starts and ends), Minimum Interval to Include Each Query (sorted queries and a heap)
+  - 7:48 long (468.2 s), 959 words, 142 wpm while speaking, 4 checkpoints (answers C, A, D, B), 6 flashcards.
+- 7 new problems (bank 147 → 154):
+  - from zerotrac: 1094 (1450), 986 (1550), 2406 (1700), 2251 (2000), 1851 (2300, STRETCH) and 1288 (1400)
+  - an estimate: 57 (1600, the mean of 1272 and 2580)
+  - all topic "greedy", in the intervals family. 1288 is a practice extra (not on the match cards); the existing
+    LC 56 is on the match cards.
+- Motion: the quarter-scale draft flagged 75 pops and 2 flickers. All 77 events, re-rendered at full resolution,
+  measured clean, so they were draft artifacts.
+- Render 1 had 5 pops and 6 static stretches that the draft missed:
+  - one real pop: a probe whose keyframes were out of order jumped 3 units in one frame (fixed)
+  - four pops from a thin line crossing the Car Pooling chart, now a soft scan band
+  - the static stretches got feathered sheens; the small-cases stretch also got glows on the bars being discussed
+- cp3's code card was trimmed to the 5-line loop: at full resolution, the 7-line card ran under the progress bar.
+- Render 2: 0 flickers, 0 static stretches and 1 pop exactly at the threshold (strength 6.0 at 4:32.1). It is the
+  eased start of a lane swap, and the frames show no jump.
+- Next: **S02 · E19 "Bits"**. The bank has no bit-manipulation pattern family yet, so one is added first.
